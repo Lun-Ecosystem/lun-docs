@@ -8,8 +8,8 @@
 > **État :** rédigé le 28/11, contesté et amendé le 28/11 (voir « La contestation »), avec les quatre réponses de
 > CrOliX (voir « Les réponses de CrOliX »). **Validé par CrOliX le 28/11.** **Exécuté le 28/11**, les quatre PR en
 > brouillon, ni fusionnées ni déployées : Lun-Ecosystem/lun-docs#249, Lun-Ecosystem/lun-avaritia#62,
-> Lun-Ecosystem/lun-acedia#135, Lun-Ecosystem/lun-anima#183. **Reste** : les trois tours de `tri-eval` contre le vrai
-> modèle (V4, la clé de mesure n'était pas acceptée le 28/11), puis la suite à CrOliX (voir « Sur l'instance »).
+> Lun-Ecosystem/lun-acedia#135, Lun-Ecosystem/lun-anima#183. Les deux mesures contre le vrai modèle
+> tiennent le seuil (critère 11). **Reste** : la suite à CrOliX (voir « Sur l'instance »).
 > Remarques de relecture hors périmètre : Lun-Ecosystem/lun-avaritia#61 et Lun-Ecosystem/lun-anima#182.
 >
 > **Source :** les décisions du 28/11 sur #246 (la cible : tout entre par la nuit, depuis la journée complète ; une
@@ -576,8 +576,8 @@ Six tâches, **faites** (PR privée Lun-Ecosystem/lun-anima#183), détail dans l
   - Exclu : le retrait de `brain.due` et de la colonne ; un réglage de la marque à l'écran ; le choix du type à
     l'import.
   - Preuve : `npm test` vert, sortie dans la PR.
-- [ ] **V4. La mesure de la consigne, `npm run tri-eval`.** Agent ordinaire, juste après V1. **Non cochée** : l'outil
-  est écrit et vert à blanc ; les trois tours contre le vrai modèle restent à jouer (clé de mesure non acceptée).
+- [x] **V4. La mesure de la consigne, `npm run tri-eval`.** Agent ordinaire, juste après V1. Jouée en dernier, la
+  clé de mesure n'ayant été acceptée qu'en fin de journée : trois tours au seuil (critère 11).
   - Fichiers : `server/src/cli/tri-eval.ts` et son test à blanc (`--dry`, un faux modèle scripté, sans clé),
     `server/package.json`, la racine `package.json`, `CLAUDE.md` (une ligne).
   - Comportement : « La mesure », côté Lun'Avaritia. Variables à part (`TRI_EVAL_PROVIDER`, `TRI_EVAL_KEY`,
@@ -657,16 +657,17 @@ Les tests du core sont nommés dans l'issue privée.
     du rodage, sous le seuil de la réponse 4, lot chargé compris ; chiffres et nombre de brouillons dans les PR.
     **Core : tenu** (Claude Haiku 5.5, raisonnement coupé, trois tours avec la consigne finale : faits attendus perdus
     1 sur 14, 1 sur 14, 0 sur 14 ; aucune journée avec un fait interdit ; rien parti à tort ; 72 ou 73 observations
-    par tour, dont 60 pour la journée chargée, en tranches de 40 puis 20). **Lun'Avaritia : non tenu encore**, seul
-    le tour à blanc est vert.
+    par tour, dont 60 pour la journée chargée, en tranches de 40 puis 20). **Lun'Avaritia : tenu** (même modèle, trois tours avec la
+    consigne finale, dix lots, 80 observations : faits utiles perdus 2, 1 et 1 sur 43 ; une fiche ouverte à tort par
+    tour, la même ; aucun lot en échec ; 40, 40 et 39 brouillons, dont 19 ou 20 pour le lot chargé de 40
+    observations).
 12. Le test de bout en bout du core (C6) : une journée de messages, deux mails gardés et un non gardé, un rendez-vous
     passé, par l'assemblage réel avec un faux Lun'Acedia (1.8) et une fausse Lun'Avaritia (1.8) ; il garde le lot
     envoyé. Ce lot est rejoué chez Lun'Avaritia jusqu'aux brouillons (test de V3). Les écrits : D2 à D4. **Fait** :
     tests de bout en bout du core et de Lun'Avaritia ; écrits dans cette PR (668 tests chez Lun'Avaritia, 1 315 chez
     Lun'Acedia, 4 092 chez le core).
 
-**Sur l'instance, après déploiement (CrOliX)** : fusionner, déployer les deux satellites puis le core, jouer la
-mesure de Lun'Avaritia ; régler une ou deux boîtes à l'Atelier ; le lendemain, lire dans la
+**Sur l'instance, après déploiement (CrOliX)** : fusionner, déployer les deux satellites puis le core ; régler une ou deux boîtes à l'Atelier ; le lendemain, lire dans la
 lettre ce que la bibliothèque a fait du lot ; trancher les cartes, lire leur ligne de source ; en refuser une et voir
 qu'elle ne revient pas.
 
@@ -719,8 +720,15 @@ qu'elle ne revient pas.
   tours d'essai avant ceux-là avaient échoué et fait corriger la consigne : un paiement à venir recopié d'un mail,
   puis le mail entier écarté. La journée chargée de l'outil portait des confirmations de livraison que le modèle
   écartait à raison : remplacées par des faits qui durent.
-- **Lun'Avaritia, la mesure n'est pas jouée** : la clé de mesure n'était pas acceptée le 28/11. Seul le tour à blanc
-  est vert ; les trois tours et le nombre de brouillons par lot restent à donner à CrOliX avant la fusion.
+- **La mesure de Lun'Avaritia** (Claude Haiku 5.5, raisonnement coupé) tient le seuil : voir le critère 11. Trois
+  premiers tours tenaient déjà le seuil (4, 3 et 2 faits perdus sur 43), mais perdaient à chaque fois le rendez-vous
+  d'une personne qui a sa fiche : le tri l'écartait, ou la rédaction n'en tirait aucun fait. Une première retouche
+  de la consigne a fait échouer trois tours (le lot chargé perdait 4 ou 5 faits sur 22) ; la règle dite avec un
+  exemple, au tri et à la rédaction, tient. Par lot, de 1 à 4 brouillons pour 3 à 8 observations, et un brouillon
+  pour deux observations sur le lot chargé.
+- **Une erreur revient à chaque tour** : « un café avec une personne rencontrée au salon », sans fiche, ouvre une
+  fiche Personne. Elle reste dans le seuil (une fiche ouverte à tort par tour) ; la carte se refuse, et le refus
+  tient 30 jours.
 - **La relecture de Lun'Avaritia** : une carte revenait avec sa seule synthèse quand tous ses faits avaient été
   refusés (corrigé) ; la ligne de source dite une fois par carte laissait croire qu'un fait suivant venait de la
   conversation (dite sous chaque fait) ; le tri recevait la marque des types (retirée) ; l'outil de mesure est admis
