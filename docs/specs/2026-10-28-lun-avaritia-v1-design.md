@@ -5,6 +5,10 @@
 > avec CrOliX. Elle révise cette spec et la spec d'écosystème sur les points listés au §11. Ce qui est
 > marqué **[choix Claude]** est une décision prise par l'agent, à contester librement ; tout le reste
 > a été dit ou validé par CrOliX.
+>
+> **Révisé le 28/11/2026** par [#247](../plans/2026-11-28-nuit-nourrit-bibliotheque.md) : une fiche décrit ce qui
+> dure, plus d'échéance créée, types de départ sans « Échange », refus qui apprend, source sur la carte
+> (§ 3.1, 4.2, 4.3).
 
 ## 1. Intention
 
@@ -70,8 +74,12 @@ mémoire vive du core.
 
 ### 3.1 Forme
 
-- **Types normalisés** au départ : Personne, Organisation, Projet, Service, Échange, Note
-  **[choix Claude, liste à ajuster]**. La structure des types est modifiable depuis les réglages.
+- **Types normalisés** au départ : Personne, Organisation, Projet, Service, Note
+  **[choix Claude, liste à ajuster]**. La structure des types est modifiable depuis les réglages. Un type porte une
+  marque « nuit » : un lot du core n'ouvre de fiche que d'un type marqué (les quatre premiers au départ ; un type
+  ajouté ne l'est pas). La nuit enrichit toute fiche qui existe, quel que soit son type.
+- **Une fiche décrit ce qui dure** (une personne, une organisation, un projet, un service). Un événement, un
+  rendez-vous, une tâche, un échange, un ordre n'ouvrent jamais de fiche : au plus un fait sur une fiche qui existe.
 - Chaque fiche porte des champs normalisés (type, titre, dates, état), une **synthèse en Markdown**
   avec des liens `[[Fiche]]` comme dans Obsidian, et une **liste de faits** **[choix Claude]**.
 - **Un fait est un enregistrement à part** (texte d'une phrase, source, date, état : actif ou barré),
@@ -154,9 +162,9 @@ d'un satellite. **Un lot mal formé est refusé en entier, avec la raison, avant
   texte), `brain.read` (une fiche), `brain.neighbors` (les fiches liées). Elles rendent des **extraits
   courts et sourcés**, bornés en taille, jamais la base entière.
 - `brain.due` `{ day }` (jour ISO, contrat v1.2) rend les faits actifs dont l'**échéance** tombe au
-  plus tard ce jour : `{ factId, ficheId, fiche, text, due }`, triés par échéance. Un fait reçoit une
-  échéance (`due`, jour ISO) quand une note décrit une chose à faire à une date dite ; elle se voit
-  sur la carte et se valide avec le reste. Le core lit, il ne garde aucune copie (spec du chantier 5
+  plus tard ce jour : `{ factId, ficheId, fiche, text, due }`, triés par échéance. Depuis #247, plus aucune
+  échéance n'est créée : la date reste écrite dans le texte du fait, et ce qui est à venir vit chez Lun'Acedia.
+  Les échéances déjà gardées restent lisibles. Le core lit, il ne garde aucune copie (spec du chantier 5
   du core, palier 3).
 - Les questions qui demandent un raisonnement passent par la délégation `POST /lun/v1/agent`.
 - Le core s'en sert aussi, au chantier 5, pour recomposer le contexte chaud. La réponse vocale
@@ -166,6 +174,11 @@ d'un satellite. **Un lot mal formé est refusé en entier, avec la raison, avant
 
 Les brouillons sont les cartes d'Avaritia (`GET /lun/v1/cards`, `accept`, `refuse`), relayables par le
 core comme celles de Pina. « Modifier » passe par l'`input` de `accept`.
+
+**Un refus apprend** (lots du core seulement) : pendant 30 jours, une fiche nouvelle refusée (titre normalisé) ou
+un fait refusé (fiche et texte normalisé) n'est pas reproposé ; le bilan du lot dit `deja-refusee`. Une note ou un
+dépôt de CrOliX n'est pas bloqué. **La carte dit la source** d'un fait qui ne vient pas de la conversation :
+« Source : <origine>, <jour> », sous chaque fait concerné.
 
 ## 5. Les écrans
 
