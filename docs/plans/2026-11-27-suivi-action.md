@@ -6,7 +6,9 @@
 >
 > **État :** rédigé puis contesté le 27/11 (voir « La contestation »). Réponses de CrOliX du 27/11 intégrées : les
 > noms d'agent, les pastilles « Refusée » et « Retirée », la limite du critère 6 acceptée. Exécution lancée avec son
-> accord (« tu peux lancer »).
+> accord (« tu peux lancer »). **Exécuté le 28/11** : Lun-Ecosystem/lun-docs#244 (ce plan, le contrat),
+> Lun-Ecosystem/lun-anima#177, Lun-Ecosystem/lun-acedia#129, Lun-Ecosystem/lun-avaritia#55, en brouillon. Voir
+> « Ce que l'exécution a trouvé ».
 >
 > **Source :** la [carte des flux relevée](../specs/2026-11-27-carte-des-flux-relevee.md), décisions F1 et F5 (§ 9),
 > trous T1, T2, T5, T6, T17, T18, T35, T39 ; le constat de prod du 27/11 (Lun-Ecosystem/lun-anima#166).
@@ -284,17 +286,18 @@ D1. Le reste du core suit l'ordre dit dans lun-anima#169.
   - T18, sur Lun-Ecosystem/lun-anima (privée) : « valide » dit trop tôt sur une carte tout juste préparée.
   - Plus une ligne dans chacune des deux issues des satellites : la carte revenue en attente après une annulation
     (Lun'Acedia, l'annulation d'une décision ; Lun'Avaritia, le refus repris dans les 30 s).
-- [ ] **D4. Le plan coché**, ses preuves et ce que l'exécution a trouvé, à la fin.
+- [x] **D4. Le plan coché**, ses preuves et ce que l'exécution a trouvé, à la fin.
 
 ### Lun'Anima
 
-Lun'Anima : 7 tâches, lun-anima#169. En bref : une entrée par action ; la carte qui disparaît ; le geste, son lieu,
+Lun'Anima : 7 tâches, lun-anima#169, **toutes faites** (Lun-Ecosystem/lun-anima#177). En bref : une entrée par
+action ; la carte qui disparaît ; le geste, son lieu,
 son résultat, son échec dans la conversation ; « Confié à » et le nom du poste ; le Journal à l'écran (la pastille) ;
 la preuve de bout en bout ; la relecture.
 
 ### lun-acedia
 
-- [ ] **A1. Lire une carte, et signaler qu'elle part.** Agent ordinaire pour le serveur, tests par `lun:testeur`.
+- [x] **A1. Lire une carte, et signaler qu'elle part.** Agent ordinaire pour le serveur, tests par `lun:testeur`.
   - Fichiers : `server/src/contract/routes.ts`, `server/src/triage/pipeline.ts`, `server/src/pina/agent.ts`,
     `server/src/pina/store.ts` si l'expiration y vit, `server/src/identity.ts`, `server/src/contract/parity.ts`
     si la route y entre, leurs tests.
@@ -327,7 +330,7 @@ la preuve de bout en bout ; la relecture.
 
 ### lun-avaritia
 
-- [ ] **V1. Lire une fiche, signaler qu'elle part, déclarer la 1.6.** Agent ordinaire, tests par `lun:testeur`.
+- [x] **V1. Lire une fiche, signaler qu'elle part, déclarer la 1.6.** Agent ordinaire, tests par `lun:testeur`.
   - Fichiers : `server/src/contract/routes.ts`, `server/src/brain/drafts.ts`, `server/src/identity.ts`, leurs tests.
   - Comportement :
     - `GET /lun/v1/cards/:id` : la fiche par `cardOf`, quel que soit son statut ; 404 inconnue.
@@ -402,6 +405,44 @@ détail des objections qui touchent le core est dans lun-anima#169.
 - Les entrées déjà écrites : pas réécrites.
 - « C'est noté », dit avant que le poste agisse.
 - Les prérequis avant l'action, les droits, l'envoi : #242.
+
+## Ce que l'exécution a trouvé, le 28/11
+
+**Les critères.** 1 à 7 sont tenus par le code et prouvés par des tests, dont une preuve de bout en bout par
+l'assemblage complet du core et un faux poste 1.6 (sa sortie est dans la PR du core). Le critère 8 est tenu pour la
+pastille ; **ses captures ne sont pas faites** : le core n'a aucun aperçu du Journal sans instance réelle. Accepté
+par CrOliX le 28/11 : elles se prouvent à sa recette. Restent à prouver sur l'instance, les trois dépôts déployés :
+le signal réellement émis par Lun'Acedia et Lun'Avaritia, et l'échec dans le fil de Lun'Luxuria.
+
+**Les écarts avec ce plan, acceptés ou à confirmer.**
+
+- « Refusée » et « Retirée » se retrouvent par la recherche du Journal (le mot de la pastille), comme « échoué »,
+  et non par des boutons de filtre : le Journal n'en a pas. Accepté par CrOliX le 28/11.
+- Le contrat dit qu'une carte retirée « se lit `expired`, ou n'existe plus (404) » : un conflit d'agenda retiré est
+  supprimé chez Lun'Acedia. Il dit aussi qu'un poste peut signaler une carte qui revient en attente.
+- « Confié à » suit la règle « la demande est partie » à l'écran comme au Journal : un délai dépassé l'affiche, avec
+  « <agent> n'a pas répondu à temps : rien n'est confirmé. ».
+- Un geste qui échoue sans que le poste ait rendu la carte en échec (poste coupé, demande refusée) écrit son étape
+  d'échec et laisse l'entrée à trancher : la carte attend toujours chez le poste.
+- Dans un lot, un poste qui ne répond pas à temps ne coupe plus l'envoi des cartes suivantes ; seul un poste
+  injoignable le coupe.
+- Un refus réussi n'a pas d'étape de résultat.
+- Mots ajoutés, à confirmer à la recette : les motifs d'une délégation en échec (« liaison à refaire avec <poste> »,
+  « plafond atteint pour <poste> », « réponse illisible de <poste> », « erreur inattendue avec <poste> ») et
+  « ; et N autres » quand plus de trois cartes d'un lot échouent.
+- Chaque développeur a écrit ses tests avant son code ; il n'y a pas eu de testeur séparé par tâche, sauf pour la
+  preuve de bout en bout. Une relecture par dépôt.
+
+**Ce que les relectures ont corrigé.** Lun'Acedia : une carte de l'agent exécutée en mode immédiat et un mail
+archivé, jeté ou mis en spam alors que sa proposition attendait ne signalaient rien. Lun'Avaritia : son README. Le
+core : les deux points ci-dessus (l'échec sans carte rendue, le nom du poste dans le motif).
+
+**Ce qui part ailleurs.** Lun-Ecosystem/lun-acedia#127 (la boîte revient à sa première page à chaque changement) et
+#128 (un conflit retiré reproposé) ; six issues `inbox` du core, dont une à trancher par CrOliX (quelle pastille
+pour une action à plusieurs cartes) ; la délégation de nuit, qui garde « Confié à » sur un échec : #239.
+
+**Au déploiement.** Le core d'abord, ou le même soir que Lun'Acedia ; une copie de la base avant. À la première
+lecture, les anciennes entrées « à trancher » dont la carte n'attend plus reçoivent l'étape de leur état réel.
 
 ## Limites
 
