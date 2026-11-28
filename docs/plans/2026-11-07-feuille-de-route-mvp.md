@@ -626,9 +626,12 @@ que cela casse la semaine ?
    après la carte des flux : une seule entrée du Journal par action, de la demande au résultat, et une chaîne qui
    dit vrai sur qui a tranché et où. Le contrat passe en 1.6 ; le core, Lun'Acedia et Lun'Avaritia sont touchés. Au
    déploiement : le core d'abord, ou le même soir que Lun'Acedia.
-8. **La nuit et la lettre du matin** (Lun-Ecosystem/lun-docs#239), à ouvrir après le point 7 : la lettre écrite par
-   le modèle, le bilan du lot de la nuit lu chez Lun'Avaritia, l'urgent resté non lu. Il reprend, avant la semaine,
-   deux points du rang 4 : la lettre écrite par le modèle et la nuit vers Lun'Avaritia.
+8. **La nuit et la lettre du matin** ([plan](2026-11-28-nuit-et-lettre.md), Lun-Ecosystem/lun-docs#239), codé le
+   28/11 : la lettre écrite par le modèle depuis des faits réunis par le code, le bilan du lot de la nuit lu chez
+   Lun'Avaritia, les non lus des étiquettes surveillées et les mails traités seuls lus chez Lun'Acedia, la phrase du
+   jour au Bureau. Le contrat passe en 1.7 ; le core, Lun'Acedia et Lun'Avaritia sont touchés. Au déploiement : les
+   deux satellites d'abord, le core ensuite. **Reste à CrOliX** : lire la lettre du premier matin sur l'instance,
+   régler une étiquette surveillée, voir le Bureau au bureau et au téléphone.
 9. **La nuit nourrit la bibliothèque depuis la journée complète** (Lun-Ecosystem/lun-docs#247), collé au point 8,
    avant la semaine (validé le 28/11) : les règles de forme d'abord (une fiche pour ce qui dure, un fait pour ce
    qui a eu lieu), puis la source rouverte aux mails des boîtes gardées, les rendez-vous qui ont eu lieu, un refus

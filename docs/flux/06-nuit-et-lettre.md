@@ -198,8 +198,9 @@ sequenceDiagram
   - L'action casse côté Lun'Avaritia (base indisponible) : elle répond `200` avec `ok: false`
     (Lun'Avaritia, `server/src/contract/routes.ts:236-242`). Le core, qui ne lit que le code HTTP, marque
     l'envoi fait : le lot est perdu sans trace.
-- **Écart avec les décisions** : T3 : le core ne lit ni le numéro du lot ni son état, et n'y revient jamais. F3
-  n'est pas codé.
+- **Écart avec les décisions** : T3 et F3 tenus par #239 : le core lit la réponse de l'envoi, garde le numéro et
+  l'état de chaque tranche reçue, ne renvoie jamais une tranche reçue, et tient un `200` avec `ok: false` pour un
+  échec.
 - **Non vérifié** : le cas des deux lots en double et celui du `200` avec `ok: false` sont déduits du code ; aucun
   test lu ne les rejoue.
 
@@ -255,8 +256,9 @@ sequenceDiagram
   - Une question déjà posée, en attente ou tranchée, ne revient pas (`process.ts:370-375`).
   - Réponse invalide : redemandée une fois avec le motif ; deux fois invalide, le lot échoue (S6.5).
   - Lot vide : fait, sans appel.
-- **Écart avec les décisions** : F3 : aucun bilan du lot n'est lu par le core, et rien ne garde ce qui est écarté.
-  T3. T28 (cartes au-delà du plafond de brouillons) relève de la famille 7.
+- **Écart avec les décisions** : F3 et T3 tenus par #239 : Lun'Avaritia garde ce qu'elle écarte, avec la raison, et
+  sert le bilan du lot par `brain.lot` (contrat 1.7) ; le core le lit à l'heure de la lettre. T28 (cartes au-delà du
+  plafond de brouillons) relève de la famille 7.
 - **Non vérifié** : quels sont les champs exacts des réponses des deux appels de modèle (groupes, fiches, faits,
   liens, questions) ? Quels contrôles du code portent sur chaque index, chaque fait remplacé, chaque échéance
   (`process.ts:156-209`) ? Seules les bornes (2 000 et 8 000 jetons, 30 candidates, 5 questions, second essai
@@ -313,8 +315,8 @@ sequenceDiagram
     écrit une ligne de passage avec 0 brouillon et 0 question, que le Tableau montre en « Dernier traitement » ;
     un lot `held` n'en écrit aucune (`ingest.ts:104-122`, `server/src/brain/dashboard.ts:45`).
   - Arrêt pendant un traitement : le lot resté `running` est remis en file au passage suivant (`ingest.ts:64`).
-- **Écart avec les décisions** : T3 et T24 : un lot retenu ou en échec ne remonte ni au core ni à la lettre. F3
-  non codé.
+- **Écart avec les décisions** : T3 et F3 tenus par #239 : un lot retenu se lit dès la réponse de l'envoi (étape
+  « Retenu par … » au Journal), et la lettre dit un lot retenu ou en échec, motif en clair. T24 reste ouvert.
 - **Non vérifié** : une clé refusée ou un crédit épuisé est-il porté à la santé et aux événements de
   Lun'Avaritia (familles 10 et 11) ? Seul son journal technique a été lu (`process.ts:389`). Les événements exacts
   émis pour une clé refusée ; l'effet de ces états sur la santé servie au
@@ -420,8 +422,9 @@ sequenceDiagram
   - Réglage de nuit de Lun'Acedia éteint : aucun bilan n'est demandé. Réglage de nuit de Lun'Avaritia éteint :
     rien n'est envoyé, l'étape est dite faite.
   - Un jour en attente n'échoue pas la nuit ; les autres jours se font.
-- **Écart avec les décisions** : la carte du 27/11 le note (§ 4.5) : la nuit se dit « faite » même incomplète. F2
-  et F3 ne sont pas codés : la lettre ne dit pas ce que la bibliothèque a reçu ou non.
+- **Écart avec les décisions** : F2 et F3 tenus par #239 : chaque passage garde ses jours et leur état, et la
+  lettre dit la nuit incomplète, le jour en attente et ce qui lui manque (le bilan ou l'envoi). Le passage de nuit
+  se dit toujours « fait » au Journal (carte du 27/11, § 4.5).
 - **Non vérifié** : le cas « Lun'Avaritia jamais reliée » est déduit du code, non rejoué par un test lu.
 
 ---
@@ -585,11 +588,11 @@ sequenceDiagram
     aussi ses échéances en attente, celles qui ne sont ni remises à plus tard ni masquées. « Lun'Avaritia propose
     N cartes » peut donc compter des échéances.
   - Les tâches du jour et les événements sur la journée entière n'entrent pas dans la lettre.
-- **Écart avec les décisions** : F2 : la lettre n'est pas écrite par le modèle ; elle ne dit rien du traitement de
-  la bibliothèque pendant la nuit, et n'en parle que si la nuit a échoué ou tourne. F3 : aucun bilan lu chez
-  Lun'Avaritia. T20 : la sortie « lettre du matin » de la porte d'attention n'est lue par rien ; un P3 n'entre pas
-  dans la lettre. T21 : la phrase du jour est écrite et n'est affichée nulle part. T29, T30. Le dictionnaire
-  demande « la lettre du matin » : le titre de l'événement dit « Le point du matin ».
+- **Écart avec les décisions** : F2, F3, T21, T29 et T30 tenus par #239 : le modèle écrit la lettre depuis des faits
+  réunis par le code (la nuit et le bilan du lot d'abord, puis la journée, puis ce qui demande l'attention) ; les
+  comptes sont séparés, « cette nuit » part de 22 h sans les rappels, la phrase du jour s'affiche au Bureau, et le
+  titre dit « La lettre du matin ». T20 reste ouvert : la sortie « lettre du matin » de la porte d'attention n'est
+  lue par rien, un P3 n'entre pas dans la lettre.
 - **Non vérifié** : l'envoi au service de notification du navigateur (famille 9) ; le détail de la présence qui
   retient la notification (famille 8) ; l'endroit où la conversation relit le contexte du jour (famille 1) ;
   aucun appel à la lettre n'a été trouvé dans Lun'Luxuria par recherche de texte, sans lecture complète de ce
@@ -643,7 +646,8 @@ sequenceDiagram
   - La fin de la nuit n'est notée qu'une fois : si elle est venue après la lettre et après la dernière note.
   - L'événement `morning.posted` ne part qu'une fois par jour : une relance ne notifie pas de nouveau.
   - Une relance repaie les deux appels du contexte du jour.
-- **Écart avec les décisions** : F2 (voir S6.10).
+- **Écart avec les décisions** : F2 tenu par #239 (voir S6.10) : la relance ne rappelle pas le modèle, ses notes
+  restent écrites par le code, sous la lettre.
 - **Non vérifié** : rien.
 
 ---
@@ -739,7 +743,8 @@ sequenceDiagram
     écrit alors la première lettre du jour.
   - Sans fournisseur : aucun appel, aucun coût, lettre écrite, réserve « sans le modèle ».
   - Un appel refusé par le fournisseur est payé quand celui-ci en rend le compte.
-- **Écart avec les décisions** : F2 : la lettre tient sans modèle parce qu'elle n'est pas écrite par lui.
+- **Écart avec les décisions** : F2 tenu par #239 : sans modèle, au plafond ou après deux réponses refusées, le code
+  écrit la lettre avec les mêmes faits, et le passage porte la réserve « lettre écrite sans le modèle ».
 - **Non vérifié** : rien.
 
 ---
@@ -931,7 +936,8 @@ sequenceDiagram
   - Lecture en échec : « Le mot du Bureau ne s’est pas chargé. », « Ce qui vient ne s’est pas chargé. ».
   - « Ce que j'ai fait » ne garde que trois lignes : celle de la nuit en sort dès le matin (T31).
   - « Depuis ce matin » compte depuis l'heure de la lettre, ou depuis 5 h sans lettre.
-- **Écart avec les décisions** : T31. T21 : la phrase du jour n'est lue par aucun de ces écrans.
+- **Écart avec les décisions** : T21 et T31 tenus par #239 : le Bureau affiche la phrase du jour avec la lettre, et
+  garde la ligne du dernier passage de nuit dans « Ce que j'ai fait ».
 - **Non vérifié** : l'affichage détaillé d'une ligne de routine dans l'écran Journal (famille 9 ou 11). Quel
   libellé exact « Ce qui vient » donne-t-il à la nuit (« 05:00, Veille de la nuit, demain » ?) : le composant
   d'affichage n'a pas été lu.

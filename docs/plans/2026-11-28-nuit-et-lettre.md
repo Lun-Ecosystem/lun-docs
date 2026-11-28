@@ -402,13 +402,13 @@ dernier.
     reste à 150 lignes au plus.
   - Exclu : toute autre retouche du contrat.
   - Preuve : `npm run check` et `npm run sync:check` verts.
-- [ ] **D2. Les fiches de flux.** Agent ordinaire, après l'exécution.
+- [x] **D2. Les fiches de flux.** Agent ordinaire, après l'exécution.
   - Fichiers : `docs/flux/06-nuit-et-lettre.md` (S6.3, S6.4, S6.5, S6.7, S6.10, S6.11, S6.13, S6.17),
     `docs/flux/07-bibliotheque.md` (S7.1).
   - Comportement : chaque « Écart avec les décisions » tenu par ce chantier devient « tenu par #239 », avec ce que le
     code fait désormais, en une ligne. Le reste de la fiche ne change pas.
   - Exclu : relever d'autres scénarios.
-- [ ] **D3. La feuille de route.** `docs/plans/2026-11-07-feuille-de-route-mvp.md`, § 3 : #239 fait, ce qui reste
+- [x] **D3. La feuille de route.** `docs/plans/2026-11-07-feuille-de-route-mvp.md`, § 3 : #239 fait, ce qui reste
   avant le rodage (#247).
 - [ ] **D4. Le plan coché**, ses preuves et ce que l'exécution a trouvé, à la fin.
 
