@@ -507,7 +507,7 @@ rendez-vous passés). C5 après C3, C6 en dernier. D1 part avec V1 ; D2 à D5 ap
 avant le rodage, les rendez-vous passés (C3 et A1) sont la part à décaler, à décider par CrOliX** : le reste tient
 sans eux, le critère 6 attend.
 
-**En parallèle** : D1 avec V1 ; C1 et C4 dès que V1 est fusionnée ; A1 à tout moment, petite, avant C3.
+**En parallèle** : D1 avec V1 ; C1 et C4 dès que V1 est faite et relue ; A1 à tout moment, petite, avant C3.
 
 ### lun-docs
 
@@ -694,8 +694,8 @@ qu'elle ne revient pas.
 
 ## La contestation, le 28/11
 
-`lun:plan-challenger` a relu le plan contre le code des trois dépôts. Dix-sept objections : quatorze retenues, une
-retenue en partie, deux non transmises au rédacteur de ce plan (à compléter avant la validation).
+`lun:plan-challenger` a relu le plan contre le code des trois dépôts. Dix-sept objections : deux bloquantes, six à
+corriger, neuf remarques. Toutes sont retenues ; une suggestion de retrait l'est en partie.
 
 1. **Bloquante.** Un seul bilan par boîte faisait perdre au récit et aux souvenirs les mails hors des boîtes, et les
    cartes de l'agent. **Retenue** : deux bilans, le second seulement sous quatre conditions, ses mails retirés du
@@ -714,20 +714,25 @@ retenue en partie, deux non transmises au rédacteur de ce plan (à compléter a
 8. Un type ajouté marqué pour la nuit élargissait les quatre types ; et la marque ne devait pas bloquer l'ajout d'un
    fait à une « Note ». **Retenue** : un type ajouté n'est pas marqué ; la nuit enrichit toute fiche existante.
 9. « Échange » retiré alors qu'un brouillon le vise ferait échouer sa validation. **Retenue** : gardé, dit.
-10. Non transmise au rédacteur.
+10. Le verrou de version : la santé lue du poste peut dater d'un tour de boucle, et la décision de demander le
+    bilan par boîtes se prend quand le jour est figé. **Retenue** : le second bilan ne se demande que si la
+    bibliothèque déclare `1.8` à ce moment-là ; la version est relue à l'envoi.
 11. Les synthèses écrites 10 par appel laissaient la plupart des mails d'un jour chargé sans synthèse. **Retenue** :
     deux rappels au plus.
 12. Rien ne disait combien de cartes une nuit fera trancher. **Retenue** : imprimé par les deux mesures, donné à
     CrOliX avant la fusion.
 13. Le test de structure ne voyait pas une écriture SQL directe. **Retenue** : il la cherche aussi.
 14. Une note datée perd son rappel sans que ce soit dit. **Retenue** : dit dans les limites.
-15. Non transmise au rédacteur.
-16. Non transmise au rédacteur.
+15. Sans les alertes de Lun'Acedia, la part « alertes » du critère 3 ne porte presque plus rien, et ce qui reste
+    est opérationnel. **Retenue**, tranchée par CrOliX : aucune alerte ne part (réponse 1).
+16. La mesure du core compte par mots-clés : elle ne vaut qu'avec la relecture à la main ; celle de Lun'Avaritia
+    ne prouve rien sur une base de moins de 30 fiches. **Retenue** : chaque sortie est imprimée pour la relecture, la
+    base de la mesure dépasse 30 fiches.
 17. L'ordre d'exécution mettait la mesure en dernier. **Retenue** : V1 seule, V4 tôt, les rendez-vous en dernier et
     décalables.
 
-**Retenue en partie** (son numéro est l'un de 10, 15, 16) : la réserve « boîte inconnue » à l'Atelier. Elle reste une
-ligne au journal du serveur seulement au rodage.
+**Retenue en partie**, parmi ce que le contradicteur retirerait du plan : la réserve « boîte inconnue » affichée à
+l'Atelier. Elle reste une ligne au journal du serveur seulement au rodage.
 
 ## Les réponses de CrOliX, le 28/11
 
