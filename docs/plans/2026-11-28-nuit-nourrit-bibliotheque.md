@@ -2,11 +2,11 @@
 
 > **Pour l'exécution :** superpowers:executing-plans, tâche par tâche. Cases à cocher (`- [ ]`) pour le suivi.
 >
-> **Issue :** Lun-Ecosystem/lun-docs#247 (`niveau:critique`) ; la part privée du core : une issue de Lun'Anima, à
-> ouvrir avec ce plan.
+> **Issue :** Lun-Ecosystem/lun-docs#247 (`niveau:critique`) ; la part privée du core :
+> Lun-Ecosystem/lun-anima#181.
 >
 > **État :** rédigé le 28/11, contesté et amendé le 28/11 (voir « La contestation »), avec les quatre réponses de
-> CrOliX (voir « Les réponses de CrOliX »). À valider par CrOliX. Aucun code avant.
+> CrOliX (voir « Les réponses de CrOliX »). **Validé par CrOliX le 28/11.** En exécution.
 >
 > **Source :** les décisions du 28/11 sur #246 (la cible : tout entre par la nuit, depuis la journée complète ; une
 > fiche pour ce qui dure, un fait pour ce qui a eu lieu) et sur #247 (l'à-venir hors de la bibliothèque, tout par
@@ -84,9 +84,9 @@ ce qu'il tire des alertes et des messages de Natsume (réponse 2) reste dehors. 
 | Dépôt | Branche | Issue | Niveau | Tâches |
 |---|---|---|---|---|
 | lun-docs | `docs/nuit-bibliotheque` | #247 | `critique` | D1 à D5 |
-| Lun'Anima | `feat/nuit-bibliotheque` | issue privée, à ouvrir | `critique` | 6 tâches, dans l'issue privée |
-| lun-avaritia | `feat/nuit-bibliotheque` | à ouvrir | `critique` | V1 à V4 |
-| lun-acedia | `feat/nuit-bibliotheque` | à ouvrir | `critique` | A1 |
+| Lun'Anima | `feat/nuit-bibliotheque` | Lun-Ecosystem/lun-anima#181 | `critique` | 6 tâches, dans l'issue privée |
+| lun-avaritia | `feat/nuit-bibliotheque` | Lun-Ecosystem/lun-avaritia#60 | `critique` | V1 à V4 |
+| lun-acedia | `feat/nuit-bibliotheque` | Lun-Ecosystem/lun-acedia#134 | `critique` | A1 |
 
 Une PR par dépôt, en brouillon. Ordre de fusion : lun-docs (le contrat 1.8), lun-avaritia et lun-acedia, puis le
 core. **Ordre de déploiement : Lun'Avaritia et Lun'Acedia d'abord, dans n'importe quel ordre, le core ensuite**
@@ -511,7 +511,7 @@ sans eux, le critère 6 attend.
 
 ### lun-docs
 
-- [ ] **D1. Le contrat 1.8.** Agent ordinaire.
+- [x] **D1. Le contrat 1.8.** Agent ordinaire.
   - Fichiers : `standards/contrat-satellite.md`, puis `npm run sync` (la copie du plugin).
   - Comportement : le texte de « Le contrat change », mot pour mot ou mieux dit, sans changer le sens. Le fichier
     reste à 150 lignes au plus.
