@@ -6,7 +6,11 @@
 > Lun-Ecosystem/lun-anima#181.
 >
 > **État :** rédigé le 28/11, contesté et amendé le 28/11 (voir « La contestation »), avec les quatre réponses de
-> CrOliX (voir « Les réponses de CrOliX »). **Validé par CrOliX le 28/11.** En exécution.
+> CrOliX (voir « Les réponses de CrOliX »). **Validé par CrOliX le 28/11.** **Exécuté le 28/11**, les quatre PR en
+> brouillon, ni fusionnées ni déployées : Lun-Ecosystem/lun-docs#249, Lun-Ecosystem/lun-avaritia#62,
+> Lun-Ecosystem/lun-acedia#135, Lun-Ecosystem/lun-anima#183. **Reste** : les trois tours de `tri-eval` contre le vrai
+> modèle (V4, la clé de mesure n'était pas acceptée le 28/11), puis la suite à CrOliX (voir « Sur l'instance »).
+> Remarques de relecture hors périmètre : Lun-Ecosystem/lun-avaritia#61 et Lun-Ecosystem/lun-anima#182.
 >
 > **Source :** les décisions du 28/11 sur #246 (la cible : tout entre par la nuit, depuis la journée complète ; une
 > fiche pour ce qui dure, un fait pour ce qui a eu lieu) et sur #247 (l'à-venir hors de la bibliothèque, tout par
@@ -517,24 +521,24 @@ sans eux, le critère 6 attend.
     reste à 150 lignes au plus.
   - Exclu : toute autre retouche du contrat.
   - Preuve : `npm run check` et `npm run sync:check` verts.
-- [ ] **D2. Les fiches de flux.** Agent ordinaire, après l'exécution.
+- [x] **D2. Les fiches de flux.** Agent ordinaire, après l'exécution.
   - Fichiers : `docs/flux/06-nuit-et-lettre.md` (S6.1, S6.2, S6.3), `docs/flux/07-bibliotheque.md` (S7.1, S7.2,
     S7.5, S7.7, S7.8, S7.15).
   - Comportement : ce que la nuit lit (les deux bilans, l'agenda), ce qui part et sous quelle forme, les tranches de
     40, la source sur la carte, le refus qui apprend, les types de la nuit, plus d'échéance créée. Chaque « Écart avec
     les décisions » tenu devient « tenu par #247 », en une ligne. Le reste ne change pas.
   - Exclu : relever d'autres scénarios.
-- [ ] **D3. Le cahier des attendus de la bibliothèque.** `docs/specs/2026-10-28-lun-avaritia-v1-design.md` : les
+- [x] **D3. Le cahier des attendus de la bibliothèque.** `docs/specs/2026-10-28-lun-avaritia-v1-design.md` : les
   types de départ (l. 73, « Échange » retiré, la marque de la nuit), l'échéance (§ 4.2 : plus créée, les anciennes
   lisibles), le refus qui apprend et la source sur la carte (§ 4.3), une fiche pour ce qui dure. Une ligne
   d'historique en tête.
-- [ ] **D4. La feuille de route.** `docs/plans/2026-11-07-feuille-de-route-mvp.md`, § 3 point 9 : fait, et ce qui
+- [x] **D4. La feuille de route.** `docs/plans/2026-11-07-feuille-de-route-mvp.md`, § 3 point 9 : fait, et ce qui
   reste à CrOliX sur l'instance.
-- [ ] **D5. Le plan coché**, ses preuves et ce que l'exécution a trouvé, à la fin.
+- [x] **D5. Le plan coché**, ses preuves et ce que l'exécution a trouvé, à la fin.
 
 ### Lun'Anima
 
-Six tâches, dans l'issue privée. En bref :
+Six tâches, **faites** (PR privée Lun-Ecosystem/lun-anima#183), détail dans l'issue privée. En bref :
 
 - **C1. La forme et la source** (critères 1, 3, 10) : la consigne du tri, la règle d'envoi, l'`origin` en clair et
   l'identifiant du mail ou de l'événement à l'envoi, les tranches de 40 et la reprise par les observations reçues,
@@ -549,7 +553,7 @@ Six tâches, dans l'issue privée. En bref :
 
 ### lun-avaritia
 
-- [ ] **V1. Les règles de forme, plus d'échéance, les types de la nuit.** Agent ordinaire, tests par `lun:testeur`.
+- [x] **V1. Les règles de forme, plus d'échéance, les types de la nuit.** Agent ordinaire, tests par `lun:testeur`.
   Seule, en premier.
   - Fichiers : `server/src/brain/prompt.ts`, `server/src/brain/process.ts`, `server/src/brain/drafts.ts`,
     `server/src/brain/store.ts`, `server/src/db.ts`, leurs tests.
@@ -572,7 +576,8 @@ Six tâches, dans l'issue privée. En bref :
   - Exclu : le retrait de `brain.due` et de la colonne ; un réglage de la marque à l'écran ; le choix du type à
     l'import.
   - Preuve : `npm test` vert, sortie dans la PR.
-- [ ] **V4. La mesure de la consigne, `npm run tri-eval`.** Agent ordinaire, juste après V1.
+- [ ] **V4. La mesure de la consigne, `npm run tri-eval`.** Agent ordinaire, juste après V1. **Non cochée** : l'outil
+  est écrit et vert à blanc ; les trois tours contre le vrai modèle restent à jouer (clé de mesure non acceptée).
   - Fichiers : `server/src/cli/tri-eval.ts` et son test à blanc (`--dry`, un faux modèle scripté, sans clé),
     `server/package.json`, la racine `package.json`, `CLAUDE.md` (une ligne).
   - Comportement : « La mesure », côté Lun'Avaritia. Variables à part (`TRI_EVAL_PROVIDER`, `TRI_EVAL_KEY`,
@@ -582,7 +587,7 @@ Six tâches, dans l'issue privée. En bref :
   - Exclu : toute retouche du traitement ; la CI.
   - Preuve : la sortie de trois tours contre le vrai modèle du rodage, dans la PR ; le nombre de brouillons par lot
     donné à CrOliX.
-- [ ] **V2. Un refus qui apprend, tout par carte.** Agent ordinaire, tests par `lun:testeur`. Après V4.
+- [x] **V2. Un refus qui apprend, tout par carte.** Agent ordinaire, tests par `lun:testeur`. Après V4.
   - Fichiers : `server/src/brain/process.ts`, `server/src/brain/ingest.ts` (la raison gardée), un test de structure,
     leurs tests.
   - Comportement :
@@ -600,7 +605,7 @@ Six tâches, dans l'issue privée. En bref :
   - Cas limites : deux refus de même titre comptent pour une clé ; un brouillon d'import refusé n'est pas une clé.
   - Exclu : une liste des refus dans la consigne ; un écran des refus.
   - Preuve : `npm test` vert, sortie dans la PR.
-- [ ] **V3. La source sur la carte, la 1.8.** Agent ordinaire, avec V2, dans la même PR.
+- [x] **V3. La source sur la carte, la 1.8.** Agent ordinaire, avec V2, dans la même PR.
   - Fichiers : `server/src/brain/drafts.ts` (les lignes de la carte, `:421-431`), `server/src/identity.ts`,
     `server/src/contract/catalog.ts` (la description de `brain.lot`), leurs tests.
   - Comportement : « La source sur la carte ». `CONTRACT = '1.8'`. La description de `brain.lot` nomme la raison
@@ -615,7 +620,7 @@ Six tâches, dans l'issue privée. En bref :
 
 ### lun-acedia
 
-- [ ] **A1. `declined` sur un événement, la 1.8.** Agent ordinaire, tests par `lun:testeur`. Avant C3.
+- [x] **A1. `declined` sur un événement, la 1.8.** Agent ordinaire, tests par `lun:testeur`. Avant C3.
   - Fichiers : `server/src/agenda/calendar.ts` (`toEvent`, `:71-85`, le type `AgendaEvent`), `server/src/identity.ts`,
     leurs tests.
   - Comportement : un événement dont la colonne `declined` vaut 1 porte `declined: true` dans ce que rend
@@ -650,11 +655,18 @@ Les tests du core sont nommés dans l'issue privée.
     après des tranches de 500. Tests de V1 : la migration sur une base d'avant, les fiches et les faits gardés.
 11. La sortie de `npm run tri-eval` (V4) et de `npm run night-eval` (C5), trois tours chacune, contre le vrai modèle
     du rodage, sous le seuil de la réponse 4, lot chargé compris ; chiffres et nombre de brouillons dans les PR.
+    **Core : tenu** (Claude Haiku 5.5, raisonnement coupé, trois tours avec la consigne finale : faits attendus perdus
+    1 sur 14, 1 sur 14, 0 sur 14 ; aucune journée avec un fait interdit ; rien parti à tort ; 72 ou 73 observations
+    par tour, dont 60 pour la journée chargée, en tranches de 40 puis 20). **Lun'Avaritia : non tenu encore**, seul
+    le tour à blanc est vert.
 12. Le test de bout en bout du core (C6) : une journée de messages, deux mails gardés et un non gardé, un rendez-vous
     passé, par l'assemblage réel avec un faux Lun'Acedia (1.8) et une fausse Lun'Avaritia (1.8) ; il garde le lot
-    envoyé. Ce lot est rejoué chez Lun'Avaritia jusqu'aux brouillons (test de V3). Les écrits : D2 à D4.
+    envoyé. Ce lot est rejoué chez Lun'Avaritia jusqu'aux brouillons (test de V3). Les écrits : D2 à D4. **Fait** :
+    tests de bout en bout du core et de Lun'Avaritia ; écrits dans cette PR (668 tests chez Lun'Avaritia, 1 315 chez
+    Lun'Acedia, 4 092 chez le core).
 
-**Sur l'instance, après déploiement (CrOliX)** : régler une ou deux boîtes à l'Atelier ; le lendemain, lire dans la
+**Sur l'instance, après déploiement (CrOliX)** : fusionner, déployer les deux satellites puis le core, jouer la
+mesure de Lun'Avaritia ; régler une ou deux boîtes à l'Atelier ; le lendemain, lire dans la
 lettre ce que la bibliothèque a fait du lot ; trancher les cartes, lire leur ligne de source ; en refuser une et voir
 qu'elle ne revient pas.
 
@@ -685,12 +697,43 @@ qu'elle ne revient pas.
 - Un mail rangé par une règle seule n'a de synthèse que si Lun'Acedia peut l'écrire au bilan (30 au plus par jour,
   pas en pause ni au plafond) : sinon il ne part pas ce jour-là, et la journée n'est pas relue.
 - Le bilan sert 200 éléments par liste : une journée plus chargée perd ses mails les plus anciens.
-- Un jour dont une tranche est déjà partie sous l'ancienne règle d'envoi finit sous elle.
+- Un jour dont une tranche est déjà partie sous l'ancienne règle d'envoi finit sous elle. Chaque lot garde la règle
+  sous laquelle il est parti : un jour déjà parti sous la règle nouvelle continue sous elle si la bibliothèque
+  revient en arrière.
+- Une panne du second bilan ou d'un de ses rappels fige le jour sans ses mails gardés, sans reprise. Un jour figé face
+  à une bibliothèque plus ancienne n'a jamais ses rendez-vous.
+- Une observation tirée d'un élément qui ne part pas, mais qui cite la référence d'un message de CrOliX, partirait :
+  seul le modèle tient ce point, comme depuis le 24/11.
+- La même invitation dans deux agendas donne deux rendez-vous. Une boîte gardée donne une observation par mail, donc
+  autant de cartes.
+- La clé d'un refus ignore le type et la ponctuation du titre.
 - Les échéances déjà gardées restent lues par le core jusqu'à leur retrait : les lectures ne sont pas vides tout de
   suite.
 - **Ce que seul le rodage prouvera** : la qualité réelle des propositions sur des journées vraies, la part de cartes
   refusées, le nombre de cartes par nuit, le coût réel d'une nuit avec les mails gardés, et si le filet de la carte
   suffit.
+
+## Ce que l'exécution a trouvé, le 28/11
+
+- **La mesure du core** (Claude Haiku 5.5, raisonnement coupé, trois tours) tient le seuil : voir le critère 11. Deux
+  tours d'essai avant ceux-là avaient échoué et fait corriger la consigne : un paiement à venir recopié d'un mail,
+  puis le mail entier écarté. La journée chargée de l'outil portait des confirmations de livraison que le modèle
+  écartait à raison : remplacées par des faits qui durent.
+- **Lun'Avaritia, la mesure n'est pas jouée** : la clé de mesure n'était pas acceptée le 28/11. Seul le tour à blanc
+  est vert ; les trois tours et le nombre de brouillons par lot restent à donner à CrOliX avant la fusion.
+- **La relecture de Lun'Avaritia** : une carte revenait avec sa seule synthèse quand tous ses faits avaient été
+  refusés (corrigé) ; la ligne de source dite une fois par carte laissait croire qu'un fait suivant venait de la
+  conversation (dite sous chaque fait) ; le tri recevait la marque des types (retirée) ; l'outil de mesure est admis
+  parmi les fichiers qui amorcent une base dans le test « tout par carte ».
+- **La relecture du core** : l'origine et la référence envoyées sont coupées à 200 signes (un identifiant long aurait
+  bloqué un jour) ; un bilan mal formé ne fait plus échouer la nuit ; l'annotation d'une journée de la mesure exigeait
+  deux observations pour un seul rendez-vous (retirée) ; les interdits de la mesure laissaient passer « sous 30
+  jours » (ajoutés).
+- **Écarts au plan.** La marque de la règle par lot : le plan disait « le filtre du 24/11 » pour toute part déjà
+  partie, ce qui perdait des observations à la reprise d'un jour commencé sous la règle nouvelle. L'agenda n'est lu
+  que face à une bibliothèque en `1.8`. Des ajouts à la consigne sont nés de la mesure.
+- **Ce qui n'a pas été vu** : rien n'a tourné contre un vrai poste ni un vrai compte Google ; les écrans n'ont pas
+  été vus dans un navigateur.
 
 ## La contestation, le 28/11
 
