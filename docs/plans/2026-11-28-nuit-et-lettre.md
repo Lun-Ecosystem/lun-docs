@@ -175,7 +175,8 @@ modèle n'additionne rien.
 
 **La consigne** : l'identité de Natsume en tête, comme pour le contexte du jour. Trois paragraphes, rendus en trois
 champs d'une réponse JSON contrainte, que le code joint dans l'ordre : l'ordre du critère 1 ne dépend pas du modèle.
-Chaque champ tient en 240 signes (réponse 3) ; le bloc de la nuit n'est jamais vide. « N'écris un nombre qu'en chiffres, et
+Chaque champ tient en 240 signes (réponse 3) ; le bloc de la nuit n'est jamais vide. « N'écris un nombre qu'en
+chiffres, et
 seulement s'il figure dans les faits. Ne liste pas les mails rangés seuls. N'invente rien. » Les données vont entre
 balises, jamais dans la consigne.
 
@@ -223,7 +224,8 @@ côté. Une lettre d'avant se lit sans conversion, et un core revenu en arrière
 
 **Tranché (réponse 1)** : de 22 h la veille (heure de Paris) à l'heure de la lettre, rappels d'agenda exclus. Une heure
 fixe, comme les créneaux de 5 h et 7 h 30 ; une urgence de 23 h y entre, une de l'après-midi non. Les urgences non
-vues du jour restent comptées à part, comme aujourd'hui. Seul le compte de la lettre change : le point du matin donné au contexte du
+vues du jour restent comptées à part, comme aujourd'hui. Seul le compte de la lettre change : le point du matin
+donné au contexte du
 jour garde sa fenêtre, le critère 9 ne parle que de la lettre.
 
 ### Les comptes (critère 8)
@@ -268,7 +270,7 @@ chez Lun'Avaritia, comme `brain.due`. Elle rend :
 Le texte d'une observation écartée est celui reçu du core, déjà masqué ; celui d'une question est sa raison écrite
 par le modèle (300 signes au plus). **Le pourquoi est le motif du code, pas une raison du modèle** : aucun appel,
 aucune consigne ni forme de réponse changées, aucun coût. Une raison écrite par le modèle de tri demanderait de
-changer sa consigne et sa forme (question 7).
+changer sa consigne et sa forme.
 
 Le motif d'un lot sort tel que le poste le garde (`cost-cap`, `no-provider`, `provider-…`) : le core le traduit
 avant de le donner au modèle. Chez un poste plus ancien, `brain.lot` n'existe pas : l'appel rend `404`, et la lettre
@@ -364,7 +366,8 @@ Additif, sans rupture. Trois retouches de [`contrat-satellite.md`](../../standar
 **Un core plus ancien** face à des postes 1.7 : il n'appelle rien de nouveau ; la réponse de `brain.ingest` ne change
 pas. Rien ne casse. **Un poste plus ancien** face au core nouveau : `brain.lot` rend `404`, et le core ne passe pas
 les nouveaux champs à Lun'Acedia. La lettre dit alors ce qu'elle sait : le lot reçu sans son bilan (« le bilan du
-lot n'est pas lisible chez <poste> »), pas de non lus ni de mails rangés seuls. L'envoi dit vrai dans tous les cas : il ne lit que la réponse
+lot n'est pas lisible chez <poste> »), pas de non lus ni de mails rangés seuls. L'envoi dit vrai dans tous les
+cas : il ne lit que la réponse
 de `brain.ingest`, qui existe déjà.
 
 **D'où l'ordre de déploiement** : les deux satellites d'abord, pour que les lots envoyés par le nouveau core soient
