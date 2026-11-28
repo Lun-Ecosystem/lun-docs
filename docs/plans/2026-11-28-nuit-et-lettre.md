@@ -4,8 +4,8 @@
 >
 > **Issue :** Lun-Ecosystem/lun-docs#239 (`niveau:critique`) ; la part privée du core : issue lun-anima à venir.
 >
-> **État :** rédigé puis contesté le 28/11 (voir « La contestation ») et amendé. À valider par CrOliX. Aucun code
-> avant.
+> **État :** rédigé puis contesté le 28/11 (voir « La contestation ») et amendé. Les quatre réponses de CrOliX du
+> 28/11 sont intégrées. À valider par CrOliX (« validé »). Aucun code avant.
 >
 > **Source :** la [carte des flux relevée](../specs/2026-11-27-carte-des-flux-relevee.md), décisions F2, F3 et la
 > fin de F4 (§ 9), trous T3, T21, T29, T30, T31 (§ 5) et T33 (§ 10, avec T21 corrigé) ; les fiches
@@ -162,7 +162,7 @@ un échec de l'un ne coûte pas l'autre, et le repli de la lettre reste simple.
   coupé par réglage, plafond du poste atteint). Pour chaque lot gardé : son état et son motif dit en clair (« plafond
   du mois atteint », « pas de fournisseur », « fournisseur en panne », jamais le code brut du poste), les observations
   reçues, les fiches proposées (titres, statut), les questions posées, ce qui est écarté : le nombre par raison, et
-  trois textes au plus (question 2).
+  trois textes au plus (réponse 2).
 - **La journée** : les rendez-vous, rappels et échéances à heure dite jusqu'au prochain 5 h (trois au plus, comme
   aujourd'hui) ; les cartes à trancher, par poste.
 - **L'attention** : les urgences de cette nuit (titres, rappels exclus), les urgences non vues ; pour chaque
@@ -175,7 +175,7 @@ modèle n'additionne rien.
 
 **La consigne** : l'identité de Natsume en tête, comme pour le contexte du jour. Trois paragraphes, rendus en trois
 champs d'une réponse JSON contrainte, que le code joint dans l'ordre : l'ordre du critère 1 ne dépend pas du modèle.
-Chaque champ tient en 400 signes ; le bloc de la nuit n'est jamais vide. « N'écris un nombre qu'en chiffres, et
+Chaque champ tient en 240 signes (réponse 3) ; le bloc de la nuit n'est jamais vide. « N'écris un nombre qu'en chiffres, et
 seulement s'il figure dans les faits. Ne liste pas les mails rangés seuls. N'invente rien. » Les données vont entre
 balises, jamais dans la consigne.
 
@@ -184,7 +184,8 @@ nulle part dans le texte des faits donnés au modèle (comptes, totaux, heures, 
 réponse invalide, comme une réponse hors forme. Une seule reprise, avec le motif ; une seconde réponse invalide passe
 au repli. Limites : un nombre écrit en toutes lettres échappe au contrôle, et un nombre juste mis au mauvais endroit
 aussi. **Le taux de repli se mesure avant la fusion**, contre le vrai modèle, sur une dizaine de jeux de faits
-(question 4) : rien d'autre ne dit si la lettre du modèle tient, ou si le repli l'emporte presque chaque matin.
+: rien d'autre ne dit si la lettre du modèle tient, ou si le repli l'emporte presque chaque matin. Seuil pour
+fusionner : un repli sur dix au plus (réponse 4) ; au-delà, la consigne ou le contrôle sont repris d'abord.
 
 **Les faits gardés** avec la lettre et ses notes ne sont que des comptes. Les titres, les objets de mails et les
 textes écartés passent au modèle et ne sont gardés nulle part dans le core.
@@ -220,10 +221,9 @@ côté. Une lettre d'avant se lit sans conversion, et un core revenu en arrière
 
 ### « Cette nuit » (critère 9)
 
-**Choix proposé** : de 22 h la veille (heure de Paris) à l'heure de la lettre, rappels d'agenda exclus. Une heure
+**Tranché (réponse 1)** : de 22 h la veille (heure de Paris) à l'heure de la lettre, rappels d'agenda exclus. Une heure
 fixe, comme les créneaux de 5 h et 7 h 30 ; une urgence de 23 h y entre, une de l'après-midi non. Les urgences non
-vues du jour restent comptées à part, comme aujourd'hui. Autres lectures possibles : de minuit, ou depuis le dernier
-message de CrOliX la veille (question 1). Seul le compte de la lettre change : le point du matin donné au contexte du
+vues du jour restent comptées à part, comme aujourd'hui. Seul le compte de la lettre change : le point du matin donné au contexte du
 jour garde sa fenêtre, le critère 9 ne parle que de la lettre.
 
 ### Les comptes (critère 8)
@@ -480,7 +480,7 @@ Sept tâches, dans l'issue privée. En bref :
 Les tests du core sont nommés dans l'issue privée.
 
 1. Tests du core : une lettre écrite par un faux modèle à partir de faits connus, trois paragraphes dans l'ordre.
-   Avant la fusion : le taux de repli mesuré contre le vrai modèle, chiffre dans la PR du core (question 4).
+   Avant la fusion : le taux de repli mesuré contre le vrai modèle, un sur dix au plus, chiffre dans la PR du core.
 2. Tests du core : sans fournisseur, au plafond, sur une erreur, sur deux réponses invalides, sur un nombre absent
    des faits : la lettre du code, et la réserve « lettre écrite sans le modèle ».
 3. Tests du core : une nuit à deux jours faits, une nuit à un jour en attente, une nuit sans jour.
@@ -544,7 +544,7 @@ suivre. Pour que le bilan reste juste :
 1. **Bloquante.** Le contrôle des nombres ferait tomber la lettre au repli presque chaque jour (totaux, bornes de
    fenêtre), un budget de 800 jetons coupe un modèle qui raisonne, et rien ne le mesure avant la prod. **Retenue** :
    totaux et fenêtres dans les faits, tout nombre du texte des faits accepté, budget qui compte le raisonnement, taux
-   de repli mesuré avant la fusion (question 4).
+   de repli mesuré avant la fusion (réponse 4).
 2. La fenêtre de « cette nuit » changeait aussi le point du matin donné au contexte du jour. **Retenue** : seul le
    compte de la lettre change.
 3. Les comptes changeaient de forme (retour arrière cassé), et les faits gardés recopiaient objets de mails et textes
@@ -563,7 +563,7 @@ suivre. Pour que le bilan reste juste :
 9. Les lectures de 7 h 30 s'enchaînaient, 8 s chacune. **Retenue** : ensemble, sous un seul délai.
 10. Le motif d'un lot sortait en code brut. **Retenue** : traduit par le core.
 11. Dix textes écartés donnés au modèle, c'est plus que demandé. **Retenue en partie** : trois au plus, et les
-    nombres par raison (question 2).
+    nombres par raison (réponse 2).
 12. Le critère 10 dit « rien d'écrit le matin » ; sa preuve partait à la recette par défaut. **Retenue** : lecture
     dite, preuve locale d'abord.
 13. Deux fenêtres de temps dans la même lettre. **Retenue** : chaque fait porte sa fenêtre.
@@ -571,14 +571,16 @@ suivre. Pour que le bilan reste juste :
 Relevé par la contestation, hors chantier : chez Lun'Avaritia, un arrêt entre l'écriture des brouillons et la clôture
 du lot rejoue le lot et double ses brouillons. Une issue `inbox`, pas une tâche d'ici.
 
-## À trancher par CrOliX
+## Les réponses de CrOliX, le 28/11
 
-1. « Cette nuit » : de 22 h la veille à la lettre (recommandé), de minuit, ou depuis son dernier message de la veille ?
-2. Ce qui est écarté : la lettre en cite trois textes au plus avec le nombre par raison (recommandé), ou seulement les
-   nombres ?
-3. La longueur : trois paragraphes de 400 signes au plus (proposé), ou plus court, pour une lecture à 390 px ?
-4. Le taux de repli : la mesure contre le vrai modèle, sur dix jeux de faits, avant la fusion ; quel seuil accepter
-   (proposé : un repli sur dix au plus) ?
+Posées une à une, après la contestation.
+
+1. **« Cette nuit »** : de 22 h la veille à l'heure de la lettre.
+2. **Ce qui est écarté** : la lettre en cite trois textes au plus, avec le nombre par raison. C'est le seul endroit
+   où ces textes lui sont montrés.
+3. **La longueur** : 240 signes au plus par paragraphe, 720 en tout : la lettre tient sur un écran de téléphone.
+4. **Le taux de repli** : mesuré contre le vrai modèle sur dix jeux de faits avant la fusion ; un repli sur dix au
+   plus.
 
 **Tranché sans question, à corriger à la lecture si besoin** :
 
