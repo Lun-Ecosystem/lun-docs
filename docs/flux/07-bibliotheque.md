@@ -99,8 +99,8 @@ sequenceDiagram
   - Réponse perdue après l'enregistrement : même effet, un lot en double au renvoi.
   - L'appel n'a pas de délai propre côté core ; il s'arrête avec la connexion.
   - En pause du core, ou en pause locale : le lot est enregistré « en file », aucun appel au modèle (S7.23).
-- **Écart avec les décisions** : T3 (le core ne sait pas ce que le lot devient) et F3 (le core lira le bilan du lot) :
-  le code ne rend que `lot`, `accepted`, `status`, et personne ne relit le lot ensuite. Voir aussi S7.19.
+- **Écart avec les décisions** : T3 et F3 tenus par #239 : le core garde `lot`, `accepted` et `status`, puis lit le
+  bilan du lot par `brain.lot` (contrat 1.7) à l'heure de la lettre. Voir aussi S7.19.
 - **Non vérifié** : l'effet d'un lot en double sur les fiches (le prompt demande de ne pas répéter un fait déjà présent,
   mais ce n'est pas contrôlé par le code). Que rend la bibliothèque à un jeton absent ou révoqué : le code de retour
   exact (`401` ?) n'a pas été lu.
