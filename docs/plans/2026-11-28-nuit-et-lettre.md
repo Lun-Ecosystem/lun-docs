@@ -7,8 +7,8 @@
 >
 > **État :** rédigé, contesté et amendé le 28/11 (voir « La contestation »). **Validé par CrOliX le 28/11**, avec
 > ses quatre réponses. **Codé le 28/11**, les quatre PR en brouillon : Lun-Ecosystem/lun-docs#248,
-> Lun-Ecosystem/lun-avaritia#58, Lun-Ecosystem/lun-acedia#133, Lun-Ecosystem/lun-anima#180. Reste avant la fusion :
-> la mesure du taux de repli (voir « Ce que l'exécution a trouvé »).
+> Lun-Ecosystem/lun-avaritia#58, Lun-Ecosystem/lun-acedia#133, Lun-Ecosystem/lun-anima#180. Taux de repli mesuré :
+> 0 sur 10 (voir « Ce que l'exécution a trouvé »).
 >
 > **Source :** la [carte des flux relevée](../specs/2026-11-27-carte-des-flux-relevee.md), décisions F2, F3 et la
 > fin de F4 (§ 9), trous T3, T21, T29, T30, T31 (§ 5) et T33 (§ 10, avec T21 corrigé) ; les fiches
@@ -412,7 +412,7 @@ dernier.
   - Exclu : relever d'autres scénarios.
 - [x] **D3. La feuille de route.** `docs/plans/2026-11-07-feuille-de-route-mvp.md`, § 3 : #239 fait, ce qui reste
   avant le rodage (#247).
-- [ ] **D4. Le plan coché**, ses preuves et ce que l'exécution a trouvé, à la fin.
+- [x] **D4. Le plan coché**, ses preuves et ce que l'exécution a trouvé, à la fin.
 
 ### Lun'Anima
 
@@ -430,7 +430,7 @@ Sept tâches, dans l'issue privée. En bref :
 - **C6. Les mots** (critère 12) : le titre de l'événement.
 - **C7. La preuve de bout en bout**, et la relecture.
 
-Les sept sont faites et relues (Lun-Ecosystem/lun-anima#180), sauf la mesure de C4.
+Les sept sont faites et relues (Lun-Ecosystem/lun-anima#180), la mesure de C4 comprise.
 
 ### lun-acedia
 
@@ -601,9 +601,16 @@ Posées une à une, après la contestation.
 
 ## Ce que l'exécution a trouvé, le 28/11
 
-- **La mesure du taux de repli n'a pas tourné.** L'outil existe dans le core (dix jeux de faits inventés, le chemin
-  de la routine, sortie en erreur au-delà d'un repli sur dix) ; la clé de mesure manquait sur le poste. Les PR
-  attendent ce chiffre, à prendre sur le modèle choisi pour le rodage.
+- **Le taux de repli, mesuré contre le vrai modèle** (Claude Haiku 5.5, celui du rodage, dix jeux de faits
+  inventés, trois tours) : 1 sur 10, puis 0 sur 10, puis 0 sur 10 sans aucun refus. Dix lettres coûtent 0,004 USD.
+  Le seuil de la réponse 4 est tenu.
+- **Ce que la mesure a changé.** Au premier tour, le repli tombait sur le cas qui a le plus à dire (un lot traité,
+  ses fiches et ses écarts : plus de 240 signes, deux fois), et trois lettres lisaient mal les faits : « couvert »
+  pris pour la météo, un lot en cours dit traité, « fini depuis 5 h ». Les faits donnés au modèle disent maintenant
+  « journées relues », ne donnent le résultat d'un lot qu'une fois traité, et la consigne vise 200 signes ; un refus
+  pour longueur dit la longueur mesurée.
+- **À 240 signes, la lettre cite rarement ce qui est écarté** (réponses 2 et 3) : elle donne le nombre par raison
+  et, quand la place reste, les titres des fiches. Les trois textes écartés tiennent rarement à côté.
 - **Une nuit relancée le même jour** ne couvre aucun jour : la lettre disait « Nuit sans jour à couvrir » et perdait
   le lot du premier passage. Trouvé par la preuve de bout en bout, corrigé : la lettre lit tous les passages de nuit
   depuis 5 h, le dernier état de chaque jour.
