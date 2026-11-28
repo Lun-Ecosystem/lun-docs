@@ -2,10 +2,11 @@
 
 > **Pour l'exécution :** superpowers:executing-plans, tâche par tâche. Cases à cocher (`- [ ]`) pour le suivi.
 >
-> **Issue :** Lun-Ecosystem/lun-docs#239 (`niveau:critique`) ; la part privée du core : issue lun-anima à venir.
+> **Issue :** Lun-Ecosystem/lun-docs#239 (`niveau:critique`) ; la part privée du core :
+> Lun-Ecosystem/lun-anima#178.
 >
-> **État :** rédigé puis contesté le 28/11 (voir « La contestation ») et amendé. Les quatre réponses de CrOliX du
-> 28/11 sont intégrées. À valider par CrOliX (« validé »). Aucun code avant.
+> **État :** rédigé, contesté et amendé le 28/11 (voir « La contestation »). **Validé par CrOliX le 28/11**, avec
+> ses quatre réponses. En exécution.
 >
 > **Source :** la [carte des flux relevée](../specs/2026-11-27-carte-des-flux-relevee.md), décisions F2, F3 et la
 > fin de F4 (§ 9), trous T3, T21, T29, T30, T31 (§ 5) et T33 (§ 10, avec T21 corrigé) ; les fiches
@@ -73,9 +74,9 @@ Les critères 2 et 10 viennent de la proposition du 28/11 ; CrOliX les a validé
 | Dépôt | Branche | Issue | Niveau | Tâches |
 |---|---|---|---|---|
 | lun-docs | `docs/nuit-et-lettre` | #239 | `critique` | D1 à D4 |
-| Lun'Anima | `feat/nuit-et-lettre` | issue lun-anima à venir | `critique` | 7 tâches, dans l'issue privée |
-| lun-acedia | `feat/nuit-et-lettre` | à ouvrir | `critique` | A1 |
-| lun-avaritia | `feat/nuit-et-lettre` | à ouvrir | `critique` | V1 |
+| Lun'Anima | `feat/nuit-et-lettre` | Lun-Ecosystem/lun-anima#178 | `critique` | 7 tâches, dans l'issue privée |
+| lun-acedia | `feat/nuit-et-lettre` | Lun-Ecosystem/lun-acedia#130 | `critique` | A1 |
+| lun-avaritia | `feat/nuit-et-lettre` | Lun-Ecosystem/lun-avaritia#56 | `critique` | V1 |
 
 Une PR par dépôt, en brouillon. Ordre de fusion : lun-docs (le contrat 1.7), les deux satellites, puis le core.
 **Ordre de déploiement : les deux satellites d'abord, le core ensuite** (voir « Le contrat change »).
@@ -395,7 +396,7 @@ dernier.
 
 ### lun-docs
 
-- [ ] **D1. Le contrat 1.7.** Agent ordinaire.
+- [x] **D1. Le contrat 1.7.** Agent ordinaire.
   - Fichiers : `standards/contrat-satellite.md`, puis `npm run sync` (la copie du plugin).
   - Comportement : le texte de « Le contrat change », mot pour mot ou mieux dit, sans changer le sens. Le fichier
     reste à 150 lignes au plus.
@@ -572,7 +573,7 @@ suivre. Pour que le bilan reste juste :
 13. Deux fenêtres de temps dans la même lettre. **Retenue** : chaque fait porte sa fenêtre.
 
 Relevé par la contestation, hors chantier : chez Lun'Avaritia, un arrêt entre l'écriture des brouillons et la clôture
-du lot rejoue le lot et double ses brouillons. Une issue `inbox`, pas une tâche d'ici.
+du lot rejoue le lot et double ses brouillons : Lun-Ecosystem/lun-avaritia#57 (`inbox`), pas une tâche d'ici.
 
 ## Les réponses de CrOliX, le 28/11
 
