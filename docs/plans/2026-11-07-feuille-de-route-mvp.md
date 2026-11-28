@@ -636,6 +636,11 @@ que cela casse la semaine ?
    avant la semaine (validé le 28/11) : les règles de forme d'abord (une fiche pour ce qui dure, un fait pour ce
    qui a eu lieu), puis la source rouverte aux mails des boîtes gardées, les rendez-vous qui ont eu lieu, un refus
    qui apprend. La règle du 24/11 (la conversation seule) valait pour le VIP ; elle bloque trop d'usage.
+   Codé le 28/11, les PR en brouillon, ni fusionnées ni déployées ([plan](2026-11-28-nuit-nourrit-bibliotheque.md)).
+   Le contrat passe en 1.8 ; le core, Lun'Acedia et Lun'Avaritia sont touchés. Au déploiement : les deux satellites
+   d'abord, le core ensuite, une copie des bases avant. **Reste à CrOliX** : fusionner, déployer, régler une boîte à
+   l'Atelier, lire les cartes du premier matin (source dite, rien sur l'à-venir), refuser une carte et vérifier
+   qu'elle ne revient pas. Les chantiers #238 et #239 ne sont pas déployés non plus.
 
 **En parallèle, sans code.** Le cadrage de « ce qu'il faut pour lancer une action » (Lun-Ecosystem/lun-docs#242) :
 les prérequis, les droits, la table des ordres.
