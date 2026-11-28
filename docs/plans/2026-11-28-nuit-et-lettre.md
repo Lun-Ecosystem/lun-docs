@@ -6,7 +6,9 @@
 > Lun-Ecosystem/lun-anima#178.
 >
 > **État :** rédigé, contesté et amendé le 28/11 (voir « La contestation »). **Validé par CrOliX le 28/11**, avec
-> ses quatre réponses. En exécution.
+> ses quatre réponses. **Codé le 28/11**, les quatre PR en brouillon : Lun-Ecosystem/lun-docs#248,
+> Lun-Ecosystem/lun-avaritia#58, Lun-Ecosystem/lun-acedia#133, Lun-Ecosystem/lun-anima#180. Reste avant la fusion :
+> la mesure du taux de repli (voir « Ce que l'exécution a trouvé »).
 >
 > **Source :** la [carte des flux relevée](../specs/2026-11-27-carte-des-flux-relevee.md), décisions F2, F3 et la
 > fin de F4 (§ 9), trous T3, T21, T29, T30, T31 (§ 5) et T33 (§ 10, avec T21 corrigé) ; les fiches
@@ -428,9 +430,11 @@ Sept tâches, dans l'issue privée. En bref :
 - **C6. Les mots** (critère 12) : le titre de l'événement.
 - **C7. La preuve de bout en bout**, et la relecture.
 
+Les sept sont faites et relues (Lun-Ecosystem/lun-anima#180), sauf la mesure de C4.
+
 ### lun-acedia
 
-- [ ] **A1. Les non lus d'une étiquette, les mails rangés seuls d'une période, la 1.7.** Agent ordinaire, tests par
+- [x] **A1. Les non lus d'une étiquette, les mails rangés seuls d'une période, la 1.7.** Agent ordinaire, tests par
   `lun:testeur`.
   - Fichiers : `server/src/contract/catalog.ts`, `server/src/triage/journal.ts`, `server/src/identity.ts`, leurs tests.
   - Comportement :
@@ -452,7 +456,7 @@ Sept tâches, dans l'issue privée. En bref :
 
 ### lun-avaritia
 
-- [ ] **V1. Garder ce qui est écarté, servir le bilan d'un lot, déclarer la 1.7.** Agent ordinaire, tests par
+- [x] **V1. Garder ce qui est écarté, servir le bilan d'un lot, déclarer la 1.7.** Agent ordinaire, tests par
   `lun:testeur`.
   - Fichiers : `server/src/db.ts`, `server/src/brain/process.ts`, `server/src/brain/ingest.ts`,
     `server/src/contract/catalog.ts`, `server/src/identity.ts`, leurs tests.
@@ -594,3 +598,33 @@ Posées une à une, après la contestation.
 - Un lot retenu : l'entrée reste « Fait », avec l'étape « Retenu par <agent> : plafond du mois atteint. » ; les
   observations sont reçues et gardées, la lettre dit le lot retenu.
 - Les comptes de la lettre dans l'unité de la file : une pile compte pour une.
+
+## Ce que l'exécution a trouvé, le 28/11
+
+- **La mesure du taux de repli n'a pas tourné.** L'outil existe dans le core (dix jeux de faits inventés, le chemin
+  de la routine, sortie en erreur au-delà d'un repli sur dix) ; la clé de mesure manquait sur le poste. Les PR
+  attendent ce chiffre, à prendre sur le modèle choisi pour le rodage.
+- **Une nuit relancée le même jour** ne couvre aucun jour : la lettre disait « Nuit sans jour à couvrir » et perdait
+  le lot du premier passage. Trouvé par la preuve de bout en bout, corrigé : la lettre lit tous les passages de nuit
+  depuis 5 h, le dernier état de chaque jour.
+- **Une erreur de la base du core** pendant l'envoi était dite comme un échec du poste, et la tranche comptée sans
+  être gardée. Trouvé à la relecture, corrigé.
+- **Les faits gardés avec la lettre** ne portent plus le point du matin ni la liste des alertes : ils portaient des
+  titres. Seuls des comptes restent, et le nom des étiquettes réglées.
+- **Un motif d'échec en texte libre** venu de Lun'Avaritia n'est pas repris : la lettre dit « échec du traitement ».
+- **Une étiquette inconnue** n'est repérée que si la liste des étiquettes se lit ; sinon elle est dite « non
+  lisible ».
+- **Les lots dits par la lettre** sont ceux des jours couverts, y compris une tranche partie à un passage précédent
+  pour ce jour : la fenêtre « le passage de nuit depuis 5 h » est alors un peu large.
+- **Le contrôle des nombres** compare des entiers, contre tous les nombres des faits : le jour, l'heure et les
+  bornes des fenêtres y sont toujours, donc « 22 urgences » passerait un jour où 22 n'est qu'une borne. Limite
+  connue du plan, plus large que prévu ; à resserrer par bloc après la mesure (issue `inbox` du core).
+- **Les captures du Bureau** (critère 10) ne se font pas en local : la base de recette n'a ni lettre ni phrase du
+  jour. Elles se font à la recette sur l'instance.
+- **Hors chantier, en `inbox`** : Lun-Ecosystem/lun-avaritia#57 et #59 (un lot rejoué, une réponse d'envoi perdue),
+  Lun-Ecosystem/lun-acedia#131 et #132 (un cache incomplet lu « aucun non lu », la vue d'une étiquette garde les
+  indésirables).
+
+**Reste à CrOliX, sur l'instance** : déployer les deux satellites puis le core, avec une copie des bases ; régler une
+étiquette surveillée à l'Atelier et laisser un mail non lu ; lire la lettre du premier matin ; voir le Bureau au
+bureau et au téléphone ; lire au Journal le coût de la lettre et l'entrée de la délégation de nuit.
