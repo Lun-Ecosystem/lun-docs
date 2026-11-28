@@ -10,7 +10,7 @@ n'est codé. Les écrans du core disent « Veille de la nuit » ; le dictionnair
 |---|---|---|
 | S6.1 | La nuit de 5 h, cas nominal | Le core relit chaque jour non couvert, le trie par un modèle, garde ses souvenirs |
 | S6.2 | Le bilan du jour lu chez Lun'Acedia | L'action `day.digest`, ce qu'elle rend, ce que le core en garde |
-| S6.3 | L'envoi des observations à la bibliothèque | L'action `brain.ingest`, par lots de 500, les seuls mots de CrOliX |
+| S6.3 | L'envoi des observations à la bibliothèque | L'action `brain.ingest`, par tranches de 40 : conversation, mails gardés, rendez-vous |
 | S6.4 | Le traitement du lot par Lun'Avaritia | Deux appels de modèle, des brouillons, des questions, aucun signal |
 | S6.5 | Un lot retenu ou en échec chez Lun'Avaritia | Pause, plafond du mois, fournisseur absent, réponse invalide |
 | S6.6 | Les dernières étapes de la nuit | Portrait, tempérament, scènes de contrôle, purge du fil |
@@ -65,9 +65,9 @@ sequenceDiagram
 |---|---|---|---|---|
 | 1 | Core → core | horloge, une fois par minute | le début de la période (la fin de la dernière nuit réussie, ou la date de mise en service), sa fin (5 h 00 d'aujourd'hui), les jours restés inachevés d'un passage précédent | la liste des jours à traiter, les inachevés d'abord |
 | 2 | Core → core | lecture de sa propre base, à la première visite du jour | tous les messages du jour de tous les fils (texte, heure, fil, rôle CrOliX ou Natsume), sauf les paroles de routine et les cartes lues à voix haute ; les événements urgents reçus de 5 h à 5 h (titre, heure, poste) | une copie figée du jour ; un échange déjà noté par une carte de la bibliothèque porte une marque « déjà noté » |
-| 3 | Core → Lun'Acedia | `POST /lun/v1/actions/day.digest` | `since`, `until` : le jour de 5 h à 5 h, en ISO UTC. Pas de `boxes` | `received[]`, `done[]`, `pending` (voir S6.2) |
+| 3 | Core → Lun'Acedia | `POST /lun/v1/actions/day.digest`, puis `agenda.list` | `since`, `until` : le jour de 5 h à 5 h, en ISO UTC. Premier bilan sans `boxes` ; un second avec `boxes` et l'agenda de la journée, sous conditions (voir S6.2) | `received[]`, `done[]`, `pending` ; les rendez-vous du jour |
 | 4 | Core → modèle | un appel, réponse en JSON contraint | une consigne fixe ; trois blocs de données : messages, alertes, bilan ; le nombre de mails encore en attente s'il n'est pas nul | `observations[]` (`text`, `ref`), `souvenirs[]` (`text`, `ref`, `reaction`, `provenance`, `citation`), `recit` |
-| 5 | Core → Lun'Avaritia | `POST /lun/v1/actions/brain.ingest` | les seules observations tirées d'un message de CrOliX (voir S6.3) | `lot`, `accepted`, `status` ; le core ne lit que le code HTTP |
+| 5 | Core → Lun'Avaritia | `POST /lun/v1/actions/brain.ingest` | les observations tirées d'un message de CrOliX, d'un mail gardé ou d'un rendez-vous (voir S6.3) | `lot`, `accepted`, `status` ; le core ne lit que le code HTTP |
 | 6 | Core → core | une transaction | les souvenirs (texte, source, réaction, provenance « dit » ou « déduit ») et le récit du jour, secrets masqués | l'étape du journal est marquée faite. Le jour n'est fini (il sort du fil, il quitte les inachevés) que quand ses quatre marques sont posées, envoi compris |
 | 7 | Core → modèle | zéro à plusieurs appels | portrait, tempérament, scènes de contrôle quand ils sont dus (voir S6.6) | une nouvelle version, ou rien |
 | 8 | Core → core | fin du passage | les jours traités sortent du fil ; le passage reçoit son état, son coût, sa période | une ligne au Journal |
@@ -91,8 +91,13 @@ sequenceDiagram
   - Réponse du tri trop longue : chaque texte est coupé à 2 000 signes avant contrôle.
   - Référence inconnue ou JSON illisible : le tri est redemandé une fois, puis le jour échoue (S6.8).
   - Les appels aux postes n'ont pas de délai propre posé par la nuit (voir S6.20).
+  - La consigne du tri demande des faits sur ce qui dure et sur ce qui lui est arrivé, jamais l'à-venir ni ce qui est
+    à faire. D'un mail, le fait établi est gardé ; ce qui reste à faire est omis. Un mail se rapporte (« selon un mail
+    de la boîte … »). Une observation donne le jour, jamais l'heure.
+  - Un rendez-vous est dit « inscrit à l'agenda » ; « a eu lieu » seulement si CrOliX le dit.
 - **Écart avec les décisions** : F2 : la nuit ne vérifie pas « l'urgent resté sans suite » par étiquettes ; elle
   ne lit que le bilan du jour. T3 : le core ne sait rien du sort du lot. T30 : le jour de la nuit va de 5 h à 5 h.
+  Tout par la nuit, depuis la journée complète : tenu par #247 (mails gardés, rendez-vous, source dite).
 - **Non vérifié** : le détail du masquage des secrets ; la forme exacte de la mémoire relue ensuite par la
   conversation (famille 1).
 
@@ -118,7 +123,7 @@ sequenceDiagram
 
 | # | De → vers | Par quoi | Ce qui circule | Retour |
 |---|---|---|---|---|
-| 1 | Core → Lun'Acedia | `POST /lun/v1/actions/day.digest`, jeton du core | `since` (début inclus), `until` (fin exclue), ISO UTC. Le core n'envoie jamais `boxes` | — |
+| 1 | Core → Lun'Acedia | `POST /lun/v1/actions/day.digest`, jeton du core | `since` (début inclus), `until` (fin exclue), ISO UTC. Le premier bilan est sans `boxes` ; le second, sous conditions, en porte | — |
 | 2 | Lun'Acedia → sa base | lecture seule | les mails datés dans la période (200 au plus, les plus récents d'abord) ; les lignes de son journal non annulées ; les cartes de son agent faites dans la période | — |
 | 3 | Lun'Acedia → core | réponse `{ ok: true, result }` | `since`, `until` ; `received[]` : `type: "mail"`, `title` (objet masqué), `at`, `ref` ; `done[]` : une ligne du journal de tri porte `type: "journal.<action>"`, `title`, `at` et `ref` (le mail : `type`, `id`, `title`), une carte d'agent faite porte `type: "card.<action>"`, `title`, `at`, sans `ref` ; `pending` : mails à valider plus cartes en attente. Sans `boxes` : ni `box` ni `synthesis` | — |
 | 4 | Core → core | écriture dans la copie du jour | pour chaque élément : `at`, `type`, `title`, et l'état « reçu » ou « fait », numérotés `d0`, `d1`… ; `pending` devient « mails encore en attente ». `ref` n'est gardé dans aucun des deux cas | le bilan entre dans le tri du jour |
@@ -144,9 +149,19 @@ sequenceDiagram
   - Une action qui casse autrement répond `200` avec `ok: false` (Lun'Acedia,
     `server/src/contract/routes.ts:419-423`) : le core, n'y trouvant pas de `result`, la traite comme un bilan
     indisponible.
+  - Face à une bibliothèque en `1.8` (lue au moment de figer le jour et à l'envoi), un second bilan est demandé si des
+    boîtes sont réglées (« Boîtes pour la bibliothèque » à l'Atelier, par poste, par nom, aucune par défaut) et si
+    Lun'Acedia sert `boxes` (1.5). Les noms passent par `label.list` (étiquettes de rôle boîte) ; un nom inconnu est
+    ignoré, une ligne au journal du serveur. Le bilan est rappelé deux fois au plus pour les synthèses manquantes.
+  - Un mail gardé devient un élément du bilan avec sa boîte et sa synthèse, sans son objet, et sort du premier
+    bilan. Un mail resté sans synthèse ne part pas.
+  - Une panne du second bilan fige le jour sans ses mails gardés, sans reprise.
+  - L'agenda de la journée (5 h à 5 h) est lu une fois, à la première visite, à part du bilan : les rendez-vous
+    commencés et finis dans la fenêtre, sans les journées entières, les tâches ni les invitations refusées
+    (`declined: true`). Un jour figé face à une bibliothèque plus ancienne n'a jamais ses rendez-vous.
 - **Écart avec les décisions** : F3 : le core ne lit le bilan que chez Lun'Acedia. Lun'Avaritia sert aussi
-  `day.digest` (Lun'Avaritia, `server/src/brain/digest.ts:14-44`), mais le core ne l'appelle jamais. Le standard
-  du contrat décrit `boxes` et la synthèse ; la nuit ne s'en sert pas.
+  `day.digest` (Lun'Avaritia, `server/src/brain/digest.ts:14-44`), mais le core ne l'appelle jamais. Le premier bilan
+  reste sans `boxes` ; `boxes` et l'agenda : tenu par #247.
 - **Non vérifié** : le filtre exact de la vue « À valider » qui donne `pending` ; ce que fait l'expiration des
   cartes appelée en fin d'action.
 
@@ -156,7 +171,7 @@ sequenceDiagram
 
 - **Déclencheur** : le tri d'un jour est rangé, et l'envoi de ce jour n'est pas encore marqué (étape 5 de S6.1).
 - **Acteurs** : le core, Lun'Avaritia.
-- **Avant** : le tri a rendu au moins une observation tirée d'un message de CrOliX ; le réglage « La veille de la
+- **Avant** : le tri a rendu au moins une observation qui peut partir (voir l'étape 1) ; le réglage « La veille de la
   nuit » de Lun'Avaritia est allumé chez le core ; le plafond du jour posé par le core sur ce poste, s'il y en a
   un, n'est pas atteint ; Lun'Avaritia est reliée.
 
@@ -164,8 +179,8 @@ sequenceDiagram
 sequenceDiagram
     participant N as Core
     participant V as Lun'Avaritia
-    N->>N: 1. garde les observations de CrOliX
-    N->>V: 2. brain.ingest (500 au plus)
+    N->>N: 1. garde ce qui peut partir
+    N->>V: 2. brain.ingest (40 au plus)
     V->>V: 3. range le lot
     V-->>N: 4. lot, accepted, status
     N->>N: 5. note la délégation
@@ -173,8 +188,8 @@ sequenceDiagram
 
 | # | De → vers | Par quoi | Ce qui circule | Retour |
 |---|---|---|---|---|
-| 1 | Core → core | filtre en code | seules les observations dont la référence est un message de CrOliX. Celles tirées d'un mot de Natsume, d'une alerte ou du bilan sont écartées | la liste à envoyer |
-| 2 | Core → Lun'Avaritia | `POST /lun/v1/actions/brain.ingest`, un appel par tranche de 500 | `version: 1` ; `observations[]` : `text` (2 000 signes au plus, secrets masqués), `source` : `kind: "core"`, `origin: "chat"`, `ref` (le numéro du message, `m…`), `at` (l'heure du message). Pas le texte du message d'origine | — |
+| 1 | Core → core | filtre en code | les observations dont la référence est un message de CrOliX (origine `chat`), un mail gardé (origine « mail de <nom du poste> ») ou un rendez-vous (origine « agenda de <nom du poste> »). Jamais une alerte, un message de Natsume, un élément du premier bilan. Face à une bibliothèque sous `1.8` : les messages de CrOliX seulement | la liste à envoyer |
+| 2 | Core → Lun'Avaritia | `POST /lun/v1/actions/brain.ingest`, un appel par tranche de 40 | `version: 1` ; `observations[]` : `text` (2 000 signes au plus, secrets masqués), `source` : `kind: "core"`, `origin` et `ref` (200 signes au plus : pour un mail, l'identifiant du mail ; pour un rendez-vous, celui de l'événement ; pour la conversation, le numéro du message, `m…`), `at`. Pas le texte du message d'origine | — |
 | 3 | Lun'Avaritia → sa base | une transaction, sans modèle | un lot, et une ligne par observation | — |
 | 4 | Lun'Avaritia → core | réponse `{ ok: true, result }` | `lot` (son numéro), `accepted` (le nombre reçu), `status` : `queued` ou `held` | le core ne lit que le code HTTP ; le corps n'est pas lu |
 | 5 | Core → core | écriture | la délégation : « Veille AAAA-MM-JJ : N observation(s) », origine « nuit », faite ou échouée | une ligne « confié » au Journal |
@@ -183,8 +198,8 @@ sequenceDiagram
   faite ou en échec. Dans l'écran de Lun'Avaritia, le lot apparaît une fois traité (S6.4).
 - **Ce qui s'écrit** : côté core, la marque d'envoi du jour, la délégation, sa ligne au Journal. Côté
   Lun'Avaritia, le lot et ses observations (Lun'Avaritia, `server/src/brain/ingest.ts:31-48`).
-- **Qui décide** : du code du core décide de ce qui part (règle du 24/11 : la bibliothèque n'apprend que des mots
-  de CrOliX). Du code de Lun'Avaritia valide la forme (`ingest.ts:10-26`) et choisit `queued` ou `held`.
+- **Qui décide** : du code du core décide de ce qui part (depuis #247 : la conversation, les mails des boîtes
+  gardées, les rendez-vous ; la règle du 24/11 ne tient plus que face à une bibliothèque plus ancienne). Du code de Lun'Avaritia valide la forme (`ingest.ts:10-26`) et choisit `queued` ou `held`.
 - **Erreurs et cas limites** :
   - Aucune observation à envoyer : l'étape est faite, sans appel ni ligne au Journal.
   - Réglage de nuit éteint pour Lun'Avaritia, ou plafond du jour de ce poste atteint : rien n'est envoyé et
@@ -192,15 +207,16 @@ sequenceDiagram
   - Lun'Avaritia non reliée : rien n'est tenté, le jour reste en attente (S6.7).
   - Injoignable, jeton refusé, ou code HTTP d'erreur : délégation « échouée » au Journal, le jour reste en
     attente, tout le jour est renvoyé au passage suivant.
-  - Plus de 500 observations : plusieurs appels. Si le second échoue, le premier lot est déjà reçu ; au passage
-    suivant tout le jour est renvoyé, donc le premier lot l'est deux fois.
+  - Plus de 40 observations : plusieurs appels, un lot chacun. Une tranche reçue n'est jamais renvoyée : la reprise
+    compte les observations reçues. Chaque lot garde la règle d'envoi sous laquelle il est parti, et un jour reprend
+    sous la règle de son premier lot.
   - Forme refusée par Lun'Avaritia (`400`) : traité comme un échec d'envoi.
   - L'action casse côté Lun'Avaritia (base indisponible) : elle répond `200` avec `ok: false`
     (Lun'Avaritia, `server/src/contract/routes.ts:236-242`). Le core, qui ne lit que le code HTTP, marque
     l'envoi fait : le lot est perdu sans trace.
 - **Écart avec les décisions** : T3 et F3 tenus par #239 : le core lit la réponse de l'envoi, garde le numéro et
   l'état de chaque tranche reçue, ne renvoie jamais une tranche reçue, et tient un `200` avec `ok: false` pour un
-  échec.
+  échec. La source rouverte (mails gardés, rendez-vous, tranches de 40) : tenu par #247.
 - **Non vérifié** : le cas des deux lots en double et celui du `200` avec `ok: false` sont déduits du code ; aucun
   test lu ne les rejoue.
 

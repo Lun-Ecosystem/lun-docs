@@ -71,7 +71,7 @@ sequenceDiagram
 
 | # | De → vers | Par quoi | Ce qui circule | Retour |
 |---|---|---|---|---|
-| 1 | Core → Lun'Avaritia | `POST /lun/v1/actions/brain.ingest` | `version: 1` et `observations[]` : `text` (1 à 2000 caractères, secrets masqués par le core), `source` = `kind: core`, `origin` (d'où vient la parole), `ref` (sa référence dans le tri), `at` (quand, ISO 8601). Au plus 500 observations par envoi, le core les découpe par 500. Aucun identifiant de lot ni de jour | `{ ok: true, result: { lot, accepted, status } }` |
+| 1 | Core → Lun'Avaritia | `POST /lun/v1/actions/brain.ingest` | `version: 1` et `observations[]` : `text` (1 à 2000 caractères, secrets masqués par le core), `source` = `kind: core`, `origin` (d'où vient la parole : `chat`, « mail de <poste> » ou « agenda de <poste> »), `ref` (la référence du message, l'identifiant du mail ou celui de l'événement), `at` (quand, ISO 8601). Au plus 500 observations par envoi ; le core les découpe par 40. Aucun identifiant de lot ni de jour | `{ ok: true, result: { lot, accepted, status } }` |
 | 2 | Lun'Avaritia → sa base | une transaction | une ligne de lot (état `queued`, ou `held` avec la raison `cost-cap`) et une ligne par observation | rien |
 | 3 | Lun'Avaritia → core | réponse de l'action | `lot` (numéro), `accepted` (nombre d'observations), `status` : `queued` ou `held` | le core marque l'étape faite et écrit une ligne de délégation |
 | 4 | Lun'Avaritia → elle-même | une passe lancée sans l'attendre | rien | une erreur de la passe est écrite au journal du serveur, pas renvoyée |
@@ -93,14 +93,14 @@ sequenceDiagram
     trace côté core. Le même `{ ok: false }` en `200` vaut pour `brain.search` (le contexte du matin, S7.14, en tire une
     ligne au journal du serveur) et pour `brain.due` (la lecture échoue au contrôle de forme : l'ancienne liste reste,
     S7.15).
-  - Plus de 500 observations : le core envoie plusieurs lots à la suite. Si le deuxième échoue, l'étape n'est pas
-    marquée faite : au passage suivant, **tout** est renvoyé, donc le premier lot en double. Le contrat ne porte aucun
-    identifiant qui permettrait à la bibliothèque de le reconnaître.
+  - Plus de 40 observations : le core envoie plusieurs lots à la suite. Si le deuxième échoue, l'étape n'est pas
+    marquée faite : au passage suivant, il reprend après les observations déjà reçues, sans renvoyer le premier lot.
   - Réponse perdue après l'enregistrement : même effet, un lot en double au renvoi.
   - L'appel n'a pas de délai propre côté core ; il s'arrête avec la connexion.
   - En pause du core, ou en pause locale : le lot est enregistré « en file », aucun appel au modèle (S7.23).
 - **Écart avec les décisions** : T3 et F3 tenus par #239 : le core garde `lot`, `accepted` et `status`, puis lit le
-  bilan du lot par `brain.lot` (contrat 1.7) à l'heure de la lettre. Voir aussi S7.19.
+  bilan du lot par `brain.lot` (contrat 1.7) à l'heure de la lettre. Voir aussi S7.19. Les tranches de 40 et la
+  source rouverte : tenu par #247.
 - **Non vérifié** : l'effet d'un lot en double sur les fiches (le prompt demande de ne pas répéter un fait déjà présent,
   mais ce n'est pas contrôlé par le code). Que rend la bibliothèque à un jeton absent ou révoqué : le code de retour
   exact (`401` ?) n'a pas été lu.
@@ -130,7 +130,7 @@ sequenceDiagram
 | 1 | Lun'Avaritia | lecture du lot | les textes et sources des observations, dans l'ordre | rien |
 | 2 | Lun'Avaritia → fournisseur | le tri : un appel JSON, 2000 jetons au plus | trois blocs de données : les types de fiche, jusqu'à 30 fiches candidates (id, titre, type, extrait) trouvées par les mots de 4 lettres et plus des observations, les observations numérotées | `groups[]` : `observations` (numéros), `ficheId` ou `null`, `typeId`, `title` |
 | 3 | Lun'Avaritia | du code | le regroupement final : une fiche existante, ou un nouveau titre, par groupe ; les doublons probables entre titres proches | rien |
-| 4 | Lun'Avaritia → fournisseur | la rédaction : un appel JSON, 8000 jetons au plus | les groupes (pour une fiche existante : sa synthèse et ses faits actifs avec leur id), les observations avec leur groupe et, pour une note ou une parole du core, le jour où elle a été dite, les paires de doublons | `fiches[]` (synthèse, faits : texte, observation source, `replaces`, `due` ; liens : fiche visée, relation) et `questions[]` (contradiction ou doublon, avec sa raison) |
+| 4 | Lun'Avaritia → fournisseur | la rédaction : un appel JSON, 8000 jetons au plus | les groupes (pour une fiche existante : sa synthèse et ses faits actifs avec leur id), les observations avec leur groupe et, pour une note ou une parole du core, le jour où elle a été dite, les paires de doublons | `fiches[]` (synthèse, faits : texte, observation source, `replaces` ; liens : fiche visée, relation) et `questions[]` (contradiction ou doublon, avec sa raison) |
 | 5 | Lun'Avaritia → sa base | une transaction | un brouillon par fiche, une question par contradiction ou doublon confirmé | le lot passe à `done`, une ligne de passe est écrite : durée, coût, nombre d'observations, de brouillons, de questions |
 
 - **Ce que CrOliX voit, et où** : dans l'écran de Lun'Avaritia, les brouillons dans « À valider » et la ligne « Dernier
@@ -138,8 +138,11 @@ sequenceDiagram
 - **Ce qui s'écrit** : les brouillons et les questions ; le coût de chaque appel (fournisseur, modèle, montant, usage
   `tri` ou `agent`) ; la ligne de passe. Aucun fait, aucune fiche : tout attend la validation.
 - **Qui décide** : le modèle choisit les groupes, écarte les observations « sans intérêt pour le wiki », rédige les
-  faits (une phrase de 300 caractères au plus), place une échéance (`due`) seulement quand une date est dite, remplace
-  un fait daté quand une observation le dit fait. Le code vérifie chaque réponse (numéros, identifiants, jours qui
+  faits (une phrase de 300 caractères au plus), remplace un fait daté quand une observation le dit fait. Une fiche
+  décrit ce qui dure : un rendez-vous, une tâche, un échange, un ordre n'ouvrent jamais de fiche, ils ne laissent
+  qu'un fait sur une fiche qui existe, la date écrite dans le texte. Aucune échéance n'est plus créée. Pour un lot du
+  core, le tri ne reçoit que les types marqués « nuit » (Personne, Organisation, Projet, Service au départ ; « Échange »
+  est retiré s'il ne sert à rien). Une note, un dépôt, « note ça » reçoivent tous les types. Le code vérifie chaque réponse (numéros, identifiants, jours qui
   existent, longueurs), fabrique les groupes (« une fiche, un groupe »), repère les doublons de titre, borne les
   questions.
 - **Erreurs et cas limites** :
@@ -154,7 +157,8 @@ sequenceDiagram
   - Les écritures sont atomiques : si une écriture échoue, aucun brouillon du lot n'existe.
   - Le texte des observations et des fiches voisines part chez le fournisseur du modèle, jamais dans l'instruction
     système.
-- **Écart avec les décisions** : T3 ; F2 (la lettre résumera ce traitement) n'est pas codée.
+- **Écart avec les décisions** : T3 ; F2 (la lettre résumera ce traitement) n'est pas codée. Une fiche pour ce qui
+  dure, plus d'échéance créée, les types de la nuit : tenu par #247.
 - **Non vérifié** : la qualité du regroupement par le modèle, les prix des modèles, la durée réelle d'une passe.
 
 ### S7.3 · Un lot retenu, puis repris
@@ -251,7 +255,7 @@ sequenceDiagram
     M-->>A: 2. une observation sans groupe
     A->>M: 3. rédaction
     M-->>A: 4. questions
-    A->>A: 5. retire les questions déjà posées
+    A->>A: 5. retire les questions déjà posées et le déjà refusé
 ```
 
 | # | De → vers | Par quoi | Ce qui circule | Retour |
@@ -260,7 +264,7 @@ sequenceDiagram
 | 2 | fournisseur → Lun'Avaritia | réponse du tri | une observation n'entre dans aucun groupe : « sans intérêt pour le wiki » | rien : elle n'est plus utilisée |
 | 3 | Lun'Avaritia → fournisseur | la rédaction | le modèle reçoit les faits actifs de la fiche et doit ne pas répéter un fait présent | des faits nouveaux seulement |
 | 4 | fournisseur → Lun'Avaritia | questions | contradiction (fait à garder, fait à barrer) ou doublon (fiche à garder, fiche à fusionner) | des questions |
-| 5 | Lun'Avaritia | du code | retire toute question dont la paire de faits ou de fiches a déjà été posée, en attente, tranchée ou **refusée** | au plus cinq questions gardées |
+| 5 | Lun'Avaritia | du code | retire toute question dont la paire de faits ou de fiches a déjà été posée, en attente, tranchée ou **refusée** ; pour un lot du core, retire aussi ce que CrOliX a refusé depuis moins de 30 jours | au plus cinq questions gardées |
 
 - **Ce que CrOliX voit, et où** : rien. Ni une observation écartée, ni un fait déjà connu, ni une question reposée ne
   laissent de carte.
@@ -269,11 +273,13 @@ sequenceDiagram
 - **Qui décide** : le modèle pour « sans intérêt » et « déjà connu » ; le code pour les questions déjà posées.
 - **Erreurs et cas limites** :
   - Une observation écartée à tort est perdue : elle reste dans la base du lot, sans écran.
-  - Un brouillon de fiche refusé n'est **pas** retenu contre une observation semblable : elle peut redonner la même
-    carte. Une question refusée, elle, ne revient jamais.
+  - Pour un lot du core, un refus de moins de 30 jours écarte la même fiche nouvelle (titre normalisé) ou le même
+    fait (fiche et texte normalisé) : raison `deja-refusee` au bilan du lot. Passé 30 jours, ou pour une note, un
+    dépôt, « note ça » : la carte peut revenir. Une question refusée ne revient jamais.
+  - La clé ignore le type et la ponctuation du titre ; un fait reformulé échappe au refus.
   - Un fait déjà présent mais reformulé peut passer : seul le modèle en juge.
 - **Écart avec les décisions** : F3 (le core lirait « ce qui a été écarté et pourquoi ») : rien n'est gardé de la
-  raison.
+  raison. Le refus qui apprend et la raison `deja-refusee` : tenu par #247.
 - **Non vérifié** : le taux d'observations écartées en pratique.
 
 ### S7.6 · Une carte de la bibliothèque arrive au core
@@ -359,8 +365,9 @@ sequenceDiagram
 
 - **Ce que CrOliX voit, et où** : « Appliqué » ; la fiche existe dans Mémoire. Le core ne voit rien tout de suite.
 - **Ce qui s'écrit** : une fiche créée ou enrichie, ses faits (chacun avec sa source et sa date), ses liens, une version
-  de la fiche si la synthèse change, l'échéance (`due`) du fait ; le fait remplacé est barré et daté, jamais effacé. La
-  ligne « Brouillon appliqué (fiche) » dans l'activité.
+  de la fiche si la synthèse change ; le fait remplacé est barré et daté, jamais effacé. La
+  ligne « Brouillon appliqué (fiche) » dans l'activité. Aucune échéance n'est écrite : un brouillon d'avant qui en
+  porte une la perd, sa date reste dans le texte du fait.
 - **Qui décide** : CrOliX, sur chaque brouillon, et sur le contenu s'il le corrige ; le code applique.
 - **Erreurs et cas limites** :
   - Brouillon déjà tranché (ailleurs, par le core) : `409` ; l'écran écrit « Déjà tranché ailleurs » et se recharge.
@@ -372,6 +379,7 @@ sequenceDiagram
   - Un corps de plus de 25 Mo : `413`.
   - Le même geste fait en même temps depuis le panneau du core et l'écran : un seul passe, l'autre reçoit `409`.
 - **Écart avec les décisions** : T5, F5 : le core ne reçoit rien de cette décision ; il la découvre à sa lecture.
+  Plus d'échéance écrite : tenu par #247.
 - **Non vérifié** : rien (lu dans `drafts.ts` et `Valider.svelte`).
 
 ### S7.8 · Refuser un brouillon, puis le rétablir
@@ -406,15 +414,15 @@ sequenceDiagram
 
 - **Ce que CrOliX voit, et où** : « Refusé » avec « Annuler ». Le brouillon revient à sa place dans la file.
 - **Ce qui s'écrit** : l'état du brouillon et la date ; la ligne « Brouillon refusé (fiche) » dans l'activité, retirée
-  si le refus est défait. Rien n'est retenu contre l'observation d'origine (S7.5).
+  si le refus est défait. Pour un lot du core, le refus apprend pendant 30 jours (S7.5).
 - **Qui décide** : CrOliX.
 - **Erreurs et cas limites** :
   - Le rétablissement n'est possible que dans les 30 secondes après le refus (le message d'annulation dure 5 secondes) ;
     après, `409` « Trop tard pour annuler : le refus est fait ».
   - Rétablir un brouillon qui n'est pas refusé : `409` ; inconnu : `404`.
   - Le core n'a aucun geste de rétablissement : refuser depuis le panneau est définitif (famille 3).
-  - Un refus ne produit pas de nouveau brouillon et ne se « retient » pas pour les fiches : S7.5.
-- **Écart avec les décisions** : T5.
+  - Un refus ne produit pas de nouveau brouillon ; un brouillon rétabli n'est plus une clé de refus : S7.5.
+- **Écart avec les décisions** : T5. Le refus qui apprend : tenu par #247.
 - **Non vérifié** : rien.
 
 ### S7.9 · Répondre à une question
@@ -696,8 +704,8 @@ sequenceDiagram
   après la santé, les cartes et les deux lectures de coût (le jour, le mois). Si la santé ne répond pas, la passe
   s'arrête et les échéances ne sont pas relues. L'ouverture de l'accueil déclenche en plus un appel direct.
 - **Acteurs** : le core, Lun'Avaritia (code seul), le panneau.
-- **Avant** : des faits portent une échéance (`due`). Une échéance naît d'un brouillon de fiche validé dont un fait
-  porte `due` (S7.2, S7.7) ; le fait barré ou remplacé n'est plus dû.
+- **Avant** : des faits portent une échéance (`due`). Depuis #247 aucune échéance n'est plus créée : seules les anciennes
+  sont lues (S7.2, S7.7) ; le fait barré ou remplacé n'est plus dû.
 
 ```mermaid
 sequenceDiagram
