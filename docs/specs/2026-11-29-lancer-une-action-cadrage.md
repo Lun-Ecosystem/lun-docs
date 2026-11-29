@@ -239,6 +239,11 @@ Une par question, dans ses mots.
   sans droit reçu, il garde « à valider ». Le « à valider » en dur de Lun'Acedia disparaît. C'est un ajout au
   contrat. Ce que cela engage lui a été dit : le poste fait confiance au droit envoyé, et la liaison appairée
   reste la seule garde, comme pour les actions directes d'aujourd'hui.
+- **Q6, le 29/11 : les gestes d'abord.** « Ok » : la table des ordres commence par les sept gestes sur une carte
+  (valider, refuser, envoyer, annuler, plus tard, c'est fait, vu). Leurs mots sont des données de l'instance. Un
+  message qui est le geste seul est tranché par le code, sans le modèle ; une phrase libre passe encore par le
+  modèle, qui la traduit vers une ligne de la table sans décider. Les ordres qui lancent une action restent
+  confiés par le modèle.
 
 ## 6. Ce que font les autres
 
