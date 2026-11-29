@@ -4,7 +4,7 @@
 >
 > **Issue :** Lun-Ecosystem/lun-avaritia#64 (`niveau:standard`).
 >
-> **État :** rédigé le 29/11, à contester puis à valider par CrOliX.
+> **État :** rédigé le 29/11, contesté et réduit le 29/11 (voir « La contestation »). À valider par CrOliX.
 >
 > **Source :** l'issue #64 et le besoin redit par CrOliX le 29/11 : créer la base de départ de la bibliothèque en
 > important un dossier Markdown qu'il écrit en partie lui-même, sans tout écrire, puis laisser le modèle la
@@ -13,8 +13,8 @@
 > Code relu sur `main` de lun-avaritia, `7192534` (0.4.0). Le graphe d'abord, puis chaque point dans le code. Les
 > lignes citées sont à ce commit.
 
-**But :** une note dont l'en-tête dit `type: Personne` devient, à l'import, une fiche du type Personne. Le type
-d'une fiche ne se change plus après sa création : c'est à l'import qu'il se choisit. Le texte de la note reste la
+**But :** une note dont l'en-tête dit `type: Personne` devient, à l'import, une fiche du type Personne. Aucun
+écran ne change le type d'une fiche : c'est à l'import qu'il se choisit. Le texte de la note reste la
 synthèse de la fiche, sans transformation en faits datés.
 
 ## Critères de fin
@@ -22,8 +22,8 @@ synthèse de la fiche, sans transformation en faits datés.
 Ceux de #64.
 
 - [ ] Une note avec `type: Personne` devient une fiche de type Personne.
-- [ ] Une note sans `type:`, ou d'un type inconnu, devient une fiche « Note ». Pour un type inconnu, la carte
-      d'import porte un avertissement qui nomme la note et le type inconnu (voir « À trancher », point 1).
+- [ ] Une note sans `type:`, ou d'un type inconnu, devient une fiche « Note » ; la carte d'import porte un
+      avertissement qui nomme la note et le type inconnu. Pour une note sans `type:`, voir « À trancher ».
 - [ ] Un import sans en-tête se comporte comme avant.
 - [ ] Un test par comportement changé ; l'aide de l'écran d'import et le README disent l'en-tête.
 - [ ] Prouvé en local : `npm test` et les barrières vertes, sortie dans la PR.
@@ -88,87 +88,70 @@ Ceux de #64.
   Note ».
 
 **Le contrat satellite** n'est pas touché : l'import est une route locale de l'écran (`/api/import`), aucune
-action du catalogue ne l'appelle (`parseVault` et `kind: 'import'` ne sortent pas de `brain/`). La carte garde sa
-forme `Card` ; seules ses lignes changent.
+action du catalogue ne l'appelle (`parseVault` et `kind: 'import'` ne sortent pas de `brain/`). La carte du contrat (`cardOf`) n'est pas
+modifiée.
 
 ## Les choix
 
 1. **Le type se résout par son nom, à l'acceptation, et s'annonce à la lecture.** Le brouillon ne change pas de
    forme : il garde déjà l'en-tête. Une seule fonction pure, `noteType(types, note)`, dans `obsidian.ts`, rend
-   l'id du type et, le cas échéant, le nom inconnu. Elle sert à trois endroits :
+   l'id du type et, le cas échéant, le nom inconnu. Elle sert à deux endroits :
    - la route, juste après `parseVault`, sur `listTypes` : un avertissement par type inconnu, dans
      `payload.warnings`, donc visible dans « À valider » avant d'accepter ;
-   - `applyImport`, sur `listTypes` relu dans la transaction : c'est elle qui range la fiche ;
-   - `cardOf`, pour la ligne des comptes (choix 4).
+   - `applyImport`, sur `listTypes` relu dans la transaction : c'est elle qui range la fiche. Elle n'ajoute pas
+     d'avertissement : celui de la lecture suffit, et rien n'est dit deux fois.
 
    Pourquoi pas un `typeId` gardé dans le brouillon : les types sont des données de l'instance. Entre la lecture et
-   l'acceptation, un type peut être renommé, ajouté ou retiré ; un id gardé visait alors un type disparu. Par le
-   nom, l'acceptation suit l'état du moment. Un brouillon d'import déjà en attente avant ce chantier en profite
-   aussi, sans migration.
-2. **La comparaison des noms** ignore la casse, les accents, les espaces autour et les espaces doublés :
-   `s.normalize('NFD').replace(/\p{M}/gu, '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('fr')`. « echange »
-   trouve « Échange », « personne » trouve « Personne ». Une note écrite à la main tape souvent les capitales sans
-   accent, et un fichier venu d'un Mac peut être en NFD. Deux types qui ne diffèrent que par la casse ou un accent :
-   le premier par `id` gagne. Seule la clé `type` est lue, en minuscules, comme l'écrit l'export. Une valeur vide
-   vaut une absence. Une liste (`Personne, Projet`) n'est pas un nom connu : avertissement, « Note ».
+   l'acceptation, un type peut être renommé, ajouté ou retiré ; un id gardé viserait alors un type disparu. Un
+   brouillon d'import déjà en attente avant ce chantier est rangé par ses types lui aussi, sans migration.
+2. **La comparaison des noms** : le nom exact d'abord ; sinon le nom égal une fois mis en NFC, sans espaces autour
+   et en minuscules. « personne » trouve « Personne » ; si « Personne » et « personne » coexistent, chacun trouve le
+   sien, et un export réimporté tombe toujours juste. Les accents comptent. Seule la clé `type` est lue, en
+   minuscules, comme l'écrit l'export. Une valeur vide, ou un en-tête absent d'un brouillon ancien, vaut une
+   absence. Une liste (`Personne, Projet`) n'est pas un nom connu : avertissement, « Note ».
 3. **Rien en dur** : aucun nom de type dans le code nouveau. Le repli reste celui d'aujourd'hui (le type « Note »,
    sinon le premier type, `drafts.ts:226`), déplacé dans `noteType` sans changer de règle.
-4. **L'avertissement**, au registre neutre de `standards/ecriture.md`, sans temps qui vieillisse entre l'attente et
-   la carte faite : `« Hugo Maranne » : type « Personnes » inconnu, fiche du type « Note ».` Le nom du type écrit
-   est repris tel quel ; le type de repli est son nom réel dans l'instance. Une note sans `type:` ne donne pas
-   d'avertissement : un import sans en-tête se comporte comme avant (critère 3).
-5. **Les comptes par type, sur la carte du contrat** : une ligne `Types : Personne 2, Note 4`, avant les titres,
-   par ordre des types, calculée à chaque lecture par `noteType`. Elle dit donc toujours ce que l'acceptation
-   fera. Dans « À valider », l'écran ne lit pas `card.lines` : la ligne n'y paraît pas (voir « À trancher »,
-   point 2).
-6. **Les avertissements d'une carte d'import en attente** vont aussi sur la carte du contrat : `cardOf` lit
-   `p.warnings` tant que le brouillon attend, `d.warnings` ensuite. Une ligne. Sans elle, le core ne verrait pas
-   l'avertissement du critère 2.
-7. **Pas de doublon d'avertissement à l'acceptation** : `applyImport` n'ajoute un avertissement de type que s'il
-   n'est pas déjà dans `p.warnings`. Un type retiré entre la lecture et l'acceptation donne ainsi un avertissement
-   neuf, et un type déjà signalé n'en donne pas un second.
+4. **L'avertissement**, au registre neutre de `standards/ecriture.md` :
+   `« Hugo Maranne » : type « Personnes » inconnu, fiche du type « Note ».` Le nom du type écrit est repris tel
+   quel ; le type de repli est son nom réel dans l'instance.
 
 ## À trancher par CrOliX
 
-1. **Une note sans `type:` ne donne pas d'avertissement.** L'issue dit « sans type, ou avec un type inconnu, la
-   fiche reste Note et la carte d'import le dit », et aussi « un import sans en-tête se comporte comme avant ». Un
-   avertissement par note sans type ferait d'un coffre de 500 notes simples 500 avertissements. Avis :
-   l'avertissement pour un type inconnu seulement ; les notes sans type se lisent dans le compte « Note » de la
-   ligne des types (choix 5). L'autre voie : un seul avertissement groupé, « N notes sans type, fiches du type
-   Note ».
-2. **Les comptes par type dans « À valider ».** Avis : pas dans ce chantier ; la carte du contrat les porte, et
-   l'écran montre déjà les avertissements. L'autre voie : la route rend aussi les comptes, et « Dépôts » les écrit
-   après « 1 brouillon d'import, N notes ». Quelques lignes de plus, un test d'écran.
-3. **Les accents ignorés** (choix 2). Avis : oui, pour une saisie à la main. L'autre voie : la casse seule, plus
-   stricte, au prix d'une note « Echange » rangée dans « Note ».
+**Une note sans `type:`.** L'issue dit « sans type, ou avec un type inconnu, la fiche reste Note et la carte
+d'import le dit », et aussi « un import sans en-tête se comporte comme avant ». Un avertissement par note sans type
+ferait d'un coffre de 500 notes simples 500 avertissements.
+
+- **Avis : aucun avertissement pour une note sans `type:`.** Elle devient une fiche « Note », comme aujourd'hui ;
+  seul un type inconnu est signalé. C'est le plus petit changement.
+- L'autre voie, proposée par la contestation : un seul avertissement groupé (« N notes sans type, fiches du type
+  Note »), émis seulement quand au moins une note de l'import porte un `type:`. Un import sans aucun `type:` reste
+  alors identique à avant.
 
 ## Tâches
 
-Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`, « Tests »). La tâche 1 précède la 2. La
-tâche 4 (lun-docs) part en parallèle des tâches 1 à 3.
+Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`, « Tests »). Un agent à la fois.
 
 - [ ] **1. Les tests.** Agent `lun:testeur`. Ne touche pas au code de production.
-  - Fichiers : `server/src/brain/obsidian.test.ts`, `server/src/brain/inputs.test.ts`, et le test de `cardOf`
-    (`drafts.test.ts`, qui teste déjà `cardOf`).
-  - `noteType` : `type: Personne` rend l'id de Personne ; `type: "personne"`, `type: echange` et `type:  Projet `
-    trouvent leur type ; sans `type:` ou `type:` vide, le repli sans nom inconnu ; `type: Inconnu` et une liste
-    `Personne, Projet` rendent le repli et le nom inconnu ; sans type « Note », le premier type ; deux types qui
-    ne diffèrent que par la casse, le premier par `id`.
-  - Route et acceptation (`inputs.test.ts`, sur le coffre d'exemple du test l. 181) : une note `type: Personne`
-    devient une fiche Personne ; une note `type: Personnes` devient une fiche Note, et la réponse de la route
-    porte l'avertissement exact du choix 4 ; le test existant (« accepting creates one Note per note ») passe tel
-    quel ; un type retiré entre la lecture et l'acceptation donne une fiche Note et un avertissement sur le
-    brouillon fait ; un type déjà signalé n'est pas signalé deux fois.
-  - Carte : la ligne `Types : …` d'une carte en attente ; les avertissements de lecture sur une carte en attente.
+  - Fichiers : `server/src/brain/obsidian.test.ts` (il existe, à compléter) et `server/src/brain/inputs.test.ts`.
+  - `noteType` : `type: Personne` rend l'id de Personne ; `type: "personne"` et `type:  Projet ` trouvent leur
+    type ; « Personne » et « personne » coexistent : chacun trouve le sien ; sans `type:`, `type:` vide ou en-tête
+    absent, le repli sans nom inconnu ; `type: Inconnu` et une liste `Personne, Projet` rendent le repli et le nom
+    inconnu ; sans type « Note », le premier type.
+  - Route et acceptation (`inputs.test.ts`) : une note `type: Personne` devient une fiche Personne ; une note
+    `type: Personnes` devient une fiche Note, et la réponse de la route porte l'avertissement exact du choix 4 ; un
+    type retiré entre la lecture et l'acceptation donne une fiche Note, sans erreur.
+  - Critère 3 : sur le coffre d'exemple (`server/src/testing/vault/`, des notes sans en-tête et des en-têtes sans
+    `type:`), la liste des avertissements est **égale** à celle d'aujourd'hui, et toutes les fiches sont « Note ».
+    Le test existant (l. 181) ne compare qu'un nombre minimal : il devient une égalité.
   - Exemples inventés (« Atelier Brisemer », « Hugo Maranne »).
   - Preuve : les nouveaux tests en échec, sortie rendue.
-- [ ] **2. Le code.** Un agent développeur généraliste.
+- [ ] **2. Le code.** Un agent ordinaire.
   - Fichiers : `server/src/brain/obsidian.ts` (`noteType`, exportée), `server/src/brain/routes.ts` (l. 236-254),
-    `server/src/brain/drafts.ts` (`applyImport` l. 219, `cardOf` l. 445-450).
-  - Comportement : choix 1 à 7. `parseVault` reste pure et sans base : la route lui ajoute les avertissements de
-    type. Le schéma du brouillon ne change pas.
-  - Exclu : le texte des notes (pas de faits), le type d'une fiche existante, les autres clés de l'en-tête, le
-    contrat, l'écran « À valider ».
+    `server/src/brain/drafts.ts` (`applyImport`, l. 219).
+  - Comportement : choix 1 à 4, et la réponse de CrOliX sur la note sans `type:`. `parseVault` reste pure et sans
+    base : la route lui ajoute les avertissements de type. Le schéma du brouillon ne change pas.
+  - Exclu : `cardOf`, le texte des notes (pas de faits), le type d'une fiche existante, les autres clés de
+    l'en-tête, le contrat, l'écran « À valider ».
   - Preuve : `npm test`, lint, typage et format verts.
 - [ ] **3. L'aide et le README.** Le même agent, après la tâche 2.
   - `app/src/screens/Depots.svelte:138` : l'aide devient « Un dossier de notes Markdown. Un en-tête `type:` range
@@ -176,26 +159,24 @@ tâche 4 (lun-docs) part en parallèle des tâches 1 à 3.
     mettre à jour.
   - `README.md:27` : dire l'en-tête `type:`, le repli « Note » et l'avertissement, en une phrase.
   - Preuve : `npm test` vert.
-- [ ] **4. Les écrits de lun-docs.** Sur `docs/import-type`. Peut partir en parallèle.
+- [ ] **4. Les écrits de lun-docs.** Sur `docs/import-type`, après la tâche 2.
   - `docs/flux/07-bibliotheque.md`, S7.11 : l'étape 3 garde l'en-tête ; l'étape 5 dit le type lu par son nom, le
-    repli et l'avertissement ; « Ce que CrOliX voit » ajoute la ligne des types sur la carte du core ; « Non
-    vérifié » ne vise plus `obsidian.ts`, relu pour ce plan.
+    repli et l'avertissement ; « Non vérifié » ne vise plus `obsidian.ts`, relu pour ce plan.
   - `docs/specs/2026-10-28-lun-avaritia-v1-design.md:48-50` : « chaque note devient une fiche du type dit par son
     en-tête, sinon Note ».
   - Preuve : `npm run check` vert.
 - [ ] **5. La relecture** du diff contre ce plan et les standards, agent `lun:reviewer`, puis une PR en brouillon
   dans lun-avaritia et une dans lun-docs (plan, flux, cahier).
+- [ ] **6. La preuve à l'écran**, en local : un dossier de trois notes inventées (un type connu, un type inconnu,
+  sans en-tête) importé par l'écran des dépôts, la carte lue dans « À valider », acceptée, les trois fiches lues.
+  Si l'écran ne peut pas être ouvert sur le poste de la session, la PR le dit.
 
 ## Ce qui casse si on se trompe
 
 - **La transaction de l'acceptation** relit les types : `listTypes` est déjà appelé dans `applyImport`, rien de
-  nouveau. Un type renommé entre la lecture et l'acceptation range la note par son nouveau nom, donc en « Note »
-  si l'en-tête porte l'ancien ; l'avertissement le dit.
+  nouveau.
 - **Un avertissement de lecture devenu faux** : un type inconnu à la lecture, créé avant l'acceptation, range la
   note dans ce type, mais l'avertissement de la lecture reste sur la carte faite. Rare, laissé tel quel.
-- **La carte en attente montre désormais les avertissements de lecture au core**, ceux des liens compris. Un coffre
-  qui en a beaucoup allonge la carte : la limite à dix titres ne vaut pas pour eux, comme pour la carte faite
-  aujourd'hui.
 
 ## Hors périmètre
 
@@ -203,12 +184,41 @@ tâche 4 (lun-docs) part en parallèle des tâches 1 à 3.
 - Changer le type d'une fiche existante.
 - Lire d'autres clés de l'en-tête (alias, étiquettes, dates).
 - Créer un type absent de l'instance à partir de l'en-tête.
-- Le contrat satellite.
-- Les comptes par type dans « À valider » ou « Dépôts », sauf si le point 2 de « À trancher » le décide.
+- Le contrat satellite et la carte du contrat.
+- Les comptes par type, sur la carte ou à l'écran.
 - Une version : elle ne se prépare que sur demande de CrOliX.
 
 ## Limites
 
-- Rien n'est rejoué sur l'instance ni dans l'écran : la preuve est celle des tests.
+- **Un type renommé ou retiré entre la lecture et l'acceptation** range la note en « Note » sans le dire : aucun
+  avertissement n'est ajouté à l'acceptation. Il en va de même d'un brouillon d'import resté en attente depuis
+  avant ce chantier, qui n'a pas eu d'avertissement de type à la lecture.
+- **La carte du contrat d'un import en attente ne montre aucun avertissement**, ni ceux des liens ni ceux des
+  types : `cardOf` lit ceux du brouillon fait. L'écart existait avant ce chantier ; l'écran « À valider », lui, les
+  montre. Une issue `inbox` le garde.
+- **Les accents comptent** : `type: Materiel` ne trouve pas un type « Matériel », et la carte le signale.
 - Le comportement d'Obsidian lui-même (clé `type` ou `Type`, valeur en lien `[[Personne]]`) n'est pas relevé : un
   `type: "[[Personne]]"` est un type inconnu.
+- Rien n'est rejoué sur l'instance.
+
+## La contestation, le 29/11
+
+Par `lun:plan-challenger`. Sept objections ; le plan en sort plus petit.
+
+1. Le plan tranchait à la place de CrOliX le cas de la note sans `type:`, en réécrivant le critère de l'issue.
+   **Retenue** : le critère reprend les mots de l'issue, et la question lui est posée avec les deux voies.
+2. La ligne des comptes par type sur la carte du contrat : aucun critère ne la demande, l'écran ne la lit pas, et
+   recalculée à chaque lecture elle devenait fausse sur une carte faite après un renommage. **Retenue** : retirée.
+3. Ignorer les accents et les espaces doublés servait un type que la migration retire ; le plus petit `id` rangeait
+   mal une note quand deux types ne diffèrent que par la casse. **Retenue** : le nom exact d'abord, puis la casse
+   et les espaces autour, en NFC.
+4. Les avertissements d'une carte en attente lus par `cardOf` : un écart réel, mais qui change ce que le core lit
+   et qu'aucun critère ne demande. **Retenue autrement** : sorti du chantier, gardé en « Limites » et en `inbox`.
+5. La déduplication des avertissements à l'acceptation comparait des phrases, que le renommage du type de repli
+   faisait différer. **Retenue par la version la plus petite** : aucun avertissement à l'acceptation, la limite
+   est écrite.
+6. Le critère 3 n'avait pas de preuve : le test existant compare un nombre minimal d'avertissements ;
+   `obsidian.test.ts` existe déjà ; un brouillon ancien peut ne pas porter d'en-tête. **Retenue** : une égalité
+   sur le coffre d'exemple, le fichier complété, l'en-tête absent traité comme une absence, et une preuve à
+   l'écran en tâche 6.
+7. Le « But » se lisait comme une décision nouvelle sur le type d'une fiche. **Retenue** : reformulé.
