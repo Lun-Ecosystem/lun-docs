@@ -273,6 +273,13 @@ La retouche permise est jouée. **Le résultat est en dessous de la consigne du 
 lister les champs obligatoires fait demander ce que Natsume peut écrire seule (un titre, un objet, un texte) et
 ce que le poste trouve seul (une adresse). Le chiffre va à CrOliX, qui tranche.
 
+**Sa réponse, le 29/11 : « ok je valide »**, à la question « Tu acceptes que Natsume ne voie que les champs à
+demander déclarés par le poste, les champs obligatoires restant vérifiés par le poste ? ». Le choix 1 change donc :
+la ligne de la consigne ne porte plus que les `ask` d'une action, avec les mots du poste ; une action sans `ask`,
+ou à `ask` vide, n'a pas de ligne. Lun'Acedia déclare « le jour et l'heure de début » pour un événement et « le
+destinataire (un nom suffit) » pour un brouillon. Les champs obligatoires restent ce que le poste vérifie à
+l'entrée, comme aujourd'hui. Le contrat le dit ; la mesure se rejoue.
+
 ### La durée
 
 Environ 2,5 sessions de travail d'agent : contrat et Lun'Acedia 1 ; core 0,5 ; mesure et retouche 0,5 ; relectures,

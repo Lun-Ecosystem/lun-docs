@@ -44,7 +44,7 @@ interface Health { status: Status; reason?: string; version: string; contract?: 
 interface CostItem { provider: string; model?: string; amount: number; calls: number }
 interface Costs { currency: 'USD'; since: string; until: string; total: number; items: CostItem[] }
 interface LunEvent { id: string; type: string; importance: Importance; at: string; title: string; data?: unknown; link?: string; lines?: string[] } // link : chemin dans le front du poste (`/…` ou `#/…`), jamais une adresse ; lines : contenu montré à l'urgence dépliée ; data.due : heure limite ISO, quand le poste la connaît
-interface Action { name: string; description: string; input: object /* JSON Schema */; effect: 'read' | 'write' | 'delete'; ask?: AskField[] } // ask présent, même vide : avant de confier cette action, le core vérifie avec la personne ses prérequis, soit les champs obligatoires de `input` plus ceux d'`ask` ; `input` ne marque obligatoire que ce que l'appelant doit donner. AskField = { name: string; label: string } : la clé de l'entrée et les mots de la question
+interface Action { name: string; description: string; input: object /* JSON Schema */; effect: 'read' | 'write' | 'delete'; ask?: AskField[] } // ask : ce que la personne doit avoir dit avant que le core confie cette action ; le core le lui demande s'il manque. Les champs obligatoires de `input` restent vérifiés par le poste ; `input` ne marque obligatoire que ce que l'appelant doit donner. AskField = { name: string; label: string } : la clé de l'entrée et les mots de la question
 interface ActionResult { ok: boolean; result?: unknown; error?: string }
 
 interface AgentRequest { request: string; context?: Record<string, string> } // texte de CrOliX, contexte libre borné
