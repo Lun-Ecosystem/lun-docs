@@ -155,6 +155,95 @@ déclarés par Lun'Acedia et lus par le core), qui remplace le raccourci écrit 
 - L'offre d'un poste suit un état relu par sondage : une reprise faite dans l'écran du poste peut rester vue comme
   une pause jusqu'au sondage suivant.
 
+## La voie A : les champs à demander
+
+> **À valider par CrOliX.** Demandée le 29/11 (« ok maintenant ») après son choix d'attendre les champs à demander.
+> Elle part de la branche `feat/prerequis` du core, déjà relue, et remplace le raccourci écrit dans la consigne.
+> Elle n'a pas été contestée une seconde fois : la contestation du 29/11 avait déjà examiné ces champs (objections
+> 2, 3, 7 et 8), et ses réponses sont reprises ici.
+
+**But :** ce qu'il faut demander avant de confier une action n'est plus écrit dans le core. Lun'Acedia le déclare
+dans son catalogue, action par action ; le core le lit et en tire les lignes de la consigne de Natsume.
+
+### Trois choix que cette validation porte
+
+1. **Les champs à demander sont écrits par le poste, à la main.** Q3 disait « les champs obligatoires, plus des
+   champs à demander ». Les champs obligatoires du schéma servi ne disent pas ce que CrOliX doit dire : ils portent
+   des identifiants que le poste trouve seul, et un champ à valeur par défaut. C'est donc une liste déclarée par le
+   poste qui fait foi : un écart à la lettre de Q3.
+2. **La durée d'un créneau ne se demande pas.** Seuls le jour et l'heure de début se demandent ; le poste choisit la
+   durée, et CrOliX la corrige sur la carte. La demander ferait une question à presque chaque créneau.
+3. **Deux actions au départ, rien d'autre** : créer un événement (« le jour et l'heure ») et préparer un brouillon
+   de mail (« le destinataire »). L'agenda parmi plusieurs et l'expéditeur restent pour le filet, après le rodage.
+
+### La forme dans le contrat, v1.9
+
+```ts
+interface Action { /* … */ ask?: AskField[] } // ce que la personne doit avoir dit avant que l'action soit confiée
+interface AskField { name: string; label: string } // name : clé de l'entrée ; label : les mots de la question
+```
+
+Ajout compatible : un core ancien ignore `ask` ; face à un poste qui n'en déclare pas, le core nouveau ne demande
+rien et confie comme aujourd'hui. L'ordre de livraison est libre.
+
+### Critères de fin
+
+- [ ] **Le catalogue le dit.** `event.create` déclare `start` (« le jour et l'heure »), `draft.create` déclare `to`
+      (« le destinataire ») ; aucune autre action ne déclare rien ; les outils de l'agent du poste ne changent pas.
+- [ ] **Le core le lit.** Le catalogue d'un poste offert est lu quand sa version change, jamais à chaque tour. La
+      consigne porte une ligne par action qui déclare des champs, avec le nom du poste et les mots du poste.
+- [ ] **Plus rien en dur.** La consigne ne dit plus ce qu'exige un rendez-vous ; le raccourci disparaît du code.
+- [ ] **Sans catalogue.** Un poste sans `ask`, ou au catalogue illisible : aucune ligne, aucune erreur, aucune
+      question.
+- [ ] **La mesure.** Le même corpus, plus trois mails sans destinataire (attendu : une question), aux mêmes seuils.
+      Le chiffre va à CrOliX avant toute PR prête.
+- [ ] **Les écrits.** Contrat v1.9 en 150 lignes ; fiches S2.1, S2.5, S2.10, S2.17 ; T19, T10, T8 en partie.
+- [ ] **Les preuves.** Les cas limites testés ; une preuve bout en bout décrite dans chaque PR (`niveau:critique`,
+      le contrat change).
+
+| Dépôt | Branche | Issue |
+| --- | --- | --- |
+| lun-docs | `docs/cadrage-prerequis` | #242 |
+| lun-acedia | `feat/prerequis` | Lun-Ecosystem/lun-acedia#122 (en partie) |
+| lun-anima | `feat/prerequis` (existante) | Lun-Ecosystem/lun-anima#165, et #242 de lun-docs |
+
+### Tâches
+
+Les tests d'abord, vus en échec, puis le code. Un agent à la fois.
+
+- [ ] **A1. Le contrat v1.9.** `standards/contrat-satellite.md` : la version, les deux types, une phrase de
+  comportement, une au « Versionnement ». Il est à 150 lignes, la limite : resserrer ailleurs. `npm run check`,
+  `npm run sync`, `npm run sync:check`.
+- [ ] **A2. Lun'Acedia.** Tests par `lun:testeur`, puis code par un agent ordinaire.
+  - `server/src/contract/actions.ts` : une action peut porter `ask`, servi par `list()` seulement quand il existe.
+  - `server/src/contract/catalog.ts` : les deux actions du choix 3. La version du contrat servie passe à `1.9`.
+  - Exclu : `several`, `missing`, `said`, `answers`, l'expéditeur, la consigne de l'agent du poste.
+  - Preuve : `npm test`, lint, typage, format ; `node ../lun-docs/tools/check-repo.mjs --public .`.
+- [ ] **A3. Le core.** Tests par `lun:testeur`, puis code par `lun:dev-core`, sur `feat/prerequis`.
+  - Le catalogue lu au changement de version d'un poste et gardé avec son état ; illisible ou absent : rien.
+  - La consigne : la règle ne nomme plus le rendez-vous. Elle dit de demander, avant de confier une action de la
+    liste, ce que sa ligne demande et que CrOliX n'a pas dit ; rien d'autre ne se demande ; ses mots pour une date.
+    Puis une ligne par action, tirée du catalogue. Le texte exact se règle par la mesure.
+  - L'outil de mesure : ses faux postes servent les `ask` de Lun'Acedia ; trois mails sans destinataire s'ajoutent.
+  - Exclu : tout le reste du lot.
+- [ ] **A4. La mesure**, deux passes, mêmes seuils ; une retouche au plus, puis le chiffre va à CrOliX.
+- [ ] **A5. La relecture** des deux diffs, agent `lun:reviewer`.
+- [ ] **A6. Les écrits de lun-docs** (fiches, trous, cadrage, feuille de route), puis **les PR** en brouillon, une par
+  dépôt.
+
+### La durée
+
+Environ 2 sessions de travail d'agent : contrat et Lun'Acedia 0,5 ; core 0,5 ; mesure et retouche 0,5 ; relectures,
+écrits et PR 0,5. Plus, chez CrOliX : trois fusions, une version de Lun'Acedia, une du core, le déploiement.
+
+### Limites
+
+- Natsume confie une phrase, pas une action nommée : elle rapproche elle-même la demande d'une ligne. La mesure dit
+  si elle le fait.
+- Le code vérifie toujours qu'un champ est rempli, pas d'où vient sa valeur.
+- L'interdit de confirmer, moins large depuis la retouche (Lun-Ecosystem/lun-anima#185), se réécrit avec la
+  consigne et se remesure ; le corpus n'a toujours ni modification ni suppression.
+
 ## Ce que le code fait aujourd'hui
 
 **Le core, avant de confier** (comportements ; références dans l'annexe privée).
