@@ -7,6 +7,10 @@
 
 ## 1. Où on en est
 
+**Au 29/11 au soir.** Le core 0.6.0 et Lun'Acedia 0.6.0 sont en service sur le NAS : les champs à demander avant une
+action, le garde-fou de la voix et la liste des mails qui garde ses pages s'y ajoutent. Lun'Avaritia reste en 0.4.0 ;
+sa version 0.4.1 (l'import par type) est fusionnée, pas publiée. La feuille du premier soir du desktop est au § 4.
+
 **Au 29/11.** Le core 0.5.0, Lun'Acedia 0.5.0 et Lun'Avaritia 0.4.0 sont en service sur le NAS depuis la nuit du
 29/11 : le suivi d'une action, la nuit et la lettre, la nuit qui nourrit la bibliothèque (rang 2, points 7 à 9). Leur
 recette sur l'instance reste à CrOliX. L'import par type de Lun'Avaritia est fusionné, pas publié. Les champs à
@@ -740,12 +744,158 @@ semaine de rodage sur le desktop, puis la bascule vers la machine dédiée (ADR 
 
 ## 4. La session sur le desktop
 
-Quand CrOliX y est ; aucun relevé n'est demandé avant. Proposition d'ordre, en une ou plusieurs fois :
+Réécrit le 29/11 d'après [l'agenda validé](#le-point-détape-du-2911--lagenda-jusquau-rodage) : quatre soirs, le mardi
+01/12 puis du vendredi 04 au dimanche 06/12. Le core ne tourne plus sur le desktop : Lun'Luxuria y est seule, reliée au
+core du NAS. Les gestes de la fenêtre sont relus le 29/11 dans le code de Lun'Luxuria sur `main` (`8afe402`, du
+26/11) ; aucun n'a été joué contre un core hors du poste.
 
-**D'abord, l'essai de Pocket TTS** ([replanification du 26/11](#la-replanification-du-2611--le-périmètre-gelé)). Un
-essai à part, hors de Lun'Luxuria et sans code : il dit seulement si la piste vaut un chantier. La marche est lue
-dans le README du dépôt `kyutai-labs/pocket-tts` le 26/11 (version 4.0.1 du 21/10/2026, code sous licence MIT) ; rien
-n'a été lancé. C'est CrOliX qui télécharge et lance.
+### Ce qui n'est plus du desktop
+
+| Point de l'ancienne liste | Où il se joue |
+|---|---|
+| Le poste à jour, le plugin, la mémoire reprise ; B1 (confiance, latence, premier mot) ; B4 (touches globales) ; B9, points 1 et 3 | faits le 10/11 |
+| B10 : Google en Production, le jeton qui tombe au bout de sept jours | sur l'instance, Lun-Ecosystem/lun-acedia#87, à partir du 01/12 |
+| K : une restauration essayée ; B12 : redémarrer, les services repartent, la nuit manquée est rattrapée (lun-docs#171) | sur le NAS, le 02/12 ([plan](2026-11-22-mise-en-service-nas.md)) |
+| B11 : une notification reçue sur le téléphone ; « les trois promesses » (une carte de conflit validée sur le vrai compte, un agenda secondaire ou partagé, l'export de la bibliothèque) | la recette sur l'instance, le 03/12 |
+| La mise en service sur des bases neuves ([premier contact](2026-11-16-premier-contact.md)) ; la requête forgée par le tailnet (on attend le 404) ; le téléphone en onglet privé, qui ne montre aucun code | faite sur le NAS ; les deux vérifications par le tailnet, avec la recette du 03/12 |
+| « Montre-moi la carte » puis « oui » qui la tranche ; « oui », puis reparler avant « tu as 5 secondes » | plus jouables : la voix ne tranche aucune carte (§ 3, point d'étape du 29/11). Remplacés par l'essai du garde-fou, ci-dessous |
+
+Des six blocs « à réentendre », cinq sont donc du desktop : le tour de parole, le tour, l'écoute et la coupure qui se
+reprend, la phrase d'attente, l'IPC de la fenêtre.
+
+### Mardi 01/12 : le premier soir
+
+Il sert à dimensionner les trois autres. Il rend trois choses : Lun'Luxuria reliée au core du NAS, un délai mesuré sur
+vingt tours, et un geste joué dans chacun des cinq blocs.
+
+**Avant de parler.**
+
+1. Les anciens services du desktop sont arrêtés et ne repartent pas : les tâches planifiées « Lun core », « Lun
+   Acedia » et « Lun Avaritia » de la recette de novembre. Tant qu'un ancien core répond sur le poste, la fenêtre,
+   réglée sur l'adresse par défaut, lui parle encore. Non vérifié : si elles tournent toujours.
+2. Lun'Luxuria à jour et reconstruite. C'est la seule étape au terminal : il n'y a pas d'installateur. Une commande
+   par ligne, dans le dossier du dépôt :
+
+   ```
+   git pull --ff-only
+   npm ci
+   npm run tauri build -- --no-bundle
+   ```
+
+   L'exe est `src-tauri\target\release\lun-luxuria.exe` ; il se lance depuis l'Explorateur.
+3. La mise à jour de la veille du 30/11 sur la voix, lue : elle peut changer l'ordre du soir, pas son contenu.
+
+**Relier.**
+
+1. Réglages, carte « Ses réponses » : « Fonctionnement » sur « Relié à un serveur », puis « Adresse du serveur » :
+   l'adresse https du core, celle qu'ouvre le téléphone. Une adresse en http hors du poste est refusée (« Le jeton de
+   cet appareil partirait en clair »).
+2. Sous le champ, « Confirmer… » ouvre la boîte du système « Une adresse hors de ce poste ». Confirmée, l'indice
+   devient « Confirmée pour la fenêtre. »
+3. Changer l'adresse efface l'appairage : l'arrivée revient, avec le champ « Code d’appairage ». Le code se lit dans
+   l'app du core, là où on ajoute un appareil ; il sert une fois et dure quelques minutes. Complet, il fait entrer.
+4. Reliée, la scène dit « Disponible ». Sinon « Injoignable », et le message dit pourquoi : « Le serveur a répondu
+   … », ou le refus du code sous son champ. La fenêtre retente seule toutes les 3 s.
+5. whisper-server et RVC lancés par la fenêtre, leurs arguments confirmés (Réglages, « Réglages avancés » de la
+   voix) : c'est le premier geste du bloc de l'IPC, et rien ne s'entend sans lui.
+
+Si relier échoue, le soir s'arrête là : l'écart devient une issue, corrigée sur le laptop le lendemain.
+
+**Le garde-fou et les champs à demander**, à la voix, sur une vraie carte préparée à l'écrit avant (« mets-moi un
+créneau jeudi à 14 h avec Camille ») :
+
+- dire « valide » : elle répond « À la voix, rien n'est tranché : la carte se tranche à l'écran ou au téléphone. » ;
+  la carte attend toujours dans l'app du core, où elle se tranche d'un clic. Lun'Luxuria n'affiche aucune carte ;
+- dire « mets-moi un créneau avec Camille », sans jour : elle pose une question, aucune carte n'arrive.
+
+**Mesurer le délai.**
+
+1. Réglages › Écoute, « Autour de toi » : choisir « Normal » de nouveau. Une installation déjà réglée garde son
+   ancien silence de fin (elle s'affiche alors « Personnalisé ») ; « Normal » le remet à 0,7 s.
+2. Vingt tours à la voix, sur des questions qui ne passent par aucun poste.
+3. Lire, dans les « Réglages avancés » de l'écoute, « Mesures de cette session » : « De ta dernière syllabe à son
+   premier son : médiane … sur … tours, dernier … ». L'écran garde vingt tours ; il ne donne ni le 95e centile ni le
+   détail par étape.
+4. Lire dans les coûts du core le temps du premier mot de ces appels : c'est la part du modèle.
+
+Le repère : 3,4 s de médiane le 10/11, avec 0,6 s de silence de fin et un core sur le même poste, pour 2,5 s visées.
+Deux choses ont changé depuis et n'ont jamais été mesurées ensemble : le réseau entre le desktop et le NAS, et le
+silence de fin à 0,7 s.
+
+**Un geste par bloc.**
+
+| Bloc | Le geste du premier soir | Tenu si |
+|---|---|---|
+| L'IPC de la fenêtre | whisper-server et RVC lancés par la fenêtre (fait en reliant) | elle entend et parle |
+| Le tour de parole | deux phrases à trois secondes d'écart pendant qu'elle réfléchit | une seule réponse, qui a lu les deux |
+| Le tour | une toux, puis reparler | sa voix reprend ; le blanc est noté |
+| L'écoute et la coupure qui se reprend | « arrête » pendant une longue réponse | elle se tait pour de bon |
+| La phrase d'attente | « j'ai des mails ? » | elle dit ce qu'elle fait, puis le résultat, sans redire la phrase |
+
+**Ce que le soir décide.** Une proposition ; c'est CrOliX qui tranche, les chiffres en main.
+
+| Constat | Suite |
+|---|---|
+| La médiane est à 2,5 s ou moins | la promesse du corps tient sur le délai ; du 04 au 06/12, les blocs en entier |
+| Elle est entre 2,5 et 3,4 s | dire où part le temps (le premier mot du core, le silence de fin, RVC), puis choisir : le VIP à ce délai, ou un levier, un seul |
+| Elle dépasse 3,4 s | le réseau coûte : une issue, et la mesure refaite avant le 04/12 |
+| Un ou deux blocs cassent | une issue par écart, corrigée sur le laptop ; le bloc est rejoué du 04 au 06/12 |
+| Trois blocs ou plus cassent | les quatre soirs ne suffisent pas : le rodage glisse au 15/12, et c'est dit le soir même |
+
+### Du 04 au 06/12 : les blocs en entier
+
+Dans cet ordre, sur trois soirs ; ce qui a tenu le 01/12 ne se rejoue pas.
+
+1. **Le tour de parole** ([plan](2026-11-10-tour-de-parole.md), lun-luxuria#51, lun-anima#99) :
+   - une toux, ou une phrase qui n'est pas pour elle, pendant qu'elle réfléchit : sa réponse sort quand même ;
+   - la couper au milieu d'une réponse longue, entre deux phrases ;
+   - une carte seule en attente, à la voix : une question sans rapport reçoit une vraie réponse ;
+   - l'heure : si elle répond encore « je n'ai pas retrouvé l'heure », compter les appels au modèle de cette
+     réponse dans les coûts que garde le core (deux : elle a relu avant de répondre) et le noter dans lun-anima#97.
+2. **Le tour** ([plan](2026-11-17-le-tour.md), lun-luxuria#96, lun-docs#182), gestes gardés de côté le 18/11 :
+   - une toux, puis reparler : noter le blanc avant que sa voix reprenne, et dire si les 300 ms de
+     `bargeIn.resumeMs` conviennent (pour noter, pas pour juger) ;
+   - l'absence réglée à une minute, puis une phrase avec le nom : la réponse arrive, sans retard gênant (l'envoi
+     attend l'annonce du retour, 3 s au plus) ;
+   - des sons de toux à poser au banc (`bruit.wav`, `toux.wav`, `toux-courte.wav`) pour jouer à la chaîne les six
+     scénarios de toux, dont `toux-verdict-tardif`, `toux-puis-parole-tard` et `reponse-vide-puis-toux` ;
+   - la garde de 60 s sur une phrase parlée (non jouée dans l'onglet : pas de voix) ;
+   - un service de voix suspendu (processus gelé) : « Le service voix ne répond plus. », effacé à la reprise.
+3. **L'écoute et [la coupure qui se reprend](2026-11-11-coupure-reprise.md)** (lun-luxuria#54, #56, #58) :
+   - une toux pendant qu'elle parle : elle se tait, puis redit sa phrase et continue ; compter le blanc ;
+   - son propre son repris par le micro : elle ne doit pas se suspendre en boucle ;
+   - recommencer à parler juste après une toux : noter si elle reprend par-dessus ;
+   - la couper en cours de phrase (tout de suite, puis en fin de phrase) et vérifier ce qu'elle dit avoir été
+     entendue.
+   L'aparté pendant qu'elle parle reste hors de la liste : il la coupe (voie 2 du
+   [plan des scénarios](2026-11-11-scenarios-presence.md)), et le scénario `aparte-parole-longue` le prouve.
+4. **[La phrase d'attente](2026-11-11-phrase-attente.md)** (lun-anima#102) :
+   - le blanc entre la phrase et le résultat, sur cinq demandes ; le core garde la durée de chaque délégation ;
+   - la couper pendant ce blanc, sur une demande qui prépare une carte : la carte reste et elle ne la redemande pas.
+5. **[L'IPC de la fenêtre](2026-11-16-ipc-de-la-fenetre.md)** (lun-luxuria#87) :
+   - le corps avec ses images, et « Oublier » qui rend le souffle ;
+   - le service voix lancé avec une voix Piper : `--origin` refusé, une adresse hors de la boucle locale refusée ;
+   - l'adresse https du core, confirmée puis oubliée (« Oublier », dans « Adresses hors de ce poste ») : la fenêtre
+     ne la joint plus, puis la joint de nouveau.
+6. **L, l'usage courant** : la fenêtre qui entre seule, « Démarrer avec Windows », le micro, le son ; la scène et le
+   petit mode ; les deux préréglages « Pièce calme » et « Bruit autour », provisoires, mesurés dans la pièce.
+7. **La sourdine et l'appel** : B5 (rejoindre un salon Discord passe en `occupée`, lun-luxuria#50), puis B9, point 5
+   (en appel, un P0 n'est pas dit).
+8. **N, la barre de la personnalité** : les scènes jouées et notées. La personnalité « limitée » de la recette du
+   08/11 s'y réentend (lun-luxuria#39).
+9. **B6, une soirée réelle**, le dernier soir : la latence par tour et le coût, puis la décision sur le plafond de
+   1 $ par jour ; noter le silence pendant une délégation. B7 (les notifications de Windows coupées, vcclient et le
+   pare-feu) reste à CrOliX, avant elle.
+
+B2 (la langue, à l'oreille, puis l'ADR qui remplace 0011) et B3 (le flux RVC) ne se jouent que s'ils bloquent un des
+points ci-dessus. Puis B8, la semaine de rodage.
+
+### En dernier, s'il reste du temps : Pocket TTS
+
+Un essai à part, hors de Lun'Luxuria et sans code : il dit seulement si la piste vaut un chantier, et ce chantier
+viendrait après le VIP. La marche est lue dans le README du dépôt `kyutai-labs/pocket-tts` le 26/11 (version 4.0.1 du
+21/10/2026, code sous licence MIT) ; rien n'a été lancé. C'est CrOliX qui télécharge et lance. Avant tout : la licence
+des poids et des voix, lue sur leur fiche.
 
 1. Depuis la page des versions du dépôt, prendre l'archive Windows (`…-x86_64-pc-windows-msvc.zip`) et le fichier
    `SHA256SUMS`, comparer l'empreinte (`Get-FileHash`), puis décompresser à côté des dépôts, comme Piper. Le binaire
@@ -762,94 +912,8 @@ n'a été lancé. C'est CrOliX qui télécharge et lance.
    réel, sur un autre processeur et deux cœurs), puis le français à l'oreille et la voix clonée contre celle de RVC.
 
 Si le français et la voix clonée conviennent, l'étage RVC peut tomber (B3) et la question de la langue se repose
-(B2) : le brancher dans le service voix serait un chantier à cadrer, mesuré contre les 2,5 s, et le périmètre est
-gelé jusqu'à la porte. Sinon la chaîne d'aujourd'hui reste, et la session continue. Non vérifié : la licence des
-poids et des voix (à lire sur leur fiche avant tout usage public), et le français, que personne n'a écouté.
-
-1. Mettre le poste à jour depuis `origin` ; activer le plugin `lun` à la racine (Q10), et le mettre à jour (les
-   agents de dev y sont depuis lun-docs#163 : un manager et dix agents par métier). Reprendre la mémoire de la session
-   du laptop, déposée le 10/11 sur le Drive de CrOliX (`memoire-lun-2026-11-10.zip`), dans le dossier de mémoire du
-   projet sur ce poste.
-2. B1 : les relevés de confiance et de latence (faits le 10/11, comme les trois mesures ci-dessous), puis le verrou
-   de l'ADR 0011. Depuis le 10/11, trois mesures de plus :
-   - vingt tours avec le tour à l'essai coupé, puis vingt avec lui : il est en service par défaut, et n'a jamais été
-     mesuré (l'essai du 07/11 l'avait coupé) ;
-   - la mesure du premier mot, rejouée sur le desktop et comparée au laptop : là-bas, le premier mot attend environ
-     1,1 s quel que soit le prompt, et le cache du fournisseur n'y change rien
-     ([relevé](2026-11-10-premier-mot.md)) ;
-   - le temps du premier mot, que le core garde pour chaque appel, à lire après les tours.
-3. B4, B5, B9 : les touches globales, Discord, la sourdine.
-4. L : la fenêtre qui entre seule, le micro, le son ; les trois préréglages mesurés. Avec elle, deux points de la
-   [ligne d'arrivée](../specs/2026-11-10-etat-cible-cadrage.md) de Lun'Luxuria à éprouver, déjà codés : la couper en
-   cours de phrase (tout de suite, puis en fin de phrase) et vérifier ce qu'elle dit avoir été entendue ; la file du
-   core avec la carte du kit sur des cartes d'essai tant que le verrou de l'ADR 0011 tient (tranché le 16/11), et la
-   bande restée au-dessus de la feuille (lun-docs#143).
-   Après le chantier [« le tour de parole »](2026-11-10-tour-de-parole.md) (lun-luxuria#51, lun-anima#99), à
-   réentendre :
-   - deux phrases à trois secondes d'écart pendant qu'elle réfléchit : une seule réponse, qui a lu les deux ;
-   - une toux, ou une phrase qui n'est pas pour elle, pendant qu'elle réfléchit : sa réponse sort quand même ;
-   - la couper au milieu d'une réponse longue, entre deux phrases ;
-   - une carte seule en attente, à la voix : une question sans rapport reçoit une vraie réponse ; « montre-moi la
-     carte » puis « oui » la tranche ;
-   - dire « oui » sur une carte, puis reparler avant d'entendre « tu as 5 secondes » : rien n'est tranché ;
-   - l'heure : si elle répond encore « je n'ai pas retrouvé l'heure », compter les appels au modèle de cette
-     réponse dans les coûts que garde le core (deux : elle a relu avant de répondre) et le noter dans lun-anima#97.
-   Après [« le tour »](2026-11-17-le-tour.md) (lun-luxuria#96, lun-docs#182 ; preuve dans un onglet, la chaîne et la
-   relecture faites sur le laptop le 18/11, ce qui demande la fenêtre ou un poste est ici), à voir. CrOliX a gardé ces
-   gestes de côté le 18/11, pour ne pas bloquer la suite :
-   - une toux, puis reparler : noter le blanc avant que sa voix reprenne, et dire si les 300 ms de
-     `bargeIn.resumeMs` conviennent (pour noter, pas pour juger) ;
-   - l'absence réglée à une minute, puis une phrase avec le nom : la réponse arrive, sans retard gênant (l'envoi
-     attend l'annonce du retour, 3 s au plus) ;
-   - des sons de toux à poser au banc (`bruit.wav`, `toux.wav`, `toux-courte.wav`) pour jouer à la chaîne les six
-     scénarios de toux, dont `toux-verdict-tardif`, `toux-puis-parole-tard` et `reponse-vide-puis-toux` ;
-   - la garde de 60 s sur une phrase parlée (non jouée dans l'onglet : pas de voix) ;
-   - un service de voix suspendu (processus gelé) : « Le service voix ne répond plus. », effacé à la reprise.
-   Après les chantiers de l'écoute (lun-luxuria#54, #56) et de
-   [« la coupure qui se reprend »](2026-11-11-coupure-reprise.md) (lun-luxuria#58), à réentendre. D'abord choisir de
-   nouveau la pièce « normale » dans les réglages : une installation déjà réglée garde 0,5 s de silence de fin.
-   - le délai de réponse avec 0,7 s de silence de fin, sur vingt tours, comparé aux 3,4 s du 10/11 ;
-   - une toux pendant qu'elle parle : elle se tait, puis redit sa phrase et continue ; compter le blanc ;
-   - « arrête » ou « non » pendant une longue réponse : elle se tait pour de bon ;
-   - son propre son repris par le micro : elle ne doit pas se suspendre en boucle ;
-   - recommencer à parler juste après une toux : noter si elle reprend par-dessus.
-   L'aparté pendant qu'elle parle est sorti de la liste : CrOliX a choisi le 11/11 qu'il la coupe (voie 2 du
-   [plan des scénarios](2026-11-11-scenarios-presence.md)), et le scénario `aparte-parole-longue` le prouve.
-   Après [« la phrase d'attente »](2026-11-11-phrase-attente.md) (lun-anima#102), à entendre :
-   - « j'ai des mails ? » à la voix : elle dit d'abord ce qu'elle fait, puis le résultat, sans redire la phrase ;
-   - le blanc entre la phrase et le résultat, sur cinq demandes ; le core garde la durée de chaque délégation ;
-   - la couper pendant ce blanc, sur une demande qui prépare une carte : la carte reste et elle ne la redemande pas.
-   Après [« l'IPC de la fenêtre »](2026-11-16-ipc-de-la-fenetre.md) (lun-luxuria#87, preuve faite sur le laptop le
-   17/11, ce qui demande le desktop est ici), à voir :
-   - un vrai lancement de whisper-server et de RVC, avec leurs arguments confirmés ;
-   - le corps avec ses images, et « Oublier » qui rend le souffle ;
-   - le service voix lancé avec une voix Piper : `--origin` refusé, une adresse hors de la boucle locale refusée ;
-   - une adresse https hors du poste, confirmée puis oubliée.
-   Après [« les trois promesses »](2026-11-19-trois-promesses.md) (lun-acedia#75, lun-avaritia#42), à voir :
-   - valider une carte de conflit sur le vrai compte, et voir l'événement déplacé chez Google ;
-   - un événement d'un agenda secondaire ou partagé donne bien une carte qui signale ;
-   - l'export d'Avaritia téléchargé depuis le desktop.
-5. K : la liste « rien ne force le terminal » parcourue, une restauration essayée.
-6. B10 : Google en Production, consentement refait sur le vrai compte ; l'avertissement « application non validée »
-   à la connexion d'Acedia (lun-acedia#55).
-7. B11 : le téléphone Android, une notification reçue.
-8. N : les scènes jouées et notées ; elles servent aussi l'écoute de B2. La personnalité « limitée » de la recette du
-   08/11 s'y réentend (lun-luxuria#39).
-9. B2 : la langue, à l'oreille ; puis l'ADR qui remplace 0011.
-10. B3 : le flux RVC, décidé après B1.
-11. B12 : redémarrer ; les services repartent, la nuit manquée est rattrapée ; le 403 Google et le démarrage rapide de
-    Windows (lun-docs#171).
-12. B6 : une soirée réelle.
-
-La mise en service elle-même, sur des bases neuves, est la recette du
-[premier contact](2026-11-16-premier-contact.md) (« Ce que le desktop vérifiera ») :
-
-- l'installation et les écrans seuls, sans terminal, jusqu'aux deux postes reliés ;
-- avant le premier appareil, une requête forgée par le tailnet vers l'app du core puis vers Acedia, `Host` et `Origin`
-  réglés sur l'adresse locale de l'app : on attend le 404 ; un 200 se tranche avant le rodage ;
-- le téléphone, dans un onglet privé, par le tailnet, avant le premier appareil : aucune page n'y montre de code.
-
-B7 reste à CrOliX (réglages de Windows et du pare-feu), avant la soirée. Puis B8, la semaine de rodage.
+(B2) : le brancher dans le service voix serait un chantier à cadrer, mesuré contre les 2,5 s. Sinon la chaîne
+d'aujourd'hui reste. Non vérifié : le français, que personne n'a écouté.
 
 ## 5. Calendrier
 
