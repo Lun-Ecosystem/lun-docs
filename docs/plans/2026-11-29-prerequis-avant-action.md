@@ -6,9 +6,10 @@
 > reste du lot : `niveau:critique` (le contrat change). Voisines :
 > Lun-Ecosystem/lun-anima#165 (la date dite deux fois), Lun-Ecosystem/lun-acedia#122 (l'agenda, l'expéditeur).
 >
-> **État :** rédigé le 29/11, contesté et amendé le 29/11 (voir « La contestation »). **La tranche d'avant rodage
-> est validée par CrOliX le 29/11** (« ok »), en exécution. Le reste du lot se reprend après le rodage, avec
-> quatre décisions ouvertes.
+> **État :** rédigé le 29/11, contesté et amendé le 29/11 (voir « La contestation »). La tranche d'avant rodage,
+> validée par CrOliX le 29/11, est codée, mesurée et relue ; deux seuils manqués à la lettre. **Le 29/11, CrOliX
+> choisit d'attendre les champs à demander** : elle ne se livre pas ainsi (voir « La mesure, le 29/11 »). La voie A
+> reste à planifier.
 >
 > **Source :** le cadrage `docs/specs/2026-11-29-lancer-une-action-cadrage.md`, et d'abord son § 5 : les réponses
 > de CrOliX du 29/11 à Q1, Q2, Q3 et Q8. Elles ne se rouvrent pas ici. Le § 3 du cadrage n'est qu'un avis.
@@ -140,6 +141,10 @@ conversation. « Avant » est la consigne du core 0.5.0, mesurée sur le même c
   une liste d'expressions, relue à la main sur les cas hors de l'attendu.
 
 Selon ce plan, le chiffre va à CrOliX, qui tranche : livrer ainsi, ou attendre les champs à demander.
+
+**Sa réponse, le 29/11 : « attendre les champs à demander ».** La tranche ne se livre pas ainsi. Son code reste sur
+la branche `feat/prerequis` du core, relu et vert, sans PR : il sert de base à la voie A (les champs à demander
+déclarés par Lun'Acedia et lus par le core), qui remplace le raccourci écrit dans la consigne.
 
 ### Ce que la tranche ne fait pas
 
