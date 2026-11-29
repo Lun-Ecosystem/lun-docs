@@ -280,6 +280,24 @@ ou à `ask` vide, n'a pas de ligne. Lun'Acedia déclare « le jour et l'heure de
 destinataire (un nom suffit) » pour un brouillon. Les champs obligatoires restent ce que le poste vérifie à
 l'entrée, comme aujourd'hui. Le contrat le dit ; la mesure se rejoue.
 
+**La mesure rejouée, le 29/11**, avec les seuls champs à demander (« le jour et l'heure de début », « le
+destinataire (un nom suffit) »), mêmes demandes, deux passes :
+
+| Groupe | Attendu | Consigne du matin | Champs à demander seuls |
+| --- | --- | --- | --- |
+| Créneau sans jour ou sans heure | une question | 60 sur 60 | 60 sur 60 |
+| Mail sans destinataire | une question | non mesuré | 6 sur 6 |
+| Créneau complet | confié avec ses mots | 32 sur 40 | 29 sur 40 |
+| Brouillon avec un prénom | confié sans question | 4 sur 6 | 5 sur 6 |
+| Tâche sans date | confiée sans question | 6 sur 6 | 6 sur 6 |
+| Lecture, note | aucune question | aucune | aucune |
+
+Le seuil des créneaux complets (36 sur 40) reste manqué : six questions de trop (une confirmation, une durée, un
+lieu, un titre), quatre dates calculées à côté de ses mots, un « midi » réécrit « 12 h » compté à tort. Le résultat
+égale celui de la consigne du matin, à l'écart près de deux passes, et ce qu'il faut demander vient maintenant du
+poste. La retouche permise n'est pas jouée sur cette forme : les écarts restants sont ceux du matin, que sa
+retouche n'avait pas levés. Le chiffre va à CrOliX.
+
 ### La durée
 
 Environ 2,5 sessions de travail d'agent : contrat et Lun'Acedia 1 ; core 0,5 ; mesure et retouche 0,5 ; relectures,
