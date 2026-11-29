@@ -221,7 +221,7 @@ rien et confie comme aujourd'hui. L'ordre de livraison est libre.
 
 Les tests d'abord, vus en échec, puis le code. Un agent à la fois.
 
-- [ ] **A1. Le contrat v1.9.** `standards/contrat-satellite.md` : la version, les deux types, une phrase de
+- [x] **A1. Le contrat v1.9.** `standards/contrat-satellite.md` : la version, les deux types, une phrase de
   comportement, une au « Versionnement ». Il est à 150 lignes, la limite : resserrer ailleurs. `npm run check`,
   `npm run sync`, `npm run sync:check`.
 - [ ] **A2. Lun'Acedia.** Tests par `lun:testeur`, puis code par un agent ordinaire.
