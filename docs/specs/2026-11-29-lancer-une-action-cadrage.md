@@ -235,6 +235,10 @@ Une par question, dans ses mots.
   distinction entre l'écrit et la voix au départ. Ce sont des données de l'instance, réglées dans l'Atelier. Au
   départ, la table reproduit ce qui se passe aujourd'hui : lire seule, tout le reste montré d'abord. Le mot est
   « droit » ; « une permission » garde son sens du dictionnaire.
+- **Q5, le 29/11 : le core envoie le droit avec la demande.** « Ok » : le poste l'applique à la place de son réglage ;
+  sans droit reçu, il garde « à valider ». Le « à valider » en dur de Lun'Acedia disparaît. C'est un ajout au
+  contrat. Ce que cela engage lui a été dit : le poste fait confiance au droit envoyé, et la liaison appairée
+  reste la seule garde, comme pour les actions directes d'aujourd'hui.
 
 ## 6. Ce que font les autres
 
