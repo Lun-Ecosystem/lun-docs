@@ -157,29 +157,37 @@ déclarés par Lun'Acedia et lus par le core), qui remplace le raccourci écrit 
 
 ## La voie A : les champs à demander
 
-> **À valider par CrOliX.** Demandée le 29/11 (« ok maintenant ») après son choix d'attendre les champs à demander.
-> Elle part de la branche `feat/prerequis` du core, déjà relue, et remplace le raccourci écrit dans la consigne.
-> Elle n'a pas été contestée une seconde fois : la contestation du 29/11 avait déjà examiné ces champs (objections
-> 2, 3, 7 et 8), et ses réponses sont reprises ici.
+> **Validée par CrOliX le 29/11, avec une correction** : « on reste sur "les champs obligatoires, plus des champs à
+> demander" et je valide les 2 autres points ». Le premier choix est donc réécrit ci-dessous dans ses mots. Demandée
+> le 29/11 (« ok maintenant ») après son choix d'attendre les champs à demander. Elle part de la branche
+> `feat/prerequis` du core, déjà relue, et remplace le raccourci écrit dans la consigne. Elle n'a pas été contestée
+> une seconde fois : la contestation du 29/11 avait déjà examiné ces champs (objections 2, 3, 7 et 8).
 
 **But :** ce qu'il faut demander avant de confier une action n'est plus écrit dans le core. Lun'Acedia le déclare
 dans son catalogue, action par action ; le core le lit et en tire les lignes de la consigne de Natsume.
 
-### Trois choix que cette validation porte
+### Les trois choix
 
-1. **Les champs à demander sont écrits par le poste, à la main.** Q3 disait « les champs obligatoires, plus des
-   champs à demander ». Les champs obligatoires du schéma servi ne disent pas ce que CrOliX doit dire : ils portent
-   des identifiants que le poste trouve seul, et un champ à valeur par défaut. C'est donc une liste déclarée par le
-   poste qui fait foi : un écart à la lettre de Q3.
-2. **La durée d'un créneau ne se demande pas.** Seuls le jour et l'heure de début se demandent ; le poste choisit la
-   durée, et CrOliX la corrige sur la carte. La demander ferait une question à presque chaque créneau.
-3. **Deux actions au départ, rien d'autre** : créer un événement (« le jour et l'heure ») et préparer un brouillon
-   de mail (« le destinataire »). L'agenda parmi plusieurs et l'expéditeur restent pour le filet, après le rodage.
+1. **Les prérequis d'une action sont ses champs obligatoires, plus des champs à demander** (Q3, redit par CrOliX le
+   29/11 : la liste écrite à la main que ce plan proposait à la place est écartée). Les champs obligatoires se lisent
+   dans le schéma que le catalogue sert déjà ; ils ne sont recopiés nulle part. Le poste ajoute, action par action,
+   les champs à demander en plus. Ce que cela demande pour que les champs obligatoires disent vrai :
+   - le schéma servi ne marque plus obligatoire un champ qui a une valeur par défaut (`allDay` aujourd'hui) ;
+   - la fin d'un événement devient facultative chez Lun'Acedia, avec une durée par défaut : c'est le choix 2 ;
+   - un champ obligatoire que la demande permet d'écrire (un titre, un objet, un texte) ne se demande pas : la
+     consigne dit de ne demander que ce qui ne peut pas s'écrire sans l'inventer. C'est la mesure qui dit si
+     Natsume demande un titre à tort.
+2. **La durée d'un créneau ne se demande pas** (validé). Le poste la choisit : une heure par défaut, écrite chez
+   Lun'Acedia ; CrOliX la corrige sur la carte.
+3. **Deux actions au départ, rien d'autre** (validé) : créer un événement et préparer un brouillon de mail. Une
+   action entre dans la vérification quand le poste lui donne `ask`, même vide. Les autres actions, dont celles qui
+   exigent un identifiant que le poste trouve seul, n'y entrent pas.
 
 ### La forme dans le contrat, v1.9
 
 ```ts
-interface Action { /* … */ ask?: AskField[] } // ce que la personne doit avoir dit avant que l'action soit confiée
+interface Action { /* … */ ask?: AskField[] } // présent : les prérequis se vérifient avec la personne avant de
+// confier l'action. Les prérequis : les champs obligatoires de `input`, plus ceux-ci.
 interface AskField { name: string; label: string } // name : clé de l'entrée ; label : les mots de la question
 ```
 
@@ -188,10 +196,12 @@ rien et confie comme aujourd'hui. L'ordre de livraison est libre.
 
 ### Critères de fin
 
-- [ ] **Le catalogue le dit.** `event.create` déclare `start` (« le jour et l'heure »), `draft.create` déclare `to`
-      (« le destinataire ») ; aucune autre action ne déclare rien ; les outils de l'agent du poste ne changent pas.
+- [ ] **Le catalogue le dit.** `event.create` et `draft.create` portent `ask` (vide au départ) ; aucune autre
+      action ne le porte. Le schéma servi d'`event.create` exige le titre et le début, plus la fin ni `allDay` ;
+      celui de `draft.create`, le destinataire, l'objet et le texte. Un événement créé sans fin dure une heure.
 - [ ] **Le core le lit.** Le catalogue d'un poste offert est lu quand sa version change, jamais à chaque tour. La
-      consigne porte une ligne par action qui déclare des champs, avec le nom du poste et les mots du poste.
+      consigne porte une ligne par action qui a `ask` : le nom du poste, l'action, ses champs obligatoires et ses
+      champs à demander.
 - [ ] **Plus rien en dur.** La consigne ne dit plus ce qu'exige un rendez-vous ; le raccourci disparaît du code.
 - [ ] **Sans catalogue.** Un poste sans `ask`, ou au catalogue illisible : aucune ligne, aucune erreur, aucune
       question.
@@ -215,15 +225,19 @@ Les tests d'abord, vus en échec, puis le code. Un agent à la fois.
   comportement, une au « Versionnement ». Il est à 150 lignes, la limite : resserrer ailleurs. `npm run check`,
   `npm run sync`, `npm run sync:check`.
 - [ ] **A2. Lun'Acedia.** Tests par `lun:testeur`, puis code par un agent ordinaire.
-  - `server/src/contract/actions.ts` : une action peut porter `ask`, servi par `list()` seulement quand il existe.
-  - `server/src/contract/catalog.ts` : les deux actions du choix 3. La version du contrat servie passe à `1.9`.
+  - `server/src/contract/actions.ts` : une action peut porter `ask`, servi par `list()` seulement quand il existe ;
+    le schéma servi ne marque plus obligatoire un champ à valeur par défaut.
+  - `server/src/contract/catalog.ts` : `ask` vide sur les deux actions ; la fin d'`event.create` facultative, une
+    heure par défaut (la journée pour un événement sur la journée). La version du contrat servie passe à `1.9`.
+  - Les outils de l'agent du poste sont tirés du même catalogue : vérifier ce que ces deux changements y font.
   - Exclu : `several`, `missing`, `said`, `answers`, l'expéditeur, la consigne de l'agent du poste.
   - Preuve : `npm test`, lint, typage, format ; `node ../lun-docs/tools/check-repo.mjs --public .`.
 - [ ] **A3. Le core.** Tests par `lun:testeur`, puis code par `lun:dev-core`, sur `feat/prerequis`.
   - Le catalogue lu au changement de version d'un poste et gardé avec son état ; illisible ou absent : rien.
-  - La consigne : la règle ne nomme plus le rendez-vous. Elle dit de demander, avant de confier une action de la
-    liste, ce que sa ligne demande et que CrOliX n'a pas dit ; rien d'autre ne se demande ; ses mots pour une date.
-    Puis une ligne par action, tirée du catalogue. Le texte exact se règle par la mesure.
+  - La consigne : la règle ne nomme plus le rendez-vous. Elle dit, avant de confier une action de la liste, de
+    demander ce que sa ligne exige et que la demande de CrOliX ne permet pas d'écrire sans l'inventer ; rien
+    d'autre ne se demande ; ses mots pour une date. Puis une ligne par action, tirée du catalogue (champs
+    obligatoires du schéma, plus `ask`). Le texte exact se règle par la mesure.
   - L'outil de mesure : ses faux postes servent les `ask` de Lun'Acedia ; trois mails sans destinataire s'ajoutent.
   - Exclu : tout le reste du lot.
 - [ ] **A4. La mesure**, deux passes, mêmes seuils ; une retouche au plus, puis le chiffre va à CrOliX.
@@ -233,7 +247,7 @@ Les tests d'abord, vus en échec, puis le code. Un agent à la fois.
 
 ### La durée
 
-Environ 2 sessions de travail d'agent : contrat et Lun'Acedia 0,5 ; core 0,5 ; mesure et retouche 0,5 ; relectures,
+Environ 2,5 sessions de travail d'agent : contrat et Lun'Acedia 1 ; core 0,5 ; mesure et retouche 0,5 ; relectures,
 écrits et PR 0,5. Plus, chez CrOliX : trois fusions, une version de Lun'Acedia, une du core, le déploiement.
 
 ### Limites
@@ -241,6 +255,10 @@ Environ 2 sessions de travail d'agent : contrat et Lun'Acedia 0,5 ; core 0,5 ; m
 - Natsume confie une phrase, pas une action nommée : elle rapproche elle-même la demande d'une ligne. La mesure dit
   si elle le fait.
 - Le code vérifie toujours qu'un champ est rempli, pas d'où vient sa valeur.
+- Les champs obligatoires sont lus sous leur nom de schéma (`title`, `start`, `to`) : c'est Natsume qui les dit
+  avec ses mots. Un titre, un objet et un texte sont obligatoires et se tirent de la demande : rien dans le code
+  n'empêche qu'elle les demande, seule la consigne, et cela se mesure.
+- La durée par défaut d'une heure est écrite dans Lun'Acedia, pas réglable.
 - L'interdit de confirmer, moins large depuis la retouche (Lun-Ecosystem/lun-anima#185), se réécrit avec la
   consigne et se remesure ; le corpus n'a toujours ni modification ni suppression.
 
