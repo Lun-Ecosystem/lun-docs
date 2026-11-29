@@ -223,6 +223,9 @@ Une par question, dans ses mots.
 
 - **Q1, le 29/11 : produit fini.** « Ok pour la recommandation q1 » : la carte est un produit fini, que CrOliX seul
   peut corriger au moment de valider. Ce qui manque se demande avant.
+- **Q2, le 29/11 : les deux, Natsume d'abord.** « Ok pareil pour la recommandation » : Natsume demande ce qui est
+  obligatoire avant de confier (voie A) ; le poste répond ce qui lui manque dans un champ à part, en filet, pour ce
+  que lui seul peut voir (voie B). Le poids du catalogue dans la consigne de Natsume reste à chiffrer au plan.
 
 ## 6. Ce que font les autres
 
