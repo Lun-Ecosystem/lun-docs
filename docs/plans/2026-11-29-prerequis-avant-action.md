@@ -1,0 +1,342 @@
+# Ce qu'il faut pour lancer une action, lot 1 : les prérequis. Plan
+
+> **Pour l'exécution :** superpowers:executing-plans, tâche par tâche. Cases à cocher (`- [ ]`) pour le suivi.
+>
+> **Issue :** Lun-Ecosystem/lun-docs#242 (`niveau:critique` : le contrat core/satellites change). Voisines :
+> Lun-Ecosystem/lun-anima#165 (la date dite deux fois), Lun-Ecosystem/lun-acedia#122 (l'agenda, l'expéditeur).
+>
+> **État :** rédigé le 29/11, **à contester puis à valider par CrOliX**. Rien n'est codé.
+>
+> **Source :** le cadrage `docs/specs/2026-11-29-lancer-une-action-cadrage.md`, et d'abord son § 5 : les réponses
+> de CrOliX du 29/11 à Q1, Q2, Q3 et Q8. Elles ne se rouvrent pas ici. Le § 3 du cadrage n'est qu'un avis.
+>
+> Code relu le 29/11 sur `main` : Lun'Acedia `57924e5` (0.5.0), Lun'Avaritia `7192534` (0.4.0), le core 0.5.0.
+> Le graphe d'abord, puis chaque point dans le code. Le core est privé : il est décrit par ses comportements ; ses
+> références sont en annexe privée (Lun-Ecosystem/lun-anima#135). Les exemples sont inventés.
+
+**But :** une action ne part plus avec une information inventée. Ce que CrOliX n'a pas dit et que l'action exige,
+Natsume le lui demande avant de confier. Ce que seul le poste peut voir (plusieurs agendas), le poste le dit dans
+un champ à part, sans rien préparer ; le core pose la question, et la réponse repart liée à la première demande.
+Un poste en pause locale n'est plus offert à Natsume.
+
+## Critères de fin
+
+- [ ] **Son cas.** « Mets-moi un créneau avec Camille » sans jour : Natsume demande le jour et l'heure, ne confie
+      rien. Mesuré contre le vrai modèle, au seuil de la tâche 8.
+- [ ] **Sans excès.** Une demande qui dit tout part au poste sans question, au même seuil. Une lecture
+      (« qu'est-ce que j'ai demain ? ») ne déclenche aucune question.
+- [ ] **Le catalogue dit ce qui se demande.** Lun'Acedia déclare, par action, les champs à demander ; le core en
+      tire une ligne courte par action dans la consigne de Natsume, sans rien écrire en dur.
+- [ ] **Le filet.** Plusieurs agendas modifiables, aucun nommé : Lun'Acedia rend `missing`, aucune carte. Le core
+      pose la question avec les choix. La réponse repart avec la première demande ; la carte vise l'agenda choisi.
+      Un seul agenda : aucune question.
+- [ ] **La borne.** Sans réponse sous 30 minutes, ou après deux relances encore incomplètes, la question tombe et
+      rien n'est fait ; le Journal le dit.
+- [ ] **T7, T10.** La phrase de CrOliX part avec la demande ; Lun'Acedia lit les dates dans ses mots. Natsume
+      reprend ses mots pour une date, sans la calculer.
+- [ ] **T19.** Un poste en pause locale n'est pas offert ; Natsume dit qu'il est en pause.
+- [ ] **Compatibilité.** Un core 0.5 face à Lun'Acedia nouvelle, et le core nouveau face à Lun'Acedia 0.5 ou à
+      Lun'Avaritia 0.4, marchent comme avant. Un test de chaque côté.
+- [ ] **Les écrits.** Contrat v1.9 ; fiches S2.1, S2.5, S2.10, S2.17 ; la carte des trous (T7, T8, T10, T19).
+- [ ] **Les preuves.** Les cas limites testés ; une preuve bout en bout décrite dans chaque PR (`niveau:critique`).
+
+| Dépôt | Branche | Issue | Niveau |
+| --- | --- | --- | --- |
+| lun-docs | `docs/cadrage-prerequis` | #242 (cadrage, ce plan, contrat, fiches) | critique |
+| lun-acedia | `feat/prerequis` | #122 (l'agenda seulement) | critique |
+| lun-anima | `feat/prerequis` | #165, et #242 de lun-docs | critique |
+| lun-avaritia | aucune | aucune | non concernée |
+
+## Ce que le code fait aujourd'hui
+
+**Le core, avant de confier** (comportements ; références dans l'annexe privée).
+
+- L'outil de délégation prend deux champs : le poste, pris parmi les postes offerts, et la demande (1 à 4 000
+  signes). Sa description dit « une demande complète et autonome ».
+- Un poste est offert dès que sa liaison est ouverte. Sa pause n'est pas lue, alors que l'état des postes, lui, la
+  lit et classe « muet » un poste en pause locale (T19).
+- La consigne de délégation dit : « appelle l'outil […] avec une demande complète et autonome, et ne demande jamais
+  de confirmation ». Rien sur une question à poser.
+- Le rôle de chaque poste est une ligne écrite en dur. Le catalogue (`GET /lun/v1/actions`) n'est lu que pour le
+  relayer à un écran.
+- Seul `{ request }` part au poste. Le retour lu est `{ summary, cards }` ; un champ de plus est ignoré.
+- Le résumé du poste est rendu au modèle pour un second appel, qui écrit la phrase de Natsume. Rien ne garantit
+  qu'une question du poste y soit redite (#165).
+- Le core tient déjà une « carte courante » par fil, 30 minutes : un état de conversation borné du même genre que
+  la question en attente de ce plan.
+- Un outil de mesure du core joue déjà, contre le vrai modèle, le premier appel d'un tour tel que la conversation
+  l'assemble, sans appeler de poste ni rien écrire, et compte si Natsume confie (celui de la phrase d'attente).
+
+**Lun'Acedia.**
+
+- `server/src/contract/actions.ts:56-63` : `list()` sert `{ name, description, effect, input }`, l'entrée en JSON
+  Schema par `z.toJSONSchema`. Aucun autre champ par action.
+- `server/src/contract/catalog.ts:281-297` : `event.create`, `calendarId` facultatif ; sans lui, l'agenda
+  principal (l. 293). `catalog.ts:432-438` : `draft.create` exige `to`, `subject`, `text`, sans expéditeur.
+- Le schéma servi d'`event.create` marque `allDay` obligatoire alors qu'il a une valeur par défaut (sortie de
+  `z.toJSONSchema` pour un champ à défaut, relevée par le calcul du poids ci-dessous). Le `required` brut ne dit
+  donc pas ce que CrOliX doit dire.
+- `server/src/agenda/calendar.ts:274-279` : `listCalendars` rend `{ id, title, writable }`, le principal d'abord.
+- `server/src/contract/routes.ts:42-46` : le corps de `/agent` est un `z.object` non strict : une clé inconnue au
+  premier niveau est retirée sans erreur ; `context` est strict (clés de l'écran seulement).
+- `routes.ts:392-411` : pause locale, réponse fixe sans modèle (l. 398) ; sinon `ask(…, { mode: 'validate' })`
+  et la réponse `{ summary, cards, refs, cost }`.
+- `server/src/pina/agent.ts:414-445` : chaque appel d'outil passe le schéma ; une lecture s'exécute, une écriture
+  devient une carte (`addCard`, l. 431) et le tour s'arrête. Un schéma refusé retourne l'erreur au modèle.
+- `server/src/pina/agent.ts:72` : les outils de l'agent sont tirés de `actions.list()`, nom et entrée seulement.
+- `server/src/pina/prompt.ts:47-51`, `:70` : la date et l'heure de Paris à l'horloge du poste ; `:65` : « Les
+  dates, heures […] ne sont jamais inventés ni arrondis ».
+
+**Lun'Avaritia.** `server/src/brain/agent.ts:113-116` : le corps de `/agent` est un `z.object` non strict, comme
+chez Lun'Acedia. Sept actions au catalogue ; aucune n'a un champ à plusieurs valeurs possibles à choisir par
+CrOliX. Son agent a ses propres outils et ne garde rien d'un appel à l'autre.
+
+**Le poids du catalogue de Lun'Acedia**, calculé le 29/11 en chargeant son `registerCatalog` à `57924e5` sans
+serveur ni base, et en sérialisant `list()` comme le sert `GET /lun/v1/actions`. Jetons estimés à 3,3 signes par
+jeton, non comptés par un fournisseur.
+
+| Ce qui entrerait dans la consigne | Actions | Signes | Jetons, environ |
+| --- | --- | --- | --- |
+| Le catalogue entier, en JSON | 39 (13 lectures, 22 écritures, 4 suppressions) | 16 380 | 5 000 |
+| Une ligne par action : nom, effet, description, obligatoires | 39 | 3 869 | 1 200 |
+| Écritures et suppressions, nom et champs obligatoires bruts | 26 | 637 | 200 |
+| Les champs à demander déclarés (choix 2), en mots | 2 au départ | 150 environ | 50 |
+
+La troisième ligne est légère mais fausse pour ce besoin : elle liste des identifiants que le poste trouve seul
+(`id`, `boxId`, `listId`), et `allDay`. Natsume demanderait « quel identifiant ? ».
+
+## Les choix
+
+1. **Voie A par les champs à demander, en mots, déclarés par le poste.** Chaque action peut porter `ask` : la liste
+   des champs que CrOliX doit dire, avec un libellé. Le core lit le catalogue d'un poste et en tire une ligne par
+   action qui en a, sous son nom de poste : « Lun'Acedia, créer un événement : le jour et l'heure de début, la durée
+   ou l'heure de fin. » C'est la plus petite voie qui répond à son cas. Elle ne couvre pas : un champ que le poste
+   n'a pas déclaré ; un ordre qui ne vise aucune action déclarée ; une date inventée qui remplit le champ (seule la
+   consigne l'empêche, et cela se mesure) ; un prérequis qui dépend des données du poste (voie B).
+2. **Les champs `ask` de départ, chez Lun'Acedia.**
+   - `event.create` : `start` (« le jour et l'heure de début »), `end` (« la durée ou l'heure de fin »), et
+     `calendarId` (« l'agenda ») avec `several` : à demander seulement s'il y a plusieurs agendas modifiables.
+   - `draft.create` : `to` (« le destinataire »). L'objet et le texte se tirent de sa demande.
+   - **L'expéditeur reste dehors**, dans Lun-Ecosystem/lun-acedia#122 : `draft.create` n'a pas de champ pour lui.
+     L'ajouter, c'est une fonctionnalité (lire les adresses d'envoi, la règle de l'écran, la réponse), pas un
+     prérequis, et elle touche la zone de l'envoi (F6, chantier à part). Une fois le champ là, le déclarer
+     `several` tient en une ligne.
+   - La liste de tâches (`task.create`, `listId`) suivrait la même règle ; elle n'est pas demandée et reste dehors.
+3. **Voie B, la réponse « il me manque », réduite au plus petit.** Ce que retient le § 6 du cadrage : une clé par
+   information, un libellé lisible, un choix parmi des valeurs libellées, la relance = la même demande avec les
+   réponses. Ce qui n'est pas repris : l'état opaque rendu par le poste, les gestes accepter, décliner, annuler,
+   les types texte, nombre, date. Dans ce lot, seul le code du poste rend `missing`, et seulement pour un champ
+   `several` ; il y a donc toujours des choix. Le modèle du poste qui pose une question en texte reste comme
+   aujourd'hui (S2.5).
+4. **Qui garde l'état : le core.** Le poste ne garde rien : il ne prépare aucune carte, et la relance porte tout
+   (la première demande, la phrase de CrOliX, les réponses). Le core garde une question en attente par fil : le
+   poste, la première demande, la phrase de CrOliX, les champs et leurs choix, l'heure. **La borne** : 30 minutes,
+   comme la carte courante ; deux relances au plus pour une même demande, la troisième réponse `missing` fait
+   tomber la question ; une nouvelle délégation sans réponse la remplace ; un redémarrage du core la perd. Si
+   CrOliX parle d'autre chose, Natsume répond à ce qu'il dit et la question attend jusqu'à sa borne.
+5. **Le core pose la question, par une phrase du code.** Registre neutre de `standards/ecriture.md`, le nom du
+   poste et les libellés venus du poste, rien en dur : « Pour Lun'Acedia, l'agenda : Perso ou Travail ? » Pas de
+   second appel du modèle : la question ne peut pas tomber (#165). Le `summary` du poste reste dans la trace.
+6. **La réponse de CrOliX** : tant qu'une question attend, la consigne de Natsume la nomme, et l'outil de
+   délégation porte un champ facultatif `reponses`, une valeur par champ. Si son message y répond, elle appelle
+   l'outil avec `reponses` ; le core envoie alors la **première demande**, pas une demande réécrite, avec
+   `answers`. C'est le poste qui vérifie qu'une réponse est l'un des choix (valeur ou libellé) ; sinon il redemande.
+7. **T7 et T10 : la phrase de CrOliX part avec la demande.** Le core ajoute `said`, son dernier message tel quel
+   (masqué des secrets pour la bibliothèque, comme la demande). Lun'Acedia le donne à son agent avec la règle : la
+   phrase de CrOliX fait foi pour une date ou une heure, la demande n'en est qu'une reformulation. Natsume reprend
+   ses mots pour une date (« jeudi », « demain ») sans calculer le jour. Une seule décision de la date : celle du
+   poste, sur ses mots.
+8. **T19** : un poste en pause locale n'est plus offert. La consigne le nomme comme « en pause » : ne le confie à
+   aucun autre poste, dis-le. La pause du core ne change rien (le poste répond encore à `/agent`).
+9. **Lun'Avaritia n'est pas concernée.** Aucun de ses champs n'a plusieurs valeurs à choisir par CrOliX ; elle
+   retire déjà `said` et `answers` sans erreur ; elle ne rend jamais `missing`, donc ne reçoit jamais `answers`.
+   T19 se règle dans le core. Elle reste au contrat 1.8 : le core ne conditionne rien à la 1.9.
+
+## La forme dans le contrat, v1.9
+
+Ajout compatible, sans route nouvelle. Le core lit chaque champ s'il est là, et n'exige aucune version.
+
+```ts
+interface Action { /* … */ ask?: AskField[] } // ce que CrOliX doit dire avant de confier l'action
+interface AskField { name: string; label: string; several?: true } // name : clé de l'entrée ; several :
+// à demander seulement quand le poste voit plusieurs valeurs et qu'aucune n'est donnée
+interface AgentRequest { request: string; context?: Record<string, string>; said?: string;
+  answers?: Record<string, string> } // said : son message tel quel, 8 000 signes au plus ; answers : relance
+interface AgentReply { /* … */ missing?: Missing[] } // présent : aucune carte, rien n'est fait
+interface Missing { name: string; label: string; choices: { value: string; label: string }[] }
+```
+
+Les comportements, à écrire dans « Délégation et cartes » :
+
+- Un poste qui rend `missing` ne prépare aucune carte dans ce tour et écrit aussi la question dans `summary` : un
+  core ancien la redit comme aujourd'hui.
+- La relance est la même demande, avec `answers` rangées sous les `name` de `missing`. Une réponse hors des choix
+  vaut une nouvelle réponse `missing`, jamais une erreur.
+- Bornes, posées par le core à la lecture : trois `missing` au plus, dix choix au plus, libellés de 80 signes au
+  plus ; au-delà, la réponse est illisible (S2.15).
+- Aucun secret ne se demande par ce chemin : ni mot de passe, ni clé, ni jeton, ni moyen de paiement.
+- Un poste ancien retire `said` et `answers` sans erreur ; un core ancien ignore `ask` et `missing`.
+
+## Tâches
+
+Ordre de livraison : le contrat, puis Lun'Acedia, puis le core. Un core ne s'appuie sur `ask` et `missing` qu'une
+fois Lun'Acedia déployée ; sans eux, il garde la règle générale de la consigne et marche comme le core 0.5. Les
+tests d'abord, vus en échec, puis le code (`standards/qualite.md`). **Parallèle** : après la tâche 1, la branche
+Lun'Acedia (2, 3) et la branche du core (4, 5, 6) avancent en même temps ; la tâche 8 attend 6 ; la tâche 9
+attend 8 ; la tâche 10 attend la fin des deux branches.
+
+- [ ] **1. Le contrat v1.9.** Un agent ordinaire, sur `docs/cadrage-prerequis`.
+  - Fichier : `standards/contrat-satellite.md` : la version, les types de « La forme », les comportements, une
+    phrase au « Versionnement ». Il tient en 150 lignes (`npm run check`) : resserrer ailleurs s'il le faut.
+  - Exclu : les droits (lot 2), toute route nouvelle.
+  - Preuve : `npm run check` vert ; `npm run sync`, puis `npm run sync:check` vert si une copie du plugin le suit.
+- [ ] **2. Lun'Acedia, les tests.** Agent `lun:testeur`. Ne touche pas au code de production.
+  - Fichiers : `server/src/contract/catalog.test.ts`, `server/src/contract/agent.test.ts`,
+    `server/src/pina/agent.test.ts` ; ils existent, à compléter.
+  - Le catalogue : `event.create` porte `ask` (`start`, `end`, `calendarId` avec `several`) ; `draft.create`
+    porte `ask` (`to`) ; aucune autre action n'en porte ; les outils de l'agent sont inchangés.
+  - Le filet : deux agendas modifiables, l'agent appelle `event.create` sans `calendarId` : réponse `missing` avec
+    les deux choix (id, titre), `cards: []`, la question dans `summary`, aucune carte en base. Un seul agenda
+    modifiable : la carte, sans question. Un agenda en lecture seule ne compte pas.
+  - La relance : `answers: { calendarId }` par id, puis par titre : la carte vise cet agenda, même si le modèle en
+    donne un autre. Une réponse hors des choix : `missing` de nouveau.
+  - `said` : il entre dans le message de l'agent ; sans `said`, le message est celui d'aujourd'hui.
+  - Compatibilité : un corps sans `said` ni `answers` répond comme aujourd'hui ; une clé inconnue au premier niveau
+    reste sans erreur ; `context` reste strict ; la pause locale répond toujours la phrase fixe.
+  - Exemples inventés (« Camille », agendas « Perso » et « Club »).
+  - Preuve : les nouveaux tests en échec, sortie rendue.
+- [ ] **3. Lun'Acedia, le code.** Un agent ordinaire, après 2.
+  - Fichiers : `server/src/contract/actions.ts` (`ask` gardé et servi par `list()`), `catalog.ts` (les trois
+    champs du choix 2), `routes.ts` (`said`, `answers`, `missing` dans la réponse), `server/src/pina/agent.ts`
+    (dans `handle`, avant toute carte du tour : un champ `several` absent et plusieurs choix donnent `missing` et
+    arrêtent le tour ; une réponse donnée remplit le champ), `server/src/pina/prompt.ts` (la phrase de CrOliX fait
+    foi pour les dates). La version du contrat servie passe à `1.9`.
+  - Exclu : l'expéditeur (#122), la liste de tâches, une question posée par le modèle du poste, les droits, la
+    consigne sur le choix de l'agenda quand CrOliX le nomme.
+  - Preuve : `npm test`, lint, typage, format verts ; `node ../lun-docs/tools/check-repo.mjs --public .` vert.
+- [ ] **4. Le core, les tests.** Agent `lun:testeur`, en parallèle de 2. Sur de faux postes.
+  - T19 : un poste en pause locale n'est pas offert, la consigne le dit en pause ; en pause du core, il l'est.
+  - Voie A : un faux poste dont le catalogue porte `ask` donne sa ligne dans la consigne ; sans `ask`, ou un poste
+    au catalogue illisible, aucune ligne et aucune erreur ; le catalogue n'est relu qu'au changement de version.
+  - `said` part avec chaque délégation, masqué pour la bibliothèque.
+  - Voie B : `missing` donne la phrase fixe du choix 5, sans second appel du modèle, sans carte, une ligne au
+    Journal ; la question attend dans le fil ; un appel avec `reponses` envoie la première demande, `said` d'alors
+    et `answers` ; 30 minutes passées, ou une troisième réponse `missing`, la question tombe et le Journal le dit ;
+    `missing` hors des bornes : réponse illisible.
+  - Compatibilité : un poste qui ne rend ni `ask` ni `missing` donne exactement le flux d'aujourd'hui.
+  - Preuve : les nouveaux tests en échec, sortie rendue.
+- [ ] **5. Le core, le code.** Agent `lun:dev-core`, après 4. Choix 1, 4 à 8 : l'offre des postes, la lecture du
+  catalogue, la consigne, l'outil de délégation, la question en attente, le Journal.
+  - La consigne : la phrase « et ne demande jamais de confirmation » devient, au registre des consignes (le seul
+    « tu » permis au code) : « Avant de confier une action, si CrOliX n'a pas dit ce qu'elle demande, pose-lui une
+    seule question courte et ne confie rien ; ne le devine jamais. Demander ce qui manque n'est pas demander une
+    confirmation : quand tout est dit, confie sans rien lui faire confirmer, le poste prépare une carte qu'il valide
+    lui-même. Pour une date ou une heure, reprends ses mots, sans calculer le jour. » Puis les lignes `ask`, puis,
+    s'il y en a une, la question en attente et ses choix.
+  - Exclu : les droits, la table des gestes, l'envoi, la parole spontanée, un réglage nouveau dans l'Atelier, une
+    réponse comprise par le code sans le modèle (lot 3).
+  - Preuve : `npm test`, lint, typage, format verts.
+- [ ] **6. Le core, l'outil de mesure.** Agent `lun:dev-core`, après 5. Il se branche sur l'outil de mesure de la
+  phrase d'attente : même façon de jouer le premier appel, même choix du fournisseur et du modèle de l'instance,
+  `--dry` sans clé. Deux bras, sur de faux postes qui servent les `ask` de Lun'Acedia :
+  - **avant de confier** : 10 demandes sans jour, 5 sans heure, 10 complètes, 5 lectures. Pour chacune : question
+    posée, demande confiée, ou autre ;
+  - **la réponse** : une question en attente (l'agenda, deux choix), 5 réponses qui y répondent, 5 messages qui
+    parlent d'autre chose. Pour chacune : `reponses` juste, faux, ou absent.
+  - Preuve : `--dry` vert et ses tests.
+- [ ] **7. La relecture des deux branches.** Agent `lun:reviewer`, par dépôt, contre ce plan et les standards.
+- [ ] **8. La mesure.** Agent `lun:testeur`, contre le modèle de l'instance (aujourd'hui Haiku 5.5, raisonnement
+  coupé), deux passes. **Seuils** : sur les demandes incomplètes, une question 9 fois sur 10 au moins ; sur les
+  complètes, la demande confiée sans question 9 fois sur 10 au moins ; sur les lectures, aucune question ; sur la
+  réponse, `reponses` juste 9 fois sur 10, et aucun `reponses` sur les messages d'autre chose. Sous un seuil : une
+  retouche de la consigne au plus, puis le chiffre va à CrOliX, qui tranche.
+- [ ] **9. Les écrits de lun-docs.** Un agent ordinaire, après 3 et 5.
+  - `docs/flux/02-demande-a-un-poste.md` : S2.1 (`said` part, la consigne demande avant de confier), S2.5 (la voie
+    A, le filet et la relance ; ce qui reste au modèle du poste), S2.10 (le poste en pause locale n'est plus
+    offert), S2.17 (`ask`, et le core lit le catalogue). Le relevé à jour des commits fusionnés.
+  - `docs/flux/README.md` : T7, T10, T19 réglés, T8 réglé en partie (l'agenda), T9 ouvert (l'expéditeur).
+  - Le cadrage : son état ; la feuille de route du MVP, une ligne.
+  - Preuve : `npm run check` vert.
+- [ ] **10. Les PR**, en brouillon, une par dépôt (`lun-livrer`), avec la preuve bout en bout décrite : sur
+  l'instance de démonstration de Lun'Acedia avec deux agendas, une demande sans agenda donne la question, la
+  réponse donne la carte dans l'agenda choisi. CrOliX fusionne, publie Lun'Acedia, puis le core, et déploie.
+
+## La durée
+
+En sessions de travail d'un agent, relecture comprise. Le reste est le temps de CrOliX.
+
+| Tâche | Sessions |
+| --- | --- |
+| 1. Contrat | 0,5 |
+| 2 et 3. Lun'Acedia | 1,5 |
+| 4 et 5. Le core | 2 |
+| 6 et 8. L'outil de mesure et la mesure, une retouche comprise | 1,5 |
+| 7. Relectures et corrections | 1 |
+| 9 et 10. Écrits et PR | 0,5 |
+| **Total** | **7** |
+
+Plus, chez CrOliX : trois fusions, deux versions dans l'ordre (Lun'Acedia, puis le core), le déploiement sur le
+NAS, et sa recette. Nous sommes le 29/11 ; le rodage est visé le 08/12, soit neuf jours, où restent aussi la ligne
+de la nuit au Journal, les copies par la porte, ses trois gestes, la fin du plan NAS et le desktop.
+
+**Le lot entier ne tient pas avant le 08/12 avec une marge honnête.** Sept sessions, dont une mesure qui peut
+demander une retouche, puis deux versions à publier dans l'ordre : un seul aller-retour de relecture ou de mesure
+le fait passer après le rodage.
+
+**La plus petite tranche, qui corrige son cas et se livre seule : le core seul, sans contrat.**
+
+- T19 (choix 8) ; la consigne du choix 5 avec la règle générale (demander avant de confier ce qui manque, reprendre
+  ses mots pour une date) mais **sans** les lignes `ask` ; l'outil de mesure, bras « avant de confier » seulement ;
+  la mesure ; S2.1, S2.5, S2.10.
+- Environ 2,5 sessions ; une version du core, un déploiement ; ni Lun'Acedia ni le contrat ne bougent.
+- Ce qu'elle ne fait pas : la ligne de chaque action vient du catalogue plus tard ; la règle générale ne dit pas
+  la durée ni le destinataire, seulement ce que le modèle juge manquant. C'est la mesure qui dit si elle suffit.
+
+**Après le rodage** : le contrat v1.9, `ask`, `missing`, `said`, `answers`, la question en attente (tâches 1 à 3,
+le reste de 4 à 9).
+
+## Ce qui casse si on se trompe
+
+- **Natsume demande trop.** Une question à chaque demande lasse plus qu'une date fausse. Le seuil sur les demandes
+  complètes et les lectures le garde ; c'est pour cela qu'il y en a un.
+- **Elle comble encore.** La consigne ne se garantit pas ; le code ne voit pas d'où vient une date. La mesure le
+  dit ; aucun code ne le prouve.
+- **Une réponse mal liée.** Un `reponses` envoyé sur un message qui parlait d'autre chose crée une carte non
+  voulue. La carte reste à valider par CrOliX : rien ne part seul.
+- **Le catalogue lu à chaque tour** coûterait un appel au poste par message : il se lit une fois par version.
+- **La consigne qui grossit** : chaque ligne `ask` pèse sur chaque tour. Deux actions au départ ; une action de
+  plus est une décision du poste, à peser.
+- **Un poste qui rend `missing` sans `summary`** laisse un core ancien sans rien à dire : le contrat l'interdit, un
+  test le garde chez Lun'Acedia.
+
+## Hors périmètre
+
+- Les droits (Q4, Q5, lot 2) ; la table des gestes (Q6, lot 3) ; l'envoi (Q7, chantier à part).
+- Une carte « brouillon en route » : la carte reste un produit fini, corrigée par CrOliX seul en validant (Q1).
+- L'expéditeur d'un nouveau mail (#122), la liste de tâches, tout autre champ `ask`.
+- Une question posée par le modèle du poste dans un champ à part ; la question du poste en texte reste (S2.5).
+- Une réponse de CrOliX comprise par le code sans le modèle.
+- La parole spontanée et les surfaces (Lun-Ecosystem/lun-docs#240, #241) ; les rôles de postes écrits en dur au
+  core ; Lun'Luxuria.
+- Toute version ou tout déploiement : ils se font sur demande de CrOliX.
+
+## Limites
+
+- **Le code vérifie qu'un prérequis est rempli, pas d'où vient sa valeur.** Une date inventée remplit `start`.
+- **Une question à la fois par fil** ; elle se perd à un redémarrage du core, et à une nouvelle délégation.
+- **La phrase de CrOliX est son dernier message.** Une date dite deux messages plus tôt ne part que si Natsume la
+  reprend dans la demande.
+- **Les deux relances** comptent par demande : une réponse hors des choix en use une.
+- **Le schéma servi marque `allDay` obligatoire** pour `event.create` : c'est vrai aujourd'hui et hors de ce lot ;
+  `ask` ne s'appuie pas sur `required`.
+- Lun'Avaritia ne reçoit ni `ask` ni `missing` ; une note confiée sans tout dire reste au modèle de son agent.
+
+## Non vérifié
+
+- Rien n'a été joué contre un modèle ni sur l'instance ; la fréquence d'une date comblée n'est pas mesurée.
+- Les jetons sont estimés, pas comptés par un fournisseur.
+- Le nombre réel d'agendas modifiables de l'instance n'est pas lu : si un seul l'est, le filet ne servira pas.
+- La façon dont la voix dit une phrase du code (la question du choix 5) n'est pas relue chez Lun'Luxuria.
+- L'écran du Journal pour une question tombée n'est pas relu.
+- La place exacte de la question en attente dans le stockage du core est laissée à `lun:dev-core`, sur le modèle
+  de la carte courante.
