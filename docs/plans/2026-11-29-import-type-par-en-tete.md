@@ -88,7 +88,8 @@ Ceux de #64.
   Note ».
 
 **Le contrat satellite** n'est pas touché : l'import est une route locale de l'écran (`/api/import`), aucune
-action du catalogue ne l'appelle (`parseVault` et `kind: 'import'` ne sortent pas de `brain/`). La carte du contrat (`cardOf`) n'est pas
+action du catalogue ne l'appelle (`parseVault` et `kind: 'import'` ne sortent pas de `brain/`). La carte du
+contrat (`cardOf`) n'est pas
 modifiée.
 
 ## Les choix
