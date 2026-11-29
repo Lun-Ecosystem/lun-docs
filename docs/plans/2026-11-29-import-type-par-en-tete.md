@@ -4,9 +4,10 @@
 >
 > **Issue :** Lun-Ecosystem/lun-avaritia#64 (`niveau:standard`).
 >
-> **État :** rédigé le 29/11, contesté et réduit le 29/11 (voir « La contestation »). **Validé par CrOliX le
-> 29/11**, avec sa réponse sur la note sans `type:` (voir « La réponse de CrOliX »). **Exécuté le 29/11** : Lun-Ecosystem/lun-avaritia#66 et
-> Lun-Ecosystem/lun-docs#250, en brouillon. Remarques hors périmètre : Lun-Ecosystem/lun-avaritia#65.
+> **État :** rédigé le 29/11, contesté et réduit le 29/11 (voir « La contestation »). **Validé par CrOliX le 29/11**,
+> avec sa réponse sur la note sans `type:` (voir « La réponse de CrOliX »). **Exécuté le 29/11** :
+> Lun-Ecosystem/lun-avaritia#66 et Lun-Ecosystem/lun-docs#250, en brouillon. Remarques hors périmètre :
+> Lun-Ecosystem/lun-avaritia#65.
 >
 > **Source :** l'issue #64 et le besoin redit par CrOliX le 29/11 : créer la base de départ de la bibliothèque en
 > important un dossier Markdown qu'il écrit en partie lui-même, sans tout écrire, puis laisser le modèle la
