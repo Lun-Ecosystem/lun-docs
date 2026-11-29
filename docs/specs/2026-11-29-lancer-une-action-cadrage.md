@@ -226,6 +226,10 @@ Une par question, dans ses mots.
 - **Q2, le 29/11 : les deux, Natsume d'abord.** « Ok pareil pour la recommandation » : Natsume demande ce qui est
   obligatoire avant de confier (voie A) ; le poste répond ce qui lui manque dans un champ à part, en filet, pour ce
   que lui seul peut voir (voie B). Le poids du catalogue dans la consigne de Natsume reste à chiffrer au plan.
+- **Q3, le 29/11 : les champs obligatoires, plus des champs « à demander ».** « Ok pareil » : le poste déclare, action
+  par action, les champs à demander quand plusieurs valeurs sont possibles et qu'aucune n'a été donnée. La limite
+  lui a été dite : le code vérifie qu'un prérequis est rempli, pas d'où vient sa valeur ; ce que la consigne de
+  Natsume empêche de combler se mesure.
 
 ## 6. Ce que font les autres
 
