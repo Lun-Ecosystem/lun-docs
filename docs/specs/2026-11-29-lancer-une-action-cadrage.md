@@ -257,10 +257,27 @@ Les huit questions sont tranchées. La suite : le plan du lot 1 dans `docs/plans
 
 ## 6. Ce que font les autres
 
-- La veille (thème « agents et outils », source AGT-01) note que la révision du 28/07/2026 du protocole MCP fait
-  répondre « information requise » à un serveur, puis relancer la même requête avec les réponses. C'est la forme de
-  la voie B de Q2. **La source n'a pas été relue pour ce cadrage** ; à relire avant le plan.
-- OpenAmika, la référence de la présence, n'a pas été relue sur ce point.
+**Le protocole MCP, révision du 28/07/2026**, relu à la source le 29/11 (la page du mécanisme,
+`modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr`, et celle de l'élicitation ; lues par un outil
+qui résume, le schéma formel n'a pas été lu). La veille (source AGT-01) disait vrai sur l'essentiel. Ce qui se
+transpose à la voie B de Q2 :
+
+- **Un résultat d'un type à part**, « information requise », au lieu d'une erreur : le serveur ne prépare rien et
+  dit ce qu'il lui manque.
+- **Chaque information demandée a une clé**, un message lisible qui dit pourquoi, et un schéma plat : texte, nombre,
+  booléen, date, ou un choix parmi des valeurs qui portent chacune un libellé.
+- **La relance est la même requête**, avec les réponses rangées sous les mêmes clés. Chaque réponse porte une
+  action : accepter, décliner, annuler.
+- **Le serveur ne garde aucun état** : il rend une chaîne opaque que le client renvoie telle quelle, et dont il
+  vérifie lui-même l'intégrité. Il ne suppose pas que le client relancera.
+- **Aucune borne** de tours ni de délai n'est fixée par le texte lu ; s'il manque encore quelque chose, le serveur
+  redemande plutôt que de répondre une erreur.
+- **Un secret ne se demande jamais par ce chemin** (mot de passe, clé, jeton, moyen de paiement).
+
+Ce qui ne se transpose pas tel quel : le mécanisme ne couvre que l'appel d'un outil nommé, pas une demande en langage
+libre confiée à un agent ; et le texte ne parle ni de validation ni de droits.
+
+OpenAmika, la référence de la présence, n'a pas été relue sur ce point.
 
 ## 7. Les trous que le chantier porte, et où ils tombent
 
