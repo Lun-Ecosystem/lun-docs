@@ -2,8 +2,9 @@
 
 > Cadrage du 29/11 pour le chantier Lun-Ecosystem/lun-docs#242, à discuter avec CrOliX **avant tout plan**. Il
 > réunit trois de ses idées : les prérequis avant l'action (F11), les droits (F7) et la table des ordres (26/11),
-> avec l'envoi depuis Natsume (F6). Les choix marqués **[avis Claude]** sont des propositions. **Rien n'est
-> validé, rien n'est codé.** Les questions du § 4 lui sont posées une à une ; ses réponses s'écriront au § 5.
+> avec l'envoi depuis Natsume (F6). Les choix marqués **[avis Claude]** sont des propositions. **Les huit
+> questions du § 4 sont tranchées par CrOliX le 29/11** : ses réponses sont au § 5. Rien n'est codé ; aucun plan
+> n'est encore validé.
 >
 > Le core est privé : il est décrit ici par ses comportements. Les références à son code sont en annexe privée
 > (Lun-Ecosystem/lun-anima#135).
@@ -247,6 +248,12 @@ Une par question, dans ses mots.
 - **Q7, le 29/11 : l'envoi à part, après les droits.** « Ok » : F6 reste entière et devient un chantier séparé, avec
   son plan et sa relecture. Dans la table de départ, « envoyer » est au niveau « jamais » jusque-là. Une retouche
   se fait tôt : la carte d'un brouillon de réponse cesse d'annoncer un envoi.
+- **Q8, le 29/11 : le lot 1 avant le rodage, les lots 2 et 3 après.** « Ok » : les prérequis (Q1 à Q3, et le poste
+  en pause qui n'est plus offert) avant le 08/12 ; les droits, puis les gestes, après. La réserve lui a été dite :
+  la durée du lot 1 n'est pas chiffrée avant son plan ; si le plan montre qu'il ne tient pas avant le rodage, il le
+  saura avant tout code.
+
+Les huit questions sont tranchées. La suite : le plan du lot 1 dans `docs/plans/`, contesté, puis son « validé ».
 
 ## 6. Ce que font les autres
 
