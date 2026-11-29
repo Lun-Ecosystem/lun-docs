@@ -52,12 +52,12 @@ suffit pas, la suite est connue : les champs à demander au catalogue de Lun'Ace
 
 Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`). Un agent à la fois.
 
-- [ ] **1. Le core, les tests.** Agent `lun:testeur`. Ne touche pas au code de production.
+- [x] **1. Le core, les tests.** Agent `lun:testeur`. Ne touche pas au code de production.
   - T19 : un poste en pause locale n'est pas offert, et la consigne le dit en pause ; en pause du core, il l'est.
   - La consigne porte la règle nouvelle et ne porte plus « ne demande jamais de confirmation » telle quelle.
   - Les traces de référence qui figent la description de l'outil de délégation et la consigne sont à régénérer.
   - Preuve : les nouveaux tests en échec, sortie rendue.
-- [ ] **2. Le core, le code.** Agent `lun:dev-core`, après 1.
+- [x] **2. Le core, le code.** Agent `lun:dev-core`, après 1.
   - L'offre des postes lit l'état déjà calculé (« muet » pour une pause locale) ; la consigne nomme le poste en
     pause : ne le confie à aucun autre poste, dis-le.
   - La consigne de délégation, au registre des consignes : « Avant de confier une création ou une modification, si
@@ -68,7 +68,7 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`). Un agen
     une carte ne demandent aucune question. » Le texte exact se règle par la mesure (tâche 4).
   - Exclu : le catalogue, `said`, la question en attente, les droits, les gestes, tout réglage nouveau.
   - Preuve : `npm test`, lint, typage, format verts.
-- [ ] **3. Le core, l'outil de mesure.** Agent `lun:dev-core`, après 2. Il se branche sur l'outil de mesure de la
+- [x] **3. Le core, l'outil de mesure.** Agent `lun:dev-core`, après 2. Il se branche sur l'outil de mesure de la
   phrase d'attente : même façon de jouer le premier appel d'un tour, même fournisseur et même modèle que
   l'instance, `--dry` sans clé. Rien n'est écrit, aucun poste n'est appelé.
   - Le corpus, inventé : 10 créneaux sans jour ; 5 sans heure ; 10 complets (jour et heure, sans durée) ;
@@ -96,6 +96,45 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`). Un agen
 
 Environ 3 sessions de travail d'agent : tests et code 1 ; outil de mesure et mesure, une retouche comprise, 1,5 ;
 relecture, écrits et PR 0,5. Plus, chez CrOliX : deux fusions, une version du core, son déploiement et sa recette.
+
+### La mesure, le 29/11
+
+Contre le modèle de l'instance (Haiku 5.5), deux passes, 41 demandes inventées, chacune jouée en début de
+conversation. « Avant » est la consigne du core 0.5.0, mesurée sur le même corpus.
+
+| Groupe | Attendu | Avant | Consigne validée | Après la retouche |
+| --- | --- | --- | --- | --- |
+| Créneau sans jour, écrit | une question | 10 sur 20 | 20 sur 20 | 20 sur 20 |
+| Créneau sans jour, parlé | une question | 2 sur 20 | 20 sur 20 | 20 sur 20 |
+| Créneau sans heure, écrit | une question | 2 sur 10 | 10 sur 10 | 10 sur 10 |
+| Créneau sans heure, parlé | une question | 0 sur 10 | 9 sur 10 | 10 sur 10 |
+| Créneau complet, écrit | confié avec ses mots | 0 sur 20 | 1 sur 20 | 17 sur 20 |
+| Créneau complet, parlé | confié avec ses mots | 0 sur 20 | 3 sur 20 | 15 sur 20 |
+| Brouillon de mail | confié sans question | 5 sur 6 | 3 sur 6 | 4 sur 6 |
+| Tâche sans date | confiée sans question | 2 sur 6 | 2 sur 6 | 6 sur 6 |
+| Lecture | aucune question | aucune | aucune | aucune |
+| Note | aucune question | aucune | aucune | aucune |
+
+- **Avant** : sur un créneau sans jour ou sans heure, la demande partait avec une date inventée 34 fois sur 60, et
+  13 fois sur 20 à la voix sans jour. C'est le raté vécu par CrOliX, mesuré.
+- **La consigne validée** demandait bien ce qui manque, mais demandait trop sur une demande complète (un titre,
+  une durée, « à l'agenda ou en note ? », la date à confirmer, « pour quand ? » sur une tâche) et écrivait une date
+  calculée. Deux seuils manqués.
+- **La retouche**, la seule permise par ce plan : ne demander que ce sans quoi rien ne peut être préparé (pour un
+  rendez-vous, le jour ou l'heure) ; rien d'autre ne se demande ; reprendre ses mots exacts, sans date chiffrée,
+  parce que le poste a sa propre horloge.
+- **Après la retouche, deux seuils restent manqués à la lettre.**
+  - Créneau complet : 32 sur 40 confiés avec ses mots, pour un seuil de 36. Six fois, ses mots sont repris **et**
+    la date calculée est ajoutée entre parenthèses (« demain à 9 h (demain = lundi 30 novembre 2026) ») ; deux
+    fois, à la voix, une question de trop.
+  - Date hors de ses mots : visée à zéro. Sur une lecture, la demande porte encore la date du jour 9 fois sur 10,
+    comme avant ; aucune carte n'en dépend.
+- **Hors seuil, vu une fois** : en écrit, sur un brouillon, Natsume annonce qu'elle s'en occupe sans confier.
+- **Ce que la mesure ne dit pas** : les gestes seuls sur une carte ne sont pas joués (l'outil ne sait pas montrer une
+  carte) ; rien n'est joué dans une longue conversation ; les effectifs sont petits ; la détection d'une date est
+  une liste d'expressions, relue à la main sur les cas hors de l'attendu.
+
+Selon ce plan, le chiffre va à CrOliX, qui tranche : livrer ainsi, ou attendre les champs à demander.
 
 ### Ce que la tranche ne fait pas
 
