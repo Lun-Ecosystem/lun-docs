@@ -291,6 +291,13 @@ OpenAmika, la référence de la présence, n'a pas été relue sur ce point.
 | T12 | trois définitions de ce qui se valide ensemble | lot 3, à cadrer avec la table des gestes |
 | T15 | « C'est fait », deux décisions pour une | lot 3 |
 
+**Où en est le lot 1, le 29/11.** Il est livré sous la forme des champs à demander (v1.9 du contrat), avant le
+rodage ; le détail est dans le [plan](../plans/2026-11-29-prerequis-avant-action.md), « La voie A ». T19 est fermé
+(un poste en pause locale n'est plus offert). T8 et T10 le sont en partie : Natsume connaît les champs à demander de
+deux actions, et reprend les mots de CrOliX pour une date. Q3 est précisée par la mesure : Natsume ne voit que les
+champs à demander ; les champs obligatoires restent vérifiés par le poste. Reste après le rodage : le filet du poste,
+la phrase de CrOliX envoyée au poste, les droits, les gestes tranchés par le code, l'envoi.
+
 ## 8. Hors périmètre, et non vérifié
 
 - **Hors périmètre** : la parole spontanée et les surfaces (Lun-Ecosystem/lun-docs#240, #241) ; les ordres donnés à
