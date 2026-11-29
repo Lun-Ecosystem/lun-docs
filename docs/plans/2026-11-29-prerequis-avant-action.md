@@ -224,7 +224,10 @@ Les tests d'abord, vus en échec, puis le code. Un agent à la fois.
 - [x] **A1. Le contrat v1.9.** `standards/contrat-satellite.md` : la version, les deux types, une phrase de
   comportement, une au « Versionnement ». Il est à 150 lignes, la limite : resserrer ailleurs. `npm run check`,
   `npm run sync`, `npm run sync:check`.
-- [ ] **A2. Lun'Acedia.** Tests par `lun:testeur`, puis code par un agent ordinaire.
+- [x] **A2. Lun'Acedia.** Tests par `lun:testeur`, puis code par un agent ordinaire. Fait le 29/11, suite entière
+  verte. Trois effets relevés : `mail.tags` et `mail.correct` n'exigent plus non plus leurs champs à valeur par
+  défaut (c'est la règle du contrat) ; les schémas servis ne portent plus `additionalProperties: false` (un champ
+  inconnu était déjà écarté à la validation, il l'est toujours) ; les outils de l'agent du poste suivent.
   - `server/src/contract/actions.ts` : une action peut porter `ask`, servi par `list()` seulement quand il existe ;
     le schéma servi ne marque plus obligatoire un champ à valeur par défaut.
   - `server/src/contract/catalog.ts` : `ask` vide sur les deux actions ; la fin d'`event.create` facultative, une
