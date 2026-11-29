@@ -6,9 +6,9 @@
 > reste du lot : `niveau:critique` (le contrat change). Voisines :
 > Lun-Ecosystem/lun-anima#165 (la date dite deux fois), Lun-Ecosystem/lun-acedia#122 (l'agenda, l'expéditeur).
 >
-> **État :** rédigé le 29/11, contesté et amendé le 29/11 (voir « La contestation »). **À valider par CrOliX :
-> la tranche d'avant rodage seulement.** Le reste du lot se reprend après le rodage, avec quatre décisions
-> ouvertes. Rien n'est codé.
+> **État :** rédigé le 29/11, contesté et amendé le 29/11 (voir « La contestation »). **La tranche d'avant rodage
+> est validée par CrOliX le 29/11** (« ok »), en exécution. Le reste du lot se reprend après le rodage, avec
+> quatre décisions ouvertes.
 >
 > **Source :** le cadrage `docs/specs/2026-11-29-lancer-une-action-cadrage.md`, et d'abord son § 5 : les réponses
 > de CrOliX du 29/11 à Q1, Q2, Q3 et Q8. Elles ne se rouvrent pas ici. Le § 3 du cadrage n'est qu'un avis.
