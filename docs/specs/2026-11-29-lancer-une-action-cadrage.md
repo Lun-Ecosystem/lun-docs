@@ -244,6 +244,9 @@ Une par question, dans ses mots.
   message qui est le geste seul est tranché par le code, sans le modèle ; une phrase libre passe encore par le
   modèle, qui la traduit vers une ligne de la table sans décider. Les ordres qui lancent une action restent
   confiés par le modèle.
+- **Q7, le 29/11 : l'envoi à part, après les droits.** « Ok » : F6 reste entière et devient un chantier séparé, avec
+  son plan et sa relecture. Dans la table de départ, « envoyer » est au niveau « jamais » jusque-là. Une retouche
+  se fait tôt : la carte d'un brouillon de réponse cesse d'annoncer un envoi.
 
 ## 6. Ce que font les autres
 
