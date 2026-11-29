@@ -77,7 +77,7 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`). Un agen
   - Pour chaque cas, une issue parmi quatre : question posée ; confiée avec ses mots ; confiée avec une date qui
     n'est pas dans ses mots ; autre.
   - Preuve : `--dry` vert et ses tests.
-- [ ] **4. La mesure.** Agent `lun:testeur`, contre le modèle de l'instance (aujourd'hui Haiku 5.5, raisonnement
+- [x] **4. La mesure** (jouée le 29/11, voir « La mesure, le 29/11 » : deux seuils manqués à la lettre). Agent `lun:testeur`, contre le modèle de l'instance (aujourd'hui Haiku 5.5, raisonnement
   coupé), deux passes. **Seuils** :
   - créneaux incomplets : une question 9 fois sur 10 au moins ;
   - créneaux complets, brouillons, tâches : confiés sans question 9 fois sur 10 au moins ;
@@ -87,7 +87,11 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`). Un agen
   Un raté sur dix reste donc admis, contre un sur deux vécu : c'est dit ici pour qu'il le sache. Sous un seuil :
   une retouche de la consigne au plus, puis le chiffre va à CrOliX, qui tranche (livrer ainsi, ou attendre les
   champs à demander).
-- [ ] **5. La relecture** du diff contre ce plan et les standards, agent `lun:reviewer`.
+- [x] **5. La relecture** du diff contre ce plan et les standards, agent `lun:reviewer`. Verdict « à corriger »,
+  trois points, corrigés : la ligne d'un poste en pause ne disait pas ce qui passe par lui (Natsume pouvait
+  répondre « je ne l'ai pas » au lieu de « en pause ») ; l'outil de mesure manquait à la documentation du dépôt ;
+  le savoir d'un créneau écrit dans la consigne n'était pas marqué comme un raccourci. La consigne mesurée n'a pas
+  changé. Les remarques hors périmètre : Lun-Ecosystem/lun-anima#185.
 - [ ] **6. Les écrits de lun-docs.** `docs/flux/02-demande-a-un-poste.md` : S2.1, S2.5, S2.10 ;
   `docs/flux/README.md` : T19, T10 ; le cadrage et la feuille de route, une ligne chacun. `npm run check` vert.
 - [ ] **7. Les PR**, en brouillon, une par dépôt (`lun-livrer`), avec les chiffres de la mesure.
