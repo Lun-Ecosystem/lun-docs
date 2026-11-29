@@ -6,17 +6,10 @@
 > reste du lot : `niveau:critique` (le contrat change). Voisines :
 > Lun-Ecosystem/lun-anima#165 (la date dite deux fois), Lun-Ecosystem/lun-acedia#122 (l'agenda, l'expéditeur).
 >
-> **État :** rédigé le 29/11, contesté et amendé le 29/11 (voir « La contestation »). La tranche d'avant rodage,
-> validée par CrOliX le 29/11, est codée, mesurée et relue ; deux seuils manqués à la lettre. **Le 29/11, CrOliX
-> choisit d'attendre les champs à demander** : elle ne se livre pas ainsi (voir « La mesure, le 29/11 »). La voie A
-> reste à planifier.
->
-> **Source :** le cadrage `docs/specs/2026-11-29-lancer-une-action-cadrage.md`, et d'abord son § 5 : les réponses
-> de CrOliX du 29/11 à Q1, Q2, Q3 et Q8. Elles ne se rouvrent pas ici. Le § 3 du cadrage n'est qu'un avis.
->
-> Code relu le 29/11 sur `main` : Lun'Acedia `57924e5` (0.5.0), Lun'Avaritia `7192534` (0.4.0), le core 0.5.0.
-> Le graphe d'abord, puis chaque point dans le code. Le core est privé : il est décrit par ses comportements ; ses
-> références sont en annexe privée (Lun-Ecosystem/lun-anima#135). Les exemples sont inventés.
+> **État :** rédigé le 29/11, contesté et amendé le 29/11 (voir « La contestation »). La tranche d'avant rodage est
+> codée, mesurée et relue ; CrOliX a choisi d'attendre les champs à demander. **La voie A (les champs à demander) est
+> validée, codée, mesurée et relue le 29/11 ; CrOliX la livre le 29/11 avec un seuil manqué** (créneaux complets, 29
+> sur 40 pour 36). PR : Lun-Ecosystem/lun-acedia#138, et celle du core. Le reste du lot se reprend après le rodage.
 
 **But :** une action ne part plus avec une information inventée. Ce que CrOliX n'a pas dit et que l'action exige,
 Natsume le lui demande avant de confier. Ce que seul le poste peut voir (plusieurs agendas), le poste le dit dans
@@ -42,7 +35,7 @@ suffit pas, la suite est connue : les champs à demander au catalogue de Lun'Ace
       bibliothèque, un geste seul sur une carte (« valide ») : aucune question.
 - [ ] **Pas de confirmation.** Natsume ne redit jamais une demande pour la faire confirmer.
 - [ ] **T19.** Un poste en pause locale n'est pas offert ; Natsume dit qu'il est en pause.
-- [ ] **Les écrits.** Fiches S2.1, S2.5, S2.10 ; la carte des trous (T19 réglé, T10 réglé côté core).
+- [x] **Les écrits.** Fiches S2.1, S2.5, S2.10 ; la carte des trous (T19 réglé, T10 réglé côté core).
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
@@ -94,7 +87,7 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`). Un agen
   répondre « je ne l'ai pas » au lieu de « en pause ») ; l'outil de mesure manquait à la documentation du dépôt ;
   le savoir d'un créneau écrit dans la consigne n'était pas marqué comme un raccourci. La consigne mesurée n'a pas
   changé. Les remarques hors périmètre : Lun-Ecosystem/lun-anima#185.
-- [ ] **6. Les écrits de lun-docs.** `docs/flux/02-demande-a-un-poste.md` : S2.1, S2.5, S2.10 ;
+- [x] **6. Les écrits de lun-docs.** `docs/flux/02-demande-a-un-poste.md` : S2.1, S2.5, S2.10 ;
   `docs/flux/README.md` : T19, T10 ; le cadrage et la feuille de route, une ligne chacun. `npm run check` vert.
 - [ ] **7. Les PR**, en brouillon, une par dépôt (`lun-livrer`), avec les chiffres de la mesure.
 
@@ -198,10 +191,11 @@ rien et confie comme aujourd'hui. L'ordre de livraison est libre.
 - [x] **Plus rien en dur.** La consigne ne dit plus ce qu'exige un rendez-vous ; le raccourci disparaît du code.
 - [x] **Sans catalogue.** Un poste sans `ask`, ou au catalogue illisible : aucune ligne, aucune erreur, aucune
       question.
-- [ ] **La mesure.** Le même corpus, plus trois mails sans destinataire (attendu : une question), aux mêmes seuils.
+- [ ] **La mesure.** *Jouée ; seuil manqué sur les créneaux complets (29 sur 40 pour 36) : CrOliX livre ainsi le
+      29/11.* Le même corpus, plus trois mails sans destinataire (attendu : une question), aux mêmes seuils.
       Le chiffre va à CrOliX avant toute PR prête.
-- [ ] **Les écrits.** Contrat v1.9 en 150 lignes ; fiches S2.1, S2.5, S2.10, S2.17 ; T19, T10, T8 en partie.
-- [ ] **Les preuves.** Les cas limites testés ; une preuve bout en bout décrite dans chaque PR (`niveau:critique`,
+- [x] **Les écrits.** Contrat v1.9 en 150 lignes ; fiches S2.1, S2.5, S2.10, S2.17 ; T19, T10, T8 en partie.
+- [x] **Les preuves.** Les cas limites testés ; une preuve bout en bout décrite dans chaque PR (`niveau:critique`,
       le contrat change).
 
 | Dépôt | Branche | Issue |
@@ -242,7 +236,7 @@ Les tests d'abord, vus en échec, puis le code. Un agent à la fois.
   sur un point, corrigé (le nombre de champs à demander d'une action n'était pas borné, alors que ce texte entre
   dans la consigne) ; le texte d'un poste ne peut plus fermer le guillemet où il est écrit. La consigne mesurée n'a
   pas changé. Remarques hors périmètre : Lun-Ecosystem/lun-anima#186, Lun-Ecosystem/lun-acedia#137.
-- [ ] **A6. Les écrits de lun-docs** (fiches, trous, cadrage, feuille de route), puis **les PR** en brouillon, une par
+- [x] **A6. Les écrits de lun-docs** (fiches, trous, cadrage, feuille de route), puis **les PR** en brouillon, une par
   dépôt.
 
 ### La mesure de la voie A, le 29/11

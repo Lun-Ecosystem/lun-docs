@@ -261,14 +261,14 @@ Chaque trou porte un repère (T1 à T31) pour les issues à venir.
 ### B. Ce que le poste ne reçoit pas
 
 - **T7.** Le poste ne reçoit qu'une phrase réécrite ; le champ `context` du contrat reste vide (§ 3).
-- **T8.** Le modèle du core ne sait rien des agendas, des listes, des adresses ni des boîtes d'un poste : il n'en
+- **T8.** *En partie, le 29/11 : le core lit dans le catalogue du poste ce qu'il faut demander avant une action.* Le modèle du core ne sait rien des agendas, des listes, des adresses ni des boîtes d'un poste : il n'en
   connaît qu'un rôle en une ligne.
 - **T9.** L'agent de Lun'Acedia ne peut pas choisir l'expéditeur d'un nouveau mail, et sa consigne ne dit rien du
   choix de l'agenda (Lun-Ecosystem/lun-acedia#122).
 
 ### C. Deux endroits décident
 
-- **T10.** La date et l'agenda : deux modèles (§ 4.1).
+- **T10.** *En partie, le 29/11 : la demande confiée reprend les mots de CrOliX pour une date.* La date et l'agenda : deux modèles (§ 4.1).
 - **T11.** Qui peut parler : le core et Lun'Luxuria (§ 4.9) ; la sourdine est lue aux deux endroits.
 - **T12.** Ce qui se valide ensemble : trois définitions (§ 4.4).
 - **T13.** La pause : deux pauses, de force inégale (§ 4.10).
@@ -282,7 +282,7 @@ Chaque trou porte un repère (T1 à T31) pour les issues à venir.
   non chez le poste.
 - **T18.** Une carte tout juste préparée n'est pas encore connue du core : « valide » dit trop tôt peut répondre
   « déjà tranchée » (déduit).
-- **T19.** Un poste en pause locale est offert au modèle comme un poste en service.
+- **T19.** *Fermé le 29/11 : un poste en pause de son côté n'est plus offert.* Un poste en pause locale est offert au modèle comme un poste en service.
 
 ### E. Produit, lu par personne
 

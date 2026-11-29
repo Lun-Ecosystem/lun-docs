@@ -7,6 +7,13 @@
 
 ## 1. Où on en est
 
+**Au 29/11.** Le core 0.5.0, Lun'Acedia 0.5.0 et Lun'Avaritia 0.4.0 sont en service sur le NAS depuis la nuit du
+29/11 : le suivi d'une action, la nuit et la lettre, la nuit qui nourrit la bibliothèque (rang 2, points 7 à 9). Leur
+recette sur l'instance reste à CrOliX. L'import par type de Lun'Avaritia est fusionné, pas publié. Les champs à
+demander avant une action ([plan](2026-11-29-prerequis-avant-action.md), Lun-Ecosystem/lun-docs#242) sont codés,
+mesurés et relus. Un tour complet du projet a été fait le 29/11 (les promesses de `vision.md` contre le code et les
+plans, les 144 issues ouvertes, la veille) : l'agenda jusqu'au rodage est au § 3, « Le point d'étape du 29/11 ».
+
 **Au 28/11.** La carte des flux est relevée source par source
 ([carte](../specs/2026-11-27-carte-des-flux-relevee.md), [document des échanges](../flux/README.md), lun-docs#237) :
 41 trous, onze décisions de CrOliX (F1 à F11), et le reste trié en cinq chantiers (lun-docs#238 à #242) et sept
@@ -667,6 +674,64 @@ de propositions validées sans correction s'accumule par boîte.
 chacun (l'avatar vient après le VIP, la réponse peut être longue). Lire en janvier l'avenant de Google sur les agents,
 qui s'applique le 01/02/2027. La RTX, quand elle viendra : les modèles de voix récents demandent 16 Go, ce qui écarte
 une carte de 12 Go.
+
+### Le point d'étape du 29/11 : l'agenda jusqu'au rodage
+
+Validé par CrOliX le 29/11 (« oui je valide »), après un tour complet du projet. Il fait foi pour l'ordre jusqu'au
+08/12 et remplace sur ce point la replanification du 26/11. CrOliX est chez lui chaque soir jusqu'au 08/12 : le
+chemin critique se joue le soir.
+
+**Les cinq promesses de `vision.md`, au 29/11.**
+
+| Promesse | État | Ce qui manque pour la dire tenue |
+| --- | --- | --- |
+| 1. La journée | en service, pas prouvée par l'usage | les chevauchements d'agenda, jamais essayés sur le vrai compte |
+| 2. La bibliothèque | en service | la recette de la nuit : deux matins lus, une carte refusée qui ne revient pas |
+| 3. Le corps | non vérifiable sans le desktop | tout : 3,4 s mesurées le 10/11 contre 2,5 s visées, six blocs à réentendre, la scène, la sourdine, l'absence |
+| 4. Le téléphone | en service | une notification de bout en bout sur le téléphone verrouillé |
+| 5. Le contrôle | partiel sur l'instance | une pause essayée, le coût de chaque poste lu à l'écran, les plafonds relevés |
+| La personnalité qui évolue | partielle | les scènes jouées et notées au desktop |
+| Aucune écriture sans carte validée | en service | le verrou de la voix, ci-dessous |
+
+**Ce que le tour a trouvé.**
+
+- **Le verrou de la voix n'était pas dans le code.** Le rang 2, point 2, du 26/11 dit que la voix ne tranche aucune
+  carte pendant le VIP. Relu le 29/11 : un geste dit à voix haute, entendu avec une confiance suffisante, tranchait
+  une carte. Un garde-fou entre dans le core avant que Lun'Luxuria soit reliée à l'instance ; sa levée se décide
+  toujours à la session du desktop.
+- **Une issue sur 144 casserait la semaine** : Lun-Ecosystem/lun-acedia#127 (la liste des mails revient à sa
+  première page à chaque événement). Onze demandent la main de CrOliX, presque toutes sur le desktop ou le NAS ;
+  41 s'observent pendant la semaine ; 76 passent après le VIP ; deux sont à fermer (Lun-Ecosystem/lun-avaritia#46 et
+  #36) ; treize sont des chapeaux. Le tri de l'`inbox` du rang 2, point 3, est donc refait et sort de l'agenda.
+- **La veille ne change aucun geste avant le 08/12.** Sa mise à jour du 30/11 porte sur la voix : à relire avant le
+  desktop, avec la licence des poids de Pocket TTS.
+- **Le périmètre a continué de grossir après le gel du 26/11** : six chantiers ajoutés, tous partis d'un constat
+  réel, aucun sur le chemin critique. D'ici le 08/12, un constat devient une issue, pas un chantier.
+
+**Ce qui entre.** Le desktop dès le 01/12, pour le dimensionner tôt ; les preuves du contrôle et des chevauchements
+sur l'instance ; le garde-fou de la voix ; le correctif de Lun-Ecosystem/lun-acedia#127 ; les écrits remis à jour le
+dernier soir (ce document, `architecture-actuelle.md`, le § 4).
+
+**Ce qui sort.** L'essai de Pocket TTS en tête de session : il passe en dernier, s'il reste du temps (`vision.md`
+demande « sa voix », que la chaîne d'aujourd'hui donne, et l'essai peut ouvrir un chantier). La langue (B2) et le
+réglage de RVC (B3), sauf s'ils bloquent. Trois lignes d'arrivée que plus aucun plan ne suit, rangées après le VIP :
+des milliers de fiches sans ralentir, un premier appareil sans terminal, la page de mise en service. Les droits, les
+gestes tranchés par le code, l'envoi et le filet du poste (Lun-Ecosystem/lun-docs#242) : après le rodage.
+
+**L'agenda.**
+
+| Soir | Quoi |
+| --- | --- |
+| dim. 29 ou lun. 30/11 | livrer les champs à demander et l'import par type ; le garde-fou de la voix ; Lun-Ecosystem/lun-acedia#127 ; déploiement |
+| mar. 01/12 | desktop, premier soir : Lun'Luxuria reliée au core du NAS, le délai mesuré, un passage sur les six blocs à réentendre ; les jetons Google (Lun-Ecosystem/lun-acedia#87) |
+| mer. 02/12 | NAS : les copies hors du NAS, une restauration essayée, une mise à jour et un retour arrière, un redémarrage |
+| jeu. 03/12 | recette sur l'instance : la lettre, une carte refusée, un chevauchement, une pause, les coûts et les plafonds, une notification, l'import des notes de départ |
+| ven. 04 au dim. 06/12 | desktop : la scène et le petit mode, la sourdine, l'absence, la coupure, les scènes de la personnalité, une soirée réelle ; Pocket TTS s'il reste du temps |
+| lun. 07/12 | marge ; les écrits à jour ; la date dite |
+| mar. 08/12 | la semaine de rodage commence ; le 15/12 au plus tard si le NAS ou le desktop déborde |
+
+**Non mesuré.** La durée de la session du desktop : elle n'a jamais été jouée en entier, les quatre soirs sont une
+estimation.
 
 ### La session sur le desktop, puis le rodage et la bascule
 
