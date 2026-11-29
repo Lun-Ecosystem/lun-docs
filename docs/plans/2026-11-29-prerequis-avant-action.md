@@ -77,7 +77,8 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`). Un agen
   - Pour chaque cas, une issue parmi quatre : question posée ; confiée avec ses mots ; confiée avec une date qui
     n'est pas dans ses mots ; autre.
   - Preuve : `--dry` vert et ses tests.
-- [x] **4. La mesure** (jouée le 29/11, voir « La mesure, le 29/11 » : deux seuils manqués à la lettre). Agent `lun:testeur`, contre le modèle de l'instance (aujourd'hui Haiku 5.5, raisonnement
+- [x] **4. La mesure** (jouée le 29/11, voir « La mesure, le 29/11 » : deux seuils manqués à la lettre).
+  Agent `lun:testeur`, contre le modèle de l'instance (aujourd'hui Haiku 5.5, raisonnement
   coupé), deux passes. **Seuils** :
   - créneaux incomplets : une question 9 fois sur 10 au moins ;
   - créneaux complets, brouillons, tâches : confiés sans question 9 fois sur 10 au moins ;
