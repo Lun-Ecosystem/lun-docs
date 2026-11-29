@@ -46,8 +46,9 @@ Un outil qui construit une structure ordonnée **à partir de ce qu'on lui donne
 
 - l'**écriture manuelle supervisée** dans son interface ;
 - le **dépôt de documents**, dont l'**import d'un coffre Obsidian** ou d'un dossier Markdown. L'import
-  est **mécanique, sans LLM** : chaque note devient une fiche de type Note, liens conservés, et tout
-  l'import forme **un seul brouillon** avec aperçu, validé d'un bloc ;
+  est **mécanique, sans LLM** : chaque note devient une fiche du type que nomme son en-tête (`type:`),
+  sinon de type Note, liens conservés, et tout l'import forme **un seul brouillon** avec aperçu, validé
+  d'un bloc ; un type inconnu et les notes sans type y sont signalés ;
 - une **fenêtre de chat** avec son agent, comme Pina dans Acedia : « note que… », « qu'est-ce que je
   sais sur X ? ».
 

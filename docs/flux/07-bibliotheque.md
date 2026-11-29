@@ -534,23 +534,31 @@ sequenceDiagram
 |---|---|---|---|---|
 | 1 | CrOliX → écran | choix du dossier | les fichiers | rien |
 | 2 | Écran → Lun'Avaritia | `POST /api/import` | `files[]` : `path`, `text` | rien tout de suite |
-| 3 | Lun'Avaritia → sa base | un brouillon de type import | les notes lues (titre, corps, liens) et les avertissements | rien |
+| 3 | Lun'Avaritia → sa base | un brouillon de type import | les notes lues (titre, corps, liens, en-tête) et les avertissements, dont ceux des types | rien |
 | 4 | Lun'Avaritia → écran | réponse | numéro du brouillon, nombre de notes, `warnings[]` | rien |
-| 5 | Écran → Lun'Avaritia | accept | le brouillon, éventuellement corrigé | une fiche par note, du type « Note », ou du premier type de fiche s'il n'existe pas de type « Note » (S7.7) |
+| 5 | Écran → Lun'Avaritia | accept | le brouillon, éventuellement corrigé | une fiche par note, du type que nomme son en-tête `type:` ; sans type ou type inconnu : « Note », ou le premier type s'il n'existe pas de type « Note » (S7.7) |
 
 - **Ce que CrOliX voit, et où** : « 1 brouillon d'import, N notes » ; dans À valider, une carte « Import de N notes »
   qui liste dix titres. Elle apparaît aussi dans le core, à la lecture (S7.6).
 - **Ce qui s'écrit** : à la validation, une fiche par note, des liens `mentionne` entre notes qui se citent par titre ;
   un lien vers une note absente donne un avertissement, pas un échec.
+- **Le type d'une fiche** se lit dans l'en-tête de sa note (`type: Personne`), par le nom d'un type de l'instance :
+  le nom exact d'abord, sinon à la casse et aux espaces autour près ; les accents comptent. Il se résout à la
+  validation, sur les types du moment. À la lecture, la carte signale chaque type inconnu (« Hugo Maranne » : type
+  « Personnes » inconnu, fiche du type « Note ».) et, en une seule ligne, les notes sans type (dix titres au plus).
+  Aucun écran ne change le type d'une fiche ensuite.
 - **Qui décide** : CrOliX valide ; le code lit.
 - **Erreurs et cas limites** :
   - Liste de fichiers mal formée : `400`. Plus de 2000 fichiers : `400`. Plus de 20 Mo : `400`. Corps de plus de 25 Mo :
     `413`.
   - Aucune note Markdown : `400` « Aucune note Markdown trouvée ».
   - Aucun type de fiche : `400` à la validation.
+  - Un type renommé ou retiré entre la lecture et la validation : la fiche part en « Note », sans avertissement de
+    plus.
+  - Vue par le contrat (S7.6), une carte d'import en attente ne porte aucun avertissement : seul l'écran « À
+    valider » les montre avant la validation.
 - **Écart avec les décisions** : aucun connu.
-- **Non vérifié** : le détail de la lecture des liens et des avertissements (`obsidian.ts` n'a pas été relu ligne à
-  ligne).
+- **Non vérifié** : rien n'a été rejoué sur l'instance.
 
 ### S7.12 · Natsume dit « note ça »
 
