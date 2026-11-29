@@ -5,7 +5,8 @@
 > **Issue :** Lun-Ecosystem/lun-avaritia#64 (`niveau:standard`).
 >
 > **État :** rédigé le 29/11, contesté et réduit le 29/11 (voir « La contestation »). **Validé par CrOliX le
-> 29/11**, avec sa réponse sur la note sans `type:` (voir « La réponse de CrOliX »). En exécution.
+> 29/11**, avec sa réponse sur la note sans `type:` (voir « La réponse de CrOliX »). **Exécuté le 29/11** : Lun-Ecosystem/lun-avaritia#66 et
+> Lun-Ecosystem/lun-docs#250, en brouillon. Remarques hors périmètre : Lun-Ecosystem/lun-avaritia#65.
 >
 > **Source :** l'issue #64 et le besoin redit par CrOliX le 29/11 : créer la base de départ de la bibliothèque en
 > important un dossier Markdown qu'il écrit en partie lui-même, sans tout écrire, puis laisser le modèle la
@@ -22,12 +23,12 @@ synthèse de la fiche, sans transformation en faits datés.
 
 Ceux de #64.
 
-- [ ] Une note avec `type: Personne` devient une fiche de type Personne.
-- [ ] Une note sans `type:`, ou d'un type inconnu, devient une fiche « Note » ; la carte d'import porte un
+- [x] Une note avec `type: Personne` devient une fiche de type Personne.
+- [x] Une note sans `type:`, ou d'un type inconnu, devient une fiche « Note » ; la carte d'import porte un
       avertissement qui nomme la note et le type inconnu, et une ligne qui nomme les notes sans `type:`.
-- [ ] Un import sans en-tête crée les mêmes fiches qu'avant ; la carte porte en plus la ligne des notes sans type.
-- [ ] Un test par comportement changé ; l'aide de l'écran d'import et le README disent l'en-tête.
-- [ ] Prouvé en local : `npm test` et les barrières vertes, sortie dans la PR.
+- [x] Un import sans en-tête crée les mêmes fiches qu'avant ; la carte porte en plus la ligne des notes sans type.
+- [x] Un test par comportement changé ; l'aide de l'écran d'import et le README disent l'en-tête.
+- [x] Prouvé en local : `npm test` et les barrières vertes, sortie dans la PR.
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
@@ -133,7 +134,7 @@ fiches créées sont les mêmes qu'avant, la carte porte une ligne de plus.
 
 Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`, « Tests »). Un agent à la fois.
 
-- [ ] **1. Les tests.** Agent `lun:testeur`. Ne touche pas au code de production.
+- [x] **1. Les tests.** Agent `lun:testeur`. Ne touche pas au code de production.
   - Fichiers : `server/src/brain/obsidian.test.ts` (il existe, à compléter) et `server/src/brain/inputs.test.ts`.
   - `noteType` : `type: Personne` rend l'id de Personne ; `type: "personne"` et `type:  Projet ` trouvent leur
     type ; « Personne » et « personne » coexistent : chacun trouve le sien ; sans `type:`, `type:` vide ou en-tête
@@ -150,7 +151,7 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`, « Tests
     titres « et 1 autre » ; un dossier où toutes les notes ont un type ne la porte pas.
   - Exemples inventés (« Atelier Brisemer », « Hugo Maranne »).
   - Preuve : les nouveaux tests en échec, sortie rendue.
-- [ ] **2. Le code.** Un agent ordinaire.
+- [x] **2. Le code.** Un agent ordinaire.
   - Fichiers : `server/src/brain/obsidian.ts` (`noteType`, exportée), `server/src/brain/routes.ts` (l. 236-254),
     `server/src/brain/drafts.ts` (`applyImport`, l. 219).
   - Comportement : choix 1 à 4, et la ligne des notes sans type (« La réponse de CrOliX »). `parseVault` reste pure
@@ -158,21 +159,23 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`, « Tests
   - Exclu : `cardOf`, le texte des notes (pas de faits), le type d'une fiche existante, les autres clés de
     l'en-tête, le contrat, l'écran « À valider ».
   - Preuve : `npm test`, lint, typage et format verts.
-- [ ] **3. L'aide et le README.** Le même agent, après la tâche 2.
+- [x] **3. L'aide et le README.** Le même agent, après la tâche 2.
   - `app/src/screens/Depots.svelte:138` : l'aide devient « Un dossier de notes Markdown. Un en-tête `type:` range
     la note dans ce type, sinon Note. » (à ajuster à la longueur de la zone). Si `Depots.test.ts` lit ce texte, le
     mettre à jour.
   - `README.md:27` : dire l'en-tête `type:`, le repli « Note » et l'avertissement, en une phrase.
   - Preuve : `npm test` vert.
-- [ ] **4. Les écrits de lun-docs.** Sur `docs/import-type`, après la tâche 2.
+- [x] **4. Les écrits de lun-docs.** Sur `docs/import-type`, après la tâche 2.
   - `docs/flux/07-bibliotheque.md`, S7.11 : l'étape 3 garde l'en-tête ; l'étape 5 dit le type lu par son nom, le
     repli et l'avertissement ; « Non vérifié » ne vise plus `obsidian.ts`, relu pour ce plan.
   - `docs/specs/2026-10-28-lun-avaritia-v1-design.md:48-50` : « chaque note devient une fiche du type dit par son
     en-tête, sinon Note ».
   - Preuve : `npm run check` vert.
-- [ ] **5. La relecture** du diff contre ce plan et les standards, agent `lun:reviewer`, puis une PR en brouillon
+- [x] **5. La relecture** du diff contre ce plan et les standards, agent `lun:reviewer`, puis une PR en brouillon
   dans lun-avaritia et une dans lun-docs (plan, flux, cahier).
-- [ ] **6. La preuve à l'écran**, en local : un dossier de trois notes inventées (un type connu, un type inconnu,
+- [ ] **6. La preuve à l'écran**, en local. **Non cochée** : le navigateur n'était pas joignable depuis la
+  session ; l'essai a été joué par l'API du serveur de démonstration (voir « Ce que l'exécution a trouvé »). Le
+  plan demandait : un dossier de trois notes inventées (un type connu, un type inconnu,
   sans en-tête) importé par l'écran des dépôts, la carte lue dans « À valider », acceptée, les trois fiches lues.
   Si l'écran ne peut pas être ouvert sur le poste de la session, la PR le dit.
 
@@ -205,6 +208,21 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`, « Tests
 - Le comportement d'Obsidian lui-même (clé `type` ou `Type`, valeur en lien `[[Personne]]`) n'est pas relevé : un
   `type: "[[Personne]]"` est un type inconnu.
 - Rien n'est rejoué sur l'instance.
+
+## Ce que l'exécution a trouvé, le 29/11
+
+- **Le changement** tient en 48 lignes ajoutées dans trois fichiers du serveur, plus l'aide et le README. 685 tests,
+  lint, typage et format verts.
+- **La relecture** (`lun:reviewer`) n'a rien trouvé de bloquant. Deux défauts corrigés : une instance sans aucun
+  type écrivait « undefined » dans les avertissements et laissait un brouillon impossible à accepter (l'import y est
+  maintenant refusé, `400`) ; aucun test ne prouvait que l'avertissement nomme le type de repli réel (un test sur
+  un type « Note » renommé le prouve). Le type inconnu est cité sans ses espaces autour.
+- **L'essai** sur le serveur de démonstration, trois notes inventées envoyées à l'import : la réponse porte
+  l'avertissement du type inconnu et la ligne de la note sans type ; après acceptation, la note `type: personne`
+  est une fiche Personne, la note `type: Organisations` une fiche Note. Le type de la troisième fiche n'a pas été
+  relu dans cet essai ; son test le couvre. **L'écran n'a pas été vu.**
+- **Limites ajoutées** : une liste d'un seul élément (`type:` puis `- Personne`) est lue comme ce nom et range la
+  fiche ; l'aide de l'écran et le README disent « sinon Note », ce qui devient faux si ce type est renommé.
 
 ## La contestation, le 29/11
 
