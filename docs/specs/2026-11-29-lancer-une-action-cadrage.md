@@ -219,7 +219,10 @@ périmètre du rodage a été gelé le 26/11 : y ajouter le lot 1 est sa décisi
 
 ## 5. Les réponses de CrOliX
 
-À écrire, une par question, dans ses mots.
+Une par question, dans ses mots.
+
+- **Q1, le 29/11 : produit fini.** « Ok pour la recommandation q1 » : la carte est un produit fini, que CrOliX seul
+  peut corriger au moment de valider. Ce qui manque se demande avant.
 
 ## 6. Ce que font les autres
 
