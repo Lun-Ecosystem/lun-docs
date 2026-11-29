@@ -4,7 +4,8 @@
 >
 > **Issue :** Lun-Ecosystem/lun-avaritia#64 (`niveau:standard`).
 >
-> **État :** rédigé le 29/11, contesté et réduit le 29/11 (voir « La contestation »). À valider par CrOliX.
+> **État :** rédigé le 29/11, contesté et réduit le 29/11 (voir « La contestation »). **Validé par CrOliX le
+> 29/11**, avec sa réponse sur la note sans `type:` (voir « La réponse de CrOliX »). En exécution.
 >
 > **Source :** l'issue #64 et le besoin redit par CrOliX le 29/11 : créer la base de départ de la bibliothèque en
 > important un dossier Markdown qu'il écrit en partie lui-même, sans tout écrire, puis laisser le modèle la
@@ -23,8 +24,8 @@ Ceux de #64.
 
 - [ ] Une note avec `type: Personne` devient une fiche de type Personne.
 - [ ] Une note sans `type:`, ou d'un type inconnu, devient une fiche « Note » ; la carte d'import porte un
-      avertissement qui nomme la note et le type inconnu. Pour une note sans `type:`, voir « À trancher ».
-- [ ] Un import sans en-tête se comporte comme avant.
+      avertissement qui nomme la note et le type inconnu, et une ligne qui nomme les notes sans `type:`.
+- [ ] Un import sans en-tête crée les mêmes fiches qu'avant ; la carte porte en plus la ligne des notes sans type.
 - [ ] Un test par comportement changé ; l'aide de l'écran d'import et le README disent l'en-tête.
 - [ ] Prouvé en local : `npm test` et les barrières vertes, sortie dans la PR.
 
@@ -116,17 +117,17 @@ modifiée.
    `« Hugo Maranne » : type « Personnes » inconnu, fiche du type « Note ».` Le nom du type écrit est repris tel
    quel ; le type de repli est son nom réel dans l'instance.
 
-## À trancher par CrOliX
+## La réponse de CrOliX, le 29/11
 
-**Une note sans `type:`.** L'issue dit « sans type, ou avec un type inconnu, la fiche reste Note et la carte
-d'import le dit », et aussi « un import sans en-tête se comporte comme avant ». Un avertissement par note sans type
-ferait d'un coffre de 500 notes simples 500 avertissements.
+**Une note sans `type:` est signalée.** Le plan proposait de ne rien dire ; CrOliX a demandé l'avertissement, puis
+validé. Pour qu'un coffre de 500 notes simples ne donne pas 500 lignes, il tient en une seule ligne, à la lecture,
+dès qu'une note au moins n'a pas de type (ou un `type:` vide) :
 
-- **Avis : aucun avertissement pour une note sans `type:`.** Elle devient une fiche « Note », comme aujourd'hui ;
-  seul un type inconnu est signalé. C'est le plus petit changement.
-- L'autre voie, proposée par la contestation : un seul avertissement groupé (« N notes sans type, fiches du type
-  Note »), émis seulement quand au moins une note de l'import porte un `type:`. Un import sans aucun `type:` reste
-  alors identique à avant.
+`3 notes sans type, fiches du type « Note » : « Atelier », « Jean Martin », « Idées ».`
+
+Les dix premiers titres sont nommés, dans l'ordre du dossier ; au-delà, la ligne finit par « et N autres ». Au
+singulier : `1 note sans type, fiche du type « Note » : « Atelier ».` Le critère 3 de l'issue change donc : les
+fiches créées sont les mêmes qu'avant, la carte porte une ligne de plus.
 
 ## Tâches
 
@@ -142,14 +143,17 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`, « Tests
     `type: Personnes` devient une fiche Note, et la réponse de la route porte l'avertissement exact du choix 4 ; un
     type retiré entre la lecture et l'acceptation donne une fiche Note, sans erreur.
   - Critère 3 : sur le coffre d'exemple (`server/src/testing/vault/`, des notes sans en-tête et des en-têtes sans
-    `type:`), la liste des avertissements est **égale** à celle d'aujourd'hui, et toutes les fiches sont « Note ».
-    Le test existant (l. 181) ne compare qu'un nombre minimal : il devient une égalité.
+    `type:`), la liste des avertissements est **égale** à celle d'aujourd'hui plus la ligne des notes sans type, et
+    toutes les fiches sont « Note ». Le test existant (l. 181) ne compare qu'un nombre minimal : il devient une
+    égalité.
+  - La ligne des notes sans type : son texte exact au singulier et au pluriel ; onze notes sans type nomment dix
+    titres « et 1 autre » ; un dossier où toutes les notes ont un type ne la porte pas.
   - Exemples inventés (« Atelier Brisemer », « Hugo Maranne »).
   - Preuve : les nouveaux tests en échec, sortie rendue.
 - [ ] **2. Le code.** Un agent ordinaire.
   - Fichiers : `server/src/brain/obsidian.ts` (`noteType`, exportée), `server/src/brain/routes.ts` (l. 236-254),
     `server/src/brain/drafts.ts` (`applyImport`, l. 219).
-  - Comportement : choix 1 à 4, et la réponse de CrOliX sur la note sans `type:`. `parseVault` reste pure et sans
+  - Comportement : choix 1 à 4, et la ligne des notes sans type (« La réponse de CrOliX »). `parseVault` reste pure et sans
     base : la route lui ajoute les avertissements de type. Le schéma du brouillon ne change pas.
   - Exclu : `cardOf`, le texte des notes (pas de faits), le type d'une fiche existante, les autres clés de
     l'en-tête, le contrat, l'écran « À valider ».
@@ -207,7 +211,7 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`, « Tests
 Par `lun:plan-challenger`. Sept objections ; le plan en sort plus petit.
 
 1. Le plan tranchait à la place de CrOliX le cas de la note sans `type:`, en réécrivant le critère de l'issue.
-   **Retenue** : le critère reprend les mots de l'issue, et la question lui est posée avec les deux voies.
+   **Retenue** : la question lui a été posée, et sa réponse est écrite plus haut.
 2. La ligne des comptes par type sur la carte du contrat : aucun critère ne la demande, l'écran ne la lit pas, et
    recalculée à chaque lecture elle devenait fausse sur une carte faite après un renommage. **Retenue** : retirée.
 3. Ignorer les accents et les espaces doublés servait un type que la migration retire ; le plus petit `id` rangeait
