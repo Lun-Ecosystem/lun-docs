@@ -230,6 +230,11 @@ Une par question, dans ses mots.
   par action, les champs à demander quand plusieurs valeurs sont possibles et qu'aucune n'a été donnée. La limite
   lui a été dite : le code vérifie qu'un prérequis est rempli, pas d'où vient sa valeur ; ce que la consigne de
   Natsume empêche de combler se mesure.
+- **Q4, le 29/11 : trois niveaux, par poste et par effet.** « Ok je valide aussi » : seule, montrer d'abord, jamais ;
+  réglés par poste et par effet (lire, écrire, supprimer, envoyer), avec des exceptions par action ; pas de
+  distinction entre l'écrit et la voix au départ. Ce sont des données de l'instance, réglées dans l'Atelier. Au
+  départ, la table reproduit ce qui se passe aujourd'hui : lire seule, tout le reste montré d'abord. Le mot est
+  « droit » ; « une permission » garde son sens du dictionnaire.
 
 ## 6. Ce que font les autres
 
