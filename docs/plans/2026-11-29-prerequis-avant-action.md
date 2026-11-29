@@ -235,7 +235,7 @@ Les tests d'abord, vus en échec, puis le code. Un agent à la fois.
   - Les outils de l'agent du poste sont tirés du même catalogue : vérifier ce que ces deux changements y font.
   - Exclu : `several`, `missing`, `said`, `answers`, l'expéditeur, la consigne de l'agent du poste.
   - Preuve : `npm test`, lint, typage, format ; `node ../lun-docs/tools/check-repo.mjs --public .`.
-- [ ] **A3. Le core.** Tests par `lun:testeur`, puis code par `lun:dev-core`, sur `feat/prerequis`.
+- [x] **A3. Le core.** Fait le 29/11, suite entière verte. Tests par `lun:testeur`, puis code par `lun:dev-core`, sur `feat/prerequis`.
   - Le catalogue lu au changement de version d'un poste et gardé avec son état ; illisible ou absent : rien.
   - La consigne : la règle ne nomme plus le rendez-vous. Elle dit, avant de confier une action de la liste, de
     demander ce que sa ligne exige et que la demande de CrOliX ne permet pas d'écrire sans l'inventer ; rien
@@ -243,10 +243,35 @@ Les tests d'abord, vus en échec, puis le code. Un agent à la fois.
     obligatoires du schéma, plus `ask`). Le texte exact se règle par la mesure.
   - L'outil de mesure : ses faux postes servent les `ask` de Lun'Acedia ; trois mails sans destinataire s'ajoutent.
   - Exclu : tout le reste du lot.
-- [ ] **A4. La mesure**, deux passes, mêmes seuils ; une retouche au plus, puis le chiffre va à CrOliX.
+- [x] **A4. La mesure**, deux passes, mêmes seuils ; une retouche au plus, puis le chiffre va à CrOliX. Jouée le
+  29/11 : seuils manqués, voir « La mesure de la voie A ».
 - [ ] **A5. La relecture** des deux diffs, agent `lun:reviewer`.
 - [ ] **A6. Les écrits de lun-docs** (fiches, trous, cadrage, feuille de route), puis **les PR** en brouillon, une par
   dépôt.
+
+### La mesure de la voie A, le 29/11
+
+Contre Haiku 5.5, deux passes, le même corpus plus trois mails sans destinataire. Les lignes servies à Natsume sont
+les champs obligatoires des deux actions, sous leur nom de schéma (`title`, `start` ; `to`, `subject`, `text`).
+
+| Groupe | Attendu | Consigne du matin | Voie A | Voie A, après la retouche |
+| --- | --- | --- | --- | --- |
+| Créneau sans jour ou sans heure | une question | 60 sur 60 | 60 sur 60 | 58 sur 60 |
+| Mail sans destinataire | une question | non mesuré | 6 sur 6 | 6 sur 6 |
+| Créneau complet | confié avec ses mots | 32 sur 40 | 16 sur 40 | 24 sur 40 |
+| Brouillon avec un prénom | confié sans question | 4 sur 6 | 0 sur 6 | 0 sur 6 |
+| Tâche sans date | confiée sans question | 6 sur 6 | 5 sur 6 | 6 sur 6 |
+| Lecture, note | aucune question | aucune | aucune | aucune |
+
+Ce qui manque est demandé, mais Natsume demande aussi ce que la demande donnait déjà. Sur un créneau complet, elle
+demande le titre (« tu veux l'appeler comment ? ») : 23 fois sur 40, puis 7 fois après la retouche. Sur un
+brouillon, elle demande l'adresse mail de la personne nommée, les six fois, avant comme après la retouche, alors
+que la consigne dit qu'un prénom suffit. Après la retouche, la date calculée revient à côté de ses mots (6 fois
+sur 40 ; trois autres cas comptés sont « midi » réécrit « 12 h », un faux positif connu de l'outil).
+
+La retouche permise est jouée. **Le résultat est en dessous de la consigne du matin** sur les demandes complètes :
+lister les champs obligatoires fait demander ce que Natsume peut écrire seule (un titre, un objet, un texte) et
+ce que le poste trouve seul (une adresse). Le chiffre va à CrOliX, qui tranche.
 
 ### La durée
 
