@@ -168,26 +168,21 @@ dans son catalogue, action par action ; le core le lit et en tire les lignes de 
 
 ### Les trois choix
 
-1. **Les prérequis d'une action sont ses champs obligatoires, plus des champs à demander** (Q3, redit par CrOliX le
-   29/11 : la liste écrite à la main que ce plan proposait à la place est écartée). Les champs obligatoires se lisent
-   dans le schéma que le catalogue sert déjà ; ils ne sont recopiés nulle part. Le poste ajoute, action par action,
-   les champs à demander en plus. Ce que cela demande pour que les champs obligatoires disent vrai :
-   - le schéma servi ne marque plus obligatoire un champ qui a une valeur par défaut (`allDay` aujourd'hui) ;
-   - la fin d'un événement devient facultative chez Lun'Acedia, avec une durée par défaut : c'est le choix 2 ;
-   - un champ obligatoire que la demande permet d'écrire (un titre, un objet, un texte) ne se demande pas : la
-     consigne dit de ne demander que ce qui ne peut pas s'écrire sans l'inventer. C'est la mesure qui dit si
-     Natsume demande un titre à tort.
+1. **Natsume ne voit que les champs à demander déclarés par le poste** (décision de CrOliX du 29/11 après la
+   mesure, voir « La mesure de la voie A »). Il avait d'abord gardé Q3 à la lettre, « les champs obligatoires, plus
+   des champs à demander » : listés à Natsume, les champs obligatoires lui faisaient demander un titre ou une
+   adresse. Ils restent ce que le poste vérifie à l'entrée ; pour qu'ils disent vrai, le schéma servi ne marque
+   plus obligatoire un champ à valeur par défaut, et la fin d'un événement devient facultative (choix 2).
 2. **La durée d'un créneau ne se demande pas** (validé). Le poste la choisit : une heure par défaut, écrite chez
    Lun'Acedia ; CrOliX la corrige sur la carte.
-3. **Deux actions au départ, rien d'autre** (validé) : créer un événement et préparer un brouillon de mail. Une
-   action entre dans la vérification quand le poste lui donne `ask`, même vide. Les autres actions, dont celles qui
-   exigent un identifiant que le poste trouve seul, n'y entrent pas.
+3. **Deux actions au départ, rien d'autre** (validé) : créer un événement (« le jour et l'heure de début ») et
+   préparer un brouillon de mail (« le destinataire (un nom suffit) »). Une action sans `ask`, ou à `ask` vide, ne
+   demande rien.
 
 ### La forme dans le contrat, v1.9
 
 ```ts
-interface Action { /* … */ ask?: AskField[] } // présent : les prérequis se vérifient avec la personne avant de
-// confier l'action. Les prérequis : les champs obligatoires de `input`, plus ceux-ci.
+interface Action { /* … */ ask?: AskField[] } // ce que la personne doit avoir dit avant que l'action soit confiée
 interface AskField { name: string; label: string } // name : clé de l'entrée ; label : les mots de la question
 ```
 
@@ -196,14 +191,12 @@ rien et confie comme aujourd'hui. L'ordre de livraison est libre.
 
 ### Critères de fin
 
-- [ ] **Le catalogue le dit.** `event.create` et `draft.create` portent `ask` (vide au départ) ; aucune autre
-      action ne le porte. Le schéma servi d'`event.create` exige le titre et le début, plus la fin ni `allDay` ;
-      celui de `draft.create`, le destinataire, l'objet et le texte. Un événement créé sans fin dure une heure.
-- [ ] **Le core le lit.** Le catalogue d'un poste offert est lu quand sa version change, jamais à chaque tour. La
-      consigne porte une ligne par action qui a `ask` : le nom du poste, l'action, ses champs obligatoires et ses
-      champs à demander.
-- [ ] **Plus rien en dur.** La consigne ne dit plus ce qu'exige un rendez-vous ; le raccourci disparaît du code.
-- [ ] **Sans catalogue.** Un poste sans `ask`, ou au catalogue illisible : aucune ligne, aucune erreur, aucune
+- [x] **Le catalogue le dit.** `event.create` et `draft.create` portent `ask` ; aucune autre action. Le schéma servi
+      d'`event.create` exige le titre et le début, plus la fin ni `allDay`. Un événement créé sans fin dure une heure.
+- [x] **Le core le lit.** Le catalogue d'un poste offert est lu quand sa version change, jamais à chaque tour. La
+      consigne porte une ligne par action qui a des champs à demander : le poste, l'action, les mots du poste.
+- [x] **Plus rien en dur.** La consigne ne dit plus ce qu'exige un rendez-vous ; le raccourci disparaît du code.
+- [x] **Sans catalogue.** Un poste sans `ask`, ou au catalogue illisible : aucune ligne, aucune erreur, aucune
       question.
 - [ ] **La mesure.** Le même corpus, plus trois mails sans destinataire (attendu : une question), aux mêmes seuils.
       Le chiffre va à CrOliX avant toute PR prête.
@@ -230,7 +223,7 @@ Les tests d'abord, vus en échec, puis le code. Un agent à la fois.
   inconnu était déjà écarté à la validation, il l'est toujours) ; les outils de l'agent du poste suivent.
   - `server/src/contract/actions.ts` : une action peut porter `ask`, servi par `list()` seulement quand il existe ;
     le schéma servi ne marque plus obligatoire un champ à valeur par défaut.
-  - `server/src/contract/catalog.ts` : `ask` vide sur les deux actions ; la fin d'`event.create` facultative, une
+  - `server/src/contract/catalog.ts` : `ask` sur les deux actions ; la fin d'`event.create` facultative, une
     heure par défaut (la journée pour un événement sur la journée). La version du contrat servie passe à `1.9`.
   - Les outils de l'agent du poste sont tirés du même catalogue : vérifier ce que ces deux changements y font.
   - Exclu : `several`, `missing`, `said`, `answers`, l'expéditeur, la consigne de l'agent du poste.
@@ -239,13 +232,16 @@ Les tests d'abord, vus en échec, puis le code. Un agent à la fois.
   - Le catalogue lu au changement de version d'un poste et gardé avec son état ; illisible ou absent : rien.
   - La consigne : la règle ne nomme plus le rendez-vous. Elle dit, avant de confier une action de la liste, de
     demander ce que sa ligne exige et que la demande de CrOliX ne permet pas d'écrire sans l'inventer ; rien
-    d'autre ne se demande ; ses mots pour une date. Puis une ligne par action, tirée du catalogue (champs
-    obligatoires du schéma, plus `ask`). Le texte exact se règle par la mesure.
+    d'autre ne se demande ; ses mots pour une date. Puis une ligne par action, tirée du catalogue (ses `ask`).
+    Le texte exact se règle par la mesure.
   - L'outil de mesure : ses faux postes servent les `ask` de Lun'Acedia ; trois mails sans destinataire s'ajoutent.
   - Exclu : tout le reste du lot.
 - [x] **A4. La mesure**, deux passes, mêmes seuils ; une retouche au plus, puis le chiffre va à CrOliX. Jouée le
   29/11 : seuils manqués, voir « La mesure de la voie A ».
-- [ ] **A5. La relecture** des deux diffs, agent `lun:reviewer`.
+- [x] **A5. La relecture** des deux diffs, agent `lun:reviewer`. Lun'Acedia : OK avec remarques. Core : à corriger
+  sur un point, corrigé (le nombre de champs à demander d'une action n'était pas borné, alors que ce texte entre
+  dans la consigne) ; le texte d'un poste ne peut plus fermer le guillemet où il est écrit. La consigne mesurée n'a
+  pas changé. Remarques hors périmètre : Lun-Ecosystem/lun-anima#186, Lun-Ecosystem/lun-acedia#137.
 - [ ] **A6. Les écrits de lun-docs** (fiches, trous, cadrage, feuille de route), puis **les PR** en brouillon, une par
   dépôt.
 
