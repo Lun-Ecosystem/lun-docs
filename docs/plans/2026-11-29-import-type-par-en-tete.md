@@ -153,8 +153,8 @@ Les tests d'abord, vus en échec, puis le code (`standards/qualite.md`, « Tests
 - [ ] **2. Le code.** Un agent ordinaire.
   - Fichiers : `server/src/brain/obsidian.ts` (`noteType`, exportée), `server/src/brain/routes.ts` (l. 236-254),
     `server/src/brain/drafts.ts` (`applyImport`, l. 219).
-  - Comportement : choix 1 à 4, et la ligne des notes sans type (« La réponse de CrOliX »). `parseVault` reste pure et sans
-    base : la route lui ajoute les avertissements de type. Le schéma du brouillon ne change pas.
+  - Comportement : choix 1 à 4, et la ligne des notes sans type (« La réponse de CrOliX »). `parseVault` reste pure
+    et sans base : la route lui ajoute les avertissements de type. Le schéma du brouillon ne change pas.
   - Exclu : `cardOf`, le texte des notes (pas de faits), le type d'une fiche existante, les autres clés de
     l'en-tête, le contrat, l'écran « À valider ».
   - Preuve : `npm test`, lint, typage et format verts.
