@@ -300,6 +300,9 @@ Posées une à une, écrites dans ses mots.
   **Et, le 01/12 : un traitement a une fin nette.** « Je pense qu'il est important de bien déterminer une fin
   nette d'un cycle de traitement afin de qualifier une carte de faite et donc plus altérable (pas de suite à la
   chaîne), comme par exemple le délai de 5 s pour annuler une validation. »
+  **Et sur l'annulation sans limite de temps du journal du tri de Lun'Acedia** : « le point sur la durée
+  d'annulation d'Acedia est important et devra être aligné à notre règle du core pour éviter tout cas hors de
+  contrôle. »
 - **Q3, le 30/11 : les trois pastilles.** « Oui je valide. » Un mail rangé seul se lit « Fait » ; une information
   d'un poste se lit « À savoir », puis « Vue » une fois ouverte ; un geste ignoré se lit « Sans suite ». « À savoir »
   et « Sans suite » entrent au dictionnaire de l'écosystème.

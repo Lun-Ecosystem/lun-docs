@@ -193,9 +193,14 @@ Ce que le § 4 du cadrage laissait ouvert, tranché au plus petit. **[choix du p
      et l'heure du fait suivant, telles que le poste les donne, pour laisser sa marge au réseau.
    - **Dans le délai**, un fait du même `treatment`, ou la carte qui revient en attente, modifie l'entrée : une
      validation annulée la remet « À trancher ».
-   - **Après le délai**, le même fait ouvre une entrée neuve, dont le résultat dit ce qu'il défait ou corrige
-     (« Rangement annulé, remis en réception »). L'entrée close reste telle qu'elle était. C'est le cas d'une
-     annulation faite plus tard depuis le journal du tri du poste, qui reste possible sans limite de temps.
+   - **Après le délai**, le même fait ouvre une entrée neuve, dont le résultat dit ce qu'il défait ou corrige.
+     L'entrée close reste telle qu'elle était.
+   - **Le poste tient le même délai** (CrOliX, le 01/12 : « aligné à notre règle du core pour éviter tout cas hors
+     de contrôle »). Lun'Acedia laisse aujourd'hui annuler une ligne de son journal du tri sans limite de temps,
+     par l'écran du journal, par les notifications d'annulation, par la carte d'un agent et par le catalogue.
+     Demain son serveur refuse toute annulation passé le délai, d'où qu'elle vienne, et ses écrans ne la proposent
+     plus. Après le délai, défaire un rangement est un geste nouveau (ranger ailleurs à la main, ou le demander) :
+     un traitement nouveau, avec son entrée.
    - Conséquence pour Q2 : la liste ne dit plus toujours l'état présent d'un mail. Une entrée close dit ce qui a
      été fait à ce moment-là ; ce qui l'a défait se lit dans l'entrée suivante.
 
@@ -213,13 +218,13 @@ après le vendredi 04/12.
 | Quand | Tâches | Sessions |
 | --- | --- | --- |
 | 30/11, soir | 1, 2 | 1 |
-| 01/12 | 3 à 7, puis 9 : ce qui ne saute pas, vu à l'écran | 4,75 |
+| 01/12 | 3 à 7, puis 9 : ce qui ne saute pas, vu à l'écran | 5 |
 | 01/12, s'il reste du temps | 8, 10, 11, 12 dans cet ordre | 3,75 |
 | avant les PR | 13, 14 | 1 |
 | 02/12 ou 03/12 | 15, chez CrOliX | |
 
-**Ce que ça veut dire.** Ce qui ne saute pas pèse 6,75 sessions avec ses relectures et ses PR. Le meilleur jour
-mesuré (29/11) en a tenu 5,5. Le total est de 10,5. Tout ne tiendra pas sur ce soir et demain : soit le code
+**Ce que ça veut dire.** Ce qui ne saute pas pèse 7 sessions avec ses relectures et ses PR. Le meilleur jour
+mesuré (29/11) en a tenu 5,5. Le total est de 10,75. Tout ne tiendra pas sur ce soir et demain : soit le code
 continue le 02/12 et le déploiement se fait le 03/12, soit le repli se joue. À lui de dire lequel, le 01/12 au soir.
 
 **L'ordre de déploiement : le core, puis Lun'Acedia, puis Lun'Avaritia.** L'ordre n'est plus imposé par le bruit :
@@ -293,6 +298,10 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
     - `undo` par l'écran : un `mail.moved` qui dit l'annulation, avec le `treatment` du geste annulé ; **si
       l'annulation remet une proposition en attente**, le signal `log` de la 1.6 part aussi, pour que le core relise
       la carte ;
+    - **le délai** (`server/src/triage/journal.test.ts`, horloge fausse) : `undo` d'une ligne de plus de 10 secondes
+      est refusé (409, « Délai d'annulation passé »), par la route de l'écran comme par l'action `journal.undo` du
+      catalogue et par l'annulation d'une carte de l'agent ; à 9 secondes il passe ; `listJournal` dit pour chaque
+      ligne si elle peut encore s'annuler ;
     - le même geste par le catalogue (une carte de l'agent) : **aucun** `mail.moved`, la carte porte le fait ;
     - aucun événement n'a le corps du mail ; un objet porteur d'un secret sort masqué, `result` compris.
   - `server/src/contract/cards.test.ts` (ou `routes.test.ts`, là où `GET /cards/:id` est testé) :
@@ -313,7 +322,11 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
   2. **1,25 session.**
   - Un module de la phrase, dans `server/src/triage/` : la phrase d'une ligne du journal (le lieu, puis qui), tirée
     des étiquettes avant et après, des noms des boîtes et du nom de l'agent. Seule source de ce texte.
-  - `listJournal` (`journal.ts`) sert la phrase et ses parties avec chaque ligne, pour la vue (tâche 4).
+  - `listJournal` (`journal.ts`) sert la phrase et ses parties avec chaque ligne, pour la vue (tâche 4), et dit si
+    la ligne peut encore s'annuler.
+  - **Le délai d'annulation**, dans `undo` (`journal.ts`), donc pour tous ses chemins : refus passé 10 secondes
+    depuis l'heure de la ligne. Une constante nommée, à un seul endroit. Les notifications d'annulation des écrans
+    durent 5 secondes (`views/src/lib/ui/toasts.svelte.ts`, `UNDO_DURATION`) : elles restent dans le délai.
   - **Une migration** : la table `events` (`server/src/contract/events.ts`, `emitEvent`) n'a pas de colonne pour
     `result`, `treatment`, `group`. Trois colonnes facultatives, par le mécanisme de migration du dépôt.
   - `pipeline.ts` : `result`, `treatment`, `group` (« mails rangés ») et « De : … » sur `mail.triaged` ;
@@ -337,13 +350,17 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 
 ### 4. Lun'Acedia, la vue du journal du tri
 
-- [ ] Agent `lun:dev-front`, après 3. **0,25 session.**
+- [ ] Agent `lun:dev-front`, après 3. **0,5 session.**
   - `views/src/lib/mail/Journal.svelte` : `where` et `by` disparaissent ; la ligne s'écrit avec la phrase et ses
     parties servies. Même rendu qu'avant, à l'œil et au lecteur d'écran (`rowLabel`).
+  - **« Annuler » ne s'offre que dans le délai** : sur une ligne du journal du tri, et sur une carte exécutée dans
+    le fil de l'agent (`views/src/lib/pina/Thread.svelte`). Passé le délai, le bouton n'est plus là ; un refus du
+    serveur (409) se dit sous la ligne, comme aujourd'hui. C'est la seule retouche visible de cette tâche : une
+    capture de la ligne avec et sans bouton est rendue.
   - Les tests de la vue (`Journal.test.ts`) et le faux client (`views/src/testing/fake-client.ts`) suivent.
   - Les écrans abonnés au flux relisent à chaque événement, regroupés à 300 ms (`views/src/lib/burst.ts`) : un geste
     à la main émet maintenant un événement de plus. Vérifier qu'aucun écran ne relit deux fois pour un geste.
-  - Exclu : toute retouche visuelle.
+  - Exclu : toute autre retouche visuelle.
   - Preuve : barrières vertes ; une capture avant et après, largeur bureau, sur la démo (`npm run demo`).
 
 ### 5. Le core, les tests de ce qui ne saute pas
@@ -538,16 +555,16 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 | Tâches | Sessions |
 | --- | --- |
 | 1. Contrat et dictionnaire | 0,5 |
-| 2 à 4. Lun'Acedia : tests, serveur, vue | 2 |
+| 2 à 4. Lun'Acedia : tests, serveur, vue | 2,25 |
 | 5 à 7. Core, ce qui ne saute pas : tests, code, écrans | 2,75 |
 | 9. Écran vu en local | 0,5 |
 | 13, 14. Relectures, écrits, PR | 1 |
-| **Ce qui ne saute pas** | **6,75** |
+| **Ce qui ne saute pas** | **7** |
 | 8. Demande confiée | 0,75 |
 | 10. Ligne par poste et mesure (b) | 1,25 |
 | 11. Consigne de l'agent et mesure (a) | 1 |
 | 12. Lun'Avaritia | 0,75 |
-| **Total** | **10,5** |
+| **Total** | **10,75** |
 
 Plus, chez CrOliX : trois fusions, trois versions, un déploiement, les essais. Ces chiffres sont des estimations, pas
 des mesures.
@@ -568,6 +585,8 @@ des mesures.
 
 - Les droits, la table des ordres, l'envoi (#242). Annuler ou corriger un rangement **depuis le Journal** en dépend.
 - Les fronts des satellites (#145, #98), l'écran large du Journal (#200, point 5).
+- Le délai d'annulation des autres gestes de Lun'Acedia (agenda, tâches) et celui de Lun'Avaritia : à relever dans
+  une issue, hors de ce lot.
 - La phrase que l'agent d'un poste écrit après une carte tranchée (#245) ; ce qu'est une urgence sans règle (#135).
 - Le résultat d'un événement de l'agenda, des tâches, des rappels hors d'une carte.
 - Le lien de la fiche créée par Lun'Avaritia ; ses traces (#68, hors du lot de la nuit).
