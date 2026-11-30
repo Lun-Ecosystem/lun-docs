@@ -11,16 +11,17 @@
 > **Niveau : `niveau:critique`.** Le contrat change (1.10) et le Journal du core est refait dans ses trois parts
 > (titre, résultat, issue) : c'est une refonte transverse au sens de `standards/workflow.md`.
 >
-> **État :** rédigé puis contesté le 30/11 (objections intégrées ou réfutées en fin de plan). Non validé. Aucun
-> code avant le « validé » de CrOliX.
+> **État :** rédigé puis contesté le 30/11 (objections intégrées ou réfutées en fin de plan). **Validé par CrOliX
+> le 01/12**, avec ses deux précisions sur Q2 (une entrée suit un traitement ; un traitement a une fin nette). Le
+> délai du choix 5 est une proposition qu'il peut encore corriger.
 
 **But :** ce qu'un poste a fait monte au core comme un fait, écrit par le poste. Le core le garde au Journal, le
 montre dans la liste et le panneau, et Natsume le lit. Toute entrée du Journal a une pastille.
 
 Ce plan exécute le § 1 (la lecture), le § 3 (la voie A) et le § 6 (les huit réponses de CrOliX) du cadrage. Il ne les
-rouvre pas. Le § 4 sert de dessin de départ ; là où il diverge du § 6, le § 6 fait foi. Quatre points que le § 4 ne
-tranchait pas sont posés ici et signalés « [choix du plan] » : CrOliX les corrige à la validation. Le quatrième met
-en œuvre sa précision du 01/12 sur Q2.
+rouvre pas. Le § 4 sert de dessin de départ ; là où il diverge du § 6, le § 6 fait foi. Cinq points que le § 4 ne
+tranchait pas sont posés ici et signalés « [choix du plan] » : CrOliX les corrige à la validation. Le quatrième et le
+cinquième mettent en œuvre ses précisions du 01/12 sur Q2.
 
 ## Critères de fin
 
@@ -36,6 +37,9 @@ Tous vérifiables en local, sur une base de recette amorcée, sauf les deux mesu
       vie d'un traitement, pas un objet : la proposition de ranger un mail, sa validation, sa correction, son
       annulation tiennent en une entrée, dont le résultat est le dernier. Un autre traitement du même mail (une
       demande de le déplacer) a la sienne. Un événement rejoué à la reconnexion n'ajoute rien.
+- [ ] **Un traitement a une fin nette** (CrOliX, le 01/12). Une entrée qui a pris son issue finale et dont le délai
+      d'annulation est passé ne change plus : ni étape, ni résultat, ni pastille. Ce qui arrive ensuite au même
+      mail est un traitement nouveau, avec son entrée.
 - [ ] **L'entrée dit de quoi elle parle** : pour un mail, son objet en titre, « De : … » dans le panneau, et le lien
       qui l'ouvre dans le poste.
 - [ ] **Toute entrée a une pastille** (Q3) : « Fait » pour un fait rangé seul, « À savoir » puis « Vue » pour une
@@ -174,12 +178,26 @@ Ce que le § 4 du cadrage laissait ouvert, tranché au plus petit. **[choix du p
    - **le tri d'un mail** est un traitement, de clé `mail:<id>` (celle de sa carte de proposition) : le rangement
      par une règle ou par l'IA, la proposition, sa validation, sa correction, son refus, la correction à la main
      d'un mail que l'IA avait rangé seule, le rangement à la main qui règle une proposition, et l'annulation de
-     l'un de ces gestes. Une seule entrée, qui suit ce cycle ;
+     l'un de ces gestes. Une seule entrée, qui suit ce cycle tant qu'il n'est pas clos (choix 5) ;
    - **une carte de l'agent** est un traitement : sa propre entrée, même si le mail en a déjà une ;
    - **tout autre geste à la main** (ranger un mail dont le tri est réglé, archiver, corbeille, indésirable) est un
      traitement fait d'un coup : une entrée, « Fait ». Son annulation la continue.
    - Chaque entrée née d'un mail porte de quoi il parle : l'objet en titre, « De : … » en `lines` (masqué, montré
      dans le panneau), le lien vers le mail.
+5. **La fin d'un cycle, une seule règle, au core, pour tous les postes.**
+   - Une entrée est **close** quand elle a pris une issue finale (« Fait », « Refusée », « Échoué », « Retirée »,
+     « Sans suite ») et que le délai d'annulation est passé. Close, elle ne change plus.
+   - **Le délai** est celui que les écrans donnent déjà pour annuler un geste : 5 secondes. Le core retient déjà
+     5 secondes un geste fait depuis son panneau avant de l'envoyer ; un geste fait sur l'écran du poste part tout
+     de suite et peut s'y annuler pendant 5 secondes. Le core compte 10 secondes entre l'heure du fait qui a clos
+     et l'heure du fait suivant, telles que le poste les donne, pour laisser sa marge au réseau.
+   - **Dans le délai**, un fait du même `treatment`, ou la carte qui revient en attente, modifie l'entrée : une
+     validation annulée la remet « À trancher ».
+   - **Après le délai**, le même fait ouvre une entrée neuve, dont le résultat dit ce qu'il défait ou corrige
+     (« Rangement annulé, remis en réception »). L'entrée close reste telle qu'elle était. C'est le cas d'une
+     annulation faite plus tard depuis le journal du tri du poste, qui reste possible sans limite de temps.
+   - Conséquence pour Q2 : la liste ne dit plus toujours l'état présent d'un mail. Une entrée close dit ce qui a
+     été fait à ce moment-là ; ce qui l'a défait se lit dans l'entrée suivante.
 
 ## L'ordre, et pourquoi
 
@@ -226,8 +244,8 @@ ancien. Le choix revient à CrOliX.
 5. **Le regroupement de la liste** (dans la tâche 7, Q1) : chaque fait a sa ligne. Ne le couper que si la tâche 9
    le montre lisible sans lui sur la base amorcée.
 
-Ce qui ne saute pas : le contrat, le résultat chez Lun'Acedia, l'entrée qui suit le traitement, les pastilles, le
-résultat
+Ce qui ne saute pas : le contrat, le résultat chez Lun'Acedia, l'entrée qui suit le traitement et sa fin nette, les
+pastilles, le résultat
 au Journal, la lettre en une entrée (tâches 1 à 7, et 9). C'est le constat du 30/11 en entier. Si cela même n'est
 pas déployé le 04/12, tout attend le rodage.
 
@@ -244,7 +262,7 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
     dans `LunEvent` ;
     le `log` qui porte un `result` ; la phrase des cartes (« la décision reste au poste, son résultat monte ») ; la
     règle de masquage ; le rattachement (« les faits d'un même poste et d'un même `treatment` sont une seule
-    entrée, celle de la carte quand il y en a une ; le dernier `result` reçu fait foi ») ;
+    entrée, celle de la carte quand il y en a une, tant qu'elle n'est pas close ; le dernier `result` reçu fait foi ») ;
     une carte qui revient en attente se signale par le `log` de
     la 1.6 ; la phrase au « Versionnement » (« un core plus ancien ignore `result`, `treatment` et `group` ; face à un
     poste qui ne les sert pas, le core écrit l'entrée comme avant »). Le commentaire de `Health` dit encore
@@ -340,9 +358,12 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
     rejoint l'entrée de l'événement ; même `treatment` d'un autre poste : entrée neuve ; aucune entrée d'origine :
     entrée neuve ; sans `treatment` : entrée neuve, comme aujourd'hui ; le même événement rejoué : rien de plus, ni
     étape ni entrée ; deux traitements du même mail : deux entrées.
+  - **La fin nette** (choix 5), avec une horloge fausse : une entrée close depuis plus de 10 secondes ne reçoit
+    plus rien ; un fait du même `treatment` ouvre alors une entrée neuve, l'ancienne garde son résultat, sa
+    pastille et ses étapes ; une carte qui revient en attente après le délai ouvre une entrée neuve « À trancher » ;
+    dans le délai, la même carte remet son entrée « À trancher » et son résultat s'efface ; une entrée
+    « À trancher » n'est jamais close, quel que soit son âge.
   - **De quoi parle l'entrée** : les `lines` d'un événement sont rendues par le détail de l'entrée.
-  - **Une carte qui revient en attente** (décision annulée au poste) : son entrée repasse « À trancher », l'étape le
-    dit, le résultat s'efface.
   - **Les pastilles**, à la lecture (choix 3) : événement avec `result` « Fait » ; sans `result`, `info` « Fait »,
     `normal` et `low` « À savoir », puis « Vue » une fois marqué vu ; une entrée « À savoir » **de la veille** garde
     sa pastille ; entrée de carte sans carte ni issue « Sans suite » ; les issues écrites ne changent pas ; une
@@ -364,7 +385,8 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
   - Un `log` avec `result` entre au Journal.
   - Rattacher par `treatment`, dans la même transaction que l'enregistrement de l'événement, et seulement quand
     l'événement est nouveau : le rejeu ne rattache rien. Le dernier résultat **reçu** fait foi.
-  - Une carte qui revient en attente rouvre son entrée.
+  - La fin nette : une entrée close ne reçoit plus rien ; dans le délai, une carte qui revient en attente rouvre
+    la sienne ; après, elle en ouvre une neuve (choix 5). Le délai est une constante nommée, à un seul endroit.
   - L'issue par nature à la lecture (choix 3), et « Sans suite ».
   - La lettre : l'événement émis pour la notification n'entre plus au Journal ; la routine porte le résultat.
   - L'outil de relecture lit le résultat ; la recherche du Journal l'indexe.
@@ -404,7 +426,8 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 - [ ] Agent `lun:dev-front`, après 7 (et 8 si elle est faite). **0,5 session.**
   - Une base de recette jetable, amorcée par l'outil de recette du core, complétée pour ce chantier (données
     inventées) : six mails rangés par règle ou par l'IA qui se suivent ; une proposition validée, une corrigée, une
-    refusée ; un mail rangé puis corrigé à la main (deux étapes) ; une clé refusée (« À savoir ») et une vue ; un
+    refusée ; une validation annulée dans les 5 secondes (une entrée, revenue « À trancher ») ; un mail rangé puis
+    corrigé à la main le lendemain (deux entrées) ; une clé refusée (« À savoir ») et une vue ; un
     geste ignoré ; la lettre ; une entrée ancienne sans résultat ; une demande confiée avec sa réponse si la tâche
     8 est faite.
   - Chrome sans interface, le core en local : le Journal à 1440 px et à 390 px, en thème clair et sombre si le core
@@ -425,8 +448,8 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
     appelé, réponde. Si celui-là ne peut pas porter un second appel du modèle, le jeu de scènes de Natsume, qui a
     déjà sa base en mémoire, sert de base. Pas d'outil neuf.
   - **Le corpus** : la journée de la tâche 9. 10 questions sur un mail (« tu as fait quoi du mail de Camille ? »,
-    « où est passé celui d'Hugo ? »…), dont deux sur un mail rangé la veille et corrigé aujourd'hui,
-    et deux sur un mail qui a
+    « où est passé celui d'Hugo ? »…), dont deux sur un mail rangé la veille et corrigé aujourd'hui
+    (deux entrées), et deux sur un mail qui a
     deux traitements ; 5 questions
     sur la journée (« j'ai eu des mails ? », « Lun'Acedia a fait quoi ? ») ; 5 messages sans rapport (« merci »,
     une question d'agenda). Deux passes : 40 réponses.
@@ -499,8 +522,9 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
     (une entrée, l'événement du lot), `07-bibliotheque.md` (le résultat d'une fiche) : seulement ce qui est livré.
     Le cadrage : son état ; la feuille de route : une ligne.
   - Les PR en brouillon, une par dépôt (`lun-livrer`), avec les chiffres des mesures et la preuve bout en bout
-    décrite : sur la démo de Lun'Acedia reliée à un core local, une règle range un mail, CrOliX le corrige à la
-    main, le Journal du core montre une entrée, deux étapes, le dernier résultat.
+    décrite : sur la démo de Lun'Acedia reliée à un core local, une proposition est validée puis annulée dans les
+    5 secondes (une entrée, revenue « À trancher ») ; une règle range un mail, corrigé à la main une minute plus
+    tard (deux entrées, la première inchangée).
   - Preuve : `npm run check` vert.
 
 ### 15. Chez CrOliX, le 02/12 ou le 03/12
@@ -556,10 +580,10 @@ des mesures.
 - **Le dernier résultat reçu fait foi.** Une carte relue et un événement arrivent par deux chemins, et une
   proposition n'a pas de date de décision : si les deux arrivent dans le désordre, le résultat affiché est celui du
   dernier arrivé. La chaîne garde les deux.
-- **Une entrée garde la date où son traitement a commencé.** Un rangement corrigé une semaine plus tard met à jour
-  une entrée d'un autre jour ; la liste d'aujourd'hui ne le montre pas, la ligne par poste le compte.
+- **Dans le délai, une entrée peut se lire « Fait » puis revenir « À trancher »** : un geste fait sur l'écran du
+  poste monte tout de suite, son annulation arrive quelques secondes après.
+- **Une entrée close peut dire une chose défaite depuis** : c'est l'entrée suivante qui le dit (choix 5).
 - **Le groupe se calcule sur la page chargée** : un groupe coupé par la pagination se montre en deux.
-- **Les entrées d'avant 1.10 n'ont pas de `treatment`** : la suite d'un traitement ancien écrit une entrée neuve.
 - **Une urgence d'avant le jour** perd sa pastille comme aujourd'hui (#172 et #135, hors de ce lot) : c'est le seul
   cas connu qui reste sans pastille.
 - Les mesures sont petites (deux passes) et ne jouent ni conversation longue ni voix.
@@ -581,7 +605,8 @@ Le plan a été attaqué par un contradicteur avant d'être donné à CrOliX. Ce
   passe de 9,25 à 10,5, et le plan dit que tout ne tiendra pas sur un soir et un jour.
 - **Intégré.** Une proposition réglée par un rangement à la main n'avait pas de résultat (tâche 3).
 - **Tranché par CrOliX le 01/12.** Une carte de l'agent sur un mail déjà au Journal : deux traitements, deux
-  entrées. Le rattachement ne se fait plus par le mail mais par le traitement (choix 1 et 4).
+  entrées. Le rattachement ne se fait plus par le mail mais par le traitement (choix 1 et 4), et un traitement a
+  une fin nette (choix 5) : une décision annulée ne rouvre son entrée que dans le délai d'annulation.
 - **Écrit en limite.** L'ordre entre le résultat d'une carte et celui d'un événement : le dernier reçu.
 - **Intégré.** Les seuils des deux mesures, comptés sur les deux passes, et ce que l'outil de mesure de l'agent ne
   sait pas encore vérifier (tâches 10 et 11).
@@ -593,6 +618,8 @@ Le plan a été attaqué par un contradicteur avant d'être donné à CrOliX. Ce
 ## Non vérifié
 
 - Ce que le core fait aujourd'hui d'une carte connue « Fait » qui revient en attente : non lu, un test le dira.
+- Que 10 secondes suffisent entre l'heure d'un geste et celle de son annulation telles que le poste les donne :
+  le délai de l'écran est de 5 secondes, la marge est une estimation.
 - Que marquer « vue » une entrée « À savoir » passe par le même chemin qu'une urgence à l'ouverture du panneau :
   relu côté stockage, pas à l'écran.
 - Que l'outil des champs à demander puisse jouer l'outil de relecture de la journée (un second appel).

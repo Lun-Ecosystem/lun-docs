@@ -297,6 +297,9 @@ Posées une à une, écrites dans ses mots.
   on remonte des propositions automatiques ou spontanées, à la demande, donc une carte dans le journal tracke son
   cycle de vie. » Et : « si un mail subit deux traitements différents (traitement IA validé, puis demande à
   Natsume de le déplacer), il y aura deux cartes. »
+  **Et, le 01/12 : un traitement a une fin nette.** « Je pense qu'il est important de bien déterminer une fin
+  nette d'un cycle de traitement afin de qualifier une carte de faite et donc plus altérable (pas de suite à la
+  chaîne), comme par exemple le délai de 5 s pour annuler une validation. »
 - **Q3, le 30/11 : les trois pastilles.** « Oui je valide. » Un mail rangé seul se lit « Fait » ; une information
   d'un poste se lit « À savoir », puis « Vue » une fois ouverte ; un geste ignoré se lit « Sans suite ». « À savoir »
   et « Sans suite » entrent au dictionnaire de l'écosystème.
