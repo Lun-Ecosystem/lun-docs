@@ -198,13 +198,22 @@ Ce que le § 4 du cadrage laissait ouvert, tranché au plus petit. **[choix du p
    - **Dans le délai**, un fait du même `treatment`, ou la carte qui revient en attente, modifie l'entrée : une
      validation annulée la remet « À trancher ».
    - **Après le délai**, le même fait ouvre une entrée neuve, dont le résultat dit ce qu'il défait ou corrige.
-     L'entrée close reste telle qu'elle était.
+     L'entrée close reste telle qu'elle était. **Une carte close qui reviendrait en attente n'est pas un cas
+     prévu** (CrOliX, le 01/12 : il n'est plus possible si les cycles sont bornés et clos) : un poste aligné ne le
+     produit pas. Le core garde ce chemin comme un verrou, pour qu'une entrée close ne change jamais, même face à
+     un poste plus ancien ou mal aligné ; la carte qui attend alors une décision n'est pas perdue, elle a une
+     entrée neuve.
    - **Le poste tient le même délai** (CrOliX, le 01/12 : « aligné à notre règle du core pour éviter tout cas hors
      de contrôle »). Lun'Acedia laisse aujourd'hui annuler une ligne de son journal du tri sans limite de temps,
      par l'écran du journal, par les notifications d'annulation, par la carte d'un agent et par le catalogue.
      Demain son serveur refuse toute annulation passé le délai, d'où qu'elle vienne, et ses écrans ne la proposent
      plus. Après le délai, défaire un rangement est un geste nouveau (ranger ailleurs à la main, ou le demander) :
-     un traitement nouveau, avec son entrée.
+     un traitement nouveau, avec son entrée. Relu le 01/12 : chez Lun'Acedia, seule l'annulation remet une
+     proposition en attente (le tri ne propose pas deux fois pour un même mail).
+   - **Lun'Avaritia s'aligne aussi** : elle laisse aujourd'hui 30 secondes pour remettre en file un brouillon
+     refusé (`server/src/brain/drafts.ts`, `UNDO_MS`), trois fois le délai du core. Elle passe à 10 secondes
+     (tâche 12). Cette ligne-là ne saute pas avec le reste de la tâche 12.
+   - **Le délai est écrit au contrat** : 10 secondes, le même pour le core et pour tout poste.
    - Conséquence pour Q2 : la liste ne dit plus toujours l'état présent d'un mail. Une entrée close dit ce qui a
      été fait à ce moment-là ; ce qui l'a défait se lit dans l'entrée suivante.
 
@@ -245,7 +254,8 @@ ancien. Le choix revient à CrOliX.
 
 **L'ordre de repli, si ça ne tient pas** (à lui de trancher, au moment où ça se voit) :
 
-1. **Lun'Avaritia** (tâche 12, Q7) : sa PR ne part pas ; le core n'en dépend pas.
+1. **Lun'Avaritia** (tâche 12, Q7) : sa PR ne porte que le délai d'annulation aligné ; le core ne dépend pas
+   du reste.
 2. **La consigne de l'agent de Lun'Acedia** (tâche 11, Q6) : son commit ne part pas ; Lun-Ecosystem/lun-acedia#144
    reste ouverte.
 3. **La ligne par poste dans le contexte de Natsume** (tâche 10, Q5) : l'outil de relecture lit déjà le résultat.
@@ -515,6 +525,9 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 ### 12. Lun'Avaritia (Q7)
 
 - [ ] Tests par `lun:testeur`, puis code par un agent ordinaire. **0,75 session.**
+  - **Le délai d'annulation aligné** : `UNDO_MS` passe de 30 000 à 10 000 (`server/src/brain/drafts.ts`,
+    `restoreDraft`), son commentaire et ses tests suivent. Un commit à part : il part même si le reste de la tâche
+    saute.
   - **Une migration** si la table des événements du poste n'a pas de colonne pour `result` : à relire d'abord.
   - `server/src/brain/drafts.ts`, `cardOf` : `result` pour une carte `done`, calculé du brouillon tel qu'appliqué :
     « Fiche créée : … », « Fiche enrichie : … », « Fusionnée dans … », pour une question le choix retenu, pour un
@@ -589,8 +602,8 @@ des mesures.
 
 - Les droits, la table des ordres, l'envoi (#242). Annuler ou corriger un rangement **depuis le Journal** en dépend.
 - Les fronts des satellites (#145, #98), l'écran large du Journal (#200, point 5).
-- Le délai d'annulation des autres gestes de Lun'Acedia (agenda, tâches) et celui de Lun'Avaritia : à relever dans
-  une issue, hors de ce lot.
+- Le délai d'annulation des autres gestes de Lun'Acedia (agenda, tâches), qui ne passent pas par une carte du
+  tri : à relever dans une issue, hors de ce lot.
 - La phrase que l'agent d'un poste écrit après une carte tranchée (#245) ; ce qu'est une urgence sans règle (#135).
 - Le résultat d'un événement de l'agenda, des tâches, des rappels hors d'une carte.
 - Le lien de la fiche créée par Lun'Avaritia ; ses traces (#68, hors du lot de la nuit).
