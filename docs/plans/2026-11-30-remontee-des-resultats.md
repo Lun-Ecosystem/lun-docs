@@ -193,8 +193,12 @@ Ce que le § 4 du cadrage laissait ouvert, tranché au plus petit. **[choix du p
      « Sans suite ») et que le délai d'annulation est passé. Close, elle ne change plus.
    - **Le délai** est celui que les écrans donnent déjà pour annuler un geste : 5 secondes. Le core retient déjà
      5 secondes un geste fait depuis son panneau avant de l'envoyer ; un geste fait sur l'écran du poste part tout
-     de suite et peut s'y annuler pendant 5 secondes. Le core compte 10 secondes entre l'heure du fait qui a clos
-     et l'heure du fait suivant, telles que le poste les donne, pour laisser sa marge au réseau.
+     de suite et peut s'y annuler pendant 5 secondes. Un poste refuse d'annuler passé 10 secondes, à son horloge.
+     Le core compte 15 secondes entre le dernier fait de l'entrée et le fait qui arrive : les 10 secondes du poste,
+     plus le trajet (l'étape d'une carte relue est datée par le core, à l'heure de sa lecture). La règle vaut dans
+     les deux sens : un fait rejoué, plus ancien que le dernier fait de l'entrée de plus du délai, la trouve close.
+   - **Une urgence se clôt quand elle est vue** : tant qu'elle attend « Vu », son entrée reste « À trancher » et
+     ouverte, résultat ou non.
    - **Dans le délai**, un fait du même `treatment`, ou la carte qui revient en attente, modifie l'entrée : une
      validation annulée la remet « À trancher ».
    - **Après le délai**, le même fait ouvre une entrée neuve, dont le résultat dit ce qu'il défait ou corrige.
@@ -211,9 +215,9 @@ Ce que le § 4 du cadrage laissait ouvert, tranché au plus petit. **[choix du p
      un traitement nouveau, avec son entrée. Relu le 01/12 : chez Lun'Acedia, seule l'annulation remet une
      proposition en attente (le tri ne propose pas deux fois pour un même mail).
    - **Lun'Avaritia s'aligne aussi** : elle laisse aujourd'hui 30 secondes pour remettre en file un brouillon
-     refusé (`server/src/brain/drafts.ts`, `UNDO_MS`), trois fois le délai du core. Elle passe à 10 secondes
+     refusé (`server/src/brain/drafts.ts`, `UNDO_MS`), trois fois le délai d'un poste. Elle passe à 10 secondes
      (tâche 12). Cette ligne-là ne saute pas avec le reste de la tâche 12.
-   - **Le délai est écrit au contrat** : 10 secondes, le même pour le core et pour tout poste.
+   - **Le délai est écrit au contrat** : 10 secondes pour tout poste, 5 de plus au core pour le trajet.
    - Conséquence pour Q2 : la liste ne dit plus toujours l'état présent d'un mail. Une entrée close dit ce qui a
      été fait à ce moment-là ; ce qui l'a défait se lit dans l'entrée suivante.
 
@@ -651,7 +655,49 @@ Le plan a été attaqué par un contradicteur avant d'être donné à CrOliX. Ce
 - **Réfuté.** Regrouper par type d'événement plutôt que par `group` : deux types du même poste qui disent la même
   chose (un mail rangé seul, un mail rangé à la main) doivent tomber dans le même groupe.
 
+## La confrontation aux flux du 01/12
+
+À la demande de CrOliX (« reprendre notre cartographie des flux et voir ce que change notre chantier »), un agent a
+confronté les 307 scénarios de `docs/flux/` au code du chantier, en lecture seule. Chaque constat a été relu dans
+le code avant d'être écrit ici.
+
+**À corriger dans ce chantier** (correctifs lancés le 01/12, à cocher avec la tâche 13).
+
+- **Un fait arrivé tard modifiait une entrée close** (S4.28, S4.20, S11.2, S12.13, S9.17). La règle ne comptait
+  que vers l'avenir : un événement rejoué, plus ancien que le dernier fait de l'entrée, la rejoignait et écrasait
+  son résultat. Elle vaut maintenant dans les deux sens (choix 5).
+- **Aucune marge entre le poste et le core** (S3.6, S3.18, S4.24). Le poste laissait 10 secondes, le core en
+  comptait 10 sur des heures qui ne viennent pas de la même horloge. Le core en compte 15 (choix 5).
+- **« Plus tard » se lisait « Sans suite »** (S3.21, S7.16). Il se lit « Fait », avec « Remis à plus tard. ».
+- **Le Bureau se serait rempli de mails** (S6.17, S9.15) : ses trois dernières lignes du jour sautent les faits
+  montés en `log`, qui n'entrent qu'au Journal.
+- **L'annulation par le catalogue ne remontait rien** (S3.19, S5.25, S13.6) : `journal.undo` appelé par le
+  catalogue, et l'annulation d'une carte de l'agent, laissaient au core une entrée « Fait » d'une chose défaite.
+  Elles disent maintenant l'annulation, comme l'écran.
+
+**Lu, et laissé tel quel.**
+
+- **Une urgence reste « À trancher » jusqu'à « Vu »**, même rangée par une règle avec son résultat (S4.6, S4.9) :
+  son cycle finit quand CrOliX l'a vue (choix 5).
+- **Une proposition refusée porte un résultat** (S3.4) : elle n'attend plus, le contrat le permet.
+- **« Annule » dit à Natsume répond « Trop tard » pendant 30 secondes** après un geste parti (S1.19, S3.12) : ce
+  n'est pas un délai d'annulation, mais le poste laisse encore annuler à son écran pendant ce temps. À relever.
+- **La lettre du matin** (S6.10, S6.11), **la pause, la nuit, le poste muet** (S10.5, S10.8, S11.3) : rien ne casse.
+
+**Ce que le chantier ne fait pas monter** (hors périmètre, relevé dans une issue) : les gestes sur l'agenda, les
+tâches et les rappels ; les brouillons de mail créés, enregistrés, envoyés ; les règles créées ; les routines du
+core autres que la lettre du matin ; chez Lun'Avaritia, l'import, la fusion de fiches, « C'est fait ».
+
+**Les fiches à réécrire** (tâche 14) : S1.16, S1.19, S2.1 à S2.3, S2.16, S3.4, S3.6, S3.12, S3.18 à S3.21, S4.5,
+S4.6, S4.9, S4.14, S4.20, S4.22, S4.24, S4.28, S5.20, S5.25, S6.10, S6.11, S7.6 à S7.9, S7.16, S7.19, S9.2, S9.7,
+S9.8, S9.15, S9.17, S10.5, S10.8, S11.1, S11.2, S12.12, S12.13, S12.17, S13.6, S13.17, S13.30, S13.31. La liste
+vient des titres et du code : chaque fiche est à relire avant d'être touchée.
+
 ## Non vérifié
+
+- Le volume d'un rejeu à la première liaison, maintenant que les `log` qui portent un résultat y entrent : non
+  mesuré.
+- Les délais d'annulation du téléphone et de Lun'Luxuria : aucun délai propre trouvé, non rejoué.
 
 - Ce que le core fait aujourd'hui d'une carte connue « Fait » qui revient en attente : non lu, un test le dira.
 - Que 10 secondes suffisent entre l'heure d'un geste et celle de son annulation telles que le poste les donne :
