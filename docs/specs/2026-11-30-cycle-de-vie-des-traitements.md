@@ -1,8 +1,9 @@
-# Un cycle de vie par traitement
+# Un cycle de vie par traitement : le socle
 
-> Cadrage de lun-docs#258. **État : proposé, contesté une fois (§ 12), à valider par CrOliX.** Rien n'est codé.
-> Périmètre : complet, sur deux axes. L'automatisation : les postes, ce qu'ils font, les cartes, le Journal, le
-> contrat. La présence et l'émotion : la voix, la parole, l'attention, ce que Natsume commence d'elle-même.
+> Cadrage de lun-docs#258. **État : proposé, contesté une fois (§ 8), à valider par CrOliX.** Rien n'est codé.
+> Le chantier a deux axes, chacun avec son document : l'axe assistant (`2026-12-01-axe-assistant.md`) et l'axe présence
+> et émotion (`2026-12-01-axe-presence-emotion.md`). Ce document garde ce qui leur est commun, et la façon dont ils
+> s'emboîtent.
 >
 > Ce qui est écrit ici comme un choix est un **[avis Claude]** tant que CrOliX ne l'a pas validé. Ses mots sont entre
 > guillemets.
@@ -16,6 +17,8 @@
 - Sur les trois approches du § 4 : « Ok va pour la 1. »
 - Sur le périmètre : « quand je parlais de Jarvis c'était pour ne pas oublier le second axe très important qu'est la
   présence et l'émotion, pas pour limiter le chantier ou couper des éléments, il doit être complet ».
+- Sur la méthode, le 01/12 : « divise de façon méthodique le travail de l'axe assistant Jarvis et de l'axe présence
+  émotionnelle. Ils peuvent vivre indépendamment, in fine ils devront s'emboîter pour que leurs flux se rejoignent ».
 
 ## 2. Ce qui a été lu
 
@@ -99,12 +102,30 @@ disparaissent par construction, 39 restent des défauts ordinaires, 8 sont hors 
 Un contradicteur a relevé **une voie entre la 1 et la 2**, que CrOliX n'a pas vue : l'écrivain unique chez
 Lun'Acedia, avec l'accusé de parole côté présence, en gardant le Journal du core et les délais du chantier #255.
 Elle coûte quelques jours de plus que la branche gelée. Elle laisse les états finaux qui se quittent, la fin par le
-temps et ses deux horloges. Sa première marche est la même que celle de l'approche 1 (§ 10) : le choix peut se
+temps et ses deux horloges. Sa première marche est la même que celle de l'approche 1 (assistant § 7) : le choix peut se
 confirmer après elle.
 
-## 5. Le modèle
+## 5. Deux axes, un socle
 
-### 5.1 Les mots
+| | L'axe assistant | L'axe présence et émotion |
+|---|---|---|
+| Ce qu'il couvre | Ce que les postes font : mails, agenda, tâches, bibliothèque ; les cartes ; le Journal ; le contrat | Ce que Natsume dit, entend, remarque et ressent : la parole, la présence, la sourdine, l'émotion, le tempérament |
+| Qui exécute | Les postes, et le core pour ses routines | Le core, qui écrit ; le corps, Lun'Luxuria, qui dit |
+| Par où ça passe | Le contrat des postes | La liaison du core avec le corps |
+| Sa référence | La veille Jarvis, la décision d'octobre | OpenAmika |
+| Ce qu'il touche au core | Le Journal, les cartes, les gestes | La conversation, la parole, la présence |
+| Sa preuve | Des tests, puis les écrans dans Chrome | Le banc de présence, puis le desktop |
+| Son document | `2026-12-01-axe-assistant.md` | `2026-12-01-axe-presence-emotion.md` |
+
+- **Chaque axe a son document, son plan, ses étapes, ses points à trancher**, et sa branche dans chaque dépôt qu'il
+  touche. Un axe ne modifie pas le code de l'autre.
+- **Ce document garde le commun** : les mots, les états, la forme d'un fait (§ 6), et l'emboîtement (§ 7).
+- **La porte d'attention est la charnière.** Elle n'appartient à aucun des deux : elle reçoit de l'un et décide pour
+  l'autre. Sa règle est écrite au § 7.
+
+## 6. Le socle
+
+### 6.1 Les mots
 
 | Mot | Ce que c'est | Où il vit |
 |---|---|---|
@@ -125,7 +146,7 @@ plus.
 
 Deux choses faites au même objet sont deux traitements (CrOliX, le 30/11).
 
-### 5.2 Les états d'un traitement
+### 6.2 Les états d'un traitement
 
 Un seul vocabulaire, pour tous les postes et le core. **Chaque sorte déclare ceux qu'elle emploie** : ranger un
 mail n'en a que quatre.
@@ -155,134 +176,7 @@ confirmée, annulée, expirée, échouée ou refusée, avec sa raison. « Un fin
 A2A et MCP. « Tenu » vient des messageries qui retiennent un envoi. « Incertain » vient de ce que les moteurs lus
 font d'une exécution coupée : ils la marquent, et ne rejouent jamais une écriture distante.
 
-### 5.3 L'objet
-
-- **Un objet ne s'écrit que de deux façons** : par l'exécution d'un traitement, ou par la synchronisation avec sa
-  source. Aucun écran, aucune route n'écrit un mail à côté.
-- **Un changement venu de la source n'est pas un traitement.** Il produit un signal « l'objet a changé », avec la
-  cause « la source ». Ce signal met à jour les compteurs ; il n'entre pas au Journal comme une action.
-- **Chaque changement d'un objet fait réévaluer ses traitements non finis** : un mail supprimé dans Gmail retire sa
-  proposition, avec sa raison.
-- **Un mode est un état d'objet** : la sourdine, la pause, un plafond atteint. Il a un seul écrivain, et chaque
-  changement est un fait. Un traitement qu'un mode écarte ou met en attente en porte la raison.
-
-### 5.4 Un seul écrivain
-
-Chez chaque poste, **un seul module écrit l'état des traitements et exécute leurs effets sur les objets**. Il ne
-reçoit que des transitions, chacune avec sa cause.
-
-- **Tous les chemins l'appellent** : l'écran du poste, le catalogue d'actions, l'agent du poste, le geste relayé
-  par le core, une règle, une horloge, la synchronisation.
-- **La cause** dit qui et par où : une règle, un modèle, CrOliX, Natsume, l'agent du poste, une horloge, la source ;
-  et la surface : l'écran du poste, le panneau du core, la voix, le catalogue.
-- **C'est aussi le seul endroit qui refuse.** Une sorte qui passe par une carte (§ 5.6) ne s'exécute pas sans être
-  passée par « proposé », quel que soit le chemin. Aujourd'hui, une suppression demandée par le catalogue s'exécute
-  sans carte.
-- **Un test garantit** qu'aucun autre fichier n'écrit ni les tables des traitements, ni les objets, chez le
-  fournisseur comme dans la copie locale. Un chemin neuf qui écrirait à côté fait échouer la suite.
-
-**Ce n'est pas un journal d'événements à rejouer.** Le poste garde l'état courant de chaque traitement dans une
-table ordinaire, et ajoute un fait à chaque transition, dans la même transaction. Il lit son état directement. Les
-sources lues déconseillent de tout recalculer depuis les faits dans un petit système.
-
-### 5.5 Les effets, dérivés une seule fois
-
-À chaque transition, ce module en tire une fois ce qui en découle. Plus aucun chemin ne le redécide.
-
-1. **Le fait.**
-2. **Ce qui part vers le core** : ce fait.
-3. **Ce que les écrans du poste rafraîchissent.**
-4. **La notification du poste**, quand il marche seul.
-5. **Les effets de métier** : l'exemple appris, la règle créée par « retenir pour cet expéditeur », le règlement de
-   la proposition. Aujourd'hui ils dépendent du chemin pris.
-6. **La réévaluation des autres traitements non finis du même objet** : archiver un mail dont une proposition
-   attend la retire, avec sa raison. Aujourd'hui elle reste en attente.
-
-« Tout monte » (CrOliX, le 30/11) devient vrai par construction pour ce qui est décidé. Le tri de ce qui se montre
-se fait à l'affichage ; c'est ainsi que Home Assistant enregistre tout et filtre son journal.
-
-### 5.6 Ce que chaque sorte déclare
-
-Dans le catalogue du poste, une sorte d'action dit, une fois :
-
-- **les états qu'elle emploie** ;
-- **comment elle se défait** : un inverse, une tenue, ou « définitif » (§ 5.7) ;
-- **son empreinte** : ce qu'on regarde de l'objet pour savoir s'il a changé. Pour un mail, ses boîtes, pas « lu »
-  ni les étiquettes que Gmail pose seul ;
-- **ce que son inverse couvre** : défaire une correction retire-t-il la règle créée, l'exemple appris ;
-- **quand sa proposition expire**, et ce qu'elle devient alors : « retirée », avec sa raison ;
-- **si elle passe par une carte**, selon la cause. C'est la prise des droits de Natsume (§ 11).
-
-Valider, corriger et refuser ne sont pas des sortes : ce sont les décisions d'un traitement « proposé ». Corriger
-est une validation qui porte une entrée modifiée ; le fait garde ce qui était proposé et ce qui a été fait.
-
-**Les mails de Lun'Acedia**, premier jet, à vérifier au plan :
-
-| Sorte | Un traitement | Se défait par |
-|---|---|---|
-| Ranger dans une boîte | oui | son inverse : le remettre où il était |
-| Archiver | oui | son inverse |
-| Mettre à la corbeille | oui | son inverse : l'en sortir |
-| Signaler comme spam | oui | son inverse, qui n'existe pas aujourd'hui |
-| Poser ou retirer une étiquette | oui | son inverse |
-| Lu, non lu | non : l'état de l'objet | |
-| Créer une règle de tri | oui | son inverse : la retirer. Ce qu'elle a déjà rangé reste rangé |
-| Envoyer un mail | oui | une tenue |
-| Supprimer pour de bon, jeter un brouillon | oui | une tenue, et une carte pour un agent |
-
-**Un lot** (500 mails rangés d'un coup) est un groupe : un traitement par mail, pour que chacun se défasse sur son
-propre état, et une seule ligne au Journal. Ce qui monte au core pour un lot, un fait par mail ou un fait pour le
-groupe, se décide au plan, après mesure.
-
-### 5.7 Défaire, tenir, définitif
-
-Trois familles. Elles portent aujourd'hui le même nom, « annuler ».
-
-**Ce qui se défait.** Ranger, archiver, mettre à la corbeille, cocher une tâche.
-
-- Le geste s'exécute tout de suite. Défaire est **un traitement neuf**, de la sorte inverse, qui pointe vers celui
-  qu'il défait. Un seul inverse vivant par traitement.
-- Il est accepté **tant que l'empreinte de l'objet est celle que le premier a laissée**, relue chez la source et
-  non dans la copie locale, sous un verrou par objet. Sinon il est refusé, avec sa raison.
-- **Aucun délai n'est compté** : c'est l'état qui garde, pas l'horloge.
-- Le premier traitement reste « fait », pour toujours.
-
-**Ce qui se tient.** Envoyer un mail, supprimer pour de bon.
-
-- **Celui qui exécute tient** : le traitement passe par « tenu » avant de partir. Une seule durée, déclarée par la
-  sorte, écrite avec son échéance, vérifiée par son serveur. Elle doit suffire à la voix, plus lente que l'écran.
-- Un écran peut montrer un délai plus court que la tenue réelle, jamais plus long.
-- Annuler pendant la tenue le ramène à « proposé », ou le clôt « annulé ». Après, la réponse est « trop tard ».
-- **Seul le poste dit « annulé ».** Une annulation demandée par le core peut arriver trop tard : le core montre ce
-  que le poste répond, jamais ce qu'il a demandé.
-- **Si le poste redémarre pendant la tenue**, le traitement ne part pas : il revient à « proposé ».
-- Un traitement parti dont la fin n'est pas connue est « incertain ». Il n'est jamais rejoué ; il porte une clé
-  stable, donnée au fournisseur quand il en accepte une, pour qu'un double envoi soit refusé.
-
-**Ce qui est définitif.** Ni inverse, ni tenue sensée : valider une fiche, fusionner deux fiches, recevoir un lot
-de la nuit, « Vu », une parole dite, une notification envoyée.
-
-- La sorte le déclare. Sa règle : une carte quand l'effet compte, rien quand il est sans danger.
-- Ce qui peut s'interrompre en cours, une parole, s'interrompt : la fin est « fait », avec un résultat partiel.
-
-**Ce que disent les sources.**
-
-- La tenue chez celui qui exécute, avec « trop tard » : c'est JMAP et « annuler l'envoi ». Fastmail montre 15
-  secondes à l'écran pour 20 de tenue réelle : deux durées, la visible la plus courte.
-- Défaire par une action neuve qui laisse l'ancienne intacte : c'est Temporal et A2A.
-- **Défaire sans délai, gardé par l'état de l'objet : aucun projet lu ne le fait tel quel.** C'est un avis de
-  Claude. Le plus proche, selon la veille : un client de mail ouvert où chaque tâche déclare si elle se défait et
-  prépare son inverse à l'aller ; et, chez nous, ce que Lun'Acedia fait déjà pour ses mails.
-- L'ancien écosystème ne défaisait rien après l'exécution. Il faisait expirer ses propositions, à 2 ou 24 heures
-  selon la sorte.
-
-**Ce que ça remplace.** Le délai de 5, 10 et 15 secondes du chantier #255 ; les 30 secondes de Lun'Avaritia ; la
-tenue de 5 secondes que le core applique à tous ses gestes, y compris à ceux qui se défont.
-
-**« Annule » dit à Natsume** défait le dernier traitement dont elle est la cause, par son inverse ; ou annule un
-traitement tenu ; ou répond « trop tard » s'il est définitif.
-
-### 5.8 Les faits
+### 6.3 Les faits
 
 La forme d'un fait vaut pour tout l'écosystème : le contrat des postes, et la liaison du core avec le corps, qui
 ne passe pas par ce contrat.
@@ -309,277 +203,111 @@ ne passe pas par ce contrat.
 - « Fait » est **constaté** chez la source quand elle le permet, pas supposé du seul succès de l'appel.
 
 Ces champs s'ajoutent au contrat, optionnels, ignorés par un core plus ancien. Si une version 2 est nécessaire, la
-première marche le dira (§ 10).
+première marche le dira (assistant § 7).
 
-### 5.9 Au core : le Journal est une vue
+## 7. L'emboîtement
 
-- **Les faits ne se modifient jamais.** Le core garde déjà chaque événement une fois.
-- **Une ligne du Journal est un traitement** : son état est celui de son dernier fait, son résultat aussi, ses
-  étapes sont ses faits.
-- **Deux traitements reliés font deux lignes**, chacune disant son lien : « défait par… », « défait… ». Un
-  contradicteur a jugé le repli en une seule ligne de trop pour un cas rare ; il se décidera avec le design.
-- **Un parent lit ses enfants** : une demande confiée dont une carte attend encore se montre « À trancher », même
-  si son dernier fait dit « fait ».
-- **« À trancher » est une vue des traitements « proposés ». Le poste fait foi** : le core garde ce que les faits
-  lui ont appris, relit les cartes sur un signal et, plus lentement, de lui-même, et se corrige sur le poste. La
-  plupart des projets lus font l'inverse et tiennent la proposition au centre ; ce choix est minoritaire, gardé
-  parce qu'un poste doit marcher seul.
-- **Tout ce qui lit des traitements lit la vue** : la mémoire des refus de Lun'Avaritia aussi, pour qu'un brouillon
-  refusé puis rétabli ne reste pas écarté.
-- **Une pastille se calcule.** Il n'y a plus d'entrée « close », plus de délai compté au core.
-- **La porte d'attention voit un traitement une fois**, à son premier fait, puis une seconde fois seulement s'il
-  finit « échoué » ou « incertain ». Sans cette règle, un traitement notifierait à chaque transition.
+Les deux axes se touchent en six points, tous au core. Chaque point a un côté par axe et une règle, écrite une
+fois.
 
-Le core tient pour cela une table de travail, remplie depuis les faits et reconstructible à tout moment.
+| Le point | Côté assistant | Côté présence | La règle |
+|---|---|---|---|
+| 1. La forme d'un fait | Un poste l'émet à chaque transition | Le core l'écrit pour une parole, sur les signaux du corps | Les mêmes champs (§ 6.3) |
+| 2. La porte d'attention | Elle reçoit les faits des traitements | Elle décide : rien, une notification, une parole, la lettre du matin | Un traitement y passe une fois ; décider de parler ouvre une parole ; elle lit les modes du poste |
+| 3. Natsume agit | Le catalogue du poste, avec la cause « Natsume » | Sa phrase, dite ou écrite, est le parent | Le champ « parent » relie la phrase au traitement |
+| 4. « Annule », dit ou écrit | Défaire le dernier traitement dont elle est la cause, ou annuler une tenue | La phrase de CrOliX | Une seule règle (assistant § 2.5), quelle que soit la surface |
+| 5. Un résultat revient | Le fait final d'un traitement qu'elle a lancé | Une parole qui le dit, ou un fait « pas dite » | Il passe par la porte, comme le reste : aucun chemin à part |
+| 6. Ce que Natsume lit | La vue des traitements | Ses paroles, les modes, son humeur | Une seule vue ; l'humeur se calcule depuis ce qui attend côté assistant |
 
-### 5.10 Natsume
+**Vivre indépendamment.**
 
-- **Elle lit la même vue que le panneau** : pas de chemin à part pour elle.
-- **Elle agit par la même porte** : ses outils appellent le catalogue du poste, qui appelle le module, avec la cause
-  « Natsume ». Ce qu'elle fait monte donc comme le reste, et se défait comme le reste.
-- Ce qu'elle demande à un poste est le parent de ce qui en naît : la chaîne se lit de sa phrase jusqu'à la carte.
-- Ce qu'elle a le droit de faire seule n'est pas encore écrit (§ 11) ; le modèle en donne la prise : une sorte, une
-  cause, et le module qui refuse.
+- **L'axe assistant se livre sans l'axe présence** : la porte d'attention reste ce qu'elle est, à la règle « une
+  fois par traitement » près.
+- **L'axe présence se livre sans l'axe assistant** : une parole est un traitement du core, qui ne dépend d'aucun
+  poste.
+- **Ce qui se décide avant, une fois pour les deux** : les états (§ 6.2) et la forme d'un fait (§ 6.3). La première
+  marche de l'axe assistant les éprouve ; l'axe présence les reprend tels quels.
+- **Ce qui se fait en dernier**, quand chaque axe a prouvé sa première marche : les points 3, 4 et 5, où un flux
+  passe d'un axe à l'autre.
 
-### 5.11 La présence et l'émotion
-
-Le second axe : ce que Natsume dit, entend, remarque et ressent. Les contradicteurs sont d'accord : **le modèle ne
-s'y applique pas en entier.** Une partie y gagne, une partie n'a rien à y gagner.
-
-**Ce qui y gagne : la parole, comme un traitement du core.**
-
-Relevé sur `main` : une annonce d'urgence, un rappel, une parole spontanée partent du core vers le corps, qui les
-dit ou non, et rien ne revient. Le réglage « parole spontanée », coupé sur le poste, n'est jamais transmis : le
-core écrit la phrase, le poste la jette. Natsume ne sait pas pourquoi elle a été coupée, ni qu'une liaison perdue a
-fait manquer ses paroles.
-
-| État | Pour une parole |
-|---|---|
-| en cours | Écrite par le core, remise au corps |
-| incertain | Le corps n'a rien renvoyé : liaison perdue |
-| fait | Dite, en entier ou jusqu'à une coupure, avec la raison de la fin |
-| retiré | Jamais dite, avec la raison : sourdine, absence, réglage, phrase plus récente, rien à dire |
-| échoué | Le modèle ou la voix a raté |
-
-- **Le core tient ce traitement ; le corps rend des signaux**, avec l'identifiant de la parole : elle a commencé,
-  elle est finie, elle a été coupée à tel endroit, elle n'a pas été dite et pourquoi. Le dernier signal est la
-  transition finale.
-- **Une parole dite est définitive.** Couper l'interrompt ; se reprendre est une parole neuve, reliée à la
-  première.
-- **Rien ne ralentit le premier mot** : les signaux partent pendant et après la parole, ils ne s'attendent jamais.
-- **L'émotion d'une phrase est une donnée de la parole** : elle voyage avec sa phrase, et se garde dans le
-  résultat. Aujourd'hui elle est jetée.
-- « Vu », « Plus tard » et la demande confiée deviennent de la même façon des traitements du core. « Plus tard »
-  est un effet qui tombe au jour suivant : sa fin est un fait de l'horloge.
-
-**C'est la forme d'OpenAmika**, lue dans son code le 01/12.
-
-- Deux processus : le cerveau garde l'état du tour, la couche de voix émet des signaux qui portent tous
-  l'identifiant du tour. Un signal dit que la voix a commencé ; un autre que la voix est réellement finie, ce qui
-  n'est pas la fin du texte.
-- **Une parole coupée reste**, avec le texte qu'elle avait écrit, marquée « coupée ». Au tour suivant, l'assistante
-  lit ce qu'elle s'apprêtait à dire et à peu près où elle a été coupée : un repère estimé par la voix, pas le
-  texte joué. Chez nous, le texte écrit est remplacé par ce qui a été entendu.
-- **Une parole jamais commencée disparaît** de l'historique, sans raison gardée. Mais quand elle n'a pas pu prendre
-  la parole d'elle-même, son journal de réflexion le note, et elle le sait.
-- **Elle ne garde en mémoire que les tours dits en entier**, ni coupés ni jetés. Savoir ce qui a vraiment été dit
-  décide donc de ce dont elle se souvient.
-- **L'émotion va par phrase**, écrite par le modèle : un seul message par phrase porte le son, l'émotion et le
-  texte, et le visage change au début de cette phrase. C'est aussi notre découpage.
-- Pour parler d'elle-même : quelqu'un de connecté, aucun tour en cours, la voix réellement finie, un silence de 30
-  ou 90 secondes, et pas plus de deux prises de parole de suite sans réponse. Sinon elle abandonne, sans file.
-- Elle n'a ni humeur calculée, ni présence plus riche que « connecté », ni raison gardée pour une parole jetée.
-
-**Ce qui n'y gagne rien.**
-
-- **Le tour parlé, ses essais, sa retenue, sa reprise, le haut-parleur** : des automates en mémoire, à la
-  milliseconde. Ils restent locaux et ne rendent que leurs signaux. Un fait par fragment coûterait du délai et du
-  bruit.
-- **Présent, absent, occupé, en sourdine** : un état courant, où la dernière valeur l'emporte. Ce sont des modes
-  (§ 5.3) : un seul écrivain sur le poste, un fait à chaque changement. Aujourd'hui ils voyagent en drapeaux dans
-  un battement, et certains ne partent jamais.
-- **La porte d'attention** écrit déjà une ligne par décision, jamais modifiée. Ses défauts sont ordinaires. Reste à
-  dire laquelle de ses deux décisions fait foi, à l'arrivée ou à l'envoi, et que « Vu » retire une notification
-  encore en file.
-- **Le tempérament** tient déjà : chaque version s'ajoute, aucune ne se modifie, une restauration est une version
-  de plus, et chaque version laisse un événement.
-- **L'humeur** tient déjà : c'est une tension calculée à chaque tour depuis ce qui attend, jamais écrite. Une vue.
-
-**Ce qui manque, et qui n'est pas affaire de modèle.** La liste des émotions n'a aucun écran : elle ne s'écrit que
-par un script. Le corps ne fait rien de l'émotion qu'il reçoit. Le tempérament ne se lit sur aucun écran.
-L'humeur ne touche ni l'émotion ni le corps. Ce sont des manques de produit, à placer sur l'axe de la présence.
-
-## 6. Ce que CrOliX verra changer
-
-- **Annuler une validation ne dépend plus d'un délai.** Le bouton « Annuler » de la notification reste 5 secondes
-  à l'écran, par commodité ; après, défaire reste possible depuis le Journal du poste tant que le mail n'a pas
-  bougé.
-- **Un geste fait à l'écran du poste est au Journal du core**, comme un geste fait depuis le core ou demandé à
-  Natsume, avec la même phrase.
-- **Un geste parti du panneau du core s'exécute tout de suite** quand il se défait. Seuls l'envoi et la suppression
-  attendent, chez le poste.
-- **Un poste injoignable se dit tout de suite**, et non au bout de 5 secondes.
-- **Archiver un mail retire sa carte** : elle ne reste plus « à trancher » pour rien.
-- **Lun'Avaritia** : rétablir un brouillon refusé n'a plus de limite de 30 secondes.
-- **Ce que Natsume n'a pas pu dire se sait** : une parole écartée par la sourdine, jetée par un réglage ou perdue
-  avec la liaison laisse un fait. Elle le sait, et CrOliX peut le lire.
-- **Une réponse coupée garde son texte**, avec l'endroit où elle a été coupée.
-
-## 7. Nos choix, après la veille
-
-| Choix | Ce que disent les sources | Ce qu'il devient |
-|---|---|---|
-| Le poste exécute et écrit son résultat | Tient ; un rapport le dit sans équivalent ouvert | Gardé |
-| Une entrée du Journal modifiée tout au long | Contredit | **Changé** : des faits jamais modifiés, une ligne calculée |
-| La fin nette | Tient | Gardée, sans délai à attendre |
-| Défaire plus tard est une chose neuve | Tient | Gardé : un traitement neuf, relié |
-| Un délai d'annulation à trois endroits | Contredit | **Changé** : l'état garde ce qui se défait ; une tenue, à un endroit, pour le reste |
-| « Tout monte » | Tient | Gardé pour ce qui est décidé ; un objet changé par sa source est un signal |
-| Le poste choisit la clé d'un traitement | Partagé : Home Assistant la pose à l'origine | Gardé, avec en plus le parent, posé par qui demande |
-| Les cartes vivent au poste, le core les relit | **Minoritaire** : la plupart les tiennent au centre | Gardé, pour qu'un poste marche seul. Le poste fait foi |
-| La pastille calculée à la lecture | Tient | Gardé, étendu à toute la ligne |
-| La sécurité passe par les cartes | Tient ; la voix seule confirme en parlant | Gardé, et tenu par le module qui refuse |
-| Un poste marche seul | Peu de données ; un rapport le contredit | Gardé : c'est un besoin de CrOliX, pas un appui |
-| Natsume peut tout faire | À nuancer : des droits par sorte d'action | À écrire (§ 11) |
-| Le core décide de parler, le corps dit | OpenAmika : même découpage, avec des signaux en retour | Gardé, avec en plus les signaux |
-| Une réponse coupée voit son texte remplacé | OpenAmika garde le texte écrit et note la coupure | **Changé** : à trancher (§ 13) |
-| L'émotion par phrase, choisie par le modèle | OpenAmika : même découpage, gardée et montrée | Gardé ; à garder dans le résultat de la parole |
-
-## 8. Ce que devient le chantier #255
-
-Son besoin tient toujours : le résultat de ce qu'un poste fait monte au core, et Natsume le lit.
-
-- **Gardé** : la phrase du résultat, écrite par le poste, la même à son écran et au core ; « De : … » ; le nom du
-  groupe ; les pastilles « À savoir » et « Sans suite » ; la ligne de résultat et le groupe dans les écrans du
-  Journal.
-- **À refaire sur le modèle** : la clé de traitement ; l'entrée modifiée et sa fin par le temps ; les délais de
-  10 et 15 secondes ; la règle du signal qui entre au Journal quand il porte un résultat ; les gestes de l'écran
-  ajoutés un à un.
-- Sa PR lun-docs#256 reste en brouillon ; ses branches de code ne sont pas poussées. Le plan dira ce qui se
-  reprend.
-
-## 9. La bascule
-
-Les postes et le core tournent sur l'instance, avec des données. Quatre choses changent de nature : le journal de
-Lun'Acedia, dont une ligne est aujourd'hui marquée « annulée » après coup ; ses cartes d'agent et ses
-propositions ; le Journal du core ; les réponses de Natsume, qu'une coupure réécrit.
-
-- **Les champs neufs s'ajoutent au contrat**, optionnels. Un poste nouveau peut donc sortir avant le core.
-- **Une sorte bascule d'un coup**, jamais deux écrivains pour la même. Les sortes basculent une par une.
-- **Les lignes déjà écrites ne sont pas converties** : elles restent lisibles, figées.
-- **Le Journal du core repart vide** [avis Claude, à trancher] : le rodage n'a pas commencé et l'architecture du
-  MVP prévoit des bases neuves. Cela supprime toute migration au core. Les mails font foi chez Google ; les notes de
-  Lun'Avaritia ne sont pas touchées avant son étape.
-- **Le retour arrière** : une sauvegarde des bases avant chaque bascule, et les images précédentes gardées.
-
-## 10. L'ordre proposé
-
-**Avant de réécrire une sorte, ses frontières sont figées par des tests** : ses routes, ses événements, ses cartes,
-tels qu'ils répondent aujourd'hui. Les chemins sont rebranchés sur le module avant que le stockage change. C'est
-ainsi que la décision d'octobre a été livrée.
-
-1. **La première marche : une seule sorte, de bout en bout.** Ranger un mail, par l'écran, le catalogue et une
-   carte de l'agent. Un seul écrivain, et le test qui l'impose. Le fait monte avec les champs neufs ; le core en
-   fait une ligne calculée, et garde l'ancien Journal pour tout le reste. Défaire depuis le core crée un traitement
-   neuf. La preuve, en local : ranger à l'écran, la ligne arrive au Journal du core, on défait depuis le core,
-   deux lignes reliées, une seule notification. **C'est après elle que se confirment l'approche et la version du
-   contrat.**
-2. **La forme d'un fait**, écrite pour tout l'écosystème, et ce que chaque sorte déclare.
-3. **Lun'Acedia, les mails** : le tri, les gestes à la main, défaire.
-4. **Le core** : le Journal et « À trancher » comme des vues, la règle de la porte d'attention.
-5. **En parallèle** : la parole et ses signaux, au core et dans Lun'Luxuria ; le reste de Lun'Acedia (cartes de
-   l'agent, agenda, tâches) ; puis Lun'Avaritia.
-6. **Les traitements du core** : « Vu », « Plus tard », la demande confiée, les routines.
-7. **Les modes** : la présence et la sourdine en faits, décidées à un seul endroit.
-
-La durée n'est pas estimée : c'est le travail du plan. **Le rodage du 08/12 ne tient pas tel quel.**
-
-## 11. Ce que ce document ne règle pas encore
-
-Rien n'est sorti du chantier. Ces points ont leur prise dans le modèle, et leur règle reste à écrire.
-
-- **Les droits de Natsume et la table des ordres** : ce qu'elle peut faire seule, sorte par sorte.
-- **La mémoire de la relation** et ce que le compagnon garde seul sur le poste : non relevés comme traitements.
-  OpenAmika en donne une forme : des faits avec leur citation, corrigés par un fait neuf, jamais effacés.
-- **La liste des sortes** de l'agenda, des tâches, de Lun'Avaritia et du core, comme celle des mails au § 5.6.
-- **Le dessin des écrans** : ils lisent des vues ; leur forme est un travail de design, après le modèle.
-- **Les manques de produit de la présence** (§ 5.11) : l'émotion à la voix et à la scène, les écrans de l'émotion
-  et du tempérament.
-- **Les incohérences que le modèle ne supprime pas** : environ 190, à trier au plan, étape par étape ; celles qui
-  restent deviennent des issues.
-
-## 12. La contradiction
+## 8. La contradiction
 
 Trois contradicteurs ont attaqué la première version le 30/11 : contre les cas réels (35 traitements passés un par
 un), contre ses sources, contre son périmètre et son coût. Aucun n'a relu le code : ils ont lu les relevés.
 
 | Objection | Suite |
 |---|---|
-| Le test du seul écrivain protège l'état, pas l'objet | Intégrée : § 5.4 |
-| Rien ne dit ce qu'est un traitement ; l'objet et le traitement se confondent | Intégrée : § 5.1, § 5.3 |
-| La garde « l'objet n'a pas changé » est floue, sans verrou | Intégrée : l'empreinte, § 5.6 et § 5.7 |
-| Il manque la famille « ni inverse ni tenue » ; « valider une fiche se défait » était faux | Intégrée : § 5.7 |
-| Les états ne disent ni « issue inconnue » ni « en attente » ; « retenu » se confond avec un mot de Lun'Avaritia | Intégrée : § 5.2 |
-| Ni groupe ni parent ; une demande confiée se lirait « fait » avec des cartes en attente | Intégrée : § 5.8, § 5.9 |
-| Un traitement peut vivre en mémoire, avec deux exécutants | Intégrée : § 5.11 |
-| Les modes n'existent pas dans le modèle | Intégrée : § 5.3 |
-| Deux décisions au même instant, deux « défaire » du même fait | Intégrée : § 5.2, § 5.7 |
-| Ranger les faits par leur heure mélange deux horloges | Intégrée : le rang, § 5.8 |
-| Corriger une carte change ce que le traitement va faire | Intégrée : § 5.6 |
-| Un inverse ne défait que l'objet, pas la règle ni l'exemple appris | Intégrée : § 5.6 |
-| La tenue chez le poste : pas de route, la voix, le redémarrage | Intégrée : § 5.7 ; la route est à écrire au contrat |
-| Une proposition n'a pas d'identité ; qui produit la proposition neuve | À trancher : § 13 |
-| Les effets de métier manquent à la liste | Intégrée : § 5.5 |
-| La sécurité : une suppression s'exécute sans carte | Intégrée : § 5.4 |
-| La porte d'attention recevrait chaque fait | Intégrée : § 5.9 |
-| La forme d'un fait ne vaut que pour le contrat des postes | Intégrée : § 5.8 |
-| Aucune bascule n'est écrite | Intégrée : § 9 |
-| Pas de liste des sortes pour les mails | Intégrée en premier jet : § 5.6 |
-| Aucun test de frontière avant de réécrire | Intégrée : § 10 |
-| « Les cartes au poste » présenté comme la voie des sources : faux | Intégrée : § 5.9, § 7 |
-| « Défaire sans délai » présenté comme la voie des sources : faux | Intégrée : § 5.7 |
-| « Aucun projet n'empile des délais » : faux, Fastmail | Intégrée : § 5.7 |
-| Les états présentés comme ceux des protocoles : forcé | Intégrée : § 5.2 |
-| Le résultat incertain, l'exécution unique | Intégrée : § 5.2, § 5.7 |
-| L'expiration d'une proposition n'a pas de règle | Intégrée : § 5.6 |
-| Deux vérités pour « À trancher » | Intégrée : le poste fait foi, § 5.9 |
-| Tout recalculer depuis les faits est déconseillé | Intégrée : § 5.4 |
-| La décision d'octobre portait sur l'objet, pas sur le traitement | Intégrée : deux cycles, § 5.1 |
-| Le repli en une ligne, le module générique au core, huit états : de trop | Intégrées : § 5.9, § 5.2 ; le module du core est une affaire de plan |
+| Le test du seul écrivain protège l'état, pas l'objet | Intégrée : assistant § 2.2 |
+| Rien ne dit ce qu'est un traitement ; l'objet et le traitement se confondent | Intégrée : § 6.1, assistant § 2.1 |
+| La garde « l'objet n'a pas changé » est floue, sans verrou | Intégrée : l'empreinte, assistant § 2.4 et assistant § 2.5 |
+| Il manque la famille « ni inverse ni tenue » ; « valider une fiche se défait » était faux | Intégrée : assistant § 2.5 |
+| Les états ne disent ni « issue inconnue » ni « en attente » ; « retenu » se confond avec un mot de Lun'Avaritia | Intégrée : § 6.2 |
+| Ni groupe ni parent ; une demande confiée se lirait « fait » avec des cartes en attente | Intégrée : § 6.3, assistant § 2.6 |
+| Un traitement peut vivre en mémoire, avec deux exécutants | Intégrée : présence § 3 |
+| Les modes n'existent pas dans le modèle | Intégrée : assistant § 2.1 |
+| Deux décisions au même instant, deux « défaire » du même fait | Intégrée : § 6.2, assistant § 2.5 |
+| Ranger les faits par leur heure mélange deux horloges | Intégrée : le rang, § 6.3 |
+| Corriger une carte change ce que le traitement va faire | Intégrée : assistant § 2.4 |
+| Un inverse ne défait que l'objet, pas la règle ni l'exemple appris | Intégrée : assistant § 2.4 |
+| La tenue chez le poste : pas de route, la voix, le redémarrage | Intégrée : assistant § 2.5 ; la route est à écrire au contrat |
+| Une proposition n'a pas d'identité ; qui produit la proposition neuve | À trancher : § 9 |
+| Les effets de métier manquent à la liste | Intégrée : assistant § 2.3 |
+| La sécurité : une suppression s'exécute sans carte | Intégrée : assistant § 2.2 |
+| La porte d'attention recevrait chaque fait | Intégrée : assistant § 2.6 |
+| La forme d'un fait ne vaut que pour le contrat des postes | Intégrée : § 6.3 |
+| Aucune bascule n'est écrite | Intégrée : assistant § 6 |
+| Pas de liste des sortes pour les mails | Intégrée en premier jet : assistant § 2.4 |
+| Aucun test de frontière avant de réécrire | Intégrée : assistant § 7 |
+| « Les cartes au poste » présenté comme la voie des sources : faux | Intégrée : assistant § 2.6, assistant § 4 |
+| « Défaire sans délai » présenté comme la voie des sources : faux | Intégrée : assistant § 2.5 |
+| « Aucun projet n'empile des délais » : faux, Fastmail | Intégrée : assistant § 2.5 |
+| Les états présentés comme ceux des protocoles : forcé | Intégrée : § 6.2 |
+| Le résultat incertain, l'exécution unique | Intégrée : § 6.2, assistant § 2.5 |
+| L'expiration d'une proposition n'a pas de règle | Intégrée : assistant § 2.4 |
+| Deux vérités pour « À trancher » | Intégrée : le poste fait foi, assistant § 2.6 |
+| Tout recalculer depuis les faits est déconseillé | Intégrée : assistant § 2.2 |
+| La décision d'octobre portait sur l'objet, pas sur le traitement | Intégrée : deux cycles, § 6.1 |
+| Le repli en une ligne, le module générique au core, huit états : de trop | Intégrées : assistant § 2.6, § 6.2 ; le module du core est une affaire de plan |
 | La cause en deux parties est de trop | Réfutée par le contradicteur lui-même : elle dit le vrai lieu |
-| Une première marche plus petite | Intégrée : § 10 |
+| Une première marche plus petite | Intégrée : assistant § 7 |
 | Une voie entre combler et réécrire | Écrite au § 4 ; se confirme après la première marche |
-| Le volume d'un Journal où tout monte n'est pas mesuré | Ouverte : § 14 |
-| L'axe présence n'est appuyé par presque rien | Reprise : deux relevés faits le 01/12, § 5.11 |
+| Le volume d'un Journal où tout monte n'est pas mesuré | Ouverte : assistant § 10 |
+| L'axe présence n'est appuyé par presque rien | Reprise : deux relevés faits le 01/12, présence § 3 |
 
-Le § 5.11, repris après les deux relevés du 01/12, n'a pas été contesté à son tour.
+L'axe présence, repris après les deux relevés du 01/12 et écrit à part, n'a pas été contesté à son tour.
 
-## 13. Ce que CrOliX a à trancher
+## 9. Ce que CrOliX a à trancher
 
-1. **Défaire sans délai, gardé par l'état.** Le 30/11, il avait demandé un délai aligné « pour éviter tout cas hors
-   de contrôle ». Ici le cas disparaît autrement : défaire ne modifie plus rien, c'est un traitement neuf. Aucune
-   source ne le fait tel quel.
-2. **La tenue passe du core à celui qui exécute**, et ne vaut plus que pour ce qui ne se défait pas.
-3. **Après une validation défaite** : la carte revient comme une proposition neuve, copie de la première, sans
-   nouvel appel au modèle ; ou le mail repart dans la file du tri, qui existe déjà et qui paie un appel.
-4. **Le Journal du core repart vide** à la bascule.
-5. **Une réponse coupée** : garder le texte écrit et noter où elle a été coupée, comme OpenAmika ; ou ne garder que
-   ce qui a été entendu, comme aujourd'hui. Cela change ce que Natsume relit d'elle-même.
-6. **Une parole jamais dite** : en garder un fait avec sa raison, ce qu'OpenAmika ne fait pas ; ou la laisser
-   disparaître.
-7. **Une parole au Journal** : toutes, seulement celles que Natsume commence d'elle-même, ou aucune.
-8. **Le rodage** : sa date, une fois le plan écrit.
+Chaque point a sa recommandation, appuyée sur les sources lues et sur notre contexte.
 
-## 14. Non vérifié
+- **L'axe assistant** : quatre points (assistant § 9). Défaire sans délai ; la tenue chez celui qui exécute ; ce
+  qui revient après une validation défaite ; le Journal du core vide à la bascule.
+- **L'axe présence et émotion** : trois points (présence § 8). Une réponse coupée ; une parole jamais dite ; quelles
+  paroles au Journal.
+- **Commun** : les deux points ci-dessous.
 
-- Le volume d'un Journal où tout ce qui est décidé monte, et le coût de sa table de travail, sur une vraie journée.
-- Que les champs du § 5.8 tiennent dans le contrat sans rupture.
-- La table des sortes du § 5.6 : écrite depuis le relevé, pas depuis le code.
-- Qu'un fournisseur accepte une clé contre le double envoi : non regardé.
+**Deux chantiers.**
+
+- *Notre contexte.* La règle du projet est une branche et une PR par chantier et par dépôt. Les deux axes touchent
+  le core à des endroits différents.
+- **Recommandation : deux chantiers sous #258**, chacun avec son issue, son plan et sa PR par dépôt. Ce socle reste
+  dans #258.
+
+**Le rodage.**
+
+- *Les sources.* La refonte du même genre, en octobre, a pris quatre jours pour un seul module. Sa règle : refaire
+  plutôt que corriger quand un même endroit a déjà été corrigé deux fois.
+- *Notre contexte.* Il était visé le 08/12, sans rien de neuf sur l'instance après le 04/12. Le lancer maintenant
+  éprouverait des chemins d'écriture qui vont être réécrits.
+- **Recommandation : ne pas fixer de date maintenant.** La fixer quand la première marche de l'axe assistant est
+  prouvée et que son plan donne des durées. Le rodage peut commencer quand les mails de Lun'Acedia et le Journal du
+  core ont basculé (assistant § 7, étapes 1 à 4). L'axe présence n'a pas à être fini : il se rode sur le desktop.
+
+## 10. Non vérifié
+
+- Les relevés et les rapports ont été lus par Claude ; le code et les sources qu'ils citent, non.
+- Les objections du § 8 viennent de trois lectures des relevés, pas du code.
+- Que les champs du § 6.3 tiennent dans le contrat sans rupture.
 - Le code de l'ancien écosystème qui applique sa décision d'octobre : seule la décision a été relue.
-- La raison pour laquelle Inbox Zero a abandonné ses propositions à valider : non trouvée.
-- OpenAmika : ses deux plus gros fichiers lus par plages ; ses tests, non lus ; rien n'a été lancé.
-- L'émotion dans notre code : ce qu'elle devient quand un message est retiré ou rejoué n'a pas été suivi.
-- Ce que les signaux d'une parole coûtent au délai du premier mot : non mesuré.
-- Les objections du § 12 viennent de trois lectures des relevés, pas du code. Les relevés et les rapports ont été
-  lus par Claude ; le code et les sources qu'ils citent, non.
+- L'emboîtement du § 7 et les documents des deux axes, écrits le 01/12, n'ont pas été contestés.
+- Ce qui est propre à un axe est dans son document.
