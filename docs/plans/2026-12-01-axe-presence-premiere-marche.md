@@ -171,10 +171,11 @@ Chacun est un **[choix du plan]** : CrOliX le corrige à la validation.
    **un écouteur qui lève ne doit jamais la bloquer** ; chaque signal part dans un tour de boucle suivant le son ; un
    test
    dit « le son part avant le signal », et un autre « un faux serveur qui ne répond jamais n'empêche aucune phrase ».
-10. **Le core garde les faits d'une parole dans un magasin à ajout seul**, jamais modifié, conservé 30 jours comme la
-    trace de la porte, de la forme du socle § 6.3 (voir « Les faits »). C'est le magasin des traitements que le core écrit
-    lui-même, la parole d'abord. Les traitements du core de l'axe assistant (son étape 7) s'y brancheront. La première marche
-    de l'axe assistant (lun-docs#260) n'en crée pas : elle garde le fait avec l'événement reçu du poste.
+10. **Le core garde les faits d'une parole dans un magasin à ajout seul**, jamais modifié, conservé 30 jours comme
+    la trace de la porte, de la forme du socle § 6.3 (voir « Les faits »). C'est le magasin des traitements que le
+    core écrit lui-même, la parole d'abord. Les traitements du core de l'axe assistant (son étape 7) s'y brancheront.
+    La première marche de l'axe assistant (lun-docs#260) n'en crée pas : elle garde le fait avec l'événement reçu du
+    poste.
 11. **« Commencée » est un fait sans changement d'état.** Il porte le délai que le corps a mesuré (`after_ms`, de la
     phrase
     reçue au premier son) : un délai relatif, jamais l'heure du corps (le socle § 6.3 range par rang, pas par heure).
