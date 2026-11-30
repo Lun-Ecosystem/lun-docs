@@ -1,8 +1,8 @@
 # Un cycle de vie par traitement
 
 > Cadrage de lun-docs#258. **État : proposé, à contester, puis à valider par CrOliX.** Rien n'est codé.
-> Périmètre : l'aspect « Jarvis » de l'écosystème (les postes, ce qu'ils font, les cartes, le Journal, le contrat).
-> La présence et le compagnon se verront plus tard (CrOliX, le 30/11).
+> Périmètre : complet, sur deux axes. L'automatisation : les postes, ce qu'ils font, les cartes, le Journal, le
+> contrat. La présence et l'émotion : la voix, le tour de parole, l'attention, ce que Natsume commence d'elle-même.
 >
 > Ce qui est écrit ici comme un choix est un **[avis Claude]** tant que CrOliX ne l'a pas validé. Ses mots sont entre
 > guillemets.
@@ -13,8 +13,9 @@
   la base pour éviter les effets de bord d'un patch trop local. Structure complète à revoir. »
 - « Règle absolue : ne te fie pas à notre code, il est entièrement à éprouver. » Et : « mes derniers retours et choix
   sont aussi à éprouver. »
-- Sur les trois approches du § 4 : « Ok va pour la 1. Ce chantier de restructuration se limite à l'aspect Jarvis du
-  projet, on verra l'axe présence et compagnon plus tard. »
+- Sur les trois approches du § 4 : « Ok va pour la 1. »
+- Sur le périmètre : « quand je parlais de Jarvis c'était pour ne pas oublier le second axe très important qu'est la
+  présence et l'émotion, pas pour limiter le chantier ou couper des éléments, il doit être complet ».
 
 ## 2. Ce qui a été lu
 
@@ -44,8 +45,12 @@ protocole JMAP), les protocoles entre un agent central et des agents distants (A
 **L'ancien écosystème**, gardé en archive : sa décision du 12/10/2026, « un seul cycle de vie pour un élément de la
 boîte » (ADR-033 de l'archive), validée par CrOliX et livrée en code le 16/10.
 
+**OpenAmika**, la référence de CrOliX pour la présence : relue pour la façon dont son assistante agit, dont un
+résultat lui revient et dont une parole est tenue pour dite.
+
 **Limites.** Aucun des projets lus n'a exactement notre forme, un centre privé et des postes autonomes : leurs
-façons de faire sont des appuis, pas des preuves. Les sources de la veille n'ont pas été rouvertes une troisième
+façons de faire sont des appuis, pas des preuves. Pour la présence, les appuis sont plus minces : les assistants
+vocaux lus n'ont ni proposition durable ni défaire, et OpenAmika tient ses actions en mémoire, sans journal durable. Les sources de la veille n'ont pas été rouvertes une troisième
 fois. Les 267 incohérences n'ont pas été relues une à une.
 
 ## 3. Le défaut, en une phrase
@@ -188,8 +193,7 @@ Un fait est un événement du contrat, avec en plus de ce qu'il porte aujourd'hu
 - Un fait rejoué, en retard ou dans le désordre ne casse rien : il s'ajoute à sa place, par son heure.
 - **Tout état se relit** : les cartes restent chez le poste, le core les relit sur un signal et, plus lentement,
   de lui-même. C'est la voie des protocoles lus : les signaux se perdent ou se répètent, la lecture fait foi.
-- L'importance d'un fait ne change pas : le poste la propose, le core décide de l'attention. Ce chantier ne touche
-  pas à la porte d'attention.
+- L'importance d'un fait ne change pas : le poste la propose, le core décide de l'attention (§ 5.9).
 
 Ces champs s'ajoutent au contrat. S'ils tiennent sans rupture ou s'il faut une version 2, le plan le dira.
 
@@ -213,8 +217,62 @@ reconstructible à tout moment. C'est une affaire de plan, pas de modèle.
 - **Elle lit la même vue que le panneau** : pas de chemin à part pour elle.
 - **Elle agit par la même porte** : ses outils appellent le catalogue du poste, qui appelle le module, avec la cause
   « Natsume ». Ce qu'elle fait monte donc comme le reste, et se défait comme le reste.
-- Ce qu'elle a le droit de faire seule reste hors de ce chantier (§ 10) ; le modèle en donne la prise : une sorte
+- Ce qu'elle a le droit de faire seule n'est pas encore écrit (§ 10) ; le modèle en donne la prise : une sorte
   d'action et une cause.
+
+### 5.9 La présence et l'émotion
+
+Le second axe : ce que Natsume dit, entend, remarque et ressent. Le défaut du § 3 s'y retrouve, relevé sur `main` :
+
+- **Une réponse finie se modifie** : quand CrOliX la coupe, son texte est remplacé par ce qui a été entendu.
+- **Ce que Natsume commence n'a pas de retour.** Une annonce d'urgence, un rappel, une parole spontanée partent du
+  core vers le corps, qui les dit ou non : rien ne revient. Le réglage « parole spontanée », coupé sur le poste,
+  n'est jamais transmis : le core écrit la phrase, le poste la jette.
+- **Natsume ne sait pas pourquoi elle a été coupée**, ni qu'une liaison perdue a fait manquer ses paroles.
+- **La sourdine se décide à deux endroits**, et « rien n'est dit » n'est pas tenu : une réponse retenue se relâche
+  en sourdine.
+
+**Une parole est un traitement.** Le core l'écrit, le corps la dit : c'est le corps qui exécute.
+
+| État | Pour une parole |
+|---|---|
+| retenu | Écrite, pas encore dite : le corps attend son moment. Cette retenue existe déjà |
+| en cours | Elle se dit |
+| fait | Dite. Son résultat est ce qui a été entendu, en entier ou jusqu'à la coupure, avec la raison de la fin |
+| retiré | Jamais dite, avec la raison : sourdine, absence, réglage, liaison perdue, phrase plus récente |
+| échoué | Le modèle ou la voix a raté |
+
+- **Le corps écrit le fait de la fin**, une fois, quel que soit le chemin : fin naturelle, « Faire taire »,
+  sourdine, phrase suivante, liaison perdue. Le core ne modifie plus la réponse écrite : ce qui a été entendu est
+  un fait de plus, et le fil montre le tour calculé.
+- **Une parole dite ne se défait pas.** Elle n'a pas d'inverse. Couper est un arrêt ; se reprendre est une parole
+  neuve, reliée à la première. C'est ce que fait OpenAmika, qui force une rétractation par un tour neuf.
+- **Dite veut dire commencée à dire.** OpenAmika tient une parole pour livrée quand la voix a commencé à la dire ;
+  sinon elle la remet en file, six essais et quinze minutes au plus. À reprendre pour ce que Natsume commence
+  d'elle-même : une urgence, un résultat qui revient d'un poste.
+- **Natsume lit ces faits** comme les autres : elle sait ce qu'elle a dit, où elle a été coupée, ce qu'elle n'a pas
+  pu dire et pourquoi.
+
+**La présence est un état, pas un traitement.** Présent, absent, occupé, en sourdine, micro ouvert : rien ne
+commence, rien ne finit, rien n'est à trancher. La règle du § 5.3 vaut quand même : un seul endroit du poste écrit
+cet état, et chaque changement est un fait qui monte. Aujourd'hui ces états voyagent en drapeaux dans un battement,
+et certains ne partent jamais.
+
+**L'attention est déjà faite de faits.** La porte écrit une ligne par décision, jamais modifiée ; une notification
+finit envoyée ou écartée. Le modèle ne change pas la décision. Il ajoute la suite : décider de parler ouvre une
+parole, dont la fin revient.
+
+**L'émotion.** L'émotion d'une phrase est une donnée de la parole : elle voyage dans son fait. L'humeur du moment
+est un état tenu au core, par un seul écrivain. Ce point n'a pas été relevé dans le code : il est à relever avant
+d'être planifié (§ 12).
+
+**Ce qui ne s'applique pas tel quel.**
+
+- Le corps tient ses tours en mémoire, pas dans une base. « Un seul écrivain » y veut dire un seul endroit qui
+  décide de la fin d'un tour et en émet le fait.
+- **Rien ne ralentit le premier mot** : un fait part après la parole, il ne s'attend jamais.
+- Une parole n'est ni une carte ni un geste : elle n'entre pas dans « À trancher », et sa place dans le Journal
+  reste à décider (§ 11).
 
 ## 6. Ce que CrOliX verra changer
 
@@ -229,6 +287,9 @@ reconstructible à tout moment. C'est une affaire de plan, pas de modèle.
   attendent, chez le poste.
 - **Un poste injoignable se dit tout de suite**, et non au bout de 5 secondes.
 - **Lun'Avaritia** : rétablir un brouillon refusé n'a plus de limite de 30 secondes.
+- **Ce que Natsume n'a pas pu dire se sait** : une parole retenue par la sourdine, jetée par un réglage ou perdue
+  avec la liaison laisse un fait. Elle le sait, et CrOliX peut le lire.
+- **Une réponse coupée garde son texte** : ce qui a été entendu s'ajoute, sans rien remplacer.
 
 ## 7. Nos choix, après la veille
 
@@ -245,7 +306,9 @@ reconstructible à tout moment. C'est une affaire de plan, pas de modèle.
 | La pastille calculée à la lecture | Gardé, et étendu : toute la ligne se calcule |
 | La sécurité passe par les cartes | Gardé |
 | Un poste marche seul | Gardé : c'est lui qui tient l'état |
-| Natsume peut tout faire | Hors périmètre ; la veille dit : des droits par sorte d'action |
+| Natsume peut tout faire | À écrire (§ 10) ; la veille dit : des droits par sorte d'action |
+| Le core décide de parler, le corps dit | Gardé, avec en plus le retour : dit, coupé ou non dit, et pourquoi |
+| Une réponse coupée voit son texte remplacé | **Changé** : la réponse reste, ce qui a été entendu est un fait de plus |
 
 ## 8. Ce que devient le chantier #255
 
@@ -270,17 +333,27 @@ Chaque étape se livre seule et se termine par le test du § 5.3.
 4. **Lun'Acedia, le reste** : les cartes de l'agent, l'agenda, les tâches.
 5. **Lun'Avaritia** : les brouillons, les lots, les notes.
 6. **Les traitements du core** : ses gestes, la demande confiée, les routines.
+7. **La parole** : le tour, ce que Natsume commence, la coupure, le fait de ce qui a été dit, au core et dans
+   Lun'Luxuria.
+8. **La présence, l'attention et l'émotion** : l'état du poste en faits, la sourdine décidée à un endroit, l'émotion
+   portée par la parole.
+
+Les étapes 7 et 8 passent par la liaison du core avec le corps, pas par le contrat des postes : si elles peuvent
+avancer en même temps que les étapes 2 à 6, le plan le dira.
 
 La durée n'est pas estimée : c'est le travail du plan. **Le rodage du 08/12 ne tient pas tel quel.**
 
-## 10. Hors périmètre
+## 10. Ce que ce document ne règle pas encore
 
-- La présence et le compagnon : la voix de Lun'Luxuria, la porte d'attention, la parole spontanée, le tour de
-  parole, la personnalité.
-- Les droits de Natsume et la table des ordres.
-- Ce que le relevé a trouvé et qui n'est pas un traitement : les 267 incohérences se trient au plan, étape par
-  étape ; celles qui restent deviennent des issues.
-- Les fronts des satellites.
+Rien n'est sorti du chantier. Ces points ont leur prise dans le modèle, et leur règle reste à écrire.
+
+- **Les droits de Natsume et la table des ordres** : le modèle donne la sorte d'action et la cause ; ce qu'elle
+  peut faire seule, sorte par sorte, reste à écrire.
+- **L'émotion et l'humeur** : à relever dans le code avant d'être planifiées.
+- **La mémoire de la relation** et ce que le compagnon garde seul sur le poste : non relevés comme traitements.
+- **Le dessin des écrans** : ils lisent des vues ; leur forme est un travail de design, après le modèle.
+- **Les 267 incohérences** : elles se trient au plan, étape par étape ; celles que le modèle ne supprime pas
+  deviennent des issues.
 
 ## 11. Ce que CrOliX a à trancher
 
@@ -288,7 +361,8 @@ La durée n'est pas estimée : c'est le travail du plan. **Le rodage du 08/12 ne
    de contrôle ». Ici le cas disparaît autrement : défaire ne modifie plus rien, c'est un traitement neuf.
 2. **La retenue passe du core à celui qui exécute**, et ne vaut plus que pour ce qui ne se défait pas.
 3. **Une validation défaite ramène une proposition neuve**, repliée dans la même ligne du Journal.
-4. **Le rodage** : sa date, une fois le plan écrit.
+4. **Une parole au Journal** : toutes, seulement celles que Natsume commence d'elle-même, ou aucune.
+5. **Le rodage** : sa date, une fois le plan écrit.
 
 ## 12. Non vérifié
 
@@ -297,3 +371,6 @@ La durée n'est pas estimée : c'est le travail du plan. **Le rodage du 08/12 ne
 - Que chaque sorte d'action du catalogue de Lun'Acedia a bien un inverse ou une retenue : à dresser au plan.
 - Le code de l'ancien écosystème qui applique sa décision d'octobre : seule la décision a été relue.
 - La raison pour laquelle Inbox Zero a abandonné ses propositions à valider : non trouvée.
+- L'émotion par phrase et l'humeur : leur code n'a pas été relevé.
+- Ce que l'envoi d'un fait par parole coûte au délai du premier mot : non mesuré.
+- Le § 5.9 a été écrit après le lancement des contradicteurs, qui ont reçu la correction de périmètre en route.
