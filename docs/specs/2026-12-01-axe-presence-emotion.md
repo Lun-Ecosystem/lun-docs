@@ -122,9 +122,10 @@ Lu dans son code le 01/12, ses deux plus gros fichiers par plages.
 ## 6. L'ordre
 
 1. **La première marche : une parole de bout en bout.** Une annonce d'urgence : écrite par le core, remise au
-   corps, dite, et le signal de fin revient. Puis ses trois autres fins : coupée, écartée par le réglage « urgences
-   dites » du poste, liaison perdue. La sourdine n'écarte pas une urgence : elle se dit malgré elle. La preuve, au
-   banc de présence, sans oreille : quatre scénarios, quatre fins lues au core.
+   corps, dite, et le signal de fin revient. Puis ses autres fins : coupée (par « Faire taire » ou par la voix de
+   CrOliX) ; jetée (une urgence qui attendait derrière une réponse qu'on fait taire, ou que la liaison perdue vide) ;
+   jamais reçue (aucun corps abonné), ou liaison perdue. La sourdine n'écarte pas une urgence : elle se dit malgré
+   elle. La preuve, au banc de présence, sans oreille, puis les fins lues au core.
 2. **La réponse coupée** : le texte gardé, la coupure en fait (point 5 du § 8).
 3. **Ce que Natsume commence d'elle-même** : le rappel, la parole spontanée, le résultat qui revient ; le réglage du
    poste connu du core.
