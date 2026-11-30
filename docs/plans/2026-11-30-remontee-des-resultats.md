@@ -322,7 +322,7 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 
 ### 3. Lun'Acedia, le serveur
 
-- [ ] Agent ordinaire (le serveur d'un poste n'a pas d'agent de métier ; `lun:dev-core` est réservé au core), après
+- [x] Agent ordinaire (le serveur d'un poste n'a pas d'agent de métier ; `lun:dev-core` est réservé au core), après
   2. **1,25 session.**
   - Un module de la phrase, dans `server/src/triage/` : la phrase d'une ligne du journal (le lieu, puis qui), tirée
     des étiquettes avant et après, des noms des boîtes et du nom de l'agent. Seule source de ce texte.
