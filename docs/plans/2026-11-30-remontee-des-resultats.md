@@ -12,7 +12,7 @@
 > (titre, résultat, issue) : c'est une refonte transverse au sens de `standards/workflow.md`.
 >
 > **État :** rédigé puis contesté le 30/11 (objections intégrées ou réfutées en fin de plan). **Validé par CrOliX
-> le 01/12**, avec ses deux précisions sur Q2 (une entrée suit un traitement ; un traitement a une fin nette). Le
+> le 30/11**, avec ses deux précisions sur Q2 (une entrée suit un traitement ; un traitement a une fin nette). Le
 > délai du choix 5 est une proposition qu'il peut encore corriger.
 
 **But :** ce qu'un poste a fait monte au core comme un fait, écrit par le poste. Le core le garde au Journal, le
@@ -21,7 +21,7 @@ montre dans la liste et le panneau, et Natsume le lit. Toute entrée du Journal 
 Ce plan exécute le § 1 (la lecture), le § 3 (la voie A) et le § 6 (les huit réponses de CrOliX) du cadrage. Il ne les
 rouvre pas. Le § 4 sert de dessin de départ ; là où il diverge du § 6, le § 6 fait foi. Cinq points que le § 4 ne
 tranchait pas sont posés ici et signalés « [choix du plan] » : CrOliX les corrige à la validation. Le quatrième et le
-cinquième mettent en œuvre ses précisions du 01/12 sur Q2.
+cinquième mettent en œuvre ses précisions du 30/11 sur Q2.
 
 ## Critères de fin
 
@@ -33,11 +33,11 @@ Tous vérifiables en local, sur une base de recette amorcée, sauf les deux mesu
       du journal du tri du poste, écrite une seule fois, au serveur.
 - [ ] **Une carte relue porte son résultat.** Proposition validée, corrigée (la boîte **finale**) ou refusée ; carte
       de l'agent exécutée ; carte de fiche de Lun'Avaritia validée. Absent tant que la carte attend.
-- [ ] **L'entrée suit le traitement** (Q2, précisée par CrOliX le 01/12). Une entrée du Journal trace le cycle de
+- [ ] **L'entrée suit le traitement** (Q2, précisée par CrOliX le 30/11). Une entrée du Journal trace le cycle de
       vie d'un traitement, pas un objet : la proposition de ranger un mail, sa validation, sa correction, son
       annulation tiennent en une entrée, dont le résultat est le dernier. Un autre traitement du même mail (une
       demande de le déplacer) a la sienne. Un événement rejoué à la reconnexion n'ajoute rien.
-- [ ] **Un traitement a une fin nette** (CrOliX, le 01/12). Une entrée qui a pris son issue finale et dont le délai
+- [ ] **Un traitement a une fin nette** (CrOliX, le 30/11). Une entrée qui a pris son issue finale et dont le délai
       d'annulation est passé ne change plus : ni étape, ni résultat, ni pastille. Ce qui arrive ensuite au même
       mail est un traitement nouveau, avec son entrée.
 - [ ] **L'entrée dit de quoi elle parle** : pour un mail, son objet en titre, « De : … » dans le panneau, et le lien
@@ -180,12 +180,12 @@ Ce que le § 4 du cadrage laissait ouvert, tranché au plus petit. **[choix du p
      d'un mail que l'IA avait rangé seule, le rangement à la main qui règle une proposition, et l'annulation de
      l'un de ces gestes. Une seule entrée, qui suit ce cycle tant qu'il n'est pas clos (choix 5) ;
    - un geste à la main sur un mail dont la proposition attend encore (archivé sans trancher) met fin à ce tri :
-     il entre dans la même entrée (validé par CrOliX le 01/12) ;
+     il entre dans la même entrée (validé par CrOliX le 30/11) ;
    - **une carte de l'agent** est un traitement : sa propre entrée, même si le mail en a déjà une ;
    - **tout autre geste à la main** (ranger un mail dont le tri est réglé, archiver, corbeille, indésirable) est un
      traitement fait d'un coup : une entrée, « Fait ». Son annulation la continue.
    - Les phrases gardent le texte exact de l'écran d'aujourd'hui, sans guillemets autour de la boîte : « Rangé dans
-     Factures par une règle » (validé par CrOliX le 01/12). Les exemples de ce plan qui en mettent sont à lire sans.
+     Factures par une règle » (validé par CrOliX le 30/11). Les exemples de ce plan qui en mettent sont à lire sans.
    - Chaque entrée née d'un mail porte de quoi il parle : l'objet en titre, « De : … » en `lines` (masqué, montré
      dans le panneau), le lien vers le mail.
 5. **La fin d'un cycle, une seule règle, au core, pour tous les postes.**
@@ -203,16 +203,16 @@ Ce que le § 4 du cadrage laissait ouvert, tranché au plus petit. **[choix du p
      validation annulée la remet « À trancher ».
    - **Après le délai**, le même fait ouvre une entrée neuve, dont le résultat dit ce qu'il défait ou corrige.
      L'entrée close reste telle qu'elle était. **Une carte close qui reviendrait en attente n'est pas un cas
-     prévu** (CrOliX, le 01/12 : il n'est plus possible si les cycles sont bornés et clos) : un poste aligné ne le
+     prévu** (CrOliX, le 30/11 : il n'est plus possible si les cycles sont bornés et clos) : un poste aligné ne le
      produit pas. Le core garde ce chemin comme un verrou, pour qu'une entrée close ne change jamais, même face à
      un poste plus ancien ou mal aligné ; la carte qui attend alors une décision n'est pas perdue, elle a une
      entrée neuve.
-   - **Le poste tient le même délai** (CrOliX, le 01/12 : « aligné à notre règle du core pour éviter tout cas hors
+   - **Le poste tient le même délai** (CrOliX, le 30/11 : « aligné à notre règle du core pour éviter tout cas hors
      de contrôle »). Lun'Acedia laisse aujourd'hui annuler une ligne de son journal du tri sans limite de temps,
      par l'écran du journal, par les notifications d'annulation, par la carte d'un agent et par le catalogue.
      Demain son serveur refuse toute annulation passé le délai, d'où qu'elle vienne, et ses écrans ne la proposent
      plus. Après le délai, défaire un rangement est un geste nouveau (ranger ailleurs à la main, ou le demander) :
-     un traitement nouveau, avec son entrée. Relu le 01/12 : chez Lun'Acedia, seule l'annulation remet une
+     un traitement nouveau, avec son entrée. Relu le 30/11 : chez Lun'Acedia, seule l'annulation remet une
      proposition en attente (le tri ne propose pas deux fois pour un même mail).
    - **Lun'Avaritia s'aligne aussi** : elle laisse aujourd'hui 30 secondes pour remettre en file un brouillon
      refusé (`server/src/brain/drafts.ts`, `UNDO_MS`), trois fois le délai d'un poste. Elle passe à 10 secondes
@@ -644,7 +644,7 @@ Le plan a été attaqué par un contradicteur avant d'être donné à CrOliX. Ce
 - **Intégré.** L'estimation : les migrations des tables d'événements et les outils de mesure manquaient ; le total
   passe de 9,25 à 10,5, et le plan dit que tout ne tiendra pas sur un soir et un jour.
 - **Intégré.** Une proposition réglée par un rangement à la main n'avait pas de résultat (tâche 3).
-- **Tranché par CrOliX le 01/12.** Une carte de l'agent sur un mail déjà au Journal : deux traitements, deux
+- **Tranché par CrOliX le 30/11.** Une carte de l'agent sur un mail déjà au Journal : deux traitements, deux
   entrées. Le rattachement ne se fait plus par le mail mais par le traitement (choix 1 et 4), et un traitement a
   une fin nette (choix 5) : une décision annulée ne rouvre son entrée que dans le délai d'annulation.
 - **Écrit en limite.** L'ordre entre le résultat d'une carte et celui d'un événement : le dernier reçu.
@@ -655,13 +655,13 @@ Le plan a été attaqué par un contradicteur avant d'être donné à CrOliX. Ce
 - **Réfuté.** Regrouper par type d'événement plutôt que par `group` : deux types du même poste qui disent la même
   chose (un mail rangé seul, un mail rangé à la main) doivent tomber dans le même groupe.
 
-## La confrontation aux flux du 01/12
+## La confrontation aux flux du 30/11
 
 À la demande de CrOliX (« reprendre notre cartographie des flux et voir ce que change notre chantier »), un agent a
 confronté les 307 scénarios de `docs/flux/` au code du chantier, en lecture seule. Chaque constat a été relu dans
 le code avant d'être écrit ici.
 
-**À corriger dans ce chantier** (correctifs lancés le 01/12, à cocher avec la tâche 13).
+**À corriger dans ce chantier** (correctifs lancés le 30/11, à cocher avec la tâche 13).
 
 - **Un fait arrivé tard modifiait une entrée close** (S4.28, S4.20, S11.2, S12.13, S9.17). La règle ne comptait
   que vers l'avenir : un événement rejoué, plus ancien que le dernier fait de l'entrée, la rejoignait et écrasait

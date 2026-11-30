@@ -290,14 +290,14 @@ Posées une à une, écrites dans ses mots.
   donc aussi ; la liste du Journal regroupe.
 - **Q2, le 30/11 : l'entrée suit le mail.** « Oui, l'entrée suit le mail. » Un fait nouveau sur le même mail
   s'ajoute à la chaîne de son entrée, dont le résultat devient le dernier.
-  **Précisé le 01/12, à la lecture du plan : l'entrée suit un traitement, pas un objet.** « Une carte dans le
+  **Précisé le 30/11, à la lecture du plan : l'entrée suit un traitement, pas un objet.** « Une carte dans le
   journal doit à mon sens suivre un traitement et pas un objet. Quand un mail reçu remonte au core, ce qui est
   suivi ce n'est pas le mail en tant que tel mais la proposition de ranger et taguer le mail (avec quand même le
   mail remonté pour savoir de quoi parle le mail, de qui il vient…). Ça vaut pour toutes les cartes et satellites :
   on remonte des propositions automatiques ou spontanées, à la demande, donc une carte dans le journal tracke son
   cycle de vie. » Et : « si un mail subit deux traitements différents (traitement IA validé, puis demande à
   Natsume de le déplacer), il y aura deux cartes. »
-  **Et, le 01/12 : un traitement a une fin nette.** « Je pense qu'il est important de bien déterminer une fin
+  **Et, le 30/11 : un traitement a une fin nette.** « Je pense qu'il est important de bien déterminer une fin
   nette d'un cycle de traitement afin de qualifier une carte de faite et donc plus altérable (pas de suite à la
   chaîne), comme par exemple le délai de 5 s pour annuler une validation. »
   **Et sur l'annulation sans limite de temps du journal du tri de Lun'Acedia** : « le point sur la durée
