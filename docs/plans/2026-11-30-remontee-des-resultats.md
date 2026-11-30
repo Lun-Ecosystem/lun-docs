@@ -240,10 +240,12 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 ### 1. Le contrat 1.10 et le dictionnaire
 
 - [ ] Agent ordinaire, sur `docs/cadrage-remontee`. **0,5 session.**
-  - `standards/contrat-satellite.md` : la version ; `result` dans `Card` et `LunEvent`, `treatment` et `group` dans `LunEvent` ;
+  - `standards/contrat-satellite.md` : la version ; `result` dans `Card` et `LunEvent`, `treatment` et `group`
+    dans `LunEvent` ;
     le `log` qui porte un `result` ; la phrase des cartes (« la décision reste au poste, son résultat monte ») ; la
     règle de masquage ; le rattachement (« les faits d'un même poste et d'un même `treatment` sont une seule
-    entrée, celle de la carte quand il y en a une ; le dernier `result` reçu fait foi ») ; une carte qui revient en attente se signale par le `log` de
+    entrée, celle de la carte quand il y en a une ; le dernier `result` reçu fait foi ») ;
+    une carte qui revient en attente se signale par le `log` de
     la 1.6 ; la phrase au « Versionnement » (« un core plus ancien ignore `result`, `treatment` et `group` ; face à un
     poste qui ne les sert pas, le core écrit l'entrée comme avant »). Le commentaire de `Health` dit encore
     `'1.8'` : à corriger.
@@ -296,7 +298,8 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
   - `listJournal` (`journal.ts`) sert la phrase et ses parties avec chaque ligne, pour la vue (tâche 4).
   - **Une migration** : la table `events` (`server/src/contract/events.ts`, `emitEvent`) n'a pas de colonne pour
     `result`, `treatment`, `group`. Trois colonnes facultatives, par le mécanisme de migration du dépôt.
-  - `pipeline.ts` : `result`, `treatment`, `group` (« mails rangés ») et « De : … » sur `mail.triaged` ; l'événement `log` pour l'IA à
+  - `pipeline.ts` : `result`, `treatment`, `group` (« mails rangés ») et « De : … » sur `mail.triaged` ;
+    l'événement `log` pour l'IA à
     importance `none` ; `mail.moved` en `log` (même `group`) depuis le chemin de l'écran (l'appel de
     `afterUserAction` dans `app.ts`), depuis `correct` d'un mail rangé seul, et depuis l'annulation par l'écran
     (`triage/routes.ts`), chacun avec le `treatment` du choix 4. Le chemin du catalogue n'émet pas : la carte porte
@@ -349,7 +352,8 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
   - **La lettre** : une seule entrée par matin, celle de la routine, avec le résultat ; l'événement émis pour la
     notification n'entre plus au Journal ; une lettre en échec garde « Échoué », sans résultat.
   - **L'outil de relecture** de Natsume rend le résultat de chaque entrée ; la recherche le trouve par ses mots.
-  - **Compatibilité** : un faux poste 1.9 (sans `result`, `treatment`, `group`) donne exactement les entrées d'aujourd'hui,
+  - **Compatibilité** : un faux poste 1.9 (sans `result`, `treatment`, `group`) donne exactement les entrées
+    d'aujourd'hui,
     pastille en plus ; un faux poste qui déclare « 1.10 » garde chaque comportement lié aux versions 1.4 à 1.9.
   - Preuve : les nouveaux tests en échec, sortie rendue.
 
@@ -421,7 +425,8 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
     appelé, réponde. Si celui-là ne peut pas porter un second appel du modèle, le jeu de scènes de Natsume, qui a
     déjà sa base en mémoire, sert de base. Pas d'outil neuf.
   - **Le corpus** : la journée de la tâche 9. 10 questions sur un mail (« tu as fait quoi du mail de Camille ? »,
-    « où est passé celui d'Hugo ? »…), dont deux sur un mail rangé la veille et corrigé aujourd'hui, et deux sur un mail qui a
+    « où est passé celui d'Hugo ? »…), dont deux sur un mail rangé la veille et corrigé aujourd'hui,
+    et deux sur un mail qui a
     deux traitements ; 5 questions
     sur la journée (« j'ai eu des mails ? », « Lun'Acedia a fait quoi ? ») ; 5 messages sans rapport (« merci »,
     une question d'agenda). Deux passes : 40 réponses.
