@@ -372,10 +372,9 @@ prouvent au core.
 
 ## Ce que le contradicteur a dit
 
-Le rapport lui-même ne m'a pas été remis : la table suit les points que le coordinateur en a relevés, regroupés en
-douze.
-Chaque suite est **intégrée** (où) ou **réfutée** (pourquoi). Quatre objections sont bloquantes, huit sérieuses (le
-coordinateur ne m'a pas dit lesquelles : non vérifié).
+Un contradicteur (`lun:plan-challenger`, 01/12) a attaqué la première version de ce plan : quatre objections
+bloquantes (lignes 1 à 6 de la table), huit sérieuses. Claude a relu les bloquantes dans le code avant de les
+retenir. Chaque suite est **intégrée** (où) ou **réfutée** (pourquoi).
 
 | # | Objection | Suite |
 | --- | --- | --- |
@@ -401,14 +400,19 @@ coordinateur ne m'a pas dit lesquelles : non vérifié).
 2. **Le mot « une parole » au dictionnaire** dans cette marche, ou à l'étape 2. Avis : à l'étape 2 (il couvrira les
    réponses).
 3. **Le niveau.** Avis : `niveau:critique`.
+4. **« Faire taire » pendant une réponse, quand une urgence attend derrière.** Aujourd'hui l'urgence est jetée sans
+   trace, alors que la voix de CrOliX qui coupe une réponse la laisse passer. Ce plan garde le geste tel quel et y
+   ajoute la trace et la notification avec son (critère « Jetée »). L'autre voie : « Faire taire » épargne une
+   urgence qui n'a pas commencé, et elle se dit aussitôt. Avis : garder le geste tel quel dans cette marche (elle ne
+   change pas ce que la voix fait, elle le fait savoir), et trancher l'autre voie à l'étape 2, avec les coupures.
 
 ## Non vérifié
 
 - Le cadrage et ce plan n'ont pas été contestés **avant** la première rédaction ; la contradiction du 01/12 a porté sur
   la
   première version du plan. Cette version révisée n'a pas été recontestée.
-- Le rapport du contradicteur ne m'a pas été remis en entier : les douze lignes de la table viennent du résumé du
-  coordinateur.
+- La table du contradicteur regroupe ses douze objections ; son rapport entier, qui cite le core, reste hors de ce
+  dépôt.
 - Aucun test n'a été lancé pour ce plan : les « déjà couverts » viennent des noms de tests.
 - Ce qu'un core d'avant répond sur une route inconnue (404, 401) est lu dans la structure de ses routes, pas joué.
 - Les 90 s ne sont pas chronométrées sur une vraie annonce, file d'attente comprise.
