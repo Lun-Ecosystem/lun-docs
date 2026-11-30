@@ -282,7 +282,7 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 
 ### 2. Lun'Acedia, les tests
 
-- [ ] Agent `lun:testeur`. Ne touche pas au code de production. **0,5 session.**
+- [x] Agent `lun:testeur`. Ne touche pas au code de production. **0,5 session.**
   - `server/src/triage/journal.test.ts` : la phrase d'une ligne du journal, au serveur, pour chaque cas de `where`
     et `by` d'aujourd'hui (règle, IA, à la main, agent, proposition validée, corrigée, refusée, corbeille,
     indésirable, archivé). Le texte attendu est celui de la vue d'aujourd'hui, à l'identique.
