@@ -78,7 +78,8 @@ Il ne s'applique pas en entier. Une partie y gagne, une partie n'a rien à y gag
 - **Présent, absent, occupé, en sourdine, micro ouvert** : un état courant, où la dernière valeur l'emporte. Ce ne
   sont pas des traitements : rien ne commence, rien ne finit.
 - **Un seul endroit du poste écrit chaque mode**, et chaque changement est un fait qui monte tout de suite.
-- **La sourdine se décide à un seul endroit.** Une parole qu'elle écarte finit « retirée », avec sa raison.
+- **La sourdine se décide à un seul endroit.** Une parole qu'elle écarte finit « retirée », avec sa raison. Une urgence
+  n'est pas écartée : elle se dit malgré la sourdine.
 
 ### 3.4 Ce qui n'y gagne rien
 
@@ -121,8 +122,9 @@ Lu dans son code le 01/12, ses deux plus gros fichiers par plages.
 ## 6. L'ordre
 
 1. **La première marche : une parole de bout en bout.** Une annonce d'urgence : écrite par le core, remise au
-   corps, dite, et le signal de fin revient. Puis ses trois autres fins : coupée, écartée par la sourdine, liaison
-   perdue. La preuve, au banc de présence, sans oreille : quatre scénarios, quatre fins lues au core.
+   corps, dite, et le signal de fin revient. Puis ses trois autres fins : coupée, écartée par le réglage « urgences
+   dites » du poste, liaison perdue. La sourdine n'écarte pas une urgence : elle se dit malgré elle. La preuve, au
+   banc de présence, sans oreille : quatre scénarios, quatre fins lues au core.
 2. **La réponse coupée** : le texte gardé, la coupure en fait (point 5 du § 8).
 3. **Ce que Natsume commence d'elle-même** : le rappel, la parole spontanée, le résultat qui revient ; le réglage du
    poste connu du core.
