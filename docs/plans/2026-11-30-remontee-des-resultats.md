@@ -257,7 +257,7 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 
 ### 1. Le contrat 1.10 et le dictionnaire
 
-- [ ] Agent ordinaire, sur `docs/cadrage-remontee`. **0,5 session.**
+- [x] Agent ordinaire, sur `docs/cadrage-remontee`. **0,5 session.**
   - `standards/contrat-satellite.md` : la version ; `result` dans `Card` et `LunEvent`, `treatment` et `group`
     dans `LunEvent` ;
     le `log` qui porte un `result` ; la phrase des cartes (« la décision reste au poste, son résultat monte ») ; la
