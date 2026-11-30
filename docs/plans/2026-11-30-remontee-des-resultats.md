@@ -354,7 +354,7 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 
 ### 4. Lun'Acedia, la vue du journal du tri
 
-- [ ] Agent `lun:dev-front`, après 3. **0,5 session.**
+- [x] Agent `lun:dev-front`, après 3. **0,5 session.**
   - `views/src/lib/mail/Journal.svelte` : `where` et `by` disparaissent ; la ligne s'écrit avec la phrase et ses
     parties servies. Même rendu qu'avant, à l'œil et au lecteur d'écran (`rowLabel`).
   - **« Annuler » ne s'offre que dans le délai** : sur une ligne du journal du tri, et sur une carte exécutée dans
