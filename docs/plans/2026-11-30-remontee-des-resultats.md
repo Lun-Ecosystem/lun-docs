@@ -427,7 +427,7 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 
 ### 7. Le core, les écrans du Journal
 
-- [ ] Agent `lun:dev-front`, après 6. Composants du kit existants seulement (`ListRow`, `Badge` et ce que le Journal
+- [x] Agent `lun:dev-front`, après 6. Composants du kit existants seulement (`ListRow`, `Badge` et ce que le Journal
   emploie déjà). **1 session.**
   - La liste : sous le titre, « Poste · résultat (sa première ligne) » à la place de la précision courte, la
     précision restant quand il n'y a pas de résultat. Les pastilles nouvelles dans la table des issues
