@@ -172,10 +172,9 @@ Chacun est un **[choix du plan]** : CrOliX le corrige à la validation.
    test
    dit « le son part avant le signal », et un autre « un faux serveur qui ne répond jamais n'empêche aucune phrase ».
 10. **Le core garde les faits d'une parole dans un magasin à ajout seul**, jamais modifié, conservé 30 jours comme la
-    trace
-    de la porte, de la forme du socle § 6.3 (voir « Les faits »). Il est commun avec la première marche de l'axe
-    assistant
-    (lun-docs#260, lun-anima#203) : la marche qui arrive la première le crée, l'autre s'y branche.
+    trace de la porte, de la forme du socle § 6.3 (voir « Les faits »). C'est le magasin des traitements que le core écrit
+    lui-même, la parole d'abord. Les traitements du core de l'axe assistant (son étape 7) s'y brancheront. La première marche
+    de l'axe assistant (lun-docs#260) n'en crée pas : elle garde le fait avec l'événement reçu du poste.
 11. **« Commencée » est un fait sans changement d'état.** Il porte le délai que le corps a mesuré (`after_ms`, de la
     phrase
     reçue au premier son) : un délai relatif, jamais l'heure du corps (le socle § 6.3 range par rang, pas par heure).
@@ -389,7 +388,7 @@ coordinateur ne m'a pas dit lesquelles : non vérifié).
 | 8 | « Retourne à la porte » change la porte et la file, pas seulement une lecture | Intégrée : dit tel quel dans l'issue privée ; seule la file notifie, jamais la route des signaux |
 | 9 | La voix de CrOliX est une quatrième façon de couper | Intégrée : tableau des signaux, tâche 3, scénario `urgence-coupee-voix` |
 | 10 | Le délai du premier mot ne se prouve pas par un chiffre sur une horloge virtuelle | Intégrée : choix 9, scénario de signaux lents et mesure du desktop retirés |
-| 11 | Un seul magasin de faits au core | Intégrée : choix 10 et issue privée (lun-docs#260, lun-anima#203) |
+| 11 | Un seul magasin de faits au core, partagé avec l'axe assistant | Intégrée, précisée : choix 10 (un magasin des traitements du core, que l'axe assistant rejoindra à son étape 7) |
 | 12 | OpenAmika n'a pas le signal de voix finie dans `brain/PROTOCOL.md` | **Réfutée en partie :** il existe : `docs/ARCHITECTURE.md:97` (`message/inject/protect/commit/speech_done`, entre le cerveau et la voix). Reste vrai : OpenAmika n'a **pas** de « pas dite » envoyé au cerveau ; ce signal est notre ajout, justifié par le choix 5 |
 
 ## Questions pour CrOliX
