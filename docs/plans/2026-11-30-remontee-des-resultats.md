@@ -401,7 +401,7 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 
 ### 6. Le core, le code de ce qui ne saute pas
 
-- [ ] Agent `lun:dev-core`, après 5. **1,25 session.**
+- [x] Agent `lun:dev-core`, après 5. **1,25 session.**
   - Garder `result`, `treatment`, `group` reçus d'un événement ; lire `result` d'une carte relue.
   - Un `log` avec `result` entre au Journal.
   - Rattacher par `treatment`, dans la même transaction que l'enregistrement de l'événement, et seulement quand
