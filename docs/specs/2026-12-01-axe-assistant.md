@@ -1,6 +1,6 @@
 # L'axe assistant : ce que les postes font
 
-> Cadrage de lun-docs#258, premier axe. **État : proposé, contesté une fois, à valider par CrOliX.** Rien n'est codé.
+> Cadrage de lun-docs#258, premier axe. **État : validé par CrOliX le 01/12, après une contradiction.** Rien n'est codé.
 > Le socle commun et l'emboîtement avec l'axe présence sont dans `2026-11-30-cycle-de-vie-des-traitements.md`,
 > appelé ici « socle ». Les mots, les états et la forme d'un fait y sont définis.
 >
@@ -258,9 +258,10 @@ Les étapes 5, 6 et 7 ne dépendent pas l'une de l'autre. La durée n'est pas es
 - **Les incohérences que le modèle ne supprime pas** : environ 190 sur les deux axes, à trier au plan, étape par
   étape ; celles qui restent deviennent des issues.
 
-## 9. À trancher, avec les recommandations
+## 9. Ce qui a été tranché
 
-Chaque point dit ce que les sources lues en disent, ce que notre contexte y ajoute, et une recommandation.
+**Le 01/12, CrOliX a validé les quatre recommandations ci-dessous** (« Ok je valide »). Chaque point dit ce
+que les sources lues en disent, ce que notre contexte y ajoute, et la recommandation retenue.
 
 **1. Défaire sans délai, gardé par l'état de l'objet.**
 

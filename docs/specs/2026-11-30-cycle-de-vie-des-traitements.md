@@ -1,6 +1,6 @@
 # Un cycle de vie par traitement : le socle
 
-> Cadrage de lun-docs#258. **État : proposé, contesté une fois (§ 8), à valider par CrOliX.** Rien n'est codé.
+> Cadrage de lun-docs#258. **État : validé par CrOliX le 01/12, après une contradiction (§ 8).** Rien n'est codé.
 > Le chantier a deux axes, chacun avec son document : l'axe assistant (`2026-12-01-axe-assistant.md`) et l'axe présence
 > et émotion (`2026-12-01-axe-presence-emotion.md`). Ce document garde ce qui leur est commun, et la façon dont ils
 > s'emboîtent.
@@ -250,7 +250,7 @@ un), contre ses sources, contre son périmètre et son coût. Aucun n'a relu le 
 | Corriger une carte change ce que le traitement va faire | Intégrée : assistant § 2.4 |
 | Un inverse ne défait que l'objet, pas la règle ni l'exemple appris | Intégrée : assistant § 2.4 |
 | La tenue chez le poste : pas de route, la voix, le redémarrage | Intégrée : assistant § 2.5 ; la route est à écrire au contrat |
-| Une proposition n'a pas d'identité ; qui produit la proposition neuve | À trancher : § 9 |
+| Une proposition n'a pas d'identité ; qui produit la proposition neuve | Tranchée : § 9 |
 | Les effets de métier manquent à la liste | Intégrée : assistant § 2.3 |
 | La sécurité : une suppression s'exécute sans carte | Intégrée : assistant § 2.2 |
 | La porte d'attention recevrait chaque fait | Intégrée : assistant § 2.6 |
@@ -276,9 +276,10 @@ un), contre ses sources, contre son périmètre et son coût. Aucun n'a relu le 
 
 L'axe présence, repris après les deux relevés du 01/12 et écrit à part, n'a pas été contesté à son tour.
 
-## 9. Ce que CrOliX a à trancher
+## 9. Ce que CrOliX a tranché
 
-Chaque point a sa recommandation, appuyée sur les sources lues et sur notre contexte.
+**Le 01/12, CrOliX a validé en bloc les neuf recommandations** (« Ok je valide »). Chacune s'appuie sur
+les sources lues et sur notre contexte ; elles sont gardées telles qu'elles lui ont été soumises.
 
 - **L'axe assistant** : quatre points (assistant § 9). Défaire sans délai ; la tenue chez celui qui exécute ; ce
   qui revient après une validation défaite ; le Journal du core vide à la bascule.

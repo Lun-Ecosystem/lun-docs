@@ -1,6 +1,6 @@
 # L'axe présence et émotion
 
-> Cadrage de lun-docs#258, second axe. **État : proposé, pas encore contesté, à valider par CrOliX.** Rien n'est
+> Cadrage de lun-docs#258, second axe. **État : validé par CrOliX le 01/12, sans avoir été contesté.** Rien n'est
 > codé. Le socle commun et l'emboîtement avec l'axe assistant sont dans
 > `2026-11-30-cycle-de-vie-des-traitements.md`, appelé ici « socle ». Les mots, les états et la forme d'un fait y
 > sont définis.
@@ -140,10 +140,11 @@ Les étapes 2, 3 et 4 ne dépendent pas l'une de l'autre. La durée n'est pas es
 - **Laquelle des deux décisions de la porte d'attention fait foi**, à l'arrivée ou à l'envoi.
 - **Les 27 défauts ordinaires** de cet axe : à trier au plan.
 
-## 8. À trancher, avec les recommandations
+## 8. Ce qui a été tranché
 
-Chaque point dit ce que les sources lues en disent, ce que notre contexte y ajoute, et une recommandation. La
-numérotation suit celle du socle.
+**Le 01/12, CrOliX a validé les trois recommandations ci-dessous** (« Ok je valide »). Chaque point dit ce
+que les sources lues en disent, ce que notre contexte y ajoute, et la recommandation retenue. La numérotation
+suit celle du socle.
 
 **5. Une réponse coupée.**
 
