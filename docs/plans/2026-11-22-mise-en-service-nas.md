@@ -807,7 +807,7 @@ section de fermeture à part : la fermeture est la tâche 18, qui vient après l
 **Ce que le soir rend.**
 
 - Une copie hors du NAS posée et vue, et une restauration essayée à part sur les trois bases, sans rien remplacer.
-- Un retour arrière joué sur l'instance, avec sa copie d'avant lue.
+- Une copie d'avant une mise à jour lue entière : c'est la parade d'un retour arrière, déjà joué le 26/11.
 - Au choix de CrOliX, le dernier geste : l'arrêt d'une nuit du NAS et son rallumage.
 
 **La règle du soir.** Toute base porte de vraies données : le core et Lun'Acedia depuis le 24/11, la bibliothèque
@@ -819,10 +819,10 @@ depuis le 29/11 (27 notes de départ). **Aucune restauration à la place ne se j
 - **La clé de la session** est rechargée par CrOliX, dans son terminal : elle dure quatre heures. Une étape ne se
   commence pas si la clé risque d'expirer en route ; en cas de doute, la clé est rechargée d'abord. La session ne
   touche jamais à la clé.
-- **L'heure.** Le plan cite la nuit manquée et la lettre du matin, jouées dans la minute qui suit un démarrage, et un
-  rallumage « après 5 h » ; la lettre du 27/11 est écrite à 7 h 30. D'après la consigne du soir, la nuit du core
-  tourne à 5 h et la lettre à 7 h 30. Rien ne coupe le NAS, ne redémarre une app ni ne lance un `deploy` dans l'heure
-  qui précède 5 h, ni pendant la lettre.
+- **L'heure.** La nuit du core tourne à 5 h ([feuille de route](2026-11-07-feuille-de-route-mvp.md), B12) et la
+  lettre part à 7 h 30 (celle du 30/11). Le plan veut la nuit manquée et la lettre jouées dans la minute qui suit un
+  démarrage, et un rallumage « après 5 h ». Rien ne coupe le NAS ni ne redémarre une app dans l'heure qui précède
+  5 h, ni pendant la lettre.
 - **Le point de départ.** La session joue `gestes` et `version` : la porte répond, et le numéro est relu (voir « Non
   vérifié »). Si la porte refuse ou ne répond pas, le soir s'arrête : la pose se contrôle par son README, « Vérifier
   qu'elle tient », par CrOliX.
@@ -905,21 +905,25 @@ déjà écrites : une entrée créée maintenant n'y est pas. Deux voies, au cho
 l'étape ne se tient qu'avec la lecture de CrOliX, ce que le plan écrit déjà (tâche 11). Le retrait de l'essai (conteneur
 et volume jetables) est à lui : jamais un geste de la porte.
 
-#### Étape 5. Un retour arrière, avec sa copie d'avant
+#### Étape 5. La copie d'avant une mise à jour, lue entière
 
-Coche : tâche 12, « La copie d'avant, vérifiée » ; et le retour arrière joué sur l'instance (« Le retour arrière »,
-dont le plan dit qu'il a été joué le 26/11 : voir « Ce que le plan écrit et l'état contredit »).
+Coche : tâche 12, « La copie d'avant, vérifiée ».
+
+Le retour arrière lui-même n'est pas rejoué. Il a été joué sur le NAS le 26/11 (tâche 12 : Lun'Avaritia ramenée de
+`0.3.1` à `0.3.0`, puis remise), et le rejouer ce soir toucherait une base qui porte de vraies données sans rien
+prouver de plus. Il reste à prouver sa parade : la copie que `deploy` fait avant chaque mise à jour, dont le relevé
+du 26/11 dit « Non relevé : qu'elle est entière ».
 
 | | |
 |---|---|
-| **Qui** | la session, par `deploy` ; CrOliX connecté ou non au registre selon l'état de l'image ; CrOliX lit la copie d'avant |
-| **Gestes** | `deploy <app> rollback`, puis `deploy <app> <version>` pour revenir à la version en service ; autour de chacun `copies <app>`, `health <app>`, `ps` |
-| **Ce qu'on fait** | **une seule app**. Avaritia en premier choix, comme le plan. Avant : lire dans les notes de version qu'aucune migration n'est ajoutée entre la version d'avant et la version en service ; sinon une autre app, ou le soir saute l'étape. Le retour arrière remet la version d'avant, sans registre, et dit que la base n'est pas remise. Puis la mise à jour revient à la version en service (0.4.1 pour la bibliothèque) |
-| **Tenu si** | après chaque geste, l'app est saine (`health <app>`) ; une copie d'avant nouvelle est dans `copies <app>`, sous son nom définitif, **entière** (la base et ses fichiers annexes, à la taille de la base courante : CrOliX compare dans le gestionnaire de fichiers) ; la version en service est celle attendue ; le satellite relié au core montre « joignable » à la Constellation, et la bibliothèque garde ses 27 notes |
-| **Sinon** | le geste dit l'étape qui a échoué et relance la version en service. Si l'app est saine : s'arrêter, issue, **bloquante pour le rodage** si c'est le retour arrière lui-même qui échoue. Si l'app n'est pas saine, `restart <app>` une fois ; si elle reste malsaine, **arrêt E** : la base n'est pas remise par la session ; CrOliX décide de « Revenir avec la base », avec la copie d'avant qu'il vient de lire |
+| **Qui** | la session relit `copies <app>` ; CrOliX ouvre le dossier des copies dans le gestionnaire de fichiers d'UGOS |
+| **Ce qu'on fait** | pour chacune des trois apps, prendre la copie d'avant la plus récente (`avant-maj-2026-11-29-…`, une par mise à jour du 29/11) et lire ce qu'elle contient |
+| **Tenu si** | chaque dossier `avant-maj-…` porte la base, à une taille voisine de la copie du jour du 29/11, et ses fichiers annexes s'il y en a ; son nom est définitif (aucun point devant) |
+| **Sinon** | un dossier vide, une base de taille nulle ou un nom caché : une issue qui **bloque le rodage**. Aucune mise à jour ne se joue avant qu'elle soit fermée |
 
-Le retour arrière ne remet jamais la base. Il se joue sur une app dont la base n'a **pas** été migrée entre les deux
-versions : une migration ne se défait pas. La case « Revenir avec la base » n'est pas jouée ce soir (tableau suivant).
+Les trois mises à jour du 29/11 (`0.5.0` vers `0.6.0` pour le core et Lun'Acedia, `0.4.0` vers `0.4.1` pour la
+bibliothèque) ont chacune rendu « en service » et la santé : la case « Le geste de déploiement contre le vrai Docker »
+a là sa mise à jour, relevée le 29/11. La case « Revenir avec la base » n'est pas jouée ce soir (tableau suivant).
 
 ### Ce qui ne se joue pas ce soir
 
@@ -932,7 +936,8 @@ versions : une migration ne se défait pas. La case « Revenir avec la base » n
 | Une carte refusée qui ne revient pas, la lettre lue, une pause | jeudi 03/12 |
 | Les gardes du premier jour d'Acedia (tâche 13) | tenues tout le rodage, comme dit |
 | Une restauration à la place sur une base qui porte de vraies données (tâche 11) | **ne se joue pas** : l'essai à part l'a remplacée ; elle ne se rouvre que sur décision de CrOliX le soir même, avec arrêt E |
-| « Revenir avec la base » (tâche 12) | reste ouvert ; ne se joue qu'en secours de l'étape 5, sur décision de CrOliX |
+| « Revenir avec la base » (tâche 12) | reste ouvert ; ne se joue qu'en secours d'une mise à jour qui casse, sur décision de CrOliX |
+| Un retour arrière rejoué (tâche 12) | déjà joué le 26/11 ; pas rejoué sur des bases qui portent de vraies données |
 | Le retour automatique sur une version qui ne démarre pas (tâche 12, « Restés ouverts ») | reste ouvert : il demande une image cassée exprès, que la porte ne produit pas |
 | Les droits des fichiers, la vraie interruption au clavier (tâche 12) | reste ouvert (laptop, ou lecture par CrOliX) |
 | Les cases de la répétition encore ouvertes (tâche 5 : déploiement contre le vrai Docker, réseau privé, nœud relancé seul, premier appareil) | reste ouvert : joué sur le laptop, pas sur le NAS ; voir « Ce que le plan écrit et l'état contredit » |
@@ -947,7 +952,7 @@ manquée soit rattrapée au rallumage (tâche 15) ; ce soir est l'essai.
 
 | | |
 |---|---|
-| **Avant** | les étapes 1 à 5 sont tenues, la copie hors du NAS a fini sa première exécution, aucune app en cours de `deploy`, l'heure est loin de 5 h |
+| **Avant** | les étapes 1 à 5 sont tenues, la copie hors du NAS a fini sa première exécution, l'heure est loin de 5 h |
 | **Qui** | CrOliX éteint le NAS par UGOS, puis le rallume après 5 h, sans rien taper. La session ne peut ni éteindre ni rallumer : aucun geste |
 | **Au rallumage, sans rien taper** | les six conteneurs repartent, chaque nœud avant son app ; les trois apps répondent |
 | **La session relit**, une fois la clé rechargée | `ps`, `health <app>`, `copies <app>`, `copy-line <app>`, `node-time <app>` |
@@ -963,7 +968,6 @@ Une proposition ; c'est CrOliX qui tranche.
 | Constat | Suite |
 |---|---|
 | Les étapes 1 à 5 tiennent | les cases correspondantes se cochent dans ce plan, par une PR séparée, avec ce qui a été relevé et ce qui ne l'a pas été |
-| Le retour arrière ne revient pas, ou laisse l'app malsaine | une issue qui **bloque le rodage** du 08/12 ; arrêt E, CrOliX décide de « Revenir avec la base » |
 | Une copie d'avant est absente ou incomplète | une issue qui bloque le rodage : la parade d'une mise à jour est cette copie |
 | La copie hors du NAS ne part pas, ou prend un mauvais dossier | la règle est désactivée ; le rodage ne commence pas sans copie hors du NAS ; une issue, et l'étape se rejoue avant le 08/12 |
 | Un essai de restauration n'est pas sain, ou son entrée repère manque | une issue qui bloque le rodage ; la copie du lendemain est essayée ; aucune restauration à la place |
@@ -975,13 +979,10 @@ Une proposition ; c'est CrOliX qui tranche.
 
 ### Non vérifié
 
-- **Ce qui est dit du NAS ce soir** (les versions, les copies du jour, le volume à 3 %, les deux mises à jour du 29/11)
-  vient de CrOliX, vérifié le 29/11 ; l'étape 1 le relit.
+- **Ce qui est dit du NAS ce soir** (les versions, les copies du jour, le volume à 3 %, les trois mises à jour du
+  29/11) a été relevé par la porte le 29/11 ; l'étape 1 le relit.
 - **Le nom des apps** de la porte et la version écrite de la porte : le script publié répond `4` à `version`, et ce plan
   écrit plus haut « version 2 ». À relire par `gestes` et `version` le soir même.
-- **L'heure de la nuit du core** (5 h) et celle de la lettre (7 h 30) viennent de la consigne du soir et du plan, qui
-  écrit « après 5 h » sans nommer l'heure de la nuit.
-- **Les migrations** entre les versions en service et celles d'avant (étape 5) : non relues ici.
 - **Que la copie du 30/11 est postérieure à l'import des 27 notes**, et qu'une entrée du core et d'Acedia existe avant
   elle : à vérifier le soir même.
 - **Le comportement d'une restauration depuis l'autre support**, et la rotation des sept copies (si les copies d'avant
@@ -993,7 +994,6 @@ Une proposition ; c'est CrOliX qui tranche.
 
 À corriger par une PR, pas dans cette feuille.
 
-- Tâche 12 dit le retour arrière joué le 26/11 sur le NAS (case cochée) ; l'état du soir dit qu'aucun n'a été joué.
 - Tâche 11, « Une restauration à la place, sur Acedia et Avaritia sans vraies données » : ces deux apps en portent.
   Sa ligne « Exclu » dit le contraire de la case.
 - Tâche 5 : les cases ouvertes sont des cases de la répétition sur le laptop, alors que « Les empreintes » du second
