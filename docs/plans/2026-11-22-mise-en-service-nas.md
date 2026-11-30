@@ -796,6 +796,211 @@ base migrée reste prouvé par la répétition seule.
 - **Vérifier** : depuis le laptop, le lanceur n'obtient plus `gestes` ; la console du réseau privé ne montre que les
   nœuds voulus.
 
+## Le soir du 30/11 : la feuille à suivre
+
+Cette section ne change aucune décision et ne coche aucune case : rien n'est joué. Elle **ordonne** en une soirée les
+cases encore ouvertes qui se jouent sur l'instance, et renvoie à chacune par son intitulé. L'agenda du 29/11
+([feuille de route](2026-11-07-feuille-de-route-mvp.md), § 3) prévoyait le NAS le 02/12 ; CrOliX l'avance au lundi
+30/11. Le jeudi 03/12 reste la recette sur l'instance. Elle est placée après la tâche 18 parce que le plan n'a pas de
+section de fermeture à part : la fermeture est la tâche 18, qui vient après le rodage, donc après ce soir.
+
+**Ce que le soir rend.**
+
+- Une copie hors du NAS posée et vue, et une restauration essayée à part sur les trois bases, sans rien remplacer.
+- Une copie d'avant une mise à jour lue entière : c'est la parade d'un retour arrière, déjà joué le 26/11.
+- Au choix de CrOliX, le dernier geste : l'arrêt d'une nuit du NAS et son rallumage.
+
+**La règle du soir.** Toute base porte de vraies données : le core et Lun'Acedia depuis le 24/11, la bibliothèque
+depuis le 29/11 (27 notes de départ). **Aucune restauration à la place ne se joue** sur ces trois bases. L'essai à part
+(`trial-*`) tient lieu de preuve. Tout ce qui efface, remplace ou met de côté une base reste à CrOliX, arrêt E.
+
+### Avant de commencer
+
+- **La clé de la session** est rechargée par CrOliX, dans son terminal : elle dure quatre heures. Une étape ne se
+  commence pas si la clé risque d'expirer en route ; en cas de doute, la clé est rechargée d'abord. La session ne
+  touche jamais à la clé.
+- **L'heure.** La nuit du core tourne à 5 h ([feuille de route](2026-11-07-feuille-de-route-mvp.md), B12) et la
+  lettre part à 7 h 30 (celle du 30/11). Le plan veut la nuit manquée et la lettre jouées dans la minute qui suit un
+  démarrage, et un rallumage « après 5 h ». Rien ne coupe le NAS ni ne redémarre une app dans l'heure qui précède
+  5 h, ni pendant la lettre.
+- **Le point de départ.** La session joue `gestes` et `version` : la porte répond, et le numéro est relu (voir « Non
+  vérifié »). Si la porte refuse ou ne répond pas, le soir s'arrête : la pose se contrôle par son README, « Vérifier
+  qu'elle tient », par CrOliX.
+- **Les noms d'apps** de la porte sont ceux de son en-tête : `<app>` ci-dessous vaut chacun des trois, l'un après
+  l'autre.
+- **Un échec ne dit qu'un code et une ligne fixe** : le détail est dans le fichier d'erreurs de la porte, que CrOliX
+  lit. La session s'arrête et CrOliX tranche.
+
+### Les étapes, dans l'ordre
+
+De la moins risquée à la plus risquée. Une étape ne commence qu'une fois la précédente tenue, ou décidée sans elle par
+CrOliX.
+
+#### Étape 1. Le relevé de départ
+
+Coche, en partie : tâche 11, « Les copies ».
+
+| | |
+|---|---|
+| **Qui** | la session, par la porte |
+| **Gestes** | `ps` ; `health <app>` ; `copies <app>` ; `copy-line <app>` ; `space` ; `volumes` ; `container-memory` |
+| **Ce qu'on fait** | relever les six conteneurs, la santé de chaque app, les copies du jour, le volume, les trois volumes de bases, la mémoire |
+| **Tenu si** | six conteneurs sains ; une copie par jour depuis le 27/11 dans chaque dossier (`copies <app>`) ; le volume à 3 % environ (`space`) ; trois volumes de bases (`volumes`) ; `copy-line <app>` rend une ligne « Base copiée » au chemin du dossier des copies |
+| **Sinon** | une app malsaine ou une copie du jour absente : le soir s'arrête, issue ouverte, CrOliX lit le fichier d'erreurs. `copy-line <app>` ne rend rien : noter « non relevé » (le geste ne lit que les 500 dernières lignes), ce n'est pas un échec de la copie |
+
+La case « Les copies » ne se coche qu'avec la ligne du journal **et** le fichier : le relevé de ce soir donne les deux,
+ou dit lequel manque.
+
+#### Étape 2. Les points restés ouverts d'UGOS
+
+Coche : tâche 1, « Restent ouverts ». Prépare la surveillance de la tâche 15.
+
+| | |
+|---|---|
+| **Qui** | CrOliX, dans UGOS, seul (aucun geste) |
+| **Ce qu'on fait** | lire : ce que montre l'écran des conteneurs (projet Compose, journal, relance) ; si UGOS notifie l'arrêt d'un conteneur ; ses mises à jour automatiques, et si elles redémarrent le moteur ; SSH pour un compte standard ; le dossier du déploiement hors partage et hors sauvegarde |
+| **Tenu si** | chaque point a une réponse écrite, lue dans l'écran et non déduite. Une mise à jour automatique qui redémarre le moteur a sa fenêtre choisie, hors de 5 h |
+| **Sinon** | un point sans réponse reste ouvert, écrit tel quel. Un dossier du déploiement dans une sauvegarde, ou une mise à jour automatique à l'heure de la nuit : à corriger par CrOliX dans UGOS avant l'étape suivante |
+
+Les points déjà prouvés par la pose de la porte (SSH par le compte de pilotage, dossier hors partage) se notent comme
+tels, sans rejouer.
+
+#### Étape 3. La copie hors du NAS
+
+Coche : tâche 11, « La copie hors du NAS ». Tient une condition de l'arrêt C.
+
+| | |
+|---|---|
+| **Qui** | CrOliX, dans UGOS. La session relit par `copies <app>` et `space` |
+| **Ce qu'on fait** | poser la règle sur les **seuls** dossiers des copies et les **seuls** fichiers `<nom>-AAAA-MM-JJ.db`, vers un autre support ; lancer sa première exécution |
+| **Tenu si** | la première exécution est vue finie, et chaque copie du jour des trois bases est sur l'autre support (relevé par CrOliX). Aucun nom caché (un point devant) ne part : tout ce qui s'écrit en cours porte un tel nom |
+| **Sinon** | la règle échoue ou prend un autre dossier : elle est désactivée, rien n'est modifié dans les copies, une issue est ouverte. **La règle ne s'arrête jamais en supprimant quoi que ce soit** : ni la source, ni la cible |
+
+La session relit `copies <app>` après l'exécution : la liste n'a pas changé. Une restauration depuis le support
+extérieur (rouvrir une copie venue de là) n'est pas dans le plan : à vérifier le soir même si CrOliX veut la jouer.
+
+#### Étape 4. L'essai de restauration à part, sur les trois bases
+
+Coche : tâche 11, « Reste ouvert » (l'essai à part, avec son entrée repère) ; tâche 5, « La restauration à la place,
+puis l'essai à part », pour le seul point « les volumes des bases vérifiés intacts avant et après l'essai ».
+
+| | |
+|---|---|
+| **Qui** | la session par la porte pour le chargement, le démarrage et la santé ; CrOliX pour le contrôle d'intégrité, pour lire l'entrée repère et pour retirer l'essai (arrêt E) |
+| **Gestes** | `volumes`, puis `trial-load <app> <date>`, `trial-up <app>`, `trial-health <app>` ; puis `volumes` de nouveau et `health <app>` |
+| **Ce qu'on fait** | par app, l'une après l'autre : charger la copie d'une date dans un volume jetable avec l'image de l'app, démarrer l'app dessus **sans réseau**, lire sa santé |
+| **Tenu si** | `trial-health <app>` répond sain ; CrOliX lit `ok` au contrôle d'intégrité de SQLite et retrouve l'entrée repère dans la base restaurée ; après son retrait de l'essai, `volumes` rend les trois mêmes volumes qu'avant et `health <app>` rend sain pour l'app en service |
+| **Sinon** | une base d'essai malsaine, ou un contrôle d'intégrité qui ne répond pas `ok` : **c'est un constat sur la copie**, pas sur la base en service. S'arrêter, ne rien restaurer, une issue qui bloque le rodage, et la copie du jour suivante est relue. Un geste `trial-*` refusé par la porte (code 69) : la pose est fautive, arrêt |
+
+**L'entrée repère.** Le plan veut une entrée créée par l'écran **avant** la copie. Les copies du jour de ce soir sont
+déjà écrites : une entrée créée maintenant n'y est pas. Deux voies, au choix de CrOliX le soir même :
+
+- **Une entrée déjà connue**, présente avant minuit : pour la bibliothèque, l'une des 27 notes de départ ; pour le
+  core et Lun'Acedia, une entrée qu'il sait y avoir créée avant le 30/11. La copie du 30/11 est alors celle chargée.
+  À vérifier le soir même : que la copie du 30/11 est postérieure à l'import de la bibliothèque.
+- **Une entrée neuve**, créée ce soir : l'essai attend la copie du 01/12, écrite après minuit, et se joue le
+  lendemain. Cela déplace l'étape, pas le reste du soir.
+
+**Ce que la porte ne donne pas** : le contrôle d'intégrité (geste à venir) et la lecture de l'entrée repère. Sans eux,
+l'étape ne se tient qu'avec la lecture de CrOliX, ce que le plan écrit déjà (tâche 11). Le retrait de l'essai (conteneur
+et volume jetables) est à lui : jamais un geste de la porte.
+
+#### Étape 5. La copie d'avant une mise à jour, lue entière
+
+Coche : tâche 12, « La copie d'avant, vérifiée ».
+
+Le retour arrière lui-même n'est pas rejoué. Il a été joué sur le NAS le 26/11 (tâche 12 : Lun'Avaritia ramenée de
+`0.3.1` à `0.3.0`, puis remise), et le rejouer ce soir toucherait une base qui porte de vraies données sans rien
+prouver de plus. Il reste à prouver sa parade : la copie que `deploy` fait avant chaque mise à jour, dont le relevé
+du 26/11 dit « Non relevé : qu'elle est entière ».
+
+| | |
+|---|---|
+| **Qui** | la session relit `copies <app>` ; CrOliX ouvre le dossier des copies dans le gestionnaire de fichiers d'UGOS |
+| **Ce qu'on fait** | pour chacune des trois apps, prendre la copie d'avant la plus récente (`avant-maj-2026-11-29-…`, une par mise à jour du 29/11) et lire ce qu'elle contient |
+| **Tenu si** | chaque dossier `avant-maj-…` porte la base, à une taille voisine de la copie du jour du 29/11, et ses fichiers annexes s'il y en a ; son nom est définitif (aucun point devant) |
+| **Sinon** | un dossier vide, une base de taille nulle ou un nom caché : une issue qui **bloque le rodage**. Aucune mise à jour ne se joue avant qu'elle soit fermée |
+
+Les trois mises à jour du 29/11 (`0.5.0` vers `0.6.0` pour le core et Lun'Acedia, `0.4.0` vers `0.4.1` pour la
+bibliothèque) ont chacune rendu « en service » et la santé : la case « Le geste de déploiement contre le vrai Docker »
+a là sa mise à jour, relevée le 29/11. La case « Revenir avec la base » n'est pas jouée ce soir (tableau suivant).
+
+### Ce qui ne se joue pas ce soir
+
+| Ce qui reste | Où ça va |
+|---|---|
+| Six onglets d'Acedia sur son adresse HTTPS (tâche 9) | jeudi 03/12 : c'est de l'usage |
+| Une notification de bout en bout sur le téléphone verrouillé (tâche 14) | jeudi 03/12 |
+| Les chevauchements, l'export de la bibliothèque, l'agent sans nom en dur (tâche 16) | jeudi 03/12 |
+| Les clés d'IA des postes, les coûts, les plafonds, l'écran des dépenses (tâche 10) | jeudi 03/12 |
+| Une carte refusée qui ne revient pas, la lettre lue, une pause | jeudi 03/12 |
+| Les gardes du premier jour d'Acedia (tâche 13) | tenues tout le rodage, comme dit |
+| Une restauration à la place sur une base qui porte de vraies données (tâche 11) | **ne se joue pas** : l'essai à part l'a remplacée ; elle ne se rouvre que sur décision de CrOliX le soir même, avec arrêt E |
+| « Revenir avec la base » (tâche 12) | reste ouvert ; ne se joue qu'en secours d'une mise à jour qui casse, sur décision de CrOliX |
+| Un retour arrière rejoué (tâche 12) | déjà joué le 26/11 ; pas rejoué sur des bases qui portent de vraies données |
+| Le retour automatique sur une version qui ne démarre pas (tâche 12, « Restés ouverts ») | reste ouvert : il demande une image cassée exprès, que la porte ne produit pas |
+| Les droits des fichiers, la vraie interruption au clavier (tâche 12) | reste ouvert (laptop, ou lecture par CrOliX) |
+| Les cases de la répétition encore ouvertes (tâche 5 : déploiement contre le vrai Docker, réseau privé, nœud relancé seul, premier appareil) | reste ouvert : joué sur le laptop, pas sur le NAS ; voir « Ce que le plan écrit et l'état contredit » |
+| La page de mise en service et « Ce qui a surpris » (tâche 17) | tout du long ; la feuille de route et ce plan se remettent à jour après le soir |
+| La fermeture de l'accès (tâche 18) | après le rodage, arrêt D |
+
+### L'arrêt d'une nuit
+
+**Le dernier geste, au choix de CrOliX** : ce soir, ou un autre soir avant le 08/12. Il coûte **une nuit de
+l'instance** : pas de nuit du core, pas de lettre du matin tant que le NAS est éteint. Le plan veut que la nuit
+manquée soit rattrapée au rallumage (tâche 15) ; ce soir est l'essai.
+
+| | |
+|---|---|
+| **Avant** | les étapes 1 à 5 sont tenues, la copie hors du NAS a fini sa première exécution, l'heure est loin de 5 h |
+| **Qui** | CrOliX éteint le NAS par UGOS, puis le rallume après 5 h, sans rien taper. La session ne peut ni éteindre ni rallumer : aucun geste |
+| **Au rallumage, sans rien taper** | les six conteneurs repartent, chaque nœud avant son app ; les trois apps répondent |
+| **La session relit**, une fois la clé rechargée | `ps`, `health <app>`, `copies <app>`, `copy-line <app>`, `node-time <app>` |
+| **CrOliX regarde** | au Journal du core, la nuit manquée jouée dans la minute qui suit le démarrage, puis la lettre du matin ; la lettre sur le téléphone ; les trois apps jointes depuis le téléphone ; dans la console du réseau privé, les trois mêmes nœuds, aucun nouveau ni nom suffixé ; la copie du jour de Paris faite pour chaque base |
+| **Si ça ne tient pas** | un conteneur resté arrêté se relance depuis l'écran d'UGOS ; une app saine mais injoignable se relance par `restart <app>` (la parade écrite : un nœud relancé seul laisse son app sur un réseau disparu). L'écart s'écrit ; il ne se corrige pas sur le NAS |
+
+Rien ne se défait. Le lendemain matin, l'ordre de départ se lit dans l'écran d'UGOS.
+
+### Ce que le soir décide
+
+Une proposition ; c'est CrOliX qui tranche.
+
+| Constat | Suite |
+|---|---|
+| Les étapes 1 à 5 tiennent | les cases correspondantes se cochent dans ce plan, par une PR séparée, avec ce qui a été relevé et ce qui ne l'a pas été |
+| Une copie d'avant est absente ou incomplète | une issue qui bloque le rodage : la parade d'une mise à jour est cette copie |
+| La copie hors du NAS ne part pas, ou prend un mauvais dossier | la règle est désactivée ; le rodage ne commence pas sans copie hors du NAS ; une issue, et l'étape se rejoue avant le 08/12 |
+| Un essai de restauration n'est pas sain, ou son entrée repère manque | une issue qui bloque le rodage ; la copie du lendemain est essayée ; aucune restauration à la place |
+| Le contrôle d'intégrité n'a pas de geste et CrOliX ne peut pas le lire | la case reste ouverte, écrite telle quelle ; le geste à venir de la porte entre dans la liste du rodage |
+| Une mise à jour d'UGOS redémarre le moteur à l'heure de la nuit | la fenêtre est changée par CrOliX avant l'arrêt d'une nuit |
+| La nuit manquée n'est pas rattrapée, ou un nœud ne repart pas | une issue ; la tâche 15 reste ouverte ; la parade (relancer l'app) est écrite |
+| Un geste manque (intégrité, version écrite, droits) | une PR de la porte, relue et reposée par CrOliX, jamais pendant la séance |
+| L'arrêt d'une nuit n'est pas joué | il reste ouvert, repris un autre soir avant le 08/12 ; il ne bloque rien d'autre |
+
+### Non vérifié
+
+- **Ce qui est dit du NAS ce soir** (les versions, les copies du jour, le volume à 3 %, les trois mises à jour du
+  29/11) a été relevé par la porte le 29/11 ; l'étape 1 le relit.
+- **Le nom des apps** de la porte et la version écrite de la porte : le script publié répond `4` à `version`, et ce plan
+  écrit plus haut « version 2 ». À relire par `gestes` et `version` le soir même.
+- **Que la copie du 30/11 est postérieure à l'import des 27 notes**, et qu'une entrée du core et d'Acedia existe avant
+  elle : à vérifier le soir même.
+- **Le comportement d'une restauration depuis l'autre support**, et la rotation des sept copies (si les copies d'avant
+  une mise à jour comptent dans ces sept) : le plan ne le dit pas.
+- **Ce que montre l'écran Docker d'UGOS**, ses notifications et ses mises à jour : lus par CrOliX seul.
+- **`copy-line <app>`** ne lit que les 500 dernières lignes du journal : une copie ancienne peut ne pas y être.
+
+### Ce que le plan écrit et l'état contredit
+
+À corriger par une PR, pas dans cette feuille.
+
+- Tâche 11, « Une restauration à la place, sur Acedia et Avaritia sans vraies données » : ces deux apps en portent.
+  Sa ligne « Exclu » dit le contraire de la case.
+- Tâche 5 : les cases ouvertes sont des cases de la répétition sur le laptop, alors que « Les empreintes » du second
+  temps est cochée : la répétition est-elle finie ? Le plan ne le dit pas.
+- Les mentions « Au retour de CrOliX chez lui » et l'état du 23/11 (`0.2.0`, une porte « pas posée ») sont périmées.
+- Tâche 11, « L'entrée repère » : écrite avant la copie, alors que les copies du jour sont déjà faites.
+
 ## Décisions de CrOliX, le 22/11
 
 Les sept recommandations, validées avec le plan :

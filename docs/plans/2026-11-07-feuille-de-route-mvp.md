@@ -8,8 +8,8 @@
 ## 1. Où on en est
 
 **Au 29/11 au soir.** Le core 0.6.0 et Lun'Acedia 0.6.0 sont en service sur le NAS : les champs à demander avant une
-action, le garde-fou de la voix et la liste des mails qui garde ses pages s'y ajoutent. Lun'Avaritia reste en 0.4.0 ;
-sa version 0.4.1 (l'import par type) est fusionnée, pas publiée. La feuille du premier soir du desktop est au § 4.
+action, le garde-fou de la voix et la liste des mails qui garde ses pages s'y ajoutent. Lun'Avaritia 0.4.1 (l'import par
+type) l'est aussi, et la bibliothèque porte ses 27 notes de départ. La feuille du premier soir du desktop est au § 4.
 
 **Au 29/11.** Le core 0.5.0, Lun'Acedia 0.5.0 et Lun'Avaritia 0.4.0 sont en service sur le NAS depuis la nuit du
 29/11 : le suivi d'une action, la nuit et la lettre, la nuit qui nourrit la bibliothèque (rang 2, points 7 à 9). Leur
@@ -726,9 +726,10 @@ gestes tranchés par le code, l'envoi et le filet du poste (Lun-Ecosystem/lun-do
 
 | Soir | Quoi |
 | --- | --- |
-| dim. 29 ou lun. 30/11 | livrer les champs à demander et l'import par type ; le garde-fou de la voix ; Lun-Ecosystem/lun-acedia#127 ; déploiement |
+| dim. 29/11 | livrer les champs à demander et l'import par type ; le garde-fou de la voix ; Lun-Ecosystem/lun-acedia#127 ; déploiement. **Fait le 29/11** |
+| lun. 30/11 | NAS, avancé du 02/12 par CrOliX le 30/11 : les copies hors du NAS, une restauration essayée à part, la copie d'avant une mise à jour lue ; l'arrêt d'une nuit au choix ([feuille du soir](2026-11-22-mise-en-service-nas.md#le-soir-du-3011--la-feuille-à-suivre)) |
 | mar. 01/12 | desktop, premier soir : Lun'Luxuria reliée au core du NAS, le délai mesuré, un passage sur les six blocs à réentendre ; les jetons Google (Lun-Ecosystem/lun-acedia#87) |
-| mer. 02/12 | NAS : les copies hors du NAS, une restauration essayée, une mise à jour et un retour arrière, un redémarrage |
+| mer. 02/12 | marge : un second soir de desktop si le 01/12 déborde, ou ce qui reste du NAS |
 | jeu. 03/12 | recette sur l'instance : la lettre, une carte refusée, un chevauchement, une pause, les coûts et les plafonds, une notification, l'import des notes de départ |
 | ven. 04 au dim. 06/12 | desktop : la scène et le petit mode, la sourdine, l'absence, la coupure, les scènes de la personnalité, une soirée réelle ; Pocket TTS s'il reste du temps |
 | lun. 07/12 | marge ; les écrits à jour ; la date dite |
