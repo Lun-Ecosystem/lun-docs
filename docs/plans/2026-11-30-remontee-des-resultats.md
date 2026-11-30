@@ -369,7 +369,7 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 
 ### 5. Le core, les tests de ce qui ne saute pas
 
-- [ ] Agent `lun:testeur`. Sur de faux postes. Ne touche pas au code de production. **0,5 session.**
+- [x] Agent `lun:testeur`. Sur de faux postes. Ne touche pas au code de production. **0,5 session.**
   - **Le résultat** : un événement avec `result` le garde dans l'entrée, comme une étape et comme résultat ; une
     carte relue avec `result` aussi ; au-delà de 280 signes, coupé ; un `result` qui n'est pas une chaîne est
     ignoré sans erreur. Un `log` avec `result` entre au Journal ; un `log` sans `result` n'y entre pas.
