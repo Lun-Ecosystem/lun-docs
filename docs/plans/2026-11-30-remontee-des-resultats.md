@@ -19,8 +19,8 @@ montre dans la liste et le panneau, et Natsume le lit. Toute entrée du Journal 
 
 Ce plan exécute le § 1 (la lecture), le § 3 (la voie A) et le § 6 (les huit réponses de CrOliX) du cadrage. Il ne les
 rouvre pas. Le § 4 sert de dessin de départ ; là où il diverge du § 6, le § 6 fait foi. Quatre points que le § 4 ne
-tranchait pas sont posés ici et signalés « [choix du plan] » : CrOliX les corrige à la validation. Le dernier est
-une exception à sa réponse Q2.
+tranchait pas sont posés ici et signalés « [choix du plan] » : CrOliX les corrige à la validation. Le quatrième met
+en œuvre sa précision du 01/12 sur Q2.
 
 ## Critères de fin
 
@@ -32,9 +32,12 @@ Tous vérifiables en local, sur une base de recette amorcée, sauf les deux mesu
       du journal du tri du poste, écrite une seule fois, au serveur.
 - [ ] **Une carte relue porte son résultat.** Proposition validée, corrigée (la boîte **finale**) ou refusée ; carte
       de l'agent exécutée ; carte de fiche de Lun'Avaritia validée. Absent tant que la carte attend.
-- [ ] **L'entrée suit le mail** (Q2). Un fait nouveau sur un mail déjà au Journal s'ajoute à la chaîne de son entrée,
-      dont le résultat devient le dernier. Sans entrée d'origine, une entrée neuve s'écrit. Un événement rejoué à la
-      reconnexion n'ajoute rien. Une décision annulée au poste rouvre l'entrée de sa carte.
+- [ ] **L'entrée suit le traitement** (Q2, précisée par CrOliX le 01/12). Une entrée du Journal trace le cycle de
+      vie d'un traitement, pas un objet : la proposition de ranger un mail, sa validation, sa correction, son
+      annulation tiennent en une entrée, dont le résultat est le dernier. Un autre traitement du même mail (une
+      demande de le déplacer) a la sienne. Un événement rejoué à la reconnexion n'ajoute rien.
+- [ ] **L'entrée dit de quoi elle parle** : pour un mail, son objet en titre, « De : … » dans le panneau, et le lien
+      qui l'ouvre dans le poste.
 - [ ] **Toute entrée a une pastille** (Q3) : « Fait » pour un fait rangé seul, « À savoir » puis « Vue » pour une
       information d'un poste, « Sans suite » pour un geste ignoré. Les entrées déjà au Journal la prennent à la
       lecture, sans reprise.
@@ -145,9 +148,10 @@ Ce que le § 4 du cadrage laissait ouvert, tranché au plus petit. **[choix du p
 1. **Le contrat 1.10 : trois champs facultatifs, deux règles.**
    - `result?: string` sur `Card` et sur `LunEvent` : ce que le poste a fait, écrit par lui pour un humain, deux
      lignes au plus (280 signes, le core coupe au-delà). Absent tant qu'une carte attend.
-   - `ref?: Ref` sur `LunEvent` et sur `Card`, avec le type `Ref` qui existe déjà : ce que le fait concerne (un
-     mail). **C'est par lui que le core rattache** un fait à une entrée existante (Q2) : même poste, même
-     `ref.type`, même `ref.id`. Sans lui, le core devrait lire `data.id`, une donnée du métier.
+   - `treatment?: string` sur `LunEvent` : le traitement que ce fait ouvre ou continue, un identifiant stable
+     choisi par le poste ; quand le traitement a une carte, c'est l'identifiant de la carte. **C'est par lui que le
+     core rattache** un fait à une entrée existante (Q2) : même poste, même `treatment`. Le core ne juge pas de ce
+     qui va ensemble : le poste le dit.
    - `group?: string` sur `LunEvent` : le nom au pluriel de la sorte de fait, écrit par le poste (« mails
      rangés »). Le core regroupe la liste par poste et par lui, et s'en sert de libellé : « 5 mails rangés par
      Lun'Acedia ». Une entrée sans `group` ne se regroupe pas.
@@ -166,10 +170,16 @@ Ce que le § 4 du cadrage laissait ouvert, tranché au plus petit. **[choix du p
      puis « Vue » une fois l'entrée ouverte (une clé refusée, une clé qui expire, un crédit épuisé) ;
    - une entrée de carte sans carte ni issue (le geste ignoré) se lit « Sans suite ».
    - Écart connu : un mail **ancien** que l'IA avait jugé urgent (`normal`, sans `result`) se lit « À savoir ».
-4. **Une carte garde son entrée.** Q2 dit que l'entrée suit le mail. Une carte porte une décision à prendre : elle
-   ouvre toujours la sienne, même si le mail a déjà une entrée. Un événement, lui, se rattache à l'entrée la plus
-   récente du même `ref`, carte ou événement. Un mail rangé par une règle puis visé par une carte de l'agent a donc
-   deux entrées. **C'est une exception à Q2**, à lui faire valider.
+4. **Ce qu'est un traitement, le poste le dit.** Chez Lun'Acedia :
+   - **le tri d'un mail** est un traitement, de clé `mail:<id>` (celle de sa carte de proposition) : le rangement
+     par une règle ou par l'IA, la proposition, sa validation, sa correction, son refus, la correction à la main
+     d'un mail que l'IA avait rangé seule, le rangement à la main qui règle une proposition, et l'annulation de
+     l'un de ces gestes. Une seule entrée, qui suit ce cycle ;
+   - **une carte de l'agent** est un traitement : sa propre entrée, même si le mail en a déjà une ;
+   - **tout autre geste à la main** (ranger un mail dont le tri est réglé, archiver, corbeille, indésirable) est un
+     traitement fait d'un coup : une entrée, « Fait ». Son annulation la continue.
+   - Chaque entrée née d'un mail porte de quoi il parle : l'objet en titre, « De : … » en `lines` (masqué, montré
+     dans le panneau), le lien vers le mail.
 
 ## L'ordre, et pourquoi
 
@@ -216,7 +226,8 @@ ancien. Le choix revient à CrOliX.
 5. **Le regroupement de la liste** (dans la tâche 7, Q1) : chaque fait a sa ligne. Ne le couper que si la tâche 9
    le montre lisible sans lui sur la base amorcée.
 
-Ce qui ne saute pas : le contrat, le résultat chez Lun'Acedia, l'entrée qui suit le mail, les pastilles, le résultat
+Ce qui ne saute pas : le contrat, le résultat chez Lun'Acedia, l'entrée qui suit le traitement, les pastilles, le
+résultat
 au Journal, la lettre en une entrée (tâches 1 à 7, et 9). C'est le constat du 30/11 en entier. Si cela même n'est
 pas déployé le 04/12, tout attend le rodage.
 
@@ -229,11 +240,11 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
 ### 1. Le contrat 1.10 et le dictionnaire
 
 - [ ] Agent ordinaire, sur `docs/cadrage-remontee`. **0,5 session.**
-  - `standards/contrat-satellite.md` : la version ; `result`, `ref`, `group` dans les types (`Card`, `LunEvent`) ;
+  - `standards/contrat-satellite.md` : la version ; `result` dans `Card` et `LunEvent`, `treatment` et `group` dans `LunEvent` ;
     le `log` qui porte un `result` ; la phrase des cartes (« la décision reste au poste, son résultat monte ») ; la
-    règle de masquage ; le rattachement (« un événement se rattache à l'entrée la plus récente du même poste et du
-    même `ref` ; le dernier `result` reçu fait foi ») ; une carte qui revient en attente se signale par le `log` de
-    la 1.6 ; la phrase au « Versionnement » (« un core plus ancien ignore `result`, `ref` et `group` ; face à un
+    règle de masquage ; le rattachement (« les faits d'un même poste et d'un même `treatment` sont une seule
+    entrée, celle de la carte quand il y en a une ; le dernier `result` reçu fait foi ») ; une carte qui revient en attente se signale par le `log` de
+    la 1.6 ; la phrase au « Versionnement » (« un core plus ancien ignore `result`, `treatment` et `group` ; face à un
     poste qui ne les sert pas, le core écrit l'entrée comme avant »). Le commentaire de `Health` dit encore
     `'1.8'` : à corriger.
   - **Le fichier est à 150 lignes, la limite.** Les ajouts se font dans les lignes existantes (les commentaires des
@@ -251,15 +262,17 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
     et `by` d'aujourd'hui (règle, IA, à la main, agent, proposition validée, corrigée, refusée, corbeille,
     indésirable, archivé). Le texte attendu est celui de la vue d'aujourd'hui, à l'identique.
   - `server/src/triage/pipeline.test.ts` :
-    - règle : `mail.triaged` porte `result`, `ref` (`mail`, l'identifiant, l'objet masqué) et `group` ; son palier
-      ne change pas (`info`, ou `urgent` avec sa ligne « De : … ») ;
+    - règle : `mail.triaged` porte `result`, `treatment` (`mail:<id>`), `group` et la ligne « De : … » masquée ;
+      son palier ne change pas (`info`, ou `urgent`) ;
     - IA seule : à importance `none`, un événement `log` avec `result` (aujourd'hui aucun) ; sinon le palier
       d'aujourd'hui (`info`, ou `normal` si elle le juge urgent), avec `result` ;
     - à la main, par l'écran (ranger, archiver, corbeille, indésirable) : un `mail.moved` en `log` avec sa phrase
-      (« à la main ») ; marquer lu, étiquettes, sortir de la corbeille : aucun ;
-    - `correct` d'un mail que l'IA avait rangé seul : un `mail.moved` « …, rangement corrigé » ;
-    - `undo` par l'écran : un `mail.moved` qui dit l'annulation ; **si l'annulation remet une proposition en
-      attente**, le signal `log` de la 1.6 part aussi, pour que le core relise la carte ;
+      (« à la main ») et un `treatment` qui lui est propre ; marquer lu, étiquettes, sortir de la corbeille : aucun ;
+    - `correct` d'un mail que l'IA avait rangé seul, et le rangement à la main qui règle une proposition : le
+      `mail.moved` porte le `treatment` du tri (`mail:<id>`) ;
+    - `undo` par l'écran : un `mail.moved` qui dit l'annulation, avec le `treatment` du geste annulé ; **si
+      l'annulation remet une proposition en attente**, le signal `log` de la 1.6 part aussi, pour que le core relise
+      la carte ;
     - le même geste par le catalogue (une carte de l'agent) : **aucun** `mail.moved`, la carte porte le fait ;
     - aucun événement n'a le corps du mail ; un objet porteur d'un secret sort masqué, `result` compris.
   - `server/src/contract/cards.test.ts` (ou `routes.test.ts`, là où `GET /cards/:id` est testé) :
@@ -268,7 +281,7 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
       réglée par un rangement à la main (`onManualFile`) : la phrase de ce rangement ; en attente : pas de `result` ;
     - une décision annulée : la carte attend de nouveau, sans `result` ;
     - carte de l'agent exécutée : `result` = la phrase `done` de `describe` ; échouée : pas de `result`, `error`
-      comme aujourd'hui ; `ref` quand la carte vise un mail ;
+      comme aujourd'hui ;
     - `GET /health` sert `contract: '1.10'`.
   - `server/src/contract/events.test.ts` : au rejeu (`Last-Event-ID`), `result` d'un `mail.*` sort masqué ; une
     base d'avant la migration s'ouvre, ses événements anciens sortent sans les champs nouveaux.
@@ -282,13 +295,14 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
     des étiquettes avant et après, des noms des boîtes et du nom de l'agent. Seule source de ce texte.
   - `listJournal` (`journal.ts`) sert la phrase et ses parties avec chaque ligne, pour la vue (tâche 4).
   - **Une migration** : la table `events` (`server/src/contract/events.ts`, `emitEvent`) n'a pas de colonne pour
-    `result`, `ref`, `group`. Trois colonnes facultatives, par le mécanisme de migration du dépôt.
-  - `pipeline.ts` : `result`, `ref`, `group` (« mails rangés ») sur `mail.triaged` ; l'événement `log` pour l'IA à
+    `result`, `treatment`, `group`. Trois colonnes facultatives, par le mécanisme de migration du dépôt.
+  - `pipeline.ts` : `result`, `treatment`, `group` (« mails rangés ») et « De : … » sur `mail.triaged` ; l'événement `log` pour l'IA à
     importance `none` ; `mail.moved` en `log` (même `group`) depuis le chemin de l'écran (l'appel de
     `afterUserAction` dans `app.ts`), depuis `correct` d'un mail rangé seul, et depuis l'annulation par l'écran
-    (`triage/routes.ts`). Le chemin du catalogue n'émet pas : la carte porte le fait. À l'annulation qui remet une
+    (`triage/routes.ts`), chacun avec le `treatment` du choix 4. Le chemin du catalogue n'émet pas : la carte porte
+    le fait. À l'annulation qui remet une
     proposition en attente, `signalProposal`.
-  - `contract/routes.ts` : `result` et `ref` dans `toContractCard` (la phrase `done`, masquée comme les lignes) et
+  - `contract/routes.ts` : `result` dans `toContractCard` (la phrase `done`, masquée comme les lignes) et
     dans `proposalCard` pour une proposition tranchée : la phrase de la **dernière ligne non annulée du journal de
     ce mail**, quelle que soit son action (une proposition réglée à la main n'a qu'une ligne `file`). Aucune colonne
     nouvelle pour les cartes.
@@ -317,11 +331,13 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
   - **Le résultat** : un événement avec `result` le garde dans l'entrée, comme une étape et comme résultat ; une
     carte relue avec `result` aussi ; au-delà de 280 signes, coupé ; un `result` qui n'est pas une chaîne est
     ignoré sans erreur. Un `log` avec `result` entre au Journal ; un `log` sans `result` n'y entre pas.
-  - **L'entrée suit le mail** : un événement dont le `ref` est déjà celui d'une entrée du même poste (événement ou
-    carte) s'ajoute à sa chaîne, son résultat devient le dernier reçu, aucune entrée neuve ; même `ref` d'un autre
-    poste : entrée neuve ; aucune entrée d'origine : entrée neuve ; le même événement rejoué : rien de plus, ni
-    étape ni entrée ; deux entrées au même `ref` : la plus récente suit ; une carte avec un `ref` déjà connu ouvre
-    quand même son entrée (choix 4).
+  - **L'entrée suit le traitement** : un événement dont le `treatment` est déjà celui d'une entrée du même poste
+    s'ajoute à sa chaîne, son résultat devient le dernier reçu, aucune entrée neuve ; un `treatment` égal à
+    l'identifiant d'une carte connue rejoint l'entrée de cette carte, et la carte qui arrive après l'événement
+    rejoint l'entrée de l'événement ; même `treatment` d'un autre poste : entrée neuve ; aucune entrée d'origine :
+    entrée neuve ; sans `treatment` : entrée neuve, comme aujourd'hui ; le même événement rejoué : rien de plus, ni
+    étape ni entrée ; deux traitements du même mail : deux entrées.
+  - **De quoi parle l'entrée** : les `lines` d'un événement sont rendues par le détail de l'entrée.
   - **Une carte qui revient en attente** (décision annulée au poste) : son entrée repasse « À trancher », l'étape le
     dit, le résultat s'efface.
   - **Les pastilles**, à la lecture (choix 3) : événement avec `result` « Fait » ; sans `result`, `info` « Fait »,
@@ -333,16 +349,16 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
   - **La lettre** : une seule entrée par matin, celle de la routine, avec le résultat ; l'événement émis pour la
     notification n'entre plus au Journal ; une lettre en échec garde « Échoué », sans résultat.
   - **L'outil de relecture** de Natsume rend le résultat de chaque entrée ; la recherche le trouve par ses mots.
-  - **Compatibilité** : un faux poste 1.9 (sans `result`, `ref`, `group`) donne exactement les entrées d'aujourd'hui,
+  - **Compatibilité** : un faux poste 1.9 (sans `result`, `treatment`, `group`) donne exactement les entrées d'aujourd'hui,
     pastille en plus ; un faux poste qui déclare « 1.10 » garde chaque comportement lié aux versions 1.4 à 1.9.
   - Preuve : les nouveaux tests en échec, sortie rendue.
 
 ### 6. Le core, le code de ce qui ne saute pas
 
 - [ ] Agent `lun:dev-core`, après 5. **1,25 session.**
-  - Garder `result`, `ref`, `group` reçus d'un événement ; lire `result` et `ref` d'une carte relue.
+  - Garder `result`, `treatment`, `group` reçus d'un événement ; lire `result` d'une carte relue.
   - Un `log` avec `result` entre au Journal.
-  - Rattacher par `ref`, dans la même transaction que l'enregistrement de l'événement, et seulement quand
+  - Rattacher par `treatment`, dans la même transaction que l'enregistrement de l'événement, et seulement quand
     l'événement est nouveau : le rejeu ne rattache rien. Le dernier résultat **reçu** fait foi.
   - Une carte qui revient en attente rouvre son entrée.
   - L'issue par nature à la lecture (choix 3), et « Sans suite ».
@@ -362,7 +378,7 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
   - Le groupe, **dans un commit à part** (repli, point 5) : une ligne « 5 mails rangés par Lun'Acedia », heure du
     dernier fait, pastille commune si elle l'est ; elle se déplie sur place et montre ses lignes ; clavier et
     lecteur d'écran (bouton à `aria-expanded`).
-  - Le panneau : le résultat ; la chaîne qui garde l'histoire d'un mail.
+  - Le panneau : le résultat ; la chaîne qui garde l'histoire du traitement ; pour un mail, « De : … ».
   - Les tests de la liste et du panneau suivent.
   - Exclu : l'écran large (#200, point 5), le Bureau, toute autre page.
   - Preuve : barrières vertes.
@@ -405,7 +421,8 @@ part en parallèle. Exemples inventés seulement : Camille, Hugo, Inès, des bo�
     appelé, réponde. Si celui-là ne peut pas porter un second appel du modèle, le jeu de scènes de Natsume, qui a
     déjà sa base en mémoire, sert de base. Pas d'outil neuf.
   - **Le corpus** : la journée de la tâche 9. 10 questions sur un mail (« tu as fait quoi du mail de Camille ? »,
-    « où est passé celui d'Hugo ? »…), dont deux sur un mail rangé la veille et corrigé aujourd'hui ; 5 questions
+    « où est passé celui d'Hugo ? »…), dont deux sur un mail rangé la veille et corrigé aujourd'hui, et deux sur un mail qui a
+    deux traitements ; 5 questions
     sur la journée (« j'ai eu des mails ? », « Lun'Acedia a fait quoi ? ») ; 5 messages sans rapport (« merci »,
     une question d'agenda). Deux passes : 40 réponses.
   - **Seuils**, comptés sur les deux passes :
@@ -510,8 +527,8 @@ des mesures.
 
 - **Le Journal se noie.** Tout monte (Q1) : sans regroupement, une journée de tri fait des dizaines de lignes. La
   tâche 9 le montre avant la PR.
-- **Le rattachement se trompe d'entrée.** Un `ref` mal formé rattacherait deux mails à une entrée. Le core rattache
-  par poste, type et identifiant exacts.
+- **Le rattachement se trompe d'entrée.** Une clé de traitement mal choisie fondrait deux traitements en une
+  entrée, ou couperait un cycle en deux. Le poste la choisit, ses tests la figent (tâche 2).
 - **Deux textes dérivent.** Si la vue de Lun'Acedia garde sa propre phrase, l'écran du poste et le Journal du core
   divergent : la tâche 4 l'empêche, ses tests la figent.
 - **Natsume récite.** La ligne par poste pèse sur chaque tour et peut la faire parler de mails sans demande : le
@@ -534,10 +551,10 @@ des mesures.
 - **Le dernier résultat reçu fait foi.** Une carte relue et un événement arrivent par deux chemins, et une
   proposition n'a pas de date de décision : si les deux arrivent dans le désordre, le résultat affiché est celui du
   dernier arrivé. La chaîne garde les deux.
-- **Une entrée qui suit un mail garde sa date.** Un rangement corrigé une semaine plus tard met à jour une entrée
-  d'un autre jour ; la liste d'aujourd'hui ne le montre pas, la ligne par poste le compte.
+- **Une entrée garde la date où son traitement a commencé.** Un rangement corrigé une semaine plus tard met à jour
+  une entrée d'un autre jour ; la liste d'aujourd'hui ne le montre pas, la ligne par poste le compte.
 - **Le groupe se calcule sur la page chargée** : un groupe coupé par la pagination se montre en deux.
-- **Les entrées d'avant 1.10 n'ont pas de `ref`** : un geste sur un mail ancien écrit une entrée neuve.
+- **Les entrées d'avant 1.10 n'ont pas de `treatment`** : la suite d'un traitement ancien écrit une entrée neuve.
 - **Une urgence d'avant le jour** perd sa pastille comme aujourd'hui (#172 et #135, hors de ce lot) : c'est le seul
   cas connu qui reste sans pastille.
 - Les mesures sont petites (deux passes) et ne jouent ni conversation longue ni voix.
@@ -558,8 +575,8 @@ Le plan a été attaqué par un contradicteur avant d'être donné à CrOliX. Ce
 - **Intégré.** L'estimation : les migrations des tables d'événements et les outils de mesure manquaient ; le total
   passe de 9,25 à 10,5, et le plan dit que tout ne tiendra pas sur un soir et un jour.
 - **Intégré.** Une proposition réglée par un rangement à la main n'avait pas de résultat (tâche 3).
-- **Écrit comme exception, à valider.** Une carte de l'agent sur un mail déjà au Journal ouvre sa propre entrée
-  (choix 4).
+- **Tranché par CrOliX le 01/12.** Une carte de l'agent sur un mail déjà au Journal : deux traitements, deux
+  entrées. Le rattachement ne se fait plus par le mail mais par le traitement (choix 1 et 4).
 - **Écrit en limite.** L'ordre entre le résultat d'une carte et celui d'un événement : le dernier reçu.
 - **Intégré.** Les seuils des deux mesures, comptés sur les deux passes, et ce que l'outil de mesure de l'agent ne
   sait pas encore vérifier (tâches 10 et 11).
