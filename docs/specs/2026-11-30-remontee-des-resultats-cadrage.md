@@ -3,8 +3,8 @@
 > Cadrage du 30/11 pour le chantier Lun-Ecosystem/lun-docs#255, à discuter avec CrOliX **avant tout plan**. Il part
 > de son audit du Journal du core et des écrans des satellites, et de l'architecture cible qu'il a redite le même
 > soir. La lecture du § 1 et la voie du § 3 sont **validées par CrOliX le 30/11**. Les choix marqués
-> **[avis Claude]** sont des propositions. Les huit questions du § 5 ne sont pas tranchées. Rien n'est codé ; aucun
-> plan n'est écrit.
+> **[avis Claude]** sont des propositions. **Les huit questions du § 5 sont tranchées par CrOliX le 30/11** : ses
+> réponses sont au § 6. Rien n'est codé ; aucun plan n'est encore validé.
 >
 > Le core est privé : il est décrit ici par ses comportements. Les références à son code sont en annexe privée
 > (Lun-Ecosystem/lun-anima#135).
@@ -193,7 +193,7 @@ Ce que la liste donnerait, si les avis du § 5 sont suivis :
 
 ## 5. Les décisions à prendre
 
-Dans l'ordre où chacune sert à la suivante. Aucune n'est tranchée.
+Dans l'ordre où chacune sert à la suivante. Toutes sont tranchées : voir le § 6.
 
 ### Q1. Quels faits méritent une entrée ?
 
@@ -281,7 +281,34 @@ Le chantier touche le contrat et les trois dépôts, et demande trois versions �
 après. Le rodage se lit au Journal : il vaut mieux qu'il soit complet ce jour-là. La décision revient à CrOliX, qui
 a gelé le périmètre le 26/11.
 
-## 6. Hors périmètre, et non vérifié
+## 6. Les réponses de CrOliX
+
+Posées une à une, écrites dans ses mots.
+
+- **Q1, le 30/11 : tout monte.** « Tout monte, je valide, sinon impossible d'avoir une vision complète du système
+  depuis le core. » Les gestes faits à la main sur l'écran d'un poste et les mails rangés seuls par l'IA montent
+  donc aussi ; la liste du Journal regroupe.
+- **Q2, le 30/11 : l'entrée suit le mail.** « Oui, l'entrée suit le mail. » Un fait nouveau sur le même mail
+  s'ajoute à la chaîne de son entrée, dont le résultat devient le dernier.
+- **Q3, le 30/11 : les trois pastilles.** « Oui je valide. » Un mail rangé seul se lit « Fait » ; une information
+  d'un poste se lit « À savoir », puis « Vue » une fois ouverte ; un geste ignoré se lit « Sans suite ». « À savoir »
+  et « Sans suite » entrent au dictionnaire de l'écosystème.
+- **Q4, le 30/11 : la demande confiée.** « OK je valide. » Le titre de l'entrée est sa phrase ; la demande de
+  Natsume reste sous « Ce qui a été confié » ; la réponse du poste s'y ajoute, sa première ligne en résultat. Une
+  demande que Natsume confie d'elle-même, sans phrase de lui, garde la demande de Natsume comme titre.
+- **Q5, le 30/11 : une ligne par poste.** « Une ligne par poste. » Natsume reçoit dans son contexte, à chaque
+  tour, un résumé du jour de ce que chaque poste a fait.
+- **Q6, le 30/11 : l'agent de Lun'Acedia, dans ce chantier.** « Oui, dans ce chantier. » Une consigne de l'agent
+  (« mes mails récents » couvre ce qui est arrivé, où que le tri l'ait rangé), mesurée contre le vrai modèle avant
+  d'être livrée ; le chiffre lui est rendu.
+- **Q7, le 30/11 : le lot de la nuit.** « Un événement à la fin de chaque lot. » Lun'Avaritia l'émet avec son
+  résultat en deux lignes ; la lettre du matin continue de lire le bilan complet par son propre appel.
+- **Q8, le 30/11 : tout avant le rodage.** « Je pense que tout avant le rodage passe largement dans les délais.
+  Les tests qui demandent le desktop peuvent attendre mercredi ou jeudi (en télétravail), ce qui laisse ce soir et
+  tout demain pour clear ça, plus ce qu'avait prévu notre calendrier. » Les trois tranches du § 5 se font donc d'un
+  seul tenant, avant le 08/12. L'avis de Claude était un premier pas seulement ; il n'est pas retenu.
+
+## 7. Hors périmètre, et non vérifié
 
 **Hors périmètre.**
 
