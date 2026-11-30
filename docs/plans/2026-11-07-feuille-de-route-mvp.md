@@ -730,7 +730,7 @@ gestes tranchés par le code, l'envoi et le filet du poste (Lun-Ecosystem/lun-do
 | lun. 30/11 | NAS, avancé du 02/12 par CrOliX le 30/11 : les copies hors du NAS, une restauration essayée à part, la copie d'avant une mise à jour lue ; l'arrêt d'une nuit au choix ([feuille du soir](2026-11-22-mise-en-service-nas.md#le-soir-du-3011--la-feuille-à-suivre)) |
 | mar. 01/12 | desktop, premier soir : Lun'Luxuria reliée au core du NAS, le délai mesuré, un passage sur les six blocs à réentendre ; les jetons Google (Lun-Ecosystem/lun-acedia#87) |
 | mer. 02/12 | marge : un second soir de desktop si le 01/12 déborde, ou ce qui reste du NAS |
-| jeu. 03/12 | recette sur l'instance : la lettre, une carte refusée, un chevauchement, une pause, les coûts et les plafonds, une notification, l'import des notes de départ |
+| jeu. 03/12 | recette sur l'instance : la lettre, une carte refusée, un chevauchement, une pause, les coûts et les plafonds, une notification, l'import des notes de départ ([feuille du soir](2026-12-03-recette-instance.md)) |
 | ven. 04 au dim. 06/12 | desktop : la scène et le petit mode, la sourdine, l'absence, la coupure, les scènes de la personnalité, une soirée réelle ; Pocket TTS s'il reste du temps |
 | lun. 07/12 | marge ; les écrits à jour ; la date dite |
 | mar. 08/12 | la semaine de rodage commence ; le 15/12 au plus tard si le NAS ou le desktop déborde |
