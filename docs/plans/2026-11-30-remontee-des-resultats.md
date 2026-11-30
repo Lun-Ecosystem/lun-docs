@@ -179,9 +179,13 @@ Ce que le § 4 du cadrage laissait ouvert, tranché au plus petit. **[choix du p
      par une règle ou par l'IA, la proposition, sa validation, sa correction, son refus, la correction à la main
      d'un mail que l'IA avait rangé seule, le rangement à la main qui règle une proposition, et l'annulation de
      l'un de ces gestes. Une seule entrée, qui suit ce cycle tant qu'il n'est pas clos (choix 5) ;
+   - un geste à la main sur un mail dont la proposition attend encore (archivé sans trancher) met fin à ce tri :
+     il entre dans la même entrée (validé par CrOliX le 01/12) ;
    - **une carte de l'agent** est un traitement : sa propre entrée, même si le mail en a déjà une ;
    - **tout autre geste à la main** (ranger un mail dont le tri est réglé, archiver, corbeille, indésirable) est un
      traitement fait d'un coup : une entrée, « Fait ». Son annulation la continue.
+   - Les phrases gardent le texte exact de l'écran d'aujourd'hui, sans guillemets autour de la boîte : « Rangé dans
+     Factures par une règle » (validé par CrOliX le 01/12). Les exemples de ce plan qui en mettent sont à lire sans.
    - Chaque entrée née d'un mail porte de quoi il parle : l'objet en titre, « De : … » en `lines` (masqué, montré
      dans le panneau), le lien vers le mail.
 5. **La fin d'un cycle, une seule règle, au core, pour tous les postes.**
