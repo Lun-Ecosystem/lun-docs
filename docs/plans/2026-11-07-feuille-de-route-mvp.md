@@ -662,6 +662,13 @@ La première marche de l'axe présence ([plan](2026-12-01-axe-presence-premiere-
 lun-luxuria#117 et lun-anima#207 en brouillon) est jouée de bout en bout le 01/12 : le vrai corps contre le vrai core,
 sans le son, treize cas conformes. La famille de flux 8 le dit. Reste l'écoute sur le desktop : non faite.
 
+**Le core, centre de commande** (Lun-Ecosystem/lun-docs#266), en trois marches. La marche A
+([plan](2026-12-01-core-centre-de-commande-premiere-marche.md)) est fusionnée le 01/12, pas déployée : le poste sait
+que Natsume demande, son agent rend une réponse typée (fait, échec, carte), le Journal du core écrit une ligne par
+demande dès son départ ; toute écriture demandée passe encore par une carte. Mesurée sur un vrai modèle : 30 sur 30
+dans les trois groupes, aucun « fait » à tort sur 90. Restent la marche B (la question de l'agent et la reprise) et la
+marche C (le droit), décrites en fin de plan, et ce que les écrans ont montré (lun-anima#212, lun-acedia#152).
+
 **Rang 3, pendant la semaine.** Aucun code. Les tensions se notent, les questions restées sans fiche aussi ; la part
 de propositions validées sans correction s'accumule par boîte.
 

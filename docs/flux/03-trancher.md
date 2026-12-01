@@ -4,9 +4,10 @@ Cette famille couvre tout ce qui se passe entre une carte en attente et son issu
 choisir une option, annuler. Elle le suit par chaque lieu : le Bureau et À trancher (à la main), la conversation
 du core, la voix par Lun'Luxuria, l'écran du poste lui-même, la validation groupée. Elle vaut pour Lun'Acedia et
 pour Lun'Avaritia. Elle décrit le code d'`origin/main`, rien n'a été rejoué : ce qui est déduit est dit « déduit ». S3.1 et S3.2 sont
-mises à jour le 01/12/2026 pour la marche A du chantier « le core, centre de commande » (lun-docs#266), sur les branches
-`feat/centre-de-commande` de Lun'Acedia et du core, **non fusionnées** : ce qu'elles disent d'une carte née d'une
-demande vaut une fois ces branches fusionnées.
+mises à jour le 01/12/2026 pour la marche A du chantier « le core, centre de commande » (lun-docs#266), relevée dans
+le code de Lun'Acedia et du core avant sa fusion du 01/12/2026 (lun-acedia#150, lun-anima#210), sans rejeu : ce
+qu'elles disent d'une carte née d'une demande vaut pour `main` depuis cette fusion, pas pour une instance tant qu'elle
+n'est pas déployée.
 
 La naissance d'une carte (famille 2), le tri qui produit une proposition (famille 4) et la présence qui porte la
 voix (famille 8) sont ailleurs.
