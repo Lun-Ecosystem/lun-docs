@@ -7,6 +7,7 @@
 > `docs/specs/2026-11-30-cycle-de-vie-des-traitements.md` (appelé « socle »). Ce plan ne les rouvre pas.
 > **Part du core :** Lun-Ecosystem/lun-anima#202 (issue privée : ce plan n'en garde que la ligne et ce qu'un corps en
 > voit).
+> **PR qui livre :** Lun-Ecosystem/lun-luxuria#117 (le corps, en brouillon) ; celle du core suit.
 >
 > **Niveau :** `niveau:critique` (validé par CrOliX le 01/12), parce que la liaison entre le core et le corps change
 > et que le core garde un nouveau genre de fait.
@@ -42,7 +43,7 @@ route de lecture. Aucun écran, aucun déploiement.
       corps abonné ne peut encore répondre. Preuve : test du core (lun-anima#202).
 - [ ] **Les quatre fins se lisent au core** : une route de lecture rend les faits d'une parole, dans l'ordre de leur
       rang.
-- [ ] **Le son part avant le signal, et un écouteur qui échoue ne bloque pas la voix.** Preuve : tests de la tâche 3.
+- [x] **Le son part avant le signal, et un écouteur qui échoue ne bloque pas la voix.** Preuve : tests de la tâche 3.
 - [ ] **Compatibilité dans les deux sens** (voir « La liaison ») : un test de chaque côté.
 - [ ] **Les écrits** : la famille de flux 8 dit ce qui est vrai après la marche ; la feuille de route est cochée.
       `npm run check` vert dans lun-docs.
@@ -257,7 +258,7 @@ prouvent au core.
 
 ### Tâche 1. Caractériser le corps et étendre le banc (lun-luxuria, `lun:testeur`)
 
-- [ ] **Ce qui est fait.** Aucun code de production. (a) Des tests qui figent le comportement actuel côté corps, sans
+- [x] **Ce qui est fait.** Aucun code de production. (a) Des tests qui figent le comportement actuel côté corps, sans
       redoubler
   `conversation.test.ts:1309-1329` ni `pannes.test.ts:812` : une annonce `p0` passe devant la réponse qui attend ;
   elle est dite sous sourdine ; « Faire taire » pendant l'annonce envoie `cut` avec les mots entendus, **pour un seul
@@ -293,7 +294,7 @@ prouvent au core.
 
 ### Tâche 2. Le cerveau envoie des signaux sans attendre (lun-luxuria, `lun:dev-luxuria`)
 
-- [ ] **Ce qui est fait.** `Brain` gagne `speech?(id, signal)`, **optionnel** : les faux cerveaux des tests ne changent
+- [x] **Ce qui est fait.** `Brain` gagne `speech?(id, signal)`, **optionnel** : les faux cerveaux des tests ne changent
       pas.
   `CoreClient` (`src/core.ts`) l'implémente par la route du choix 1, avec l'onglet (`TAB`, `src/core.ts:14`). L'envoi ne
   retient personne : il rend la main tout de suite et avale ses erreurs. **Seul un 404 sur la route désactive les
@@ -308,7 +309,7 @@ prouvent au core.
 
 ### Tâche 3. Le haut-parleur rend ce qu'il jette, le corps émet (lun-luxuria, `lun:dev-luxuria`)
 
-- [ ] **Ce qui est fait.** (a) `src/speech/speaker.ts` : `stop()` rend **tous** les tours qu'il vide (id, entendu,
+- [x] **Ce qui est fait.** (a) `src/speech/speaker.ts` : `stop()` rend **tous** les tours qu'il vide (id, entendu,
       urgent ou
   non), et un événement `turn-end` est émis quand un tour sort de la file à son terme (a sonné ou non), **depuis la
   boucle de la
@@ -339,7 +340,7 @@ prouvent au core.
 
 ### Tâche 4. Les scénarios du banc (lun-luxuria, `lun:testeur` puis `lun:dev-luxuria`)
 
-- [ ] **Ce qui est fait.** Le faux serveur du banc (`src/presence/fakes.ts`) implémente `speech` : il écrit une ligne
+- [x] **Ce qui est fait.** Le faux serveur du banc (`src/presence/fakes.ts`) implémente `speech` : il écrit une ligne
   `signal_recu` (`parole`, `kind`, `reason`) dans le journal du joueur (nom ajouté à `BancNom`). Le scénario gagne
   `liaison: { coupee, revient? }` (le joueur appelle `onLink`). Cinq scénarios, quatre fins : `urgence-dite` (posé en
   tâche 1,
