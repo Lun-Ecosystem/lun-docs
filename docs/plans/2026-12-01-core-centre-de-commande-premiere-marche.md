@@ -406,16 +406,22 @@ comme traitement (C1), ce qui part vers le poste (C2), le rôle publié qui prim
 (C5), un fait du poste qui tranche une demande incertaine (C6), la décision d'une carte née d'une demande (C7). Ce que
 le poste et l'écran exigent, par le comportement :
 
-- [ ] La fixture du fil, reçue et envoyée telle quelle ; **un poste qui ne publie pas `agentRole` ne reçoit que le
+- [x] La fixture du fil, reçue et envoyée telle quelle ; **un poste qui ne publie pas `agentRole` ne reçoit que le
       texte**.
-- [ ] Une ligne par demande de la conversation, qui existe dès son départ, avec les textes du choix 8 ; une demande qui
+- [x] Une ligne par demande de la conversation, qui existe dès son départ, avec les textes du choix 8 ; une demande qui
       rend une carte reste « en cours » et « à trancher » jusqu'à la décision ; aucune ligne de plus pour le fait enfant
       ni pour la carte acceptée ; l'accueil, la nuit et le bilan inchangés.
-- [ ] Une demande `uncertain` n'est jamais renvoyée ; un fait du poste qui la nomme en parent la tranche.
-- [ ] Le rôle publié prime ; la table du core sert encore à un poste muet et à dire qui est un poste ; le texte que
+- [x] Une demande `uncertain` n'est jamais renvoyée ; un fait du poste qui la nomme en parent la tranche.
+- [x] Le rôle publié prime ; la table du core sert encore à un poste muet et à dire qui est un poste ; le texte que
       Natsume reçoit pour les deux postes connus ne change **que** par le nom de l'agent et le rôle publié, relu ligne
       par ligne.
-- [ ] **Preuve :** `npm test` du core, une seule fois par tâche ; lint, typecheck, format.
+- [x] **Preuve :** `npm test` du core : 255 fichiers, 4 428 tests ; lint, typage et format verts (lun-anima#210).
+      **Relu par `lun:reviewer`** : le fil et les états justes, l'accord avec le poste tenu champ par champ ; deux
+      défauts bloquants corrigés dans des commits de suite : (1) quatre lecteurs du Journal (la liste « fait aujourd'hui
+      », le compteur des nouvelles, les comptes du jour par poste, l'outil qui relit la journée) ne voyaient plus les
+      demandes de la conversation ; (2) le nom et le rôle publiés par un poste entraient dans les consignes sans être
+      ramenés sur une ligne. Aussi : une carte au sort inconnu laisse la demande incertaine, jamais refusée ; le filet
+      du délai a son test. Hors de la marche : lun-anima#211.
 
 ### 6. Le contrat écrit (lun-docs, développeur général)
 
