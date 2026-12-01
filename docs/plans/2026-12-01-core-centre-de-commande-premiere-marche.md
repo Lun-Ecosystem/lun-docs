@@ -192,6 +192,12 @@ CrOliX peut corriger chaque ligne à la validation.
    tutoiement d'aujourd'hui ; pour Natsume, une phrase qui dit que Natsume demande pour CrOliX, que l'agent lui répond à
    elle (pas de tutoiement, pas de mise en scène), et que le canal `voice` appelle des réponses courtes. Au poste,
    `ORIGIN` traduit `natsume` en origine « agent », pas « à la main ».
+   **Décision de CrOliX du 01/12, pendant l'exécution : le core envoie son nom avec la demande.** La revue a relevé que
+   la consigne du poste écrivait le nom de l'assistante du core en dur ; `demand` gagne donc un champ `from`, le nom
+   affiché de qui demande, nettoyé et coupé à 40 signes par le poste comme l'est le nom de son agent. La consigne dit «
+   <nom> te transmet la demande de l'utilisateur et lit ta réponse : c'est à <nom> que tu réponds, sans tutoiement ni
+   mise en scène. » ; sans nom, « L'assistante de l'utilisateur te transmet sa demande… ». La valeur de cause `natsume`
+   reste le jeton du socle.
 5. **La carte née d'une demande garde sa cause et son parent.** À sa création, le poste écrit sur la carte la cause
    d'origine (`natsume`) et l'identifiant de la demande ; acceptée (depuis le core, la route du contrat ou l'écran du
    poste), elle s'exécute avec `{ by: 'natsume', surface: 'card' }`, `via` la carte, `parent` la demande. Une carte née
@@ -284,7 +290,7 @@ attend la fin de la 3 sur ce fichier.
 POST /lun/v1/agent
 x-lun-cause: natsume
 { "request": "Range le mail de Camille sur la facture de décembre dans Factures",
-  "demand": { "id": "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10", "channel": "written" } }
+  "demand": { "id": "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10", "channel": "written", "from": "Mira" } }
 
 "outcome": { "kind": "done" }
 "outcome": { "kind": "cards" }
