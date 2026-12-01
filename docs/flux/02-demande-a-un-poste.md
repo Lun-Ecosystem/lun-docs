@@ -8,7 +8,10 @@ quand leur flux diffère. La famille couvre aussi l'action directe (`GET /lun/v1
 
 Relevé sur `origin/main` le 27/11/2026 : Lun'Acedia `40c293f`, Lun'Avaritia `bd6f7cf`. Les exemples sont inventés. Les fiches S2.1, S2.5, S2.10 et S2.17 sont mises à jour le
 29/11/2026 (champs à demander, poste en pause locale ; lun-docs#242) : ce qu'elles disent du core vaut une fois ce
-chantier livré.
+chantier livré. Les fiches S2.1, S2.9, S2.10, S2.13 et S2.15 sont mises à jour le 01/12/2026 pour la marche A du
+chantier « le core, centre de commande » (lun-docs#266), relevée sur les branches `feat/centre-de-commande` de
+Lun'Acedia et du core, **non fusionnées** : ce qu'elles disent de la demande, de sa ligne au Journal et de la
+réponse typée vaut une fois ces deux branches fusionnées.
 
 | Id | Titre | En une ligne |
 |---|---|---|
@@ -77,12 +80,12 @@ sequenceDiagram
 |---|---|---|---|---|
 | 1 | Panneau → core | envoi d'un message dans le fil | le texte (1 à 8 000 signes), la surface (`mobile`, `desktop`, `voice`, `cli`) ; en option la confiance de l'écoute et « à dire à voix haute » | un flux : le message enregistré, l'identifiant de la réponse, puis le texte par morceaux, puis la réponse finale |
 | 2 | Core → fournisseur de son modèle | appel 1 | la consigne (qui est Natsume, la règle des postes joignables, une ligne par action à champs à demander, son contexte, sa situation), le fil du jour, les outils : délégation (deux champs : le poste, pris dans la liste des postes joignables ; la demande, 1 à 4 000 signes), relecture de sa journée, lecture d'une carte (dans le fil du jour seulement, pas dans un sujet), et trancher une carte seulement si le message de CrOliX peut être un geste | un texte éventuel et un appel de l'outil de délégation : le poste `lunacedia`, la demande réécrite ; ou, s'il manque un champ à demander, une question courte et aucune délégation (S2.5) |
-| 3 | Core → Lun'Acedia | `POST /lun/v1/agent`, jeton du core en `Authorization: Bearer` | `request` : la demande réécrite par le modèle du core, et rien d'autre. Absents : `context`, la phrase de CrOliX, la date du core, un identifiant de fil ou de message, l'agenda ou l'adresse visés | voir l'étape 7 ; le core attend au plus le délai réglé pour ce poste (120 s par défaut) |
-| 4 | Lun'Acedia (code) | contrôle d'entrée | corps validé (`request` 1 à 4 000 signes, `context` facultatif à clés connues) ; pause locale → voir S2.10 ; sinon contexte par défaut `screen: 'mail'`, mode `validate` forcé ; la demande entre dans le fil du jour de l'agent | 400 si le corps est invalide |
-| 5 | Lun'Acedia → fournisseur de son modèle | un appel du modèle à la fois, 8 appels au plus | la consigne (nom et ton de l'agent, bloc de personnage, règles, date et heure de Paris à l'horloge de Lun'Acedia, « l'utilisateur regarde la boîte mail », « aucun mail n'est ouvert », boîtes et étiquettes, consignes de CrOliX), tout le fil du jour, les 39 actions du catalogue comme outils | un texte et des appels d'outil |
-| 6 | Lun'Acedia (code) | exécution des appels d'outil | une lecture s'exécute et son résultat retourne au modèle ; une écriture ou une suppression devient une carte en attente (action, entrée validée par le schéma, effet) et le tour s'arrête | — |
-| 7 | Lun'Acedia → core | réponse 200 | `summary` : le texte du dernier message de l'agent dans ce tour (peut être vide) ; `cards` : les cartes nées dans ce tour (`id`, `action`, `effect`, `kind`, `title`, `lines`, `status: pending`, `at`, parfois `link`, `sends`, `error`) ; `refs` : toujours `[]` ; `cost` : `{ currency: 'USD', amount }`, la dépense du jour de l'agent après moins avant | — |
-| 8 | Core (code) | contrôle et traces | la forme de la réponse (un `summary` texte, des `cards` avec un `id`) ; une trace de la délégation ; une entrée au Journal ; si une seule carte et fil du jour, elle devient la carte dont on parle | — |
+| 3 | Core → Lun'Acedia | `POST /lun/v1/agent`, jeton du core en `Authorization: Bearer` | `request` : la demande réécrite par le modèle du core. Vers un poste qui publie le rôle de son agent dans sa santé (`agentRole`), le core joint l'en-tête `x-lun-cause: natsume` et `demand` : l'identifiant de la demande, le canal (`written`, ou `voice` pour un message de la voix) et `from`, le nom de l'assistante. Absents : `context`, la phrase de CrOliX, la date du core, un identifiant de fil ou de message, l'agenda ou l'adresse visés | voir l'étape 7 ; le core attend au plus le délai réglé pour ce poste (120 s par défaut) |
+| 4 | Lun'Acedia (code) | contrôle d'entrée | corps validé (`request` 1 à 4 000 signes, `context` facultatif à clés connues) ; pause locale → voir S2.10 ; sinon contexte par défaut `screen: 'mail'`, mode `validate` forcé pour tout appelant de la route, en-tête ou non ; la demande entre dans le fil du jour de l'agent, avec sa cause et l'identifiant de la demande quand l'en-tête est posé | 400 si le corps est invalide |
+| 5 | Lun'Acedia → fournisseur de son modèle | un appel du modèle à la fois, 8 appels au plus | la consigne (nom et ton de l'agent, bloc de personnage, règles, date et heure de Paris à l'horloge de Lun'Acedia, « l'utilisateur regarde la boîte mail », « aucun mail n'est ouvert » (pour une demande de Natsume : qui demande et lit la réponse, sans tutoiement ni écran regardé, « aucun mail n'est désigné », une ou deux phrases sans liste si le canal est `voice`, la règle des deux retours), boîtes et étiquettes, consignes de CrOliX), tout le fil du jour, les 39 actions du catalogue comme outils, plus, pour une demande de Natsume, deux outils de retour hors catalogue (`reply_done`, `reply_failed`) | un texte et des appels d'outil |
+| 6 | Lun'Acedia (code) | exécution des appels d'outil | une lecture s'exécute et son résultat retourne au modèle ; une écriture ou une suppression devient une carte en attente (action, entrée validée par le schéma, effet ; pour une demande de Natsume, sa cause et l'identifiant de la demande) et le tour s'arrête ; un outil de retour, appelé seul, déclare « fait » (avec un résumé) ou « échec » (avec sa raison) et termine le tour, le premier appelé l'emportant | — |
+| 7 | Lun'Acedia → core | réponse 200 | `summary` : le texte du dernier message de l'agent dans ce tour (peut être vide) ; `cards` : les cartes nées dans ce tour (`id`, `action`, `effect`, `kind`, `title`, `lines`, `status: pending`, `at`, parfois `link`, `sends`, `error`) ; `refs` : toujours `[]` ; `cost` : `{ currency: 'USD', amount }`, la dépense du jour de l'agent après moins avant ; `outcome` (demande de Natsume seulement) : `cards` si une carte du tour attend, ce qui l'emporte toujours, sinon `done` ou `failed` avec sa raison si l'agent l'a déclaré, sinon absent | — |
+| 8 | Core (code) | contrôle et traces | la forme de la réponse (un `summary` texte, des `cards` avec un `id`), et son `outcome` s'il est lisible (un genre inconnu est lu comme absent) ; une trace de la délégation ; la ligne de la demande au Journal, ouverte avant l'étape 3 et complétée ici ; si une seule carte et fil du jour, elle devient la carte dont on parle | — |
 | 9 | Core → fournisseur de son modèle | appel 2, sans outil, raisonnement coupé | le résumé du poste, donné comme de la donnée, avec la consigne de tout redire (noms, dates, montants, urgences) sans rien inventer, et de dire que les cartes attendent sa validation | la phrase de Natsume |
 | 10 | Core → panneau | fin du flux | le texte par morceaux ; la réponse finale : texte, cartes relayées (le poste et la carte entière), modèle, jetons et coût des deux appels ; sur ce seul flux, le poste sollicité et quatre durées (non enregistrés) | — |
 
@@ -93,22 +96,26 @@ sequenceDiagram
   fois la carte lue dans la file. Aucun des deux postes ne signale une carte née d'une délégation, et le core ne
   relit pas le poste après une délégation : la carte n'est relue qu'au passage suivant, toutes les 2 minutes. Au
   Journal, filtre
-  « Confiés », une entrée. Dans l'écran de Lun'Acedia, le panneau de son agent montre la demande réécrite comme une
+  « Confiés », une seule ligne pour la demande, écrite dès son départ, avec ses étapes (voir « Ce qui s'écrit »). Dans l'écran de Lun'Acedia, le panneau de son agent montre la demande réécrite comme une
   bulle de CrOliX, la réponse de l'agent et la carte avec ses gestes (Lun'Acedia,
   `views/src/lib/pina/Thread.svelte:34-51`).
 - **Ce qui s'écrit** : au core, le message de CrOliX ; la réponse (texte, cartes, coût, et l'appel d'outil avec son
   résultat coupé à 800 signes, secrets masqués, pour le rejeu) ; la trace de la délégation (demande masquée et
   coupée à 200 signes, poste, origine « conversation », issue « faite », coût annoncé par le poste, résumé brut
-  masqué jusqu'à 4 000 signes, durée) ; l'entrée du Journal (titre : la demande ; « depuis la conversation » ; issue
-  « fait » ; coût ; étapes « Confié à Lun'Acedia. » puis « Carte rendue : <titre>. ») ; deux lignes de coût du
+  masqué jusqu'à 4 000 signes, durée) ; la ligne du Journal de la demande, écrite avant l'appel et calculée de ses faits (titre : la
+  demande ; « depuis la conversation » ; coût) : « Natsume demande à <agent> : <demande>. », puis « <Agent> répond :
+  une carte à valider, <titre>. » (ou « <n> cartes »), l'issue restant « à trancher » tant qu'une carte attend, puis
+  « Carte validée par CrOliX : <titre>. », « Carte refusée par CrOliX : <titre>. » ou « Carte expirée : <titre>. » ;
+  <agent> est le nom que le poste publie, sinon « l'agent de Lun'Acedia » ; deux lignes de coût du
   modèle du core ; la carte courante, pour 30 minutes. Chez Lun'Acedia, les messages du fil du jour (la demande avec
   son contexte et son mode, les réponses, les résultats d'outil), la carte en attente, une ligne de coût par appel
-  du modèle (Lun'Acedia, `server/src/pina/agent.ts:310-316`, `:388-395`, `:420-429`).
+  du modèle (Lun'Acedia, `server/src/pina/agent.ts:310-316`, `:388-395`, `:420-429`) ; pour une demande de
+  Natsume, la carte garde sa cause et l'identifiant de la demande, quel que soit celui qui la valide.
 - **Qui décide** : confier ou non, à quel poste, avec quels mots : le modèle du core. Pour une action qui porte des
   champs à demander (`event.create`, `draft.create`), il ne confie qu'une demande qui les donne, sans les inventer ;
   pour une date, il reprend les mots de CrOliX (« jeudi », « demain à 9 h ») sans calculer le jour. Ce que la demande veut dire,
   quelle date, quel agenda, quels outils : le modèle de Lun'Acedia. Lecture exécutée, écriture mise en carte : le
-  code de Lun'Acedia ; la délégation force le mode `validate`, même si l'agent est réglé sur « immédiat »
+  code de Lun'Acedia ; la route force le mode `validate`, même si l'agent est réglé sur « immédiat »
   (`server/src/pina/agent.ts:430`, `server/src/contract/routes.ts:390`). La phrase dite : le modèle du core. CrOliX
   ne décide rien ici.
 - **Erreurs et cas limites** :
@@ -132,7 +139,7 @@ sequenceDiagram
     l'ancien total, peut être négatif. Le core trace « faite », ne fait pas d'appel 2 (résumé vide) et ne relaie
     aucune carte ; les cartes de la veille expirent ensuite (Lun'Acedia, `server/src/pina/agent.ts:302-317` et
     `:177-184`, `server/src/contract/routes.ts:388-402`).
-- **Écart avec les décisions** : T7 (seul `request` part), T8 (en partie : le modèle du core connaît du poste un rôle en
+- **Écart avec les décisions** : T7 (`request` part ; avec lui, vers un poste qui publie le rôle de son agent, l'identifiant de la demande, le canal et le nom de l'assistante), T8 (en partie : le modèle du core connaît du poste un rôle en
   une ligne, plus les champs à demander de deux actions ; rien des agendas, des adresses ni des boîtes), T10 (en
   partie : la demande garde les mots de CrOliX pour une date et le poste la lit à son horloge ; la mesure du 29/11
   relève encore des dates calculées par le modèle du core, 4 cas sur 40), T18 (carte inconnue de la file jusqu'à la
@@ -620,14 +627,15 @@ sequenceDiagram
 | 1 | Lun'Luxuria → core | envoi d'un message | le texte entendu, la surface `voice`, la confiance, « à dire » | le flux de la réponse |
 | 2 | Core → son modèle | appel 1 | en plus de S2.1 : la règle d'attente (une seule phrase très courte avant de confier, sans annoncer de résultat) et la règle des émotions | une phrase, puis l'appel de délégation dans la même réponse |
 | 3 | Core → Lun'Luxuria | flux des paroles | la phrase d'attente, poussée à la voix avant l'appel du poste | — |
-| 4 | Core → poste | `POST /lun/v1/agent` | `request` | voir 5 |
-| 5 | Poste → core | réponse 200 | `summary`, `cards`, `refs`, `cost` | — |
+| 4 | Core → poste | `POST /lun/v1/agent` | `request` ; vers un poste qui publie le rôle de son agent, l'en-tête `x-lun-cause: natsume` et `demand` avec le canal `voice` (un message de la surface `voice`), que le poste lit pour répondre court, une ou deux phrases sans liste | voir 5 |
+| 5 | Poste → core | réponse 200 | `summary`, `cards`, `refs`, `cost`, et `outcome` s'il est déclaré (S2.1, étape 7) | — |
 | 6 | Core → son modèle | appel 2, sans outil | le fil, la phrase d'attente comme déjà dite, puis le résumé du poste | la suite |
 | 7 | Core → Lun'Luxuria | flux des paroles | les phrases, chacune avec son émotion | — |
 
 - **Ce que CrOliX voit, et où** : il entend la phrase d'attente, un silence pendant le travail du poste, puis le
   résultat. Dans le panneau, la réponse en deux paragraphes et les cartes réduites.
-- **Ce qui s'écrit** : comme S2.1 ; la réponse garde la phrase d'attente à part du résultat.
+- **Ce qui s'écrit** : comme S2.1, canal `voice` compris dans le premier fait de la demande ; la réponse garde la phrase
+  d'attente à part du résultat.
 - **Qui décide** : le modèle du core dit ou non la phrase d'attente ; le code ne la force pas.
 - **Erreurs et cas limites** :
   - CrOliX coupe pendant que le poste travaille : le poste finit, ses cartes sont gardées, la réponse enregistrée
@@ -668,12 +676,13 @@ sequenceDiagram
 Le poste en pause locale répond encore « en pause » à qui l'appelle (`POST /lun/v1/agent`, sans appel de modèle) :
 Lun'Acedia, `summary` « Acedia est en pause : rien ne se fait tant qu'elle n'est pas reprise. » ; Lun'Avaritia :
 « Avaritia est en pause : je ne fais rien tant qu'elle n'est pas reprise. » ; `cards: []`, `refs: []`,
-`cost.amount: 0`.
+`cost.amount: 0`, sans `outcome`, que la `demand` éventuelle soit lue ou non.
 
 - **Ce que CrOliX voit, et où** : Natsume dit que le poste est en pause. Chez Lun'Acedia, rien n'entre dans le fil
   de l'agent.
-- **Ce qui s'écrit** : au core, le message et la réponse ; ni trace de délégation ni entrée « fait » au Journal,
-  puisque rien n'est confié (déduit, pas relu). Chez le poste, rien.
+- **Ce qui s'écrit** : au core, le message et la réponse ; ni trace de délégation ni ligne au Journal, puisque rien
+  n'est confié (déduit, pas relu), sauf si le modèle appelle quand même le poste (dernier cas ci-dessous). Chez le
+  poste, rien.
 - **Qui décide** : le core, sur l'état qu'il tient du poste : un poste en pause locale n'est pas offert. Le code du
   poste, sur l'auteur de la pause : seule la pause locale ferme l'agent
   (Lun'Acedia, `server/src/contract/routes.ts:387` ; Lun'Avaritia, `server/src/contract/routes.ts:213-219`). Quand
@@ -683,11 +692,16 @@ Lun'Acedia, `summary` « Acedia est en pause : rien ne se fait tant qu'elle n'es
     `server/src/contract/agent.test.ts:90-104`) ;
   - les actions directes ne regardent pas la pause dans leur route (S2.18) ;
   - la conversation lit l'état « muet » d'un poste en pause locale : il n'est pas offert. Tant que le core n'a pas
-    relu cet état, un poste mis en pause à l'instant peut encore être offert ; il répond alors « en pause », et la
-    trace et le Journal disent « fait » (déduit, non vérifié).
+    relu cet état, un poste mis en pause à l'instant peut encore être offert ; la demande part alors et le poste
+    répond « en pause », sans `outcome` : le core la lit comme une réponse en texte seul, la ligne du Journal écrit
+    « <Agent> répond : » suivi de ce texte, et son issue est « fait » (lu dans le code, non rejoué) ;
+  - le modèle appelle quand même un poste que le core sait en pause locale : rien n'est envoyé ; la demande est écrite
+    puis retirée, sa ligne du Journal dit « Natsume demande à <agent> : <demande>. » puis « Demande retirée : <poste> en
+    pause de son côté. », issue « retirée », et Natsume répond « <poste> est en pause de son côté. Rien n'a été fait. »
+    (lu dans le code, non rejoué).
 - **Écart avec les décisions** : T13 (deux pauses de force inégale), T19 (fermé le 29/11 : un poste en pause locale n'est plus
-  offert au modèle). F1 : le Journal dit « fait » pour une demande que le poste a refusée, dans le seul cas de l'état
-  pas encore relu.
+  offert au modèle). F1 : l'issue de la ligne du Journal dit « fait » pour une demande que le poste a refusée, dans le seul cas de
+  l'état pas encore relu (le texte de la ligne, lui, rapporte la pause).
 - **Non vérifié** : l'effet de la pause du core sur la conversation elle-même (famille 10).
 
 ### S2.11 · L'agent du poste ne peut pas travailler
@@ -807,28 +821,36 @@ sequenceDiagram
     N->>A: 2. POST /lun/v1/agent (request)
     Note over A: travaille encore
     N->>N: 3. délai atteint, l'attente est coupée
-    N->>N: 4. trace sans réponse, Journal échoué
+    N->>N: 4. trace sans réponse, demande incertaine
     N-->>P: 5. phrase fixe d'échec
 ```
 
 | # | De → vers | Par quoi | Ce qui circule | Retour |
 |---|---|---|---|---|
 | 1 | Panneau → core | envoi d'un message | le texte, la surface | le flux de la réponse |
-| 2 | Core → poste | `POST /lun/v1/agent` | `request` | aucun dans le délai |
+| 2 | Core → poste | `POST /lun/v1/agent` | `request`, et l'en-tête et `demand` comme S2.1 | aucun dans le délai |
 | 3 | Core (code) | abandon de la requête | — | — |
-| 4 | Core (code) | traces | issue « sans réponse », durée ; Journal : « Confié à <poste>. » puis « <poste> n'a pas répondu. », issue « échoué » | — |
-| 5 | Core → panneau | fin du flux, sans appel 2 | « lunacedia injoignable : délai dépassé. Rien n'a été fait. » (le poste y est nommé par son identifiant) | — |
+| 4 | Core (code) | traces | issue « sans réponse », durée ; la demande devient incertaine : sa ligne du Journal reçoit « <Agent> n'a pas répondu à temps : rien n'est confirmé. », issue « échoué » | — |
+| 5 | Core → panneau | fin du flux, sans appel 2 | « <Agent> n'a pas répondu à temps : rien n'est confirmé. » (le nom que le poste publie, sinon celui du poste) | — |
 
-- **Ce que CrOliX voit, et où** : la phrase fixe et la pastille dans la conversation ; une entrée « Échoué » au
+- **Ce que CrOliX voit, et où** : la phrase fixe et la pastille dans la conversation ; une ligne « Échoué » au
   Journal. Si le poste a fini quand même, ses cartes arrivent dans À trancher à la lecture suivante, sans lien
-  avec la demande.
-- **Ce qui s'écrit** : au core, la trace et le Journal. Chez le poste, ce qu'il a fait.
-- **Qui décide** : le code du core coupe son attente ; rien ne dit au poste d'arrêter.
+  avec la demande ; seul le fait d'un rangement validé la règle (dernier cas ci-dessous).
+- **Ce qui s'écrit** : au core, la trace et la ligne de la demande. Chez le poste, ce qu'il a fait.
+- **Qui décide** : le code du core coupe son attente ; rien ne dit au poste d'arrêter, et la demande n'est jamais
+  renvoyée. Le filet du core (la passe de sa file de notifications) rend aussi incertaine une demande restée sans
+  réponse plus d'une minute après le délai du poste, par exemple si le core a été arrêté pendant l'appel (déduit du
+  code, non rejoué).
 - **Erreurs et cas limites** :
-  - « Rien n'a été fait » peut être faux : le délai coupe l'attente du core, pas le travail du poste (déduit) ;
+  - la phrase dit « rien n'est confirmé », pas « rien n'a été fait » : le délai coupe l'attente du core, pas le
+    travail du poste (déduit) ;
   - CrOliX redemande : le poste peut préparer une seconde carte pour la même chose ;
-  - chez Lun'Acedia, une demande attend derrière un tour en cours de l'agent : ce temps compte dans le délai.
-- **Écart avec les décisions** : T6. F1 (le Journal ne sera pas corrigé si le poste a fini).
+  - chez Lun'Acedia, une demande attend derrière un tour en cours de l'agent : ce temps compte dans le délai ;
+  - le poste finit, CrOliX valide la carte (depuis le core ou l'écran du poste) et c'est un rangement : le fait
+    écrit au poste nomme la demande pour parent, le core la règle (fait ou échec) et ajoute « Constaté par <agent> : … ».
+    Une autre écriture ne laisse aucun fait au poste (S4.24) : la demande reste incertaine.
+- **Écart avec les décisions** : T6. F1 : la ligne se corrige seulement pour un rangement validé, pas pour les autres
+  écritures.
 - **Non vérifié** : ce que fait le serveur du poste quand le core ferme la connexion ; non joué.
 
 ### S2.14 · Poste injoignable ou liaison à refaire
@@ -910,18 +932,18 @@ sequenceDiagram
 | 2 | Core → son modèle | appel 1 | comme S2.1 | un appel d'outil |
 | 3 | Core (code) | lecture de l'appel | l'outil appelé doit être celui de la délégation ; ses arguments doivent être du JSON, sans champ en trop, viser un poste offert et porter une demande de 1 à 4 000 signes, espaces de bord retirés. Tout autre outil, ni relecture, ni lecture de carte, ni trancher quand il est permis, prend aussi ce chemin : un outil inventé, ou trancher sans être offert hors du fil du jour | sinon : « <poste visé> injoignable : demande illisible. Rien n'a été fait. », sans requête, sans trace, sans Journal, sans pastille |
 | 4 | Core → poste | `POST /lun/v1/agent` | `request` | voir 5 |
-| 5 | Poste → core | réponse | 400 `{ error }` si le corps est refusé par le schéma ; 500 `{ error: <message> }` si la route du poste lève une erreur qui n'est pas du fournisseur (les deux postes ont un gestionnaire d'erreur qui répond ainsi) ; ou 200 dont le corps n'a pas un `summary` texte et des `cards` avec `id` | — |
-| 6 | Core (code) | traces | issue « échouée » ; Journal « Échec. » | — |
+| 5 | Poste → core | réponse | 400 `{ error }` si le corps est refusé par le schéma ; 500 `{ error: <message> }` si la route du poste lève une erreur qui n'est pas du fournisseur (les deux postes ont un gestionnaire d'erreur qui répond ainsi) ; ou 200 dont le corps n'a pas un `summary` texte et des `cards` avec `id`. Un `outcome` illisible ou d'un genre inconnu ne rend pas la réponse illisible : il est lu comme absent | — |
+| 6 | Core (code) | traces | issue « échouée » ; la ligne de la demande reçoit « <Agent> répond : échec, <raison>. », la raison étant l'erreur du poste, ou « réponse illisible de <poste> » pour un 200 mal formé | — |
 | 7 | Core → panneau | fin du flux, sans appel 2 | « … injoignable : <message d'erreur du poste>. Rien n'a été fait. », ou « … : réponse illisible. … », ou « … : erreur inattendue. … » | — |
 
-- **Ce que CrOliX voit, et où** : une phrase fixe d'échec dans la conversation ; une entrée « Échoué » au Journal,
+- **Ce que CrOliX voit, et où** : une phrase fixe d'échec dans la conversation ; une ligne « Échoué » au Journal,
   sauf quand l'appel d'outil lui-même est illisible (rien n'est alors tracé).
-- **Ce qui s'écrit** : la réponse, les coûts du modèle, et selon le cas la trace et l'entrée du Journal.
+- **Ce qui s'écrit** : la réponse, les coûts du modèle, et selon le cas la trace et la ligne de la demande.
 - **Qui décide** : le code du core, à la frontière : il ne montre et ne garde que ce qu'il a su lire.
 - **Erreurs et cas limites** :
   - erreur interne de l'agent du poste (500) : une erreur de base pendant le tour, ou, chez Lun'Avaritia, une erreur
-    levée par l'ajout de la note hors erreur de saisie. Le core trace « échouée », écrit « Échec. » au Journal et
-    montre « <id du poste> injoignable : <message>. Rien n'a été fait. ». Chez Lun'Acedia, la demande et les
+    levée par l'ajout de la note hors erreur de saisie. Le core trace « échouée », écrit à la ligne de la demande « <Agent> répond : échec, <message>. » (une
+    erreur du poste est écrite comme sa réponse) et montre « <id du poste> injoignable : <message>. Rien n'a été fait. ». Chez Lun'Acedia, la demande et les
     messages déjà écrits restent dans le fil du jour (Lun'Acedia, `server/src/app.ts:154`,
     `server/src/pina/agent.ts:381` ; Lun'Avaritia, `server/src/app.ts:146`, `server/src/brain/agent.ts:205-209`,
     `:233`) ;

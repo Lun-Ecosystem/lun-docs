@@ -3,7 +3,10 @@
 Cette famille couvre tout ce qui se passe entre une carte en attente et son issue : valider, refuser, corriger,
 choisir une option, annuler. Elle le suit par chaque lieu : le Bureau et À trancher (à la main), la conversation
 du core, la voix par Lun'Luxuria, l'écran du poste lui-même, la validation groupée. Elle vaut pour Lun'Acedia et
-pour Lun'Avaritia. Elle décrit le code d'`origin/main`, rien n'a été rejoué : ce qui est déduit est dit « déduit ».
+pour Lun'Avaritia. Elle décrit le code d'`origin/main`, rien n'a été rejoué : ce qui est déduit est dit « déduit ». S3.1 et S3.2 sont
+mises à jour le 01/12/2026 pour la marche A du chantier « le core, centre de commande » (lun-docs#266), sur les branches
+`feat/centre-de-commande` de Lun'Acedia et du core, **non fusionnées** : ce qu'elles disent d'une carte née d'une
+demande vaut une fois ces branches fusionnées.
 
 La naissance d'une carte (famille 2), le tri qui produit une proposition (famille 4) et la présence qui porte la
 voix (famille 8) sont ailleurs.
@@ -79,12 +82,15 @@ sequenceDiagram
   - Autres onglets et appareils : la carte disparaît de leur file à l'étape 3, sans toast.
   - Conversation : une carte réduite relayée plus tôt affiche « Tranchée » dès que la file ne la tient plus,
     donc dès l'étape 3, avant que le poste ait agi (S3.8).
-  - Journal : une étape sur l'entrée de la carte, « Validée depuis la file. » ou « Refusée depuis la file. ».
+  - Journal : une étape sur l'entrée de la carte, « Validée depuis la file. » ou « Refusée depuis la file. ». Une carte
+    née d'une demande de la conversation n'a pas d'entrée à elle : le geste devient une étape de la ligne de la demande,
+    « Carte validée par CrOliX : <titre>. » ou « Carte refusée par CrOliX : <titre>. », et la dernière carte décidée
+    ferme la demande (fait si une carte au moins a été exécutée, sinon incertaine, échec, refus ou retrait).
   - Fenêtre de Lun'Luxuria : rien.
 - **Ce qui s'écrit** :
   - Côté core : le geste tenu, avec la carte telle qu'elle était lue, son origine et, à la fin, son issue ;
     l'étape au Journal, écrite après la réponse du poste ; une entrée de type « carte » est créée si la carte
-    n'en avait pas.
+    n'en avait pas, sauf pour une carte née d'une demande (ci-dessus).
   - Côté poste : voir S3.2 (agent de Lun'Acedia), S3.3 (proposition de tri), S3.4 (Lun'Avaritia).
   - Compteurs : la file cache la carte tant que le geste est tenu ou en cours, puis jusqu'à la première lecture
     du poste postérieure au relais, 24 heures au plus.
@@ -106,7 +112,8 @@ sequenceDiagram
     « depuis la file » dans les deux cas.
   - La pause du core n'est lue nulle part dans le relais des gestes : un geste part aussi pendant une pause.
 - **Écart avec les décisions** :
-  - F1 : la carte a sa propre entrée au Journal, distincte de celle de la demande confiée ; l'étape dit
+  - F1 : la carte a sa propre entrée au Journal, distincte de celle de la demande confiée, sauf une carte née d'une
+    demande de la conversation, dont le geste est une étape de la ligne de la demande ; l'étape dit
     « depuis la file », pas « depuis le Bureau » ; « validé » et « fait » sont une seule étape, écrite après
     la réponse du poste.
   - T2 : l'issue ne revient pas dans la conversation ; elle n'est donnée à Natsume qu'au tour suivant, dans ce
@@ -144,7 +151,7 @@ sequenceDiagram
 | 1 | Core → Lun'Acedia | `POST /lun/v1/cards/:id/accept` (ou `/refuse`, sans corps lu) | `{}` depuis le core. Le contrat d'Acedia accepte aussi `input` (« Modifier »), que le core n'envoie jamais ici | voir 5 |
 | 2 | Lun'Acedia → Google | l'action du catalogue portée par la carte | l'entrée gardée sur la carte | le résultat, gardé sur la carte avec son action inverse ; ou l'erreur |
 | 3 | Lun'Acedia → core | événement poussé `agenda.changed`, importance `log` | `{ changes: 1 }` ; seulement quand l'action écrit dans l'agenda ou les tâches | le core relit le poste 50 ms après le dernier signal |
-| 4 | Lun'Acedia → son modèle | relance du tour d'agent | le fil du jour, avec l'issue de chaque carte du tour ; seulement quand plus aucune carte du tour n'attend | un message de l'agent, gardé dans le fil d'Acedia ; parfois d'autres cartes |
+| 4 | Lun'Acedia → son modèle | relance du tour d'agent | le fil du jour, avec l'issue de chaque carte du tour ; seulement quand plus aucune carte du tour n'attend, sans les deux outils de retour réservés (S2.1) | un message de l'agent, gardé dans le fil d'Acedia ; parfois d'autres cartes |
 | 5 | Lun'Acedia → core | réponse HTTP 200 | `{ card }` : `status` `done`, `refused` ou `failed`, `error` si échec | le core écrit l'issue (S3.1, étape 7) |
 
 - **Ce que CrOliX voit, et où** : dans l'écran de Lun'Acedia, la carte passe à « fait » dans le fil de son agent,
@@ -152,7 +159,10 @@ sequenceDiagram
   rien de cette phrase.
 - **Ce qui s'écrit** : chez Lun'Acedia, le statut de la carte, son résultat, son inverse, le message de l'agent,
   le coût de l'appel au modèle (compté à son agent). Un geste sur un mail fait par la carte est marqué au journal
-  d'Acedia comme venant de l'agent.
+  d'Acedia comme venant de l'agent. Pour une carte née d'une
+  demande de Natsume, quel que soit celui qui la valide (le core ou l'écran de Lun'Acedia), le fait écrit au poste dit
+  par une carte qui a demandé (la cause « Natsume ») et a la demande pour parent ; le core s'en sert pour régler une
+  demande restée incertaine (S2.13).
 - **Qui décide** : le code d'Acedia décide si la carte se tranche encore (jour, statut, exécution en cours) ; le
   modèle d'Acedia décide de ce qu'il dit ou propose après ; personne ne le lit côté core.
 - **Erreurs et cas limites** :
