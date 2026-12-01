@@ -46,6 +46,24 @@ Le 1er décembre, trois constats :
 | L'ordre | | Le site d'abord, puis la bascule, une fois les PR en cours fusionnées |
 | Ce que ça change dans les flux | Voir la section suivante | Un cadrage à part, après les deux marches en cours |
 
+## Le rôle de Lun'Luxuria, confronté aux sources
+
+Notre coupe : le core pense et décide, et tout le texte de la parole passe par lui ; Lun'Luxuria écoute, parle, coupe,
+et portera les sens et les mains. La veille et les projets publics lus le 01/12 la confirment, avec trois réserves.
+
+| Ce que disent les sources | Chez nous | Ce qu'il faut en faire |
+|---|---|---|
+| L'écoute, la fin de tour et la coupure restent près du son, jamais chez un décideur distant (Home Assistant, AIRI, Pipecat) | Elles sont au corps | Rien : la coupe tient |
+| Le cerveau doit savoir ce qui a été dit jusqu'où (Open-LLM-VTuber, Home Assistant) | Le corps rend le texte entendu à la coupure, et les signaux de la première marche | Rien : c'est ce que la marche en cours livre |
+| La vue de l'écran et les actions s'exécutent côté application, le modèle propose (computer use) | Prévu au corps, par des cartes | Garder ; trancher où vont les captures avant de coder |
+| OpenAmika isole les mains dans des agents à part, dessinés sur la scène par un second modèle | Les mains sont prévues dans le corps | À trancher : un membre d'équipage pour les mains ? |
+| OpenAmika fait tourner cerveau et parole sur le même PC ; aucune source ne mesure un cerveau distant sans carte graphique | Le core est sur le NAS, le corps sur le desktop | À mesurer sur le desktop : personne ne l'a prouvé ni réfuté |
+| OpenAmika découpe les phrases côté parole, sur le flux du cerveau | Le core envoie des phrases déjà découpées | À revoir seulement si la mesure du premier mot le demande |
+| Un modèle voix à voix décide lui-même de la coupure | Un modèle texte | Hors de portée aujourd'hui (anglais, grosse carte) : à suivre |
+
+Non lu : le code de la couche parole d'OpenAmika, celui d'Open-LLM-VTuber et d'AIRI ; rien de public sur
+l'architecture du VTuber tout privé pris en modèle.
+
 ## Ce que ça change dans les flux
 
 Plusieurs choix du cadrage des traitements ([axe assistant](2026-12-01-axe-assistant.md), § 4) n'étaient gardés que
