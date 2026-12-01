@@ -7,10 +7,14 @@
 > `docs/specs/2026-11-30-cycle-de-vie-des-traitements.md` (§ 6.2 les états, § 6.3 la forme d'un fait).
 > **Part du core :** Lun'Anima : 3 tâches, lun-anima#203 (privé, voir « Ce que le poste voit du core »).
 >
+> **PR qui livre :** Lun-Ecosystem/lun-acedia#148 (le poste) et Lun-Ecosystem/lun-anima#205 (le core), toutes deux
+> en brouillon, non fusionnées. Cette PR (lun-docs#263) porte le plan.
+>
 > **Niveau :** `niveau:critique` (validé par CrOliX le 01/12). Un module devient l'unique écrivain d'une sorte et
 > le Journal du core se calcule pour la première fois.
 >
-> **État :** deuxième version, le 01/12, après la contestation (voir la fin). **Validé par CrOliX le 01/12.**
+> **État :** code livré en brouillon le 01/12 (poste et core), plan mis à jour de ce qui s'est fait. **Validé par
+> CrOliX le 01/12.** La preuve de bout en bout reste à jouer (voir « Ce qui reste »).
 
 **But :** « ranger un mail » (placer un mail dans une boîte) est écrit par **un seul module** chez Lun'Acedia, quel
 que soit le chemin : l'écran, le catalogue, la carte de l'agent, une règle, le tri automatique, la validation ou la
@@ -23,29 +27,29 @@ traitement neuf, relié, refusé avec sa raison si le mail a bougé. La marche p
 
 Tous vérifiables en local, sans serveur de production. Les commandes se lancent dans le dépôt nommé.
 
-- [ ] **Les frontières sont figées avant toute réécriture.** Les tests de caractérisation (tâches 1 et 2) sont
+- [x] **Les frontières sont figées avant toute réécriture.** Les tests de caractérisation (tâches 1 et 2) sont
       commités avant le premier changement de code, verts sur `main`, et restent verts sans modification, hors
       la liste « changements voulus » de la tâche 4. Ils relèvent aussi ce que **chaque chemin émet et notifie
       aujourd'hui** (écran, catalogue, carte, règle, tri, validation, correction).
       Preuve : `npm test` dans lun-acedia et dans le core, avant et après.
-- [ ] **Un seul écrivain de la boîte.** Aucun fichier hors `server/src/treatments/` ne place un mail dans une boîte.
+- [x] **Un seul écrivain de la boîte.** Aucun fichier hors `server/src/treatments/` ne place un mail dans une boîte.
       Le test regarde les écritures réelles chez Gmail et dans la copie locale, avec une liste exacte de fichiers
       permis et la raison de chacun (tâche 5).
       Preuve : `npx vitest run server/src/treatments/one-writer.test.ts`, rouge quand on ajoute un appel à côté.
-- [ ] **Chaque chemin laisse un traitement et un fait**, avec sa cause : CrOliX à l'écran, au catalogue, par
+- [x] **Chaque chemin laisse un traitement et un fait**, avec sa cause : CrOliX à l'écran, au catalogue, par
       validation ou correction ; l'agent par sa carte ; une règle ; le tri. Preuve : `npx vitest run
       server/src/treatments`.
-- [ ] **Le fait monte avec le champ neuf `fact`, sans toucher au contrat.** Le contrat reste en 1.9 (choix 6). Un
+- [x] **Le fait monte avec le champ neuf `fact`, sans toucher au contrat.** Le contrat reste en 1.9 (choix 6). Un
       core d'avant ignore le champ. Preuve : le test d'émission du poste (fixture ci-dessous) et le test du core qui
       reçoit un événement sans `fact` comme avant.
-- [ ] **Le core calcule la ligne** : une ligne par traitement, d'état celui de son dernier fait par rang ; un fait
+- [x] **Le core calcule la ligne** : une ligne par traitement, d'état celui de son dernier fait par rang ; un fait
       rejoué ou en retard se range à son rang ; un événement d'avant donne la ligne d'avant ; jamais deux lignes
       pour un même geste (choix 7). Preuve : lun-anima#203.
-- [ ] **Défaire depuis le core.** L'appel du core (relais d'action, avec un champ d'enveloppe pour la cause) crée un
+- [x] **Défaire depuis le core.** L'appel du core (relais d'action, avec un champ d'enveloppe pour la cause) crée un
       traitement neuf `mail.unfile`, relié, sans délai ; un seul inverse vivant ; refus avec la raison exacte
       (choix 11) quand le mail a bougé, relu chez Gmail, sous le verrou du mail.
       Preuve : tests de la tâche 4 et du relais du core.
-- [ ] **Jamais deux notifications pour un même traitement ; un geste de CrOliX n'en donne aucune ; ce que chaque
+- [x] **Jamais deux notifications pour un même traitement ; un geste de CrOliX n'en donne aucune ; ce que chaque
       chemin notifie aujourd'hui ne change pas.** Aucune ligne nouvelle à la lettre du matin ni au téléphone.
       Preuve : tests de la tâche 1 (l'état d'avant) rejoués verts, plus un test par chemin qui compte les événements
       qui notifient.
@@ -139,8 +143,10 @@ CrOliX peut corriger chaque ligne à la validation.
    seul inverse vivant. *Raison : état courant lisible tel quel et fait ajouté dans la même transaction (§ 2.2).*
 3. **Identifiants : `t:` + UUID partout.** *Raison : une base neuve ou restaurée repart à 1 ; le core jetterait sans
    bruit un fait dont l'identifiant a déjà servi.*
-4. **États de la sorte** : `done` et `failed` seulement. Un rangement naît directement « fait » (ou « échoué ») : le
-   poste n'a pas d'attente à dire. Le cycle d'une proposition (proposé, validé, retiré, expiré), du tri comme d'une
+4. **États de la sorte** : `done` et `failed` seulement, écrits en anglais dans le code du poste ; les autres états du
+   socle (proposé, retenu, en attente, en cours, incertain, refusé, retiré, annulé) n'y existent pas. Un rangement naît
+   directement « fait » (ou « échoué ») : le poste n'a pas d'attente à dire. *Exécution : le français de l'affichage
+   n'a pas été relu dans cette marche, côté poste.* Le cycle d'une proposition (proposé, validé, retiré, expiré), du tri comme d'une
    carte de l'agent, **n'est pas modélisé** : ses tables et ses écrans ne changent pas, il attend l'étape 3.
    Le fait porte seulement `via`, l'identifiant de la proposition (le mail) ou de la carte dont il vient.
    **Alternative écartée** : garder valider, corriger et le tri comme seconds écrivains de la boîte jusqu'à l'étape 3.
@@ -172,18 +178,23 @@ CrOliX peut corriger chaque ligne à la validation.
    même transaction que le fait (colonne `fact` de la table `events`, JSON), donc rejouable par `Last-Event-ID`.
    **Jamais deux lignes au Journal du core pour un même geste.** Une règle et le tri émettent déjà `mail.triaged`,
    une carte de l'agent a déjà sa ligne : leur fait est gardé, mais la vue ne le montre pas dans cette marche. La
-   vue montre le fait d'un geste de CrOliX ou du core, que rien ne montrait. C'est le tri à l'affichage du cadrage
-   (§ 2.3), par la cause. La table, relevée par les tests de caractérisation des tâches 1 et 2 (01/12) :
+   vue montre le fait d'un geste de CrOliX ou du core, que rien ne montrait, sauf si le core a déjà une ligne pour ce
+   geste (la carte décidée depuis le core). C'est le tri à l'affichage du cadrage (§ 2.3), par la cause. Table
+   corrigée à l'exécution, d'après ce que le poste émet (tests de la tâche 4) et ce que lun-anima#203 décide :
 
-   | Chemin | Ce qu'il émet aujourd'hui | Sa ligne au Journal du core aujourd'hui | Son fait |
+   | Chemin | Cause du fait | Émis aujourd'hui, hors le fait | Le fait au Journal du core |
    | --- | --- | --- | --- |
-   | Écran (un mail, un lot), catalogue | rien | aucune | montré |
-   | Valider, corriger | `mail.changed` en `log` | aucune | montré |
-   | Défaire depuis le core | rien | aucune | montré |
-   | Carte de l'agent | `card.changed` en `log` | celle de la carte | gardé, non montré |
-   | Règle | `mail.triaged` en `info` ou `urgent` | « Reçu. » ou « Reçue. » | gardé, non montré |
-   | Tri automatique | `mail.triaged` en `info` ou `normal`, ou rien | « Reçu. », ou aucune | gardé, non montré |
+   | Écran (un mail, un lot) | `crolix`, `screen` | rien | montré |
+   | Catalogue, par le relais | `crolix` ou `core`, `catalog` | rien | montré |
+   | Valider, corriger à l'écran | `crolix`, `validation` ou `correction`, via la proposition | `mail.changed` en `log` | montré |
+   | Défaire (`treatment.undo`) | `crolix` ou `core`, `catalog` | rien | montré |
+   | Carte de l'agent | `agent`, `card`, via la carte | `card.changed` en `log` | gardé, non montré |
+   | Carte acceptée ou corrigée depuis le core | `core`, `validation` ou `correction` | celui de la carte | gardé, non montré |
+   | Règle | `rule`, `triage` | `mail.triaged` en `info` ou `urgent` | gardé, non montré |
+   | Tri automatique | `ai`, `triage` | `mail.triaged` en `info` ou `normal`, ou rien | gardé, non montré |
 
+   Les causes `agent`, `rule`, `ai` et `natsume` ne donnent jamais de ligne. Le poste ne tient pas la décision : il
+   émet toujours le fait, le core choisit de le montrer (lun-anima#203).
    Un événement `log` ne laisse aujourd'hui ni ligne au Journal ni entrée dans la file des notifications : un fait
    n'ajoute donc aucune notification. Les lignes se fondent à l'étape 3.
 8. **Le core reconnaît un fait à état** à un `fact` valide : `treatment` non vide, `rank` entier au moins 1, `kind`
@@ -191,10 +202,13 @@ CrOliX peut corriger chaque ligne à la validation.
 9. **La cause vient du contexte, jamais de l'entrée d'une action** (toute action du catalogue est un outil de
    l'agent : il pourrait s'écrire « CrOliX »). `ActionRegistry` passe à `run` un second paramètre, `{ cause }`. L'écran
    fixe `{ crolix, screen }` ; l'exécution d'une carte `{ agent, card }` ; la règle, le tri, la validation et la
-   correction leur propre cause. La route des actions du contrat prend la cause dans un **champ d'enveloppe** de
-   l'appel (un en-tête), posé par le core : `crolix` ou `natsume` ; absent, `core`. L'agent du poste appelle le
-   registre directement : il ne passe pas par l'enveloppe et ne peut pas l'écrire. Tant que les droits de Natsume ne
-   sont pas écrits (cadrage § 8), la cause `natsume` est refusée.
+   correction leur propre cause. La route des actions du contrat prend la cause dans un **en-tête d'enveloppe**,
+   `x-lun-cause` (`crolix` ou `natsume`), que le relais du core pose lui-même et ne reprend jamais de l'appelant.
+   *Exécution :* le poste ne le lit que pour un **jeton d'appareil**, sur l'appel d'une action
+   (`server/src/contract/routes.ts:431`) ; un jeton d'application ou un en-tête absent donne la cause `core`. La
+   cause `natsume` y est refusée (403) tant que ses droits ne sont pas écrits (cadrage § 8). L'agent du poste appelle
+   le registre directement : il ne passe pas par l'enveloppe. **Limite :** le poste ne distingue pas le core d'un
+   autre appareil relié, qui peut poser le même en-tête avec son jeton d'appareil.
 10. **L'empreinte d'un mail** : la liste triée de ses étiquettes **stables** après le geste entier, sans UNREAD,
     IMPORTANT ni CATEGORY_* (la règle de `stable`). Le module l'écrit avec le fait ; un appelant qui pose ensuite
     des étiquettes (validation, correction) la lui confie par `seal`, seul champ qu'un appelant demande d'écrire.
@@ -206,9 +220,11 @@ CrOliX peut corriger chaque ligne à la validation.
     l'empreinte, remet les étiquettes d'avant (`before`), écrit son fait. Le premier reste « fait ». Un seul inverse
     vivant ; défaire un défaire est refusé. Un refus ne crée aucun traitement. **Textes exacts, testés** :
     « Action déjà annulée » (déjà défait) ; « Le mail a changé depuis, annulation refusée » ; « Traitement
-    introuvable » (inconnu) ; « Un geste est déjà en cours sur ce mail » (verrou, 409) ; « Un défaire ne se défait pas :
-    ranger à nouveau » (inverse d'un inverse). **La carte** : son inverse reste donné quand l'erreur est « Le mail a
-    changé… » (on peut réessayer) et n'est pas redonné seulement pour « Action déjà annulée », texte exact.
+    introuvable » (inconnu, **ou échoué** : défaire un traitement `failed` répond ce texte) ; « Un geste est déjà en
+    cours sur ce mail » (verrou) ; « Un défaire ne se défait pas : ranger à nouveau » (inverse d'un inverse).
+    **La carte** : son inverse reste donné quand l'erreur est « Le mail a
+    changé… » (on peut réessayer) et n'est pas redonné seulement pour « Action déjà annulée », texte exact. **Cause d'« Annuler »** sur la carte :
+    `crolix`, `card` (le geste est celui de CrOliX, pas de l'agent).
 12. **L'ancienne annulation et la ligne d'ancien journal.** Les appelants (écran, catalogue, tri, validation,
     correction) gardent leurs effets de métier et leur ligne d'ancien journal, qui reçoit la colonne `treatment`.
     `undo` d'une ligne qui porte un `treatment` appelle `unfile` du module pour les étiquettes, puis restaure l'exemple,
@@ -218,7 +234,8 @@ CrOliX peut corriger chaque ligne à la validation.
 13. **Le verrou** : `busy` et `oneAtATime` quittent `pipeline.ts` pour `treatments/lock.ts`. Le module le prend pour
     tout
     rangement et tout défaire, sauf quand l'appelant le tient déjà (validation, correction : paramètre
-    `lock: 'take' | 'held'`, sinon blocage). `guard` apprend le 409. Ce qu'il couvre : la boîte écrite par le module et
+    `lock: 'take' | 'held'`, sinon blocage). `guard` apprend le 409. **Exécution :** un rangement refusé par le verrou répond 409 à l'écran et `{ ok: false }` en
+    200 par le contrat. Le tri, lui, laisse un mail occupé au passage suivant, sans compter d'essai. Ce qu'il couvre : la boîte écrite par le module et
     le défaire du module. Il ne couvre pas l'ancienne annulation d'une ligne d'avant.
 14. **Un lot par l'écran** : un traitement par mail, même `group`, tous les faits montent. Le repli en une ligne et le
     choix « un fait par mail ou par lot » sont hors de cette marche.
@@ -266,11 +283,11 @@ avant la suivante.
 
 ### 1. Caractérisation du poste (`lun:testeur`, lun-acedia)
 
-- [ ] **But :** figer ce que les frontières touchées répondent aujourd'hui, **sans rien changer au code**, sur `main`.
+- [x] **But :** figer ce que les frontières touchées répondent aujourd'hui, **sans rien changer au code**, sur `main`.
       Chaque test dit « état d'avant » dans son nom. Les tests déjà présents sont listés, pas recopiés
       (`gmail/actions.test.ts`, `contract/catalog.test.ts`, `triage/journal.test.ts`, `contract/digest.test.ts`,
       `pina/agent.test.ts`) ; le testeur écrit ce qui manque.
-- [ ] **Fichier :** `server/src/treatments/before.test.ts` (provisoire, fondu dans les tests de la tâche 3 ensuite). Il
+- [x] **Fichier :** `server/src/treatments/before.test.ts` (provisoire, fondu dans les tests de la tâche 3 ensuite). Il
       couvre :
   - **Routes de l'écran** : `POST /api/mail/:id/file` répond `{ id, before, after, journalId }` ; boîte inconnue 400 ;
     mail inconnu 404 ; `POST /api/mail/batch` : tableau de changements avec `journalId`, un mail à la fois, le
@@ -289,23 +306,23 @@ avant la suivante.
     changé » et pas sur « Action déjà annulée ».
   - **Le verrou** : un second geste de validation sur le même mail est refusé aujourd'hui ; un rangement à la main en
     même temps ne l'est pas.
-- [ ] **Preuve :** `npm test` vert sur `main`, puis un commit seul (`test: pin what filing a mail does today`).
-- [ ] **Exclu :** toute autre sorte, le tri en dehors de sa boîte.
+- [x] **Preuve :** `npm test` vert sur `main`, puis un commit seul (`test: pin what filing a mail does today`).
+- [x] **Exclu :** toute autre sorte, le tri en dehors de sa boîte.
 
 ### 2. Caractérisation du core (`lun:testeur`)
 
-- [ ] Détail dans lun-anima#203. Sur `main`, sans changer le code : ce que le core fait d'un événement de poste (gardé
+- [x] Détail dans lun-anima#203. Sur `main`, sans changer le code : ce que le core fait d'un événement de poste (gardé
       une fois, rejeu, champ inconnu, `log`), de la décision de la porte et de la file des notifications, de la liste
       et du détail du Journal, du relais d'une action, du geste tenu 5 secondes.
-- [ ] **Preuve :** `npm test` du core vert sur `main`, un commit seul.
+- [x] **Preuve :** `npm test` du core vert sur `main`, un commit seul.
 
 ### 3. Le module : tables, porte, fait, émission (lun-acedia, développeur général)
 
-- [ ] **Fichiers :** `server/src/db.ts` (migration additive : `treatments`, `treatment_facts`, colonne `treatment` de
+- [x] **Fichiers :** `server/src/db.ts` (migration additive : `treatments`, `treatment_facts`, colonne `treatment` de
       `journal`, colonne `fact` de `events`) ; `server/src/treatments/index.ts`, `store.ts`, `fact.ts`, `place.ts`,
       `lock.ts` (le verrou, déplacé de `pipeline.ts`) ; `server/src/contract/events.ts` (`emitEvent`, `toEvent`
       gèrent `fact`, masquage) ; `server/src/types.ts` (`Fact`) ; leurs tests.
-- [ ] **À faire.**
+- [x] **À faire.**
   - `placeInBox(deps, id, boxId, ctx)` : ce que faisait `fileMail`, déplacé tel quel (`fileMail` disparaît de
     `gmail/actions.ts`), puis une seule transaction locale : la ligne `treatments`, le fait de rang suivant, la copie
     locale des étiquettes, l'événement `mail.fact`. L'appel à Gmail se fait avant, jamais dans la transaction. Une
@@ -313,18 +330,19 @@ avant la suivante.
     introuvable ne crée aucun traitement (400, 404 comme aujourd'hui).
   - `unfile(deps, treatmentId, ctx)` et `seal(treatmentId, labels)` : choix 10 et 11.
   - Le fait et sa phrase. **Repris de la branche gelée : `triage/phrase.ts` et son test**, tels quels.
-  - Une transition conditionnelle : de tel état vers tel autre, sinon « déjà tranché » ; deux décisions au même instant
-    n'en font qu'une.
-- [ ] **Tests d'abord :** chaque transition légale écrit un fait de rang suivant ; une illégale n'écrit rien ; une panne
+  - ~~Une transition conditionnelle~~ **Non faite, sans objet ici :** un traitement naît `done` ou `failed` (choix 4),
+    donc aucune fonction de transition n'existe. Le fait rejoué ne s'écrit pas deux fois et le verrou tient les deux
+    gestes simultanés.
+- [x] **Tests d'abord :** chaque transition légale écrit un fait de rang suivant ; une illégale n'écrit rien ; une panne
       au milieu de la transaction n'en laisse rien ; un fait rejoué ne s'écrit pas deux fois ; le verrou refuse le
       second geste ; l'événement émis est exactement la fixture (masqué : un secret dans le sujet n'en sort pas) ;
       `GET /lun/v1/health` dit toujours `1.9`.
-- [ ] **Preuve :** `npx vitest run server/src/treatments`, puis `npm test` (la tâche 1 reste verte).
-- [ ] **Exclu :** le rebranchement d'un chemin (tâche 4).
+- [x] **Preuve :** `npx vitest run server/src/treatments`, puis `npm test` (la tâche 1 reste verte).
+- [x] **Exclu :** le rebranchement d'un chemin (tâche 4).
 
 ### 4. Les rebranchements (lun-acedia, développeur général)
 
-- [ ] **Fichiers :** `server/src/gmail/actions.ts` (`applyOp` perd son cas `file` ; l'opération `tags` refuse une boîte)
+- [x] **Fichiers :** `server/src/gmail/actions.ts` (`applyOp` perd son cas `file` ; l'opération `tags` refuse une boîte)
       ;
       `server/src/gmail/routes.ts` (écran unitaire et lot ; `guard` : 409) ; `server/src/app.ts` ;
       `server/src/contract/catalog.ts` (`mail.file`, `mail.tags`, l'action `treatment.undo`, `journal.undo`) ;
@@ -334,39 +352,45 @@ avant la suivante.
       `server/src/triage/journal.ts` (`undo`, `markPina`) ; `server/src/triage/routes.ts` ; `server/src/pina/agent.ts`
       (`runCard` passe `{ agent, card }` et ne réécrit plus l'origine d'une ligne qui porte un `treatment`) ;
       `server/src/demo/demo.ts` (la carte et le lot semés passent par le module).
-- [ ] **À faire.** Les sept chemins appellent `placeInBox` avec leur cause : écran, catalogue, carte, règle, tri,
+- [x] **À faire.** Les sept chemins appellent `placeInBox` avec leur cause : écran, catalogue, carte, règle, tri,
       validation, correction. Le lot : un traitement par mail, même `group`. La réponse garde ses champs
       (`id`, `before`, `after`, `journalId`) et gagne `treatment`. L'ancienne annulation d'une ligne qui porte un
       `treatment` passe par `unfile` (choix 12). La carte passe sa cause et rien d'autre : aucun état de proposition.
-      L'action `mail.tags` et l'opération d'écran répondent 400 pour un identifiant de boîte.
-- [ ] **Changements voulus, seuls autorisés à toucher un test de la tâche 1 :** (a) un rangement à la main du même
+      L'action `mail.tags` et l'opération d'écran répondent 400 pour un identifiant de boîte. L'action `treatment.undo`
+      entre au catalogue, qui compte 40 actions.
+      **Trouvé en route :** une règle de tri pouvait porter une boîte parmi ses étiquettes, et le mail finissait dans
+      deux boîtes. Le tri écarte la boîte et le signale au journal du serveur ; créer une règle ainsi est refusé ;
+      modifier une règle ne refuse qu'une boîte **ajoutée** (l'écran renvoie la règle entière). Une carte en attente
+      dont une étiquette est devenue boîte ne se valide plus (400) : elle se corrige ou se refuse. Reste :
+      lun-acedia#147.
+- [x] **Changements voulus, seuls autorisés à toucher un test de la tâche 1 :** (a) un rangement à la main du même
       mail pendant une validation, pendant une correction, ou pendant un autre rangement à la main répond 409 (le
       verrou du choix 13 couvre tout rangement : aujourd'hui les deux passent et le mail peut finir dans deux
       boîtes) ; (b) la réponse gagne `treatment` ; (c) `mail.tags` refuse une boîte ; (d) un rangement écrit un
       traitement et un fait de plus (les tests de la tâche 1 comptent les événements sans le fait). Tout autre test
       de la tâche 1 reste vert, inchangé.
-- [ ] **Trois entrées de plus, trouvées à la relecture de la tâche 1**, qui passent toutes par la validation ou la
+- [x] **Trois entrées de plus, trouvées à la relecture de la tâche 1**, qui passent toutes par la validation ou la
       correction, donc par le module : la proposition validée ou corrigée depuis le core (l'acceptation d'une
       carte de mail par la route du contrat, cause : le core) ; les actions `mail.validate` et `mail.correct` du
       catalogue lancées par une carte de l'agent (cause : l'agent) ; la carte exécutée sans attendre
       l'acceptation. La tâche 1 les fige avant ; ici chacune a son test de cause.
-- [ ] **Tests d'abord :** pour chacun des sept chemins, un traitement « fait » avec sa cause et son `via` quand il y en
+- [x] **Tests d'abord :** pour chacun des sept chemins, un traitement « fait » avec sa cause et son `via` quand il y en
       a un ; le nombre d'événements qui notifient égale celui de la tâche 1 ; défaire : traitement `mail.unfile`
       relié, un seul inverse, refus avec le texte exact (chacun des cinq), l'empreinte relue chez Gmail avec une copie
       locale volontairement fausse, accepté si seul UNREAD a bougé, exemple, proposition et règle restaurés, le premier
       reste « fait » ; deux défaire en même temps sur le même mail : un seul passe ; l'inverse d'une carte est redonné
       sur « mail changé » ; une cause `agent` ou `natsume` ne s'écrit pas par l'entrée d'une action ; en-tête
       d'enveloppe lu sur la route du contrat seulement.
-- [ ] **Preuve :** `npx vitest run server/src/treatments server/src/gmail server/src/contract server/src/triage
+- [x] **Preuve :** `npx vitest run server/src/treatments server/src/gmail server/src/contract server/src/triage
       server/src/pina`, puis `npm test`, `npm run lint`, `npm run typecheck`.
-- [ ] **Exclu :** le cycle d'une proposition, archive, corbeille, spam, étiquettes, lu ; les écrans (aucun changement
+- [x] **Exclu :** le cycle d'une proposition, archive, corbeille, spam, étiquettes, lu ; les écrans (aucun changement
       attendu) ; la corbeille, le spam et les étiquettes que `applyTarget` pose.
 
 ### 5. Le test du seul écrivain (`lun:testeur`, lun-acedia)
 
-- [ ] **Fichier :** `server/src/treatments/one-writer.test.ts`. Écrit tout de suite après la tâche 1, rouge jusqu'à la
+- [x] **Fichier :** `server/src/treatments/one-writer.test.ts`. Écrit tout de suite après la tâche 1, rouge jusqu'à la
       fin de la tâche 4.
-- [ ] **À faire.** Il lit les sources du serveur, hors tests, et compare des listes **exactes** de fichiers :
+- [x] **À faire.** Il lit les sources du serveur, hors tests, et compare des listes **exactes** de fichiers :
   - **`fileMail(`** : aucun fichier hors `server/src/treatments/`.
   - **`setStoredLabels(` et `modifyLabels(`** : `treatments/` (la boîte) ; `gmail/actions.ts` (les assistants des
     autres sortes : archive, corbeille, spam, étiquettes, lu) ; `triage/journal.ts` (l'ancienne annulation des lignes
@@ -377,8 +401,8 @@ avant la suivante.
   - Le dossier `server/src/demo/` est hors du balayage, et liste ses écritures : il passe par le module (tâche 4).
   - Un test de comportement : l'opération `tags` et l'action `mail.tags` refusent un identifiant de boîte.
   - Ajouter un appel hors liste fait échouer le test : on le montre une fois, avec un fichier factice qu'on retire.
-- [ ] **Preuve :** `npx vitest run server/src/treatments/one-writer.test.ts`, vert à la fin de la tâche 4.
-- [ ] **Exclu :** les autres sortes : leurs listes s'ajoutent à leur marche. Pas de partie dynamique.
+- [x] **Preuve :** `npx vitest run server/src/treatments/one-writer.test.ts`, vert à la fin de la tâche 4.
+- [x] **Exclu :** les autres sortes : leurs listes s'ajoutent à leur marche. Pas de partie dynamique.
 
 ### Core : 3 tâches, lun-anima#203 (`lun:dev-core`)
 
@@ -414,9 +438,12 @@ compris ; la file des notifications ne change pas.
 
 ### 7. Les écrits et les PR
 
-- [ ] Fiches de flux touchées ; la liste « ce qui reste sur l'ancien chemin » ; ce plan coché et ses « Non vérifié » à
-      jour ; trois PR en brouillon (lun-docs, lun-acedia, lun-anima), jamais fusionnées par l'agent.
-- [ ] **Preuve :** `npm run check`, `npm run sync:check` ; les barrières des deux autres dépôts.
+- [x] Ce plan coché et mis à jour de ce qui s'est fait (cette tâche) ; trois PR en brouillon (lun-docs#263,
+      lun-acedia#148, lun-anima#205), jamais fusionnées par l'agent.
+- [ ] Fiches de flux touchées, à écrire quand la marche est prouvée (voir « Ce qui reste »). La liste « ce qui reste
+      sur l'ancien chemin » est dans « La bascule de cette marche ».
+- [ ] **Preuve :** `npm run check`, `npm run sync:check` ; les barrières des deux autres dépôts. (Les barrières du
+      poste et du core sont dites vertes par leurs PR ; les fiches restent à écrire.)
 
 ## La bascule de cette marche
 
@@ -466,8 +493,12 @@ Estimation, non mesurée, en jours de travail d'un agent. Cible : 3 à 4 jours d
 | 6, 7 | 1 |
 | Relectures, corrections | 0,5 |
 
-Environ 6,5 jours de travail cumulés, 3,5 à 4 jours de calendrier avec le parallélisme. À corriger à la fin de la tâche
-3.
+Environ 6,5 jours de travail cumulés, 3,5 à 4 jours de calendrier avec le parallélisme : estimé, non mesuré.
+
+**Ce qui s'est passé**, d'après `git log` : les tâches 1 à 5 et la part du core ont été commitées le 01/12 seul, du
+premier commit de test (01 h 25 pour le poste, 01 h 27 pour le core) au dernier correctif du poste (10 h 05, heure
+de Paris), relectures comprises. Le temps de travail des agents n'est pas mesuré. Les tâches 6 et 7 (la preuve
+et les fiches de flux) n'ont pas eu lieu.
 
 ## Hors périmètre
 
@@ -535,6 +566,15 @@ corrigées (dernière ligne). Chaque ligne dit ce que le plan en a fait.
 | Du superflu : test de migration, `parent`, tâche des écrans | **Intégrée** : retirés ou fondus dans la preuve |
 | La recette est injouable en démo et oublie le mail à proposition | **Intégrée** : tâche 6 |
 | Faits inexacts : `mail.changed`, la place de l'inverse, la porte pour chaque événement | **Intégrée** : « Ce que le code fait aujourd'hui » corrigé |
+
+## Ce qui reste
+
+- **La preuve de bout en bout**, jouée contre un vrai core et vue dans Chrome, jamais jouée : ranger par le relais ;
+  défaire par le relais avec `treatment.undo` ; une carte acceptée et corrigée depuis le core, au clic et par
+  Natsume, qui ne laisse qu'une seule ligne ; une délégation qui range ; une règle ; le 409 vu à l'écran (tâche 6).
+- **Les écrits** de la carte des flux et de la feuille de route : à faire quand la marche est prouvée.
+- **Issues ouvertes en route :** lun-acedia#147 (angles morts du test du seul écrivain, rôle d'une étiquette qui
+  change) ; lun-anima#204 (issue privée du core, sur la lecture d'un fait).
 
 ## Limites
 
