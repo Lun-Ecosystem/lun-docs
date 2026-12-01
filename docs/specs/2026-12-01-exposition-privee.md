@@ -56,7 +56,7 @@ et portera les sens et les mains. La veille et les projets publics lus le 01/12 
 | L'écoute, la fin de tour et la coupure restent près du son, jamais chez un décideur distant (Home Assistant, AIRI, Pipecat) | Elles sont au corps | Rien : la coupe tient |
 | Le cerveau doit savoir ce qui a été dit jusqu'où (Open-LLM-VTuber, Home Assistant) | Le corps rend le texte entendu à la coupure, et les signaux de la première marche | Rien : c'est ce que la marche en cours livre |
 | La vue de l'écran et les actions s'exécutent côté application, le modèle propose (computer use) | Prévu au corps, par des cartes | Garder ; trancher où vont les captures avant de coder |
-| OpenAmika isole les mains dans des agents à part, dessinés sur la scène par un second modèle | Les mains sont prévues dans le corps | À trancher : un membre d'équipage pour les mains ? |
+| OpenAmika isole les mains dans des agents à part, dessinés sur la scène par un second modèle | Les mains sont prévues dans le corps | Gelé par CrOliX le 01/12 : chantier hors planning, à revoir plus tard |
 | OpenAmika fait tourner cerveau et parole sur le même PC ; aucune source ne mesure un cerveau distant sans carte graphique | Le core est sur le NAS, le corps sur le desktop | À mesurer sur le desktop : personne ne l'a prouvé ni réfuté |
 | OpenAmika découpe les phrases côté parole, sur le flux du cerveau | Le core envoie des phrases déjà découpées | À revoir seulement si la mesure du premier mot le demande |
 | Un modèle voix à voix décide lui-même de la coupure | Un modèle texte | Hors de portée aujourd'hui (anglais, grosse carte) : à suivre |
