@@ -90,6 +90,21 @@ pas une autorité.
 **Ce qui ne bouge pas.** Un seul écrivain par poste. Des faits jamais modifiés. La sécurité par les cartes. Un contrat
 net entre les services.
 
+## Avant de basculer lun-docs
+
+Relevé dans le code le 01/12. Le passage en privé est le geste de CrOliX, dépôts et images.
+
+- **La CI de cinq dépôts clone lun-docs sans jeton** (`git clone https://github.com/Lun-Ecosystem/lun-docs` dans
+  `ci.yml` de lun-anima, lun-acedia, lun-avaritia, lun-luxuria et du site), pour `check-repo.mjs`, `sync-tokens.mjs` et
+  `sync-kit.mjs`. lun-docs en privé : ce clone échoue, toutes les CI passent au rouge, PR ouvertes comprises.
+- **Le site lit `registry.yaml` sur `main` par une adresse publique**, à son build : il casse aussi.
+- Passer en privé lun-acedia, lun-avaritia et lun-luxuria ne casse aucune CI : elles ne lisent que lun-docs.
+- Non vérifié : le quota de minutes de CI en privé (lun-luxuria a un job sur Windows), et le tirage des images par le
+  NAS une fois les images privées.
+
+Ordre proposé : les trois satellites et leurs images d'abord ; lun-docs en dernier, une fois le clone des CI et la
+lecture du registre par le site adaptés.
+
 ## Conséquences
 
 - Les plans ne se coupent plus en deux, et un écran peut nommer le core et Natsume.
