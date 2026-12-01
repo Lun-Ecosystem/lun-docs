@@ -16,7 +16,9 @@
 > bloquantes) ; **la marche est coupée en trois** : A (ce plan), B (la question et la reprise), C (le droit). B et C
 > sont décrites dans « Ce qui reste après la marche », avec leur première tâche. **Dans A, seules deux hypothèses du
 > cadrage restent en jeu : P7 (la forme du Journal) et S2 (l'ordre).** P3 est renvoyée à B, R3 et R4 à C ; S1 tombe
-> telle quelle, remplacée par ce découpage. En attente de la validation de CrOliX, en une fois.
+> telle quelle, remplacée par ce découpage. **Validé par CrOliX le 01/12 (« ok je valide »), en une fois.** Il a
+> précisé le même jour : le core et les postes passent tous par des clés Anthropic ; la mesure se joue donc sur un
+> modèle Claude, celui que l'agent du poste emploie.
 
 **But de la marche A.** Ranger un mail demandé à Natsume, de bout en bout, **sans droit ni question** : CrOliX demande à
 Natsume ; la demande part comme un traitement du core, avec son identifiant ; le poste sait que Natsume demande pour
