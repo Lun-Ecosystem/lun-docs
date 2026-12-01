@@ -7,10 +7,10 @@
 > `docs/specs/2026-11-30-cycle-de-vie-des-traitements.md` (§ 6.2 les états, § 6.3 la forme d'un fait).
 > **Part du core :** Lun'Anima : 3 tâches, lun-anima#203 (privé, voir « Ce que le poste voit du core »).
 >
-> **Niveau : à fixer avec CrOliX.** Proposition : `niveau:critique`. Un module devient l'unique écrivain d'une sorte et
+> **Niveau :** `niveau:critique` (validé par CrOliX le 01/12). Un module devient l'unique écrivain d'une sorte et
 > le Journal du core se calcule pour la première fois.
 >
-> **État :** deuxième version, le 01/12, après la contestation (voir la fin). Rien n'est codé.
+> **État :** deuxième version, le 01/12, après la contestation (voir la fin). **Validé par CrOliX le 01/12.**
 
 **But :** « ranger un mail » (placer un mail dans une boîte) est écrit par **un seul module** chez Lun'Acedia, quel
 que soit le chemin : l'écran, le catalogue, la carte de l'agent, une règle, le tri automatique, la validation ou la
@@ -61,9 +61,9 @@ Tous vérifiables en local, sans serveur de production. Les commandes se lancent
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
-| lun-docs | `docs/axe-assistant` | lun-docs#260 : plan, fiches | à fixer |
-| lun-acedia | `feat/axe-assistant` | lun-docs#260 | à fixer |
-| lun-anima (le core, privé) | `feat/axe-assistant` | lun-anima#203 | à fixer |
+| lun-docs | `docs/axe-assistant` | lun-docs#260 : plan, fiches | critique |
+| lun-acedia | `feat/axe-assistant` | lun-docs#260 | critique |
+| lun-anima (le core, privé) | `feat/axe-assistant` | lun-anima#203 | critique |
 
 Worktrees sous `wt/assistant/`. Une branche et une PR par dépôt, chacune partie de `main`, jamais empilées. Pas de
 version, pas de déploiement. Lun'Avaritia et Lun'Luxuria ne sont pas touchés.
@@ -466,6 +466,8 @@ Environ 6,5 jours de travail cumulés, 3,5 à 4 jours de calendrier avec le para
   Journal et « À trancher » en vues ; les cartes, l'agenda, les tâches ; Lun'Avaritia ; les traitements du core.
 
 ## Questions pour CrOliX
+
+**Le 01/12, CrOliX a validé ce plan, son niveau et les recommandations ci-dessous** (« Je valide »).
 
 Dans l'ordre. Chacune dit ce que montrent le code et le cadrage, et une recommandation ; le plan la suit sans
 réponse.
