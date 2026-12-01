@@ -7,13 +7,15 @@
 > `docs/specs/2026-11-30-cycle-de-vie-des-traitements.md` (appelé « socle »). Ce plan ne les rouvre pas.
 > **Part du core :** Lun-Ecosystem/lun-anima#202 (issue privée : ce plan n'en garde que la ligne et ce qu'un corps en
 > voit).
-> **PR qui livre :** Lun-Ecosystem/lun-luxuria#117 (le corps, en brouillon) ; celle du core suit.
+> **PR qui livrent :** Lun-Ecosystem/lun-luxuria#117 (le corps) et Lun-Ecosystem/lun-anima#207 (le core), toutes deux
+> en brouillon : elles attendent la preuve de bout en bout (voir « Ce qui reste »).
 >
 > **Niveau :** `niveau:critique` (validé par CrOliX le 01/12), parce que la liaison entre le core et le corps change
 > et que le core garde un nouveau genre de fait.
 >
 > **État :** rédigé le 01/12, révisé le même jour après la contradiction (voir « Ce que le contradicteur a dit »).
-> **Validé par CrOliX le 01/12.**
+> **Validé par CrOliX le 01/12.** **Exécuté le 01/12 :** le texte dit ce qui a été fait là où l'exécution s'est écartée
+> du plan (voir « Ce qui reste » pour ce qui n'est pas prouvé).
 
 **Besoin :** aujourd'hui, une annonce d'urgence part du core vers le corps, qui la dit ou la jette, et rien ne revient.
 Le core ne sait ni si elle a été dite, ni coupée où, ni jetée, ni même reçue. Cette marche en fait un traitement du
@@ -26,25 +28,29 @@ Tous vérifiables en local, sans oreille : le banc de présence de Lun'Luxuria j
 une
 route de lecture. Aucun écran, aucun déploiement.
 
-- [ ] **Le comportement actuel est figé avant toute réécriture.** Tests de caractérisation écrits d'abord, côté corps
+- [x] **Le comportement actuel est figé avant toute réécriture.** Tests de caractérisation écrits d'abord, côté corps
       (tâche 1) et côté core (lun-anima#202, tâche 1), verts sur `main`. Preuve : leur commit précède ceux qui changent
       le code.
-- [ ] **Dite en entier :** la parole finit « fait » au core, sur le signal de fin du corps. Preuve : scénario
+- [x] **Dite en entier :** la parole finit « fait » au core, sur le signal de fin du corps. Preuve : scénario
       `urgence-dite`.
-- [ ] **Coupée :** elle finit « fait » avec ce qui a été entendu, par « Faire taire » ou par la voix de CrOliX. Son
+- [x] **Coupée :** elle finit « fait » avec ce qui a été entendu, par « Faire taire » ou par la voix de CrOliX. Son
       texte
       écrit, au fil, n'est pas modifié. Preuve : `urgence-coupee-geste`, `urgence-coupee-voix`.
-- [ ] **Jetée :** une urgence qui attendait derrière une réponse qu'on fait taire est rendue au core comme « pas dite »
+- [x] **Jetée :** une urgence qui attendait derrière une réponse qu'on fait taire est rendue au core comme « pas dite »
       (retirée, avec sa raison), et le téléphone est notifié avec son. Preuve : `urgence-jetee`.
-- [ ] **Jamais reçue ou liaison perdue :** la parole devient « incertaine » (aucun corps abonné à la publication, flux
+- [x] **Jamais reçue ou liaison perdue :** la parole devient « incertaine » (aucun corps abonné à la publication, flux
       fermé sans fin, ou 90 s sans signal), la porte la traite comme « pas dite » : notification avec son. Rien n'est
       rejoué. Preuve : `urgence-liaison-perdue` au banc ; le reste dans lun-anima#202.
-- [ ] **Plusieurs corps :** « dite » par l'un finit la parole ; « pas dite » de l'un ne la finit que si aucun autre
-      corps abonné ne peut encore répondre. Preuve : test du core (lun-anima#202).
-- [ ] **Les quatre fins se lisent au core** : une route de lecture rend les faits d'une parole, dans l'ordre de leur
+- [x] **Plusieurs corps :** « dite » par l'un finit la parole ; « pas dite » de l'un ne la finit que si aucun autre
+      corps abonné ne peut encore répondre. Preuve : test du core (lun-anima#202). **Un départ ne vaut jamais « pas
+      dite » :** il rend la parole incertaine (un corps parti a pu la dire, ses signaux ne passent pas par le flux).
+- [x] **Les quatre fins se lisent au core** : une route de lecture rend les faits d'une parole, dans l'ordre de leur
       rang.
 - [x] **Le son part avant le signal, et un écouteur qui échoue ne bloque pas la voix.** Preuve : tests de la tâche 3.
-- [ ] **Compatibilité dans les deux sens** (voir « La liaison ») : un test de chaque côté.
+- [x] **Compatibilité dans les deux sens** (voir « La liaison ») : un test de chaque côté. Côté corps : un 404 coupe
+      les signaux de la session sans rien afficher, 410 et 401 ne coupent rien (`src/core.test.ts`). Côté core, d'après
+      la PR : un corps d'avant les signaux (aucun signal) fait notifier une fois vers 90 s, et la coupure par la route
+      d'aujourd'hui finit la parole sans toucher au texte du fil. Le couple réel n'est pas joué (voir la fin).
 - [ ] **Les écrits** : la famille de flux 8 dit ce qui est vrai après la marche ; la feuille de route est cochée.
       `npm run check` vert dans lun-docs.
 
@@ -93,8 +99,9 @@ Relu le 01/12 sur `main` : Lun'Luxuria `8afe402`, le core `7026439`. Ce qui exis
   été
   entendu** et ajoute « (coupée ici) » : pour une annonce, le texte écrit est modifié.
 - Aucun accusé, aucune route de signaux. Le battement de présence refuse un champ qu'il ne connaît pas (400).
-- Une route inconnue d'un core d'avant répond 404 avec un jeton valide et 401 avec un jeton refusé : à confirmer par la
-  tâche 1 du core, car un 401 ferait croire au corps que son jeton est refusé.
+- Une route inconnue d'un core d'avant répond 404 avec un jeton valide et 401 avec un jeton refusé : confirmé par la
+  tâche 1 du core (404 avec un jeton valide, 401 avec un jeton refusé) : un 401 ferait croire au corps que son jeton
+  est refusé, d'où le choix 8.
 
 **Lun'Luxuria, pour la même annonce.**
 
@@ -143,7 +150,10 @@ Chacun est un **[choix du plan]** : CrOliX le corrige à la validation.
    Dite »
    (finie ou coupée) par un corps l'emporte et finit la parole.** Un « pas dite » est un fait, et ne finit la parole que
    si
-   tous les corps abonnés à la publication ont dit « pas dite » ou ont quitté. La coupure n'a pas d'onglet : elle finit.
+   tous les corps abonnés à la publication ont dit « pas dite ». **Exécuté :** un départ ne vaut jamais « pas dite » ;
+   si les départs complètent le compte, la parole devient incertaine (un corps parti a pu la dire). Seul un corps
+   compte comme abonné (le client de la dernière présence du bureau, un seul est reconnu) : le panneau du core, abonné
+   au même flux, ne compte pas. La coupure n'a pas d'onglet : elle finit.
 5. **« Incertain » ne perd jamais une urgence.** Une parole devient « incertaine » : à la publication si aucun corps
    n'est
    abonné ; dès que le flux de tous les corps abonnés se ferme sans signal de fin ; en filet, 90 s après la remise sans
@@ -164,8 +174,7 @@ Chacun est un **[choix du plan]** : CrOliX le corrige à la validation.
    sans scénario). Une raison inconnue est gardée telle quelle. Les réponses ordinaires gardent leur comportement (étape
    2).
 8. **Une route absente coupe les signaux de la session ; rien d'autre.** Une parole inconnue ou non suivie reçoit
-   **410**, qui
-   ne coupe rien. Un 401 ou une erreur réseau ne coupent rien non plus et ne s'affichent pas.
+   **410**, au signal comme à la lecture, et ne coupe rien. **404 veut dire « core d'avant »** : seul lui coupe. Un 401 ou une erreur réseau ne coupent rien non plus et ne s'affichent pas.
 9. **Le premier mot ne se mesure pas par un chiffre au banc** (l'horloge y est virtuelle : un chiffre n'y prouverait que
    l'absence d'un `await`). Il est protégé par structure : l'événement de fin de tour est émis depuis la boucle de la
    voix et
@@ -180,6 +189,9 @@ Chacun est un **[choix du plan]** : CrOliX le corrige à la validation.
 11. **« Commencée » est un fait sans changement d'état.** Il porte le délai que le corps a mesuré (`after_ms`, de la
     phrase
     reçue au premier son) : un délai relatif, jamais l'heure du corps (le socle § 6.3 range par rang, pas par heure).
+    **Exécuté :** `after_ms` est un nombre de millisecondes, positif ou nul, arrondi des deux côtés (le corps envoyait
+    des décimales, le core les arrondit). L'heure d'un fait est celle où le core l'apprend. Une parole « commencée »
+    puis « pas dite » est permise : une annonce qui a sonné sans un mot entier reste « pas dite » (côté sûr).
 
 ## La liaison entre le core et le corps
 
@@ -190,7 +202,8 @@ battement
 ni dans le contrat des postes `/lun/v1`. **Pas de numéro de contrat** : la liaison du corps n'en a pas, et la marche est
 additive.
 
-**Les signaux du corps** (`POST /api/speeches/<id>/signals`, corps JSON, réponse 204 ; 410 si la parole est inconnue) :
+**Les signaux du corps** (`POST /api/speeches/<id>/signals`, corps JSON, réponse 204 ; 410 si la parole est inconnue, de même à la lecture
+`GET /api/speeches/<id>`, qui rend les faits dans l'ordre de leur rang) :
 
 | Signal | Corps de la requête | Quand le corps l'envoie |
 | --- | --- | --- |
@@ -206,16 +219,16 @@ qui la suspend puis la coupe, et la liaison perdue. Les quatre rendent le même 
 
 | Champ du socle | Pour une annonce d'urgence |
 | --- | --- |
-| le traitement | l'`id` du message de l'annonce |
+| le traitement | `speech:<id du message>` (la route garde l'`id` du message) |
 | le rang | 1, 2, 3 : donné par le core, dans l'ordre où il écrit |
-| la sorte | « parole » |
-| l'état | en cours, incertain, fait, retiré, échoué |
-| la cause | « le core » (remise), « le corps » (signal), « le temps » ou « la liaison » (incertain) |
+| la sorte | `speech` (« parole » à l'affichage) |
+| l'état | `running`, `uncertain`, `done`, `withdrawn`, `failed` (en cours, incertain, fait, retiré, échoué) |
+| la cause | `core` (remise), `body` (signal), `time` ou `link` (incertain) |
 | l'objet | l'urgence : le poste, le titre reçu (une donnée du poste), les corps abonnés |
 | le résultat | deux lignes au plus : « dite en entier », « coupée, entendu : … », « pas dite : coupe » |
 | le lien | le fait qu'un signal tardif tranche (celui de l'incertain) |
 | le parent | l'événement d'urgence qui l'a fait naître |
-| les deux heures | celle du core à l'écriture ; celle du corps n'existe pas (choix 11) |
+| les deux heures | celle où le core apprend le fait ; celle du corps n'existe pas (choix 11) |
 
 **Les fins, ce que le core écrit** :
 
@@ -226,14 +239,23 @@ qui la suspend puis la coupe, et la liaison perdue. Les quatre rendent le même 
 | Jetée derrière une réponse coupée | pas dite, `coupe` | en cours ; retiré « pas dite : coupe » ; notification avec son |
 | Jamais reçue ou liaison perdue | rien, ou un signal tardif | en cours ; incertain ; notification avec son ; puis fait ou retiré si un signal arrive |
 
+Les états sont en anglais dans le code, en français à l'affichage. Les raisons que le corps envoie restent `coupe`,
+`liaison`, `voix`, `reglage` ; le core range « pas dite : voix » à l'état `failed` et les autres à `withdrawn`.
+Une coupure où rien n'a été entendu vaut « pas dite », non « dite ».
+
 Transitions, du socle § 6.2 : un état final ne se quitte jamais (un signal reçu après répond 204 et n'écrit rien) ;
 « incertain » se quitte vers « fait », « retiré » ou « échoué ». Un signal rejoué n'écrit rien.
+
+**Ce que le téléphone en voit (la règle visible).** Une urgence dite à voix haute ne fait taire la notification que si
+elle a été entendue, c'est-à-dire finie, ou coupée après au moins un mot. Tant qu'elle se dit, elle attend au plus 90
+secondes. Sinon elle est notifiée une fois, avec son. Après la mise à jour du core, une urgence arrivée juste avant peut
+être notifiée une fois.
 
 **Combinaisons de versions** (chacune a son test) :
 
 | Corps | Core | Ce qui se passe |
 | --- | --- | --- |
-| neuf | d'avant | La route répond 404 : le corps coupe ses signaux pour la session, sans rien afficher. La coupure part comme avant et réécrit le texte, comme avant. |
+| neuf | d'avant | La route répond 404 (seul cas où il coupe) : le corps coupe ses signaux pour la session, sans rien afficher. La coupure part comme avant et réécrit le texte, comme avant. |
 | d'avant | neuf | Aucun signal. Une annonce dite devient « incertaine » 90 s plus tard et la porte la traite comme « pas dite » : une notification en plus, sans erreur. Une coupure par la route existante finit la parole, texte intact. |
 | neuf | neuf | Le déroulé ci-dessus. |
 | neuf, cerveau seul | aucun | `Brain.speech` n'existe pas dans le cerveau local : rien ne part. |
@@ -286,11 +308,13 @@ prouvent au core.
 
 ### Lun'Anima : 5 tâches, lun-anima#202
 
-- [ ] Caractériser (dont la réponse d'un core d'avant sur une route inconnue), le magasin de faits et ses transitions,
+- [x] **Fait, PR Lun-Ecosystem/lun-anima#207 (brouillon).** Caractériser (dont la réponse d'un core d'avant sur une route inconnue), le magasin de faits et ses transitions,
       la
   remise et les routes, l'incertain, la porte qui relit une parole non dite. Le détail est dans l'issue privée. Ce qu'un
   corps
   en attend est fixé dans « La liaison » ci-dessus ; une tâche du corps ne dépend d'aucune autre du core.
+  Livré : les deux routes (signaux, lecture), la règle visible et le filet des 90 secondes. Tranché en route : un
+  départ ne vaut jamais « pas dite », et « commencée » puis « pas dite » est permis.
 
 ### Tâche 2. Le cerveau envoie des signaux sans attendre (lun-luxuria, `lun:dev-luxuria`)
 
@@ -341,7 +365,10 @@ prouvent au core.
 ### Tâche 4. Les scénarios du banc (lun-luxuria, `lun:testeur` puis `lun:dev-luxuria`)
 
 - [x] **Ce qui est fait.** Le faux serveur du banc (`src/presence/fakes.ts`) implémente `speech` : il écrit une ligne
-  `signal_recu` (`parole`, `kind`, `reason`) dans le journal du joueur (nom ajouté à `BancNom`). Le scénario gagne
+  `signal_recu` (`reponse`, `kind`, puis `apres_ms` ou `reason`) dans le journal du joueur, ou `signal_refuse`
+  (`reponse`, `kind`, `raison` : `after_ms` ou `reason`) quand le signal est mal formé, aussi strict que le vrai
+  serveur sur la forme. Le scénario gagne `liaison` et le joueur écrit une ligne `liaison` (`etape` : `perdue` ou
+  `revenue`). Le scénario gagne
   `liaison: { coupee, revient? }` (le joueur appelle `onLink`). Cinq scénarios, quatre fins : `urgence-dite` (posé en
   tâche 1,
   complété de `signal_recu` commencée puis finie), `urgence-coupee-geste` (« Faire taire » ancré sur la parole :
@@ -360,6 +387,9 @@ prouvent au core.
 - **Exclu :** le niveau « chaîne » ; un scénario de sourdine ; un scénario de signaux lents (retiré, voir choix 9).
 
 ### Tâche 5. Les écrits (lun-docs, `lun:redacteur-plan`)
+
+- [x] **Ce plan dit ce qui a été fait** (01/12) : les PR qui livrent, les cases prouvées, les écarts d'exécution.
+  Le reste de la tâche attend la preuve de bout en bout (voir « Ce qui reste »).
 
 - [ ] **Ce qui est fait.** `docs/flux/08-presence-et-parole.md` : S8.6 (le core ne tient plus l'urgence « pour dite » :
       il tient
@@ -416,8 +446,26 @@ retenir. Chaque suite est **intégrée** (où) ou **réfutée** (pourquoi).
   première version du plan. Cette version révisée n'a pas été recontestée.
 - La table du contradicteur regroupe ses douze objections ; son rapport entier, qui cite le core, reste hors de ce
   dépôt.
-- Aucun test n'a été lancé pour ce plan : les « déjà couverts » viennent des noms de tests.
-- Ce qu'un core d'avant répond sur une route inconnue (404, 401) est lu dans la structure de ses routes, pas joué.
+- Aucun test n'a été lancé pour ce plan : les « déjà couverts » viennent des noms de tests. Les cases cochées plus
+  haut reposent sur les tests et le banc de chaque PR (le côté core d'après sa PR, non relancé ici).
+- Ce qu'un core d'avant répond sur une route inconnue (404, 401) est figé par un test du core avant le changement ;
+  le couple réel n'est pas joué.
 - Les 90 s ne sont pas chronométrées sur une vraie annonce, file d'attente comprise.
 - Le niveau « chaîne » du banc n'a pas été relu ni lancé : le plan ne le demande plus.
 - OpenAmika : seuls `docs/ARCHITECTURE.md:97` et le résumé du cadrage ont été relus pour ce plan, pas ses tests.
+
+## Ce qui reste
+
+Les deux PR sont en brouillon : elles ne se fusionnent pas avant la preuve de bout en bout.
+
+- [ ] **La preuve de bout en bout**, le vrai corps contre le vrai core. Six cas, chacun avec son résultat attendu :
+  - une urgence dite en entier : aucune notification ;
+  - une urgence coupée après quelques mots : aucune notification ;
+  - « Faire taire » avant le premier mot : une notification ;
+  - la fenêtre fermée pendant la parole : une notification ;
+  - un corps d'avant les signaux : une notification vers 90 secondes ;
+  - le panneau ouvert à côté du corps : il ne compte pas comme un corps.
+- [ ] **L'écoute sur le desktop** : rien n'a été entendu. Le premier mot n'y a pas été mesuré (choix 9).
+- [ ] **Les écrits** : la famille de flux 8 (`docs/flux/08-presence-et-parole.md`) et la feuille de route, à faire quand
+      la marche est prouvée (tâche 5).
+- **Les issues ouvertes en route :** lun-anima#204, lun-anima#206, lun-luxuria#115, lun-luxuria#116.
