@@ -9,9 +9,10 @@ quand leur flux diffère. La famille couvre aussi l'action directe (`GET /lun/v1
 Relevé sur `origin/main` le 27/11/2026 : Lun'Acedia `40c293f`, Lun'Avaritia `bd6f7cf`. Les exemples sont inventés. Les fiches S2.1, S2.5, S2.10 et S2.17 sont mises à jour le
 29/11/2026 (champs à demander, poste en pause locale ; lun-docs#242) : ce qu'elles disent du core vaut une fois ce
 chantier livré. Les fiches S2.1, S2.9, S2.10, S2.13 et S2.15 sont mises à jour le 01/12/2026 pour la marche A du
-chantier « le core, centre de commande » (lun-docs#266), relevée sur les branches `feat/centre-de-commande` de
-Lun'Acedia et du core, **non fusionnées** : ce qu'elles disent de la demande, de sa ligne au Journal et de la
-réponse typée vaut une fois ces deux branches fusionnées.
+chantier « le core, centre de commande » (lun-docs#266), relevée dans le code de Lun'Acedia et du core avant sa
+fusion du 01/12/2026 (lun-acedia#150, lun-anima#210), sans rejeu : ce qu'elles disent de la demande, de sa ligne au
+Journal et de la réponse typée vaut pour `main` depuis cette fusion, pas pour une instance tant qu'elle n'est pas
+déployée.
 
 | Id | Titre | En une ligne |
 |---|---|---|

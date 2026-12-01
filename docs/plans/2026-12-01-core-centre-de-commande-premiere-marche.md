@@ -7,10 +7,10 @@
 > états, § 6.3 la forme d'un fait) et l'axe `docs/specs/2026-12-01-axe-assistant.md` (§ 2 le modèle, § 7 l'ordre).
 > **Part du core :** Lun'Anima : 7 tâches, lun-anima#209 (privé, voir « Ce que le poste et l'écran voient du core »).
 >
-> **PR qui livrera :** lun-acedia#150 et lun-anima#210 (brouillons) ; celle-ci (lun-docs#267) porte le plan.
+> **PR qui ont livré :** lun-acedia#150 et lun-anima#210, avec lun-docs#267 pour le plan : fusionnées le 01/12.
 >
 > **Niveau :** `niveau:critique`. La demande confiée devient un traitement du core et l'agent d'un poste rend une
-> réponse typée. **Exécuté le 01/12** : les tâches sont cochées avec leurs preuves ; rien n'est fusionné ni déployé.
+> réponse typée. **Exécuté le 01/12** : les tâches sont cochées avec leurs preuves ; fusionné par CrOliX le 01/12, pas déployé.
 >
 > **État :** deuxième version du 01/12. Le contradicteur a jugé la première marche trop grosse (cinq objections
 > bloquantes) ; **la marche est coupée en trois** : A (ce plan), B (la question et la reprise), C (le droit). B et C
