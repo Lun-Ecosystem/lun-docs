@@ -39,7 +39,8 @@ Tous vérifiables en local, sans serveur de production. Les commandes se lancent
       core d'avant ignore le champ. Preuve : le test d'émission du poste (fixture ci-dessous) et le test du core qui
       reçoit un événement sans `fact` comme avant.
 - [ ] **Le core calcule la ligne** : une ligne par traitement, d'état celui de son dernier fait par rang ; un fait
-      rejoué ou en retard se range à son rang ; un événement d'avant donne la ligne d'avant. Preuve : lun-anima#203.
+      rejoué ou en retard se range à son rang ; un événement d'avant donne la ligne d'avant ; jamais deux lignes
+      pour un même geste (choix 7). Preuve : lun-anima#203.
 - [ ] **Défaire depuis le core.** L'appel du core (relais d'action, avec un champ d'enveloppe pour la cause) crée un
       traitement neuf `mail.unfile`, relié, sans délai ; un seul inverse vivant ; refus avec la raison exacte
       (choix 11) quand le mail a bougé, relu chez Gmail, sous le verrou du mail.
@@ -120,6 +121,8 @@ Le détail des tâches du core est dans lun-anima#203. Ce que le poste en attend
 - Un fait de poste est gardé avec l'événement reçu, une fois. La ligne du Journal d'un traitement se calcule à la
   lecture, groupée par traitement et triée par rang. Aucune ligne « Reçu. » n'est écrite pour un fait.
 - La porte d'attention ne voit un traitement qu'une fois. La file des notifications ne change pas.
+- Le Journal ne montre jamais deux lignes pour un même geste : un fait dont le chemin a déjà sa ligne est gardé sans
+  être montré (choix 7).
 - Le core relaie une action de poste telle quelle. Il y ajoute un champ d'enveloppe qui dit qui commande : CrOliX
   ou Natsume. Ce champ n'est lu que sur la route du contrat.
 
@@ -167,8 +170,11 @@ CrOliX peut corriger chaque ligne à la validation.
    change pas ; un fait n'ajoute ni ligne à la lettre ni notification.* Un core d'avant n'écrit rien pour un `log`. Le
    masquage de `toEvent` (tout `mail.*`) s'étend à `fact.result` et `fact.object.title`. L'événement s'écrit dans la
    même transaction que le fait (colonne `fact` de la table `events`, JSON), donc rejouable par `Last-Event-ID`.
-   Conséquence visible : un mail rangé par règle a deux lignes au Journal du core, l'événement d'avant (`mail.triaged`)
-   et le fait. Elles se fondent à l'étape 3, quand le tri bascule.
+   **Jamais deux lignes au Journal du core pour un même geste.** Une règle et le tri émettent déjà `mail.triaged`,
+   une carte de l'agent a déjà sa ligne : leur fait est gardé, mais la vue ne le montre pas dans cette marche. La
+   vue montre le fait d'un geste de CrOliX ou du core, que rien ne montrait. C'est le tri à l'affichage du cadrage
+   (§ 2.3), par la cause ; la table exacte (chemin, ce qu'il montre aujourd'hui, montré ou gardé) se fixe à la fin
+   des tâches 1 et 2, sur ce que la caractérisation relève. Les lignes se fondent à l'étape 3.
 8. **Le core reconnaît un fait à état** à un `fact` valide : `treatment` non vide, `rank` entier au moins 1, `kind`
    et `state` textes. Sinon, événement d'avant, traité comme aujourd'hui. Un état inconnu se montre tel quel.
 9. **La cause vient du contexte, jamais de l'entrée d'une action** (toute action du catalogue est un outil de
@@ -461,7 +467,8 @@ Environ 6,5 jours de travail cumulés, 3,5 à 4 jours de calendrier avec le para
 
 ## Questions pour CrOliX
 
-Dans l'ordre. Chacune dit ce que montrent le code et le cadrage, et ma recommandation ; le plan la suit sans réponse.
+Dans l'ordre. Chacune dit ce que montrent le code et le cadrage, et une recommandation ; le plan la suit sans
+réponse.
 
 1. **Les propositions attendent-elles l'étape 3 ?** *Le code :* la boîte est écrite par `fileMail` depuis l'écran et le
    catalogue, et par `applyTarget` depuis une règle, le tri, la validation et la correction ; à l'écran, ranger un mail
@@ -487,15 +494,17 @@ Dans l'ordre. Chacune dit ce que montrent le code et le cadrage, et ma recommand
 
 ## Ce que le contradicteur a dit
 
-Treize objections, reconstituées des décisions retenues le 01/12 (la liste d'origine du contradicteur n'était pas jointe
-à ma consigne). Chaque ligne dit ce que le plan en a fait.
+Un contradicteur (`lun:plan-challenger`, 01/12) a attaqué la première version de ce plan : trois objections
+bloquantes (les trois premières lignes), dix sérieuses, regroupées ici. Claude a relu les bloquantes dans le code
+avant de les retenir. Il a aussi vérifié seize affirmations du plan : douze vraies, quatre fausses ou imprécises,
+corrigées (dernière ligne). Chaque ligne dit ce que le plan en a fait.
 
 | Objection | Suite |
 | --- | --- |
 | La boîte est écrite par d'autres chemins que ceux du plan : règle, tri, validation, correction ; l'écran passe par la validation | **Intégrée** : choix 4, tâche 4, question 1 |
 | Le test du seul écrivain regarde un nom de fonction ; `tags` accepte une boîte ; la démo écrit à côté | **Intégrée** : tâche 5, tâche 4, choix 12 (`markPina`) ; la partie dynamique sort |
 | « Une seule notification » est mal dite et ignore ce que chaque chemin notifie | **Intégrée** : critère de fin, choix 7, tâche 1, question 2 |
-| La part du core, dans un plan public, touche l'intérieur d'un dépôt privé | **Intégrée** : une ligne et lun-anima#203 ; erreur de ma consigne |
+| La part du core, dans un plan public, touche l'intérieur d'un dépôt privé | **Intégrée** : une ligne et lun-anima#203 ; relevé par Claude, pas par le contradicteur (`standards/securite.md`) |
 | Le core n'a pas besoin d'une table de faits ni d'une table de travail | **Intégrée** : le fait vit avec l'événement, la ligne se calcule à la lecture (lun-anima#203) |
 | Un contrat 1.10 est prématuré | **Intégrée** : choix 6, le contrat reste en 1.9 |
 | La cause dans l'entrée d'une action s'écrit « CrOliX » pour l'agent | **Intégrée** : choix 9, en-tête d'enveloppe posé par le core |
@@ -509,7 +518,8 @@ Treize objections, reconstituées des décisions retenues le 01/12 (la liste d'o
 ## Limites
 
 - Le plan est fait de lectures. Aucun test lancé, aucun serveur démarré.
-- Deux lignes au Journal du core pour un mail rangé par règle ou par le tri, jusqu'à l'étape 3 (choix 7).
+- Le fait d'un rangement par règle, par le tri ou par une carte est gardé au core sans être montré, jusqu'à l'étape
+  3 (choix 7) : son chemin a déjà sa ligne.
 - Un fait peut manquer après un appel à Gmail réussi si la transaction locale échoue : la synchronisation corrige
   l'objet,
   pas le fait.
@@ -525,6 +535,7 @@ Treize objections, reconstituées des décisions retenues le 01/12 (la liste d'o
 - Que le mode démo et le core local se relient sans clé réelle : non essayé.
 - Que `treatment.undo`, exposé au catalogue, devienne un outil de l'agent (toute action l'est) : sans danger tant que la
   cause `natsume` est refusée et que la cause ne vient pas de l'entrée.
-- Que `mail.triaged` et le fait fassent bien deux lignes distinctes au core sans autre effet.
+- Ce que chaque chemin montre aujourd'hui au Journal du core (validation et correction surtout) : la table du choix 7
+  attend la caractérisation.
 - Le coût du tri automatique en faits sur une vraie journée.
 - Les sources de la veille n'ont pas été rouvertes (cadrage § 10).
