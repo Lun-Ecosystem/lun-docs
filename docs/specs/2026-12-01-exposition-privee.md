@@ -39,7 +39,7 @@ Le 1er décembre, trois constats :
 | Point | Ce qui existe | Recommandation |
 |---|---|---|
 | Lun'Luxuria est-elle un membre d'équipage ? | Elle est le corps de Natsume ; son mode seul lui donne un agent à elle | Une exception : pas de personnage, c'est Natsume elle-même. Son mode seul n'a plus de raison d'être |
-| Qui parle à CrOliX ? | Natsume seule a une voix ; les agents des postes écrivent des cartes et des lignes | Natsume reste la seule voix. L'équipage s'exprime par écrit, dans son ton ; Natsume peut le citer |
+| Qui parle à CrOliX ? | Natsume seule a une voix ; les agents des postes écrivent des cartes et des lignes | Voir « Les échanges entre Natsume et son équipage » : la réponse de CrOliX du 01/12 va plus loin que la question |
 | Où vit le lore de l'équipage ? | Le nom, le ton et le contexte d'un agent sont déjà des réglages | Il reste une donnée d'instance, même en privé : rien en dur |
 | lun-docs passe-t-il en privé aussi ? | Il porte les plans, les standards et le plugin | **Non, retenu par CrOliX le 01/12** : il reste public, comme journal de développement |
 | Que peut dire lun-docs d'un satellite devenu privé ? | La règle interdit « l'intérieur d'un dépôt privé », et `npm run check` cherche le nom de tout dépôt privé du registre suivi d'un chemin | **Validé par CrOliX le 01/12** : le core (et le site) fermés ; un satellite a son code fermé et son récit ouvert. Écrit dans `standards/securite.md`, appliqué par `tools/check-repo.mjs` et le registre |
@@ -65,6 +65,38 @@ et portera les sens et les mains. La veille et les projets publics lus le 01/12 
 
 Non lu : le code de la couche parole d'OpenAmika, celui d'Open-LLM-VTuber et d'AIRI ; rien de public sur
 l'architecture du VTuber tout privé pris en modèle.
+
+## Les échanges entre Natsume et son équipage
+
+Les mots de CrOliX, le 01/12 : « des échanges entre Natsume et son équipage », « leur donner la conscience d'être et
+de à qui ils parlent ». Le flux ne masque pas l'agent : pas « Natsume trie le mail », mais « Natsume demande à l'agent
+d'Acedia de trier le mail », puis « l'agent d'Acedia dit à Natsume que c'est fait », ou qu'il manque des informations.
+Pas de mise en scène à l'écran pour le moment : c'est la nature de l'échange qui change.
+
+Relevé dans le code le 01/12 :
+
+| Ce que la vision demande | Ce qui existe | L'écart |
+|---|---|---|
+| Natsume connaît son équipage par son nom | Elle connaît le nom du poste. Le nom de l'agent est un réglage du poste, déjà publié par son état de santé et déjà écrit au Journal (« Confié à … ») | Elle ne connaît pas le nom de l'agent : elle « confie à un poste » |
+| L'agent sait qui il est | Son nom, son ton et son contexte sont des réglages de l'instance ; son rôle est écrit dans ses consignes | Rien ne lui dit qu'il fait partie d'un équipage |
+| L'agent sait qui lui parle | La demande arrive par `POST /agent` avec son seul texte. Le contrat accepte un `context`, que le core n'envoie pas. Les consignes de l'agent parlent à « l'utilisateur », que la demande vienne de l'écran ou du core | L'agent ne distingue pas Natsume de CrOliX |
+| L'agent répond à Natsume : fait, ou il manque une information | Il rend un résumé en texte libre et des cartes. Les questions d'avant l'action sont posées par Natsume, d'après le catalogue du poste | Un manque vu par l'agent n'a ni état ni champ : il se perd dans le résumé |
+| Le flux dit l'échange | Le Journal dit « Demandé par écrit. » puis « Confié à … » ; le retour est gardé sans ligne à lui. Le poste ne garde pas qui a demandé | La réponse de l'agent ne se lit pas comme une réponse |
+
+La référence : OpenAmika dit à son personnage qui sont ses assistants, par une note écrite dans son ton. Chaque
+assistant offre les mêmes gestes (demander, suivre, répondre, arrêter) et rend quatre retours : une avancée, une
+question, une approbation à donner, un résultat. Ses assistants, eux, ne savent pas qui leur parle : la vision de
+CrOliX va plus loin sur ce point.
+
+Direction proposée, à cadrer avec la suite de l'axe assistant, après les deux marches en cours :
+
+1. Natsume reçoit le nom et le rôle de chaque agent, et lui « demande ».
+2. Le core dit au poste qui demande, signé comme la cause d'une action ; les consignes de l'agent le disent.
+3. L'agent rend une réponse adressée et typée : fait, il manque une information, une carte à valider.
+4. Le Journal écrit la demande et la réponse, chacune avec son auteur.
+
+Non lu : la boucle complète de l'agent de Lun'Acedia, les consignes de celui de Lun'Avaritia au-delà de leur première
+ligne, le code d'OpenAmika (ses documents seulement).
 
 ## Ce que ça change dans les flux
 
