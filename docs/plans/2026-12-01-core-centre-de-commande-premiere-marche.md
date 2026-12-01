@@ -359,9 +359,9 @@ porte `"parent": "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10"` et la cause 
       d'appareil seulement (les tests de `paths.test.ts`, inchangés) ; cause ou identifiant illisible sans erreur ;
       `agentRole` publié, absent s'il est vide ; **réglage immédiat, aucun en-tête : une carte** ; `contract: '1.9'` ;
       le texte des consignes pour les deux formes ; `ORIGIN` ; la migration sur une base d'avant.
-- [ ] **Preuve :** `npx vitest run server/src/contract server/src/pina server/src/treatments`, puis `npm test`, `npm run
-      lint`, `npm run typecheck`.
-- [ ] **Exclu :** le retour typé (4), tout droit, toute question, tout écran.
+- [x] **Preuve :** `npm test` : 98 fichiers, 1 494 tests ; lint, typage et format verts (lun-acedia#150). Le fichier de
+      caractérisation est devenu `server/src/pina/command.test.ts`.
+- [x] **Exclu :** le retour typé (4), tout droit, toute question, tout écran.
 
 ### 4. Le retour typé, la carte et son parent (lun-acedia, développeur général)
 
@@ -384,9 +384,14 @@ porte `"parent": "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10"` et la cause 
       ligne au journal du poste (origine « agent ») ; une carte née d'une demande de l'écran garde `{ agent, card }` ;
       un rangement par un autre chemin n'est pas touché ; le test du seul écrivain reste vert, avec sa liste exacte ;
       tous les faits écrits sont `log`.
-- [ ] **Preuve :** `npx vitest run server/src/pina server/src/treatments server/src/contract`, `npm test`, `npm run
-      lint`, `npm run typecheck`.
-- [ ] **Exclu :** toute question ou reprise ; le droit ; toute autre sorte que celles du catalogue déjà servi.
+- [x] **Preuve :** `npm test` : 98 fichiers, 1 513 tests ; lint, typage et format verts. **Relu par `lun:reviewer`**,
+      aucun garde-fou cassé, trois défauts corrigés dans un commit de suite : (1) **un outil réservé n'est retenu que
+      seul dans la réponse du modèle** ; à côté d'un outil du catalogue il reçoit une erreur et la boucle continue
+      (sinon « fait » se déclarait à côté d'une écriture mal formée : c'est la règle (2) du choix 2, resserrée) ; (2)
+      le texte déclaré est écrit dans le fil comme la réponse de l'agent (l'écran du poste la perdait) ; (3) la reprise
+      d'un tour délégué a son test. `reply_failed` vaut aussi pour une demande hors du domaine du poste ; l'identifiant
+      d'une demande suit `[\w:.-]{1,100}`.
+- [x] **Exclu :** toute question ou reprise ; le droit ; toute autre sorte que celles du catalogue déjà servi.
 
 ### 5. Le core : sept tâches, lun-anima#209 (`lun:dev-core`)
 
