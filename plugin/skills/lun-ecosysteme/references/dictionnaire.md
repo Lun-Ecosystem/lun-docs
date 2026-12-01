@@ -53,6 +53,10 @@
 | **le seuil par boîte** | La confiance au-dessus de laquelle Acedia range seule un mail dans une boîte ; CrOliX l'ouvre lui-même, après la mesure (25/11) | un seuil commun à toutes les boîtes |
 | **la synthèse** | Les deux lignes qu'Acedia écrit d'un mail, masquées des secrets : ce que le core en sait (25/11) | le corps du mail ; un résumé écrit par le core |
 | **la délégation** | Natsume confie une demande à l'agent d'un poste, qui fait le travail et rend un résumé et des cartes | refaire le travail au core |
+| **un traitement** | Ce qu'un poste fait d'un objet, de sa proposition à sa fin : une entrée du Journal en suit le cycle, et ne change plus une fois close. Deux traitements du même mail ont deux entrées (30/11) | l'objet lui-même (le mail, la fiche) |
+| **le résultat** | Ce qu'un poste a fait, écrit par lui en deux lignes au plus : ce que le Journal montre et que Natsume lit (30/11) | la synthèse d'un mail ; une phrase écrite par le core |
+| **à savoir** | L'issue d'une information d'un poste, ni faite ni à trancher (une clé refusée, un crédit épuisé) ; « Vue » une fois ouverte (30/11) | une urgence ; une carte |
+| **sans suite** | L'issue d'un geste ignoré (30/11) | « refusée » ; « échoué » |
 | **un événement** | Ce qu'un poste signale au core, avec son importance | une notification (son rendu) |
 | **l'importance** | Le palier d'un événement, de P0 à P4 : interrompre, prévenir, signaler, résumer, journal ([`notifications.md`](notifications.md)) | |
 | **une urgence** | Un événement de palier P0 : il interrompt, et se dit malgré la sourdine | tout ce qui presse |
