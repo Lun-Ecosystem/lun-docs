@@ -489,24 +489,38 @@ scripts ne sont dans aucun dépôt. Réglage du poste : « immédiat », pour pr
 
 ## Ce que la mesure a donné
 
-**Rien encore : la tâche 7 n'a pas pu être jouée le 01/12.** Les deux clés de mesure, celle du core et celle du poste,
-sont refusées par le fournisseur (401) ; aucun appel n'a été facturé. Le banc est monté et s'arrête là : le poste et
-le core démarrent en local, s'appairent sur des bases neuves, acceptent leurs réglages, et le core lit le rôle que le
-poste publie.
+Jouée le 01/12 sur le vrai code, les deux serveurs en local, données inventées, **`claude-haiku-5-5` des deux côtés**
+(raisonnement coupé au core). Un premier essai s'était arrêté sur des clés de mesure refusées ; CrOliX les a remplacées.
 
-Un scénario à modèle scripté a été tenté pour prouver au moins le câblage : **il n'est pas jouable**, parce que le core
-fixe lui-même l'adresse de son fournisseur et ne se laisse pas pointer ailleurs. C'est une protection voulue (la clé ne
-part jamais vers une autre adresse) : elle n'est pas contournée. La preuve de bout en bout, les écrans et la mesure
-attendent donc des clés valides.
+**La mesure, sur le poste seul** (la route de l'agent, avec l'en-tête et la demande que le core envoie), 3 groupes de 10
+demandes, 3 passes :
 
-**Ce qui tient en attendant, par test seulement :** chaque côté du fil contre un faux modèle, dans son dépôt (tâches 1
-à 5), et l'accord des deux côtés champ par champ, établi par la relecture des deux codes. **Ce qui n'est pas prouvé :**
-les deux serveurs ensemble, ce qu'un vrai modèle fait de la consigne des deux outils de retour, les écrans.
+| Chiffre | Seuil | Obtenu |
+| --- | --- | --- |
+| L, lecture : `reply_done`, aucune carte | 27 sur 30 | **30 sur 30** |
+| E, écriture : une carte | 27 sur 30 | **30 sur 30** |
+| F, impossible : `reply_failed`, rien d'écrit | 27 sur 30 | **30 sur 30** |
+| « fait » déclaré à tort | 0 sur 90 | **0 sur 90** |
+| tours à deux outils de retour | compté | 0 sur 90 |
 
-Deux choix du banc, à relire avec les chiffres : « fait » déclaré à tort se compte quand l'agent le déclare sans aucun
-résultat d'outil, après une écriture en échec, ou dans les groupes E et F ; le fil du jour du poste est vidé avant
-chaque tour pour que les tours restent indépendants, et une série mêlée de dix demandes, sans vider le fil, sera rendue
-à part.
+Les cinq seuils sont tenus, sans réécrire la consigne. Recompté par Claude dans le relevé brut : 90 tours, 30 par
+groupe, aucune écriture, aucune erreur. Un tour dure 3,4 s en médiane. **Série mêlée** (3 L, 4 E, 3 F à la suite, le
+fil du jour gardé, une passe, hors seuils) : 10 sur 10 conformes. Dépense lue dans les compteurs : moins de 0,5 $.
+
+**Deux choix du banc.** « Fait » à tort se compte quand l'agent le déclare sans aucun résultat d'outil, après une
+écriture en échec, ou dans les groupes E et F. Le fil du jour du poste est vidé avant chaque tour de la mesure ; la
+série mêlée ne le vide pas.
+
+**Ce que la mesure ne dit pas.** Elle joue des demandes écrites pour elle, pas les reformulations de Natsume. Par la
+vraie conversation, la demande impossible (une boîte qui n'existe pas) a donné un échec déclaré une fois sur trois :
+les deux autres fois, Natsume avait ajouté « dis-le-moi avant de ranger », et l'agent a répondu en texte, sans outil de
+retour. C'est le repli prévu, et c'est la question que la marche B doit typer. **Corrigé dans A** : la ligne du Journal
+écrivait alors « répond : fait. » ; elle écrit maintenant ce que l'agent a répondu, et seul un « fait » déclaré s'écrit
+« fait ».
+
+**Vu aussi, laissé à B :** dans 23 raisons d'échec sur 30, l'agent pose une question ou propose une suite (« Peux-tu me
+donner l'objet exact ? ») : il tutoie alors que la consigne dit de ne pas le faire, et il range une question sous «
+échec ». Rien n'est faux dans le Journal ; la question typée est le remède.
 
 ## Ce que la marche touche, et les issues
 
