@@ -42,7 +42,7 @@ Le 1er décembre, trois constats :
 | Qui parle à CrOliX ? | Natsume seule a une voix ; les agents des postes écrivent des cartes et des lignes | Natsume reste la seule voix. L'équipage s'exprime par écrit, dans son ton ; Natsume peut le citer |
 | Où vit le lore de l'équipage ? | Le nom, le ton et le contexte d'un agent sont déjà des réglages | Il reste une donnée d'instance, même en privé : rien en dur |
 | lun-docs passe-t-il en privé aussi ? | Il porte les plans, les standards et le plugin | **Non, retenu par CrOliX le 01/12** : il reste public, comme journal de développement |
-| Que peut dire lun-docs d'un satellite devenu privé ? | La règle interdit « l'intérieur d'un dépôt privé », et `npm run check` cherche le nom de tout dépôt privé du registre suivi d'un chemin | Le core seul reste fermé (Natsume, ses pensées, ses émotions). Un satellite a son code fermé et son récit ouvert : ses plans restent dans lun-docs |
+| Que peut dire lun-docs d'un satellite devenu privé ? | La règle interdit « l'intérieur d'un dépôt privé », et `npm run check` cherche le nom de tout dépôt privé du registre suivi d'un chemin | **Validé par CrOliX le 01/12** : le core (et le site) fermés ; un satellite a son code fermé et son récit ouvert. Écrit dans `standards/securite.md`, appliqué par `tools/check-repo.mjs` et le registre |
 | La protection de `main` | L'offre gratuite ne la donne pas à un dépôt privé : le core n'en a aucune | Prendre l'offre payante avant de basculer, ou accepter de s'en passer |
 | Le site | Il renvoie vers le compte et vers les dépôts | Retirer les liens des dépôts, sans « à venir » : une promesse sans date |
 | L'ordre | | Le site d'abord, puis la bascule, une fois les PR en cours fusionnées |
@@ -100,7 +100,7 @@ Relevé dans le code le 01/12. Le passage en privé est le geste de CrOliX, dép
   lun-luxuria et du site), et le site lit `registry.yaml` sur `main` par une adresse publique : les deux continuent.
 - **Le site retire seul les liens** : il ne construit le lien d'un dépôt que si le registre le dit `public`. Passer les
   trois satellites à `prive` dans `registry.yaml` suffit pour ces liens ; restent ceux vers le compte.
-- **La règle à réécrire** : `standards/securite.md` interdit « l'intérieur d'un dépôt privé », et `tools/check-repo.mjs`
+- **La règle, réécrite avec le registre dans cette PR** (les trois satellites sont privés depuis le 01/12) : `standards/securite.md` interdit « l'intérieur d'un dépôt privé », et `tools/check-repo.mjs`
   lit dans le registre le nom de chaque dépôt `prive`. Dès que le registre dit les satellites privés, un plan qui cite
   un chemin de leur code est refusé. Le registre ne change donc qu'avec la règle.
 - Non vérifié : combien d'écrits existants de lun-docs le contrôle refuserait, le quota de minutes de CI en privé

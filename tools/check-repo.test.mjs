@@ -168,6 +168,11 @@ test('checkNoPrivateNames flags a path written with a private repo name, with it
   assert.ok(errors.some((e) => e.startsWith('a.md:2:')), errors.join('\n'));
 });
 
+test('checkNoPrivateNames lets the path of a private satellite pass: its story stays open', () => {
+  const root = fixture({ 'a.md': 'see lun-acedia/server/src/x.ts and lun-luxuria/src/y.ts\n' });
+  assert.deepEqual(checkNoPrivateNames(root), []);
+});
+
 test('checkNoPrivateNames flags a package of the core', () => {
   const root = fixture({ 'package.json': '{ "dependencies": { "@lun-anima/kit": "1.0.0" } }\n' });
   assert.equal(checkNoPrivateNames(root).length, 1);

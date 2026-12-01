@@ -10,7 +10,7 @@
 #   nom         nom affiché (« Lun'Xxx »)
 #   role        core | satellite | vitrine | referentiel (un seul core)
 #   depot       owner/nom sur GitHub
-#   visibilite  public | prive
+#   visibilite  public | prive (un satellite privé garde son récit ouvert dans lun-docs : standards/securite.md)
 #   etat        actif | en-dev | en-pause | archive
 # Champs optionnels : description, stack.
 # Une liste plate de valeurs simples : une liste imbriquée ou un champ vide est une erreur.
@@ -49,7 +49,7 @@ projets:
     nom: "Lun'Acedia"
     role: satellite
     depot: Lun-Ecosystem/lun-acedia
-    visibilite: public
+    visibilite: prive
     etat: en-dev
     description: "Serveur de la journée : mail, agenda et tâches Google, triés à la source, avec son agent."
 
@@ -57,7 +57,7 @@ projets:
     nom: "Lun'Avaritia"
     role: satellite
     depot: Lun-Ecosystem/lun-avaritia
-    visibilite: public
+    visibilite: prive
     etat: en-dev
     description: "Base de savoir de l'écosystème : fiches normalisées et reliées, faits sourcés, import et export Obsidian."
 
@@ -65,7 +65,7 @@ projets:
     nom: "Lun'Luxuria"
     role: satellite
     depot: Lun-Ecosystem/lun-luxuria
-    visibilite: public
+    visibilite: prive
     etat: en-dev
     description: "Un compagnon vocal de bureau : sa scène, sa voix, ce qu'il écoute. Seul sur un modèle, ou corps de Natsume relié au core (ADR 0009, 0010)."
 
