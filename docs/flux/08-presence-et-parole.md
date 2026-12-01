@@ -4,13 +4,18 @@ Cette famille couvre Lun'Luxuria reliée au core, hors du simple tour question-r
 de la présence de CrOliX (arrivée, battement, départ, appel en cours, sourdine). Ce que le core lui envoie sans qu'on
 lui ait parlé (accueil, urgence, parole spontanée) et ce que Lun'Luxuria décide de dire ou de jeter. La coupure quand
 CrOliX parle par-dessus. Le service de voix local, l'émotion par phrase, la fenêtre et ses états. Hors la présence,
-seules la coupure (avec ce qui a été entendu, ou à vide pour une réponse oubliée) et le retrait d'un fragment
-remontent vers le core. Il n'apprend jamais « dit ». Ici, « arrivée » nomme l'état `started` de la présence, et
+seules la coupure (avec ce qui a été entendu, ou à vide pour une réponse oubliée), le retrait d'un fragment et,
+pour une annonce d'urgence, ses signaux de parole (commencée, finie, pas dite) remontent vers le core. Pour une
+réponse ordinaire, il n'apprend jamais « dit ». Ici, « arrivée » nomme l'état `started` de la présence, et
 « départ » son état `stopped`.
 
 Tout ce qui suit décrit `origin/main` : Lun'Luxuria `8afe402`, avec le comportement du core à `dc130d9` (décrit en
 mots ; ses références sont dans l'annexe privée). Les messages écrits depuis la fenêtre (même dits à voix haute en
 retour), le filtre de parole et le tour de parole complet sont de la famille 1.
+
+Exception : S8.6 à S8.12 et S8.14 décrivent aussi la première marche de l'axe présence
+([plan](../plans/2026-12-01-axe-presence-premiere-marche.md)), livrée par lun-luxuria#117 et lun-anima#207, en
+brouillon, pas encore sur `main`. Elle a été jouée de bout en bout le 01/12 (voir S8.6, « Non vérifié »).
 
 | Id | Titre | En une ligne |
 |---|---|---|
@@ -19,8 +24,8 @@ retour), le filtre de parole et le tour de parole complet sont de la famille 1.
 | S8.3 | Le battement de 30 s | Le corps dit qu'il est là et ce qu'il fait ; le core peut répondre 410 |
 | S8.4 | Départ, absence et retour | `stopped` à la fermeture, à l'absence ; une nouvelle arrivée au retour |
 | S8.5 | Un appel en cours | Le service voix dit qui tient le micro ; le corps le dit au core |
-| S8.6 | Une urgence dite à voix haute | Une phrase fixe, sans modèle, qui passe devant ce qui attend |
-| S8.7 | Une urgence qui n'est pas dite | Écrite au fil, ou seulement notifiée, selon l'état de CrOliX |
+| S8.6 | Une urgence dite à voix haute | Une phrase fixe, sans modèle, suivie de ses faits : commencée, finie, coupée ou pas dite |
+| S8.7 | Une urgence qui n'est pas dite | Écrite au fil, ou notifiée, selon l'état de CrOliX et ce qu'il a entendu |
 | S8.8 | La parole spontanée | Le core la tente à un battement, le modèle peut répondre RIEN |
 | S8.9 | Ce que Lun'Luxuria dit ou jette | Les quatre motifs, le réglage de chacun, un motif inconnu |
 | S8.10 | La sourdine | Ce qu'elle coupe au corps, ce que le core en lit, l'exception de l'urgence |
@@ -299,6 +304,7 @@ sequenceDiagram
     N-->>L: 3. speech why p0
     N-->>L: 4. speech-end, puis message
     L->>V: 5. synthèse
+    L->>N: 6. signaux : commencée, finie, pas dite
 ```
 
 | # | De → vers | Par quoi | Ce qui circule | Retour |
@@ -307,21 +313,50 @@ sequenceDiagram
 | 2 | Core → core | la porte d'attention | présence, appel, sourdine, `silentAnnounce`, plage de nuit, pause, âge | décision « dire à voix haute », tracée |
 | 3 | Core → Lun'Luxuria | `speech` | une phrase fixe, sans modèle : « Urgent : <titre>. » (titre aux blancs repliés, coupé à 80 signes, sans marque de coupe), ou « Rappel : … » pour un rappel d'agenda ; `why: p0` ; `id` du message | — |
 | 4 | Core → Lun'Luxuria | `speech-end`, `message` | l'`id` du message | relecture du fil |
+| 6 | Lun'Luxuria → core | `POST /api/speeches/<id>/signals` (`src/core.ts:117`) ; la coupure par la route `cut` | `started` (après le premier son, avec `after_ms`), `ended` (avec `after_ms`), `unsaid` (avec la raison), l'onglet | 204 ; 410 si la parole est inconnue |
 
-- **Ce que CrOliX voit, et où** : la phrase dite, sous-titrée, au fil. Pas de notification sur le téléphone quand c'est
-  dit à voix haute. La phrase passe devant ce qui attend, après la phrase qui sonne.
+- **Ce que CrOliX voit, et où** : la phrase dite, sous-titrée, au fil. Pas de notification sur le téléphone quand
+  elle a été entendue : finie, ou coupée après au moins un mot. La phrase passe devant ce qui attend, après la phrase
+  qui sonne.
+- **Ce que Lun'Luxuria rend** (`src/conversation.ts:172-260`), pour la première phrase d'une annonce `p0` (le rappel
+  d'agenda compris) : `started` au premier son ; `ended` quand le tour sort de la file en ayant sonné ; `unsaid`
+  quand elle la jette sans qu'un mot ait été entendu, avec une raison : `coupe` (« Faire taire », voix de CrOliX),
+  `liaison` (flux perdu), `voix` (la synthèse n'a rien fait sonner), `reglage` (le réglage « urgences dites » coupé,
+  dans la courte fenêtre avant son battement). Si des mots ont été entendus, la coupure part par la route `cut`
+  existante, avec ces mots. Chaque signal part une fois, sans attente, après le son ; un signal perdu n'est jamais
+  renvoyé.
 - **Ce qui s'écrit** : un message de Natsume au fil, créé comme message de routine (il revient au modèle comme donnée) ;
-  la trace de la porte ; la ligne du Journal de l'événement.
-- **Qui décide** : le code, sans modèle (la porte). Lun'Luxuria seule décide de dire (S8.9). Elle ne rend aucun
-  accusé : le core tient l'urgence pour dite. Si CrOliX la coupe, la coupure part comme pour toute parole (S8.11).
+  la trace de la porte ; la ligne du Journal de l'événement ; les faits de la parole (le core la suit : en cours,
+  puis fait, retirée, échouée ou incertaine). La coupure d'une annonce ne réécrit plus son texte au fil (d'après le
+  plan et la preuve du 01/12).
+- **Qui décide** : le code, sans modèle (la porte). Lun'Luxuria seule décide de dire (S8.9). Le core
+  ne tient plus l'urgence pour dite : il tient une parole et ses faits, et lit ce que le corps rend. Si CrOliX la
+  coupe, la coupure part comme pour toute parole (S8.11).
 - **Erreurs et cas limites** :
   - La porte tombe en panne : l'urgence est écrite au fil et n'est pas dite, ni notifiée.
   - Voix en panne : sous-titre sans voix (S8.18). Le core l'ignore.
-  - Flux coupé à cet instant : la parole est perdue (S8.14).
+  - Flux coupé à cet instant : la parole est perdue (S8.14). Le corps rend `liaison` pour ce qu'il avait en file et
+    le core la tient pour incertaine.
+  - Aucun corps abonné à la publication, ou un corps d'avant les signaux : aucun signal ne vient. La parole devient
+    incertaine, au plus tard 90 s après la remise, et la porte la traite comme « pas dite » (S8.7).
+  - Plusieurs corps abonnés : « dite » par l'un finit la parole ; « pas dite » ne la finit que si aucun autre corps
+    abonné ne peut encore répondre. Un corps parti la rend incertaine. Le panneau du core, abonné au même flux, ne
+    compte pas comme un corps.
+  - Un signal qui arrive après l'incertain tranche la parole ; une fois tranchée, un signal de plus n'écrit rien.
+  - Une route inconnue (404, un core d'avant) coupe les signaux du corps pour la session, sans rien afficher.
   - Un événement rejoué à la reconnexion d'un poste : aucune annonce.
-- **Écart avec les décisions** : T4 (le core ne sait pas ce que Lun'Luxuria a dit) ; T11 (qui peut parler : deux
-  endroits).
+- **Écart avec les décisions** : T4 est levé pour l'annonce d'urgence (le core apprend ce qui en a été dit), il reste
+  vrai pour les autres paroles ; T11 (qui peut parler : deux endroits).
 - **Non vérifié** : la ligne du Journal exacte écrite pour l'événement (famille 4).
+  La preuve de bout en bout du 01/12 : le vrai code du corps (son client du core, son haut-parleur, sa conversation)
+  dans Node, seul le son est faux, contre le vrai core lancé en local, en processus à part, sur une base neuve (le
+  modèle, le poste et l'envoi des notifications sont faux). Treize cas, tous conformes, deux exécutions de code de
+  sortie 0 ; les 17 signaux envoyés par le vrai corps sont tous acceptés. Rejouable sur le poste de développement,
+  hors dépôt (ses scripts ne sont dans aucun dépôt). Non couvert : le vrai son, le vrai moteur de voix et la vraie
+  fenêtre ; l'envoi réel d'une notification au téléphone ; plusieurs corps à la fois ; le redémarrage du core en
+  pleine parole. Course connue, du côté sûr (une notification de trop, jamais une de moins) : quand la liaison tombe
+  après quelques mots puis revient, la parole est un court instant incertaine avant d'être tranchée « dite »
+  (lun-anima#206).
 
 ---
 
@@ -341,6 +376,7 @@ sequenceDiagram
     N->>N: 2. porte d'attention, première ligne qui s'applique
     N-->>L: 3. message seulement, ou speech (S8.6)
     N-->>T: 4. notification, avec ou sans son, ou aucune
+    L->>N: 5. ce qui a été dit, par les signaux (S8.6)
 ```
 
 | # | De → vers | Par quoi | Ce qui circule | Retour |
@@ -349,6 +385,7 @@ sequenceDiagram
 | 2 | Core → core | la porte d'attention | l'état de CrOliX et de Lun'Luxuria : la table ci-dessous | une décision « dire », « écrire » ou rien, et « notifier » avec ou sans son |
 | 3 | Core → Lun'Luxuria | `message`, ou `speech` | l'`id` du message ; une phrase fixe si elle est dite | relecture du fil |
 | 4 | Core → téléphone | notification | titre, importance (voir la famille 10) | — |
+| 5 | Lun'Luxuria → core | signaux de parole (S8.6) | commencée, finie, pas dite | 204 |
 
 La porte retient la première ligne qui s'applique, dans cet ordre :
 
@@ -361,6 +398,14 @@ La porte retient la première ligne qui s'applique, dans cet ordre :
 | événement vieux de 5 minutes ou plus | écrit au fil sans le dire, sans notification | seulement un `message` |
 | sinon | le dit à voix haute (S8.6) | `speech` |
 
+Pour la dernière ligne, « le dit à voix haute » ne fait taire la notification que si l'annonce a été entendue :
+finie, ou coupée après au moins un mot. Tant qu'elle se dit, la notification attend au plus 90 secondes. Si elle n'a
+pas été dite (jetée, coupée avant le premier mot, liaison perdue, voix en échec, aucun corps abonné, ou aucun
+signal), elle est notifiée une fois, avec son. Un corps d'avant les signaux ne rend rien : la notification part vers
+90 secondes, en plus de la voix. Un « fini » qui arrive après la notification n'en provoque pas de seconde : la
+parole est tranchée « dite ». Après la mise à jour du core, une urgence arrivée juste avant peut être notifiée une
+fois.
+
 À ces lignes s'ajoutent :
 
 - Le réglage « alertes urgentes en direct » du poste source, coupé : la notification n'est pas envoyée, le reste
@@ -368,10 +413,13 @@ La porte retient la première ligne qui s'applique, dans cet ordre :
 - La pause laisse passer l'urgence : les autres paliers sont retenus.
 - Une carte urgente n'est ni dite ni écrite : elle sonne sur le téléphone, sans son la nuit.
 - La sourdine n'a aucun effet sur une urgence.
+- Le réglage « urgences dites » coupé, ou la voix en échec : une notification avec son.
+- « Faire taire » avant le premier mot de l'annonce, ou derrière une réponse qu'on fait taire : l'annonce est rendue
+  « pas dite » et notifiée avec son. Ce n'est plus une perte sans trace (S8.12).
 
 - **Ce que CrOliX voit, et où** : au fil, un message sans voix ; au téléphone, une notification (voir la famille 4 et la
   famille 10 pour la file des notifications).
-- **Ce qui s'écrit** : le message au fil (sauf absent), la trace de la porte.
+- **Ce qui s'écrit** : le message au fil (sauf absent), la trace de la porte, les faits de la parole (S8.6).
 - **Qui décide** : le code, sans modèle. CrOliX pose lui-même la plage de nuit, la pause, la sourdine et le réglage.
 - **Erreurs et cas limites** :
   - Le réglage « urgences dites » est envoyé au core par un battement tout de suite quand il change, pour que le
@@ -475,7 +523,8 @@ Les règles, dans l'ordre :
 - **Qui décide** : le code de Lun'Luxuria, sur ses réglages « accueil », « urgences » et « parole spontanée »
   (tous allumés par défaut) et sur la sourdine. Le core connaît deux de ces réglages (S8.1, S8.7), pas le troisième.
 - **Erreurs et cas limites** :
-  - Une parole jetée n'est signalée à personne : le core la tient pour dite.
+  - Une parole jetée n'est signalée à personne, sauf la première phrase d'une annonce `p0` : elle est rendue « pas
+    dite » au core, avec sa raison (S8.6).
   - Une parole d'un motif inconnu d'un core plus récent est jetée.
   - Les événements `card` et `queue` du même flux sont reçus et ignorés ; `message` fait relire le fil.
   - Les mots d'un tour terminé sont ignorés, et un numéro de réponse ne sert qu'une fois.
@@ -531,7 +580,7 @@ sequenceDiagram
   - Le battement qui porte `muted` part tout de suite après le basculement.
   - Lever la sourdine pendant qu'elle parle ou lit la coupe aussi (`silence()` dans les deux sens, `src/session.svelte.ts:699-710`) :
     une urgence dite sous sourdine (seule parole possible) est coupée, et `cut` part avec ce qui a été entendu
-    (`src/conversation.ts:676-683`). Un battement part ensuite.
+    (`src/conversation.ts:676-683`), ou, si rien n'a été entendu, le signal « pas dite » (S8.6). Un battement part ensuite.
   - Poser la sourdine retire un fragment déjà envoyé au core (étape 3b) : micro fermé, écoute abandonnée.
 - **Écart avec les décisions** : la carte du 27/11 (§ 1) écrit qu'« aucun signal de silence ne part » ; le code envoie
   `muted` à l'arrivée et à chaque battement (sa ligne 58 le dit aussi).
@@ -581,6 +630,8 @@ sequenceDiagram
 - **Qui décide** : le code, sur le son et le filtre. Le modèle n'y est pour rien. Le core ne vérifie pas ce que dit
   `said`.
 - **Erreurs et cas limites** :
+  - Une annonce d'urgence suspendue, puis coupée, est rendue au core comme en S8.6 : `cut` avec ce qui a été entendu,
+    ou « pas dite » (raison `coupe`) si rien ne l'a été.
   - Les autres tours en attente, sauf une urgence et la réponse à ce qu'il vient de dire, sont jetés sur place sans
     être signalés. Deux coupures peuvent partir : celle du tour suspendu, avec ce qui a été entendu, et celle d'une
     réponse retenue (CrOliX avait repris la parole avant qu'elle sonne) que sa nouvelle phrase remplace, coupée avec
@@ -626,7 +677,8 @@ sequenceDiagram
 - **Qui décide** : CrOliX.
 - **Erreurs et cas limites** :
   - Seul le tour qui sonnait (ou suspendu) est coupé auprès du core. Les autres tours en file sont jetés sans
-    être signalés : le core garde leur texte entier. Même effet qu'en S8.11 : un tour encore en route est arrêté, sa
+    être signalés : le core garde leur texte entier. Exception : une annonce d'urgence qui attendait derrière est
+    rendue « pas dite », raison `coupe` (`src/conversation.ts:730-737`), et le core notifie avec son (S8.7). Même effet qu'en S8.11 : un tour encore en route est arrêté, sa
     coupure n'émet pas de `speech-end`.
   - La coupure échoue : « Coupure non transmise : … ».
   - Rien n'était entendu : `said` vide, le message du core est vidé, et les gestes que ce tour tenait (le « C'est
@@ -717,7 +769,9 @@ sequenceDiagram
   - Le fil n'est pas relu à la reprise : il l'est au prochain événement `message` ou à la prochaine phrase écrite.
   - Les battements continuent : un battement pris efface « serveur injoignable », mais l'état reste « Injoignable »
     jusqu'au retour du flux.
-  - La voix en cours à la perte n'est pas coupée auprès du core.
+  - La voix en cours à la perte n'est pas coupée auprès du core, sauf une annonce d'urgence : elle est rendue avec
+    la raison `liaison` (ou coupée avec ce qui a été entendu), sans rien afficher en cas d'échec
+    (`src/conversation.ts:198-203`). Aucune annonce n'est rejouée au retour.
   - Une réponse dont `done` a été vue se dit par le flux même si le flux de son envoi casse (famille 1, 11).
 - **Écart avec les décisions** : T4. Famille 11 pour les pannes en général.
 - **Non vérifié** : Rien.
