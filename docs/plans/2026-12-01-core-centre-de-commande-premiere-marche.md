@@ -303,7 +303,7 @@ x-lun-rights: mail.file=show
 "outcome": { "kind": "failed", "reason": "Ranger un mail n'est pas permis à Natsume", "code": "forbidden" }
 ```
 
-Reprise : même `demand.id`, `"resumes": true`, `request` : « Dans Perso ». Santé : `"agentName": "Pina", "agentRole":
+Reprise : même `demand.id`, `"resumes": true`, `request` : « Dans Perso ». Santé : `"agentName": "Iris", "agentRole":
 "mail, agenda et tâches"`. Le fait du rangement fait par cette demande porte `"parent":
 "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10"` et la cause `{ "by": "natsume", "surface": "core" }`.
 
