@@ -10,16 +10,13 @@
 > **PR qui livrera :** à ouvrir en brouillon dans lun-acedia et dans lun-anima ; celle-ci (lun-docs#267) porte le plan.
 >
 > **Niveau :** `niveau:critique`. La demande confiée devient un traitement du core et l'agent d'un poste rend une
-> réponse
-> typée. Rien n'est codé.
+> réponse typée. Rien n'est codé.
 >
 > **État :** deuxième version du 01/12. Le contradicteur a jugé la première marche trop grosse (cinq objections
 > bloquantes) ; **la marche est coupée en trois** : A (ce plan), B (la question et la reprise), C (le droit). B et C
-> sont
-> décrites dans « Ce qui reste après la marche », avec leur première tâche. **Dans A, seules deux hypothèses du cadrage
-> restent en jeu : P7 (la forme du Journal) et S2 (l'ordre).** P3 est renvoyée à B, R3 et R4 à C ; S1 tombe telle
-> quelle,
-> remplacée par ce découpage. En attente de la validation de CrOliX, en une fois.
+> sont décrites dans « Ce qui reste après la marche », avec leur première tâche. **Dans A, seules deux hypothèses du
+> cadrage restent en jeu : P7 (la forme du Journal) et S2 (l'ordre).** P3 est renvoyée à B, R3 et R4 à C ; S1 tombe
+> telle quelle, remplacée par ce découpage. En attente de la validation de CrOliX, en une fois.
 
 **But de la marche A.** Ranger un mail demandé à Natsume, de bout en bout, **sans droit ni question** : CrOliX demande à
 Natsume ; la demande part comme un traitement du core, avec son identifiant ; le poste sait que Natsume demande pour
@@ -480,7 +477,7 @@ seuil, tenu ou manqué ; les réécritures éventuelles de la consigne et leur e
 - **lun-anima#206** (parole) : **pas touchée**, A n'écrit aucune parole.
 - **lun-acedia#147** (angles morts du test du seul écrivain) : non fermée ; A n'ajoute aucun écrivain de la boîte, le
   test reste vert avec sa liste exacte.
-- **L'issue ouverte sur la cause de `/actions`** (le constat du jeton d'appareil) : **à nommer ici** ; A n'y touche pas.
+- **L'issue ouverte sur la cause de `/actions`** (le constat du jeton d'appareil) : lun-acedia#149 ; A n'y touche pas.
 
 ## Hors périmètre de A
 

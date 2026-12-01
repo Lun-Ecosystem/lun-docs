@@ -1,8 +1,8 @@
 # Le core, centre de commande : demander, autoriser, répondre. Cadrage
 
 > Cadrage de lun-docs#266, ouvert le 01/12 après la première marche de l'axe assistant (lun-docs#260).
-> **État : neuf points validés par CrOliX le 01/12 sous sa condition, six gardés comme hypothèses de travail (§ 6).
-> Rien n'est codé.**
+> **État : neuf points validés par CrOliX le 01/12 sous sa condition ; six hypothèses, dont le plan contesté a fait
+> trois marches (§ 6). Rien n'est codé.**
 > Les mots, les états et la forme d'un fait viennent du socle (`2026-11-30-cycle-de-vie-des-traitements.md`) et de
 > l'axe assistant (`2026-12-01-axe-assistant.md`). La part qui touche l'intérieur du core est dans une issue privée.
 >
@@ -269,9 +269,21 @@ n'est pas validé : il reste une hypothèse de travail **[avis Claude]**, que le
 | S1. La première marche | Un choix de périmètre, sans source | hypothèse |
 | S2. Avant les étapes 3 à 6 de l'axe | Un choix d'ordre, qui modifie l'ordre validé le 01/12 | hypothèse |
 
-**Ce que le plan doit faire des six hypothèses** : les faire attaquer par le contradicteur, et mesurer avec un vrai
-modèle, avant tout autre code, ce qui peut l'être : l'agent appelle-t-il l'outil de question quand une information
-lui manque, et seulement alors ? CrOliX valide ensuite le plan, en une fois.
+**Ce que le plan a fait des six hypothèses**, après contestation le 01/12
+(`docs/plans/2026-12-01-core-centre-de-commande-premiere-marche.md`, « Ce que le contradicteur a dit ») :
+
+- **S1 tombe.** Le contradicteur a jugé la marche trop grosse : elle est coupée en trois. **A** : qui demande, la
+  réponse typée (fait, échec, carte), le Journal ; toute écriture passe encore par une carte. **B** : la question et
+  la reprise. **C** : le droit.
+- **P3** (un état pour la question) se tranche en B, après une mesure avec un vrai modèle.
+- **R3 et R4** (la maille du droit, son chemin) se tranchent en C. Le contradicteur note qu'une seule sorte existe :
+  un seul réglage suffirait d'abord.
+- **P7 et S2** restent en jeu dans A : le contradicteur les juge tenables.
+- Des points validés, deux sont précisés par le code relu : P5, la cause est lue sur la demande à l'agent seulement,
+  la route des actions directes ne change pas (lun-acedia#149) ; P6, le rôle publié par le poste prime, et le core
+  garde sa table pour un poste qui ne publie rien.
+
+CrOliX valide le plan de la marche A en une fois.
 
 ## 7. Ce que ce chantier ne porte pas
 
