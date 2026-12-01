@@ -339,9 +339,17 @@ avant la suivante.
       (`id`, `before`, `after`, `journalId`) et gagne `treatment`. L'ancienne annulation d'une ligne qui porte un
       `treatment` passe par `unfile` (choix 12). La carte passe sa cause et rien d'autre : aucun état de proposition.
       L'action `mail.tags` et l'opération d'écran répondent 400 pour un identifiant de boîte.
-- [ ] **Changements voulus, seuls autorisés à toucher un test de la tâche 1 :** (a) un rangement à la main pendant une
-      validation du même mail répond 409 ; (b) la réponse gagne `treatment` ; (c) `mail.tags` refuse une boîte ;
-      (d) un rangement écrit un traitement et un fait de plus. Tout autre test de la tâche 1 reste vert, inchangé.
+- [ ] **Changements voulus, seuls autorisés à toucher un test de la tâche 1 :** (a) un rangement à la main du même
+      mail pendant une validation, pendant une correction, ou pendant un autre rangement à la main répond 409 (le
+      verrou du choix 13 couvre tout rangement : aujourd'hui les deux passent et le mail peut finir dans deux
+      boîtes) ; (b) la réponse gagne `treatment` ; (c) `mail.tags` refuse une boîte ; (d) un rangement écrit un
+      traitement et un fait de plus (les tests de la tâche 1 comptent les événements sans le fait). Tout autre test
+      de la tâche 1 reste vert, inchangé.
+- [ ] **Trois entrées de plus, trouvées à la relecture de la tâche 1**, qui passent toutes par la validation ou la
+      correction, donc par le module : la proposition validée ou corrigée depuis le core (l'acceptation d'une
+      carte de mail par la route du contrat, cause : le core) ; les actions `mail.validate` et `mail.correct` du
+      catalogue lancées par une carte de l'agent (cause : l'agent) ; la carte exécutée sans attendre
+      l'acceptation. La tâche 1 les fige avant ; ici chacune a son test de cause.
 - [ ] **Tests d'abord :** pour chacun des sept chemins, un traitement « fait » avec sa cause et son `via` quand il y en
       a un ; le nombre d'événements qui notifient égale celui de la tâche 1 ; défaire : traitement `mail.unfile`
       relié, un seul inverse, refus avec le texte exact (chacun des cinq), l'empreinte relue chez Gmail avec une copie
