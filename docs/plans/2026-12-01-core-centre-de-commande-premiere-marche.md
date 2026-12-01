@@ -7,7 +7,7 @@
 > états, § 6.3 la forme d'un fait) et l'axe `docs/specs/2026-12-01-axe-assistant.md` (§ 2 le modèle, § 7 l'ordre).
 > **Part du core :** Lun'Anima : 7 tâches, lun-anima#209 (privé, voir « Ce que le poste et l'écran voient du core »).
 >
-> **PR qui livrera :** à ouvrir en brouillon dans lun-acedia et dans lun-anima ; celle-ci (lun-docs#267) porte le plan.
+> **PR qui livrera :** lun-acedia#150 (brouillon) ; celle de lun-anima à ouvrir ; celle-ci (lun-docs#267) porte le plan.
 >
 > **Niveau :** `niveau:critique`. La demande confiée devient un traitement du core et l'agent d'un poste rend une
 > réponse typée. Rien n'est codé.
@@ -320,8 +320,11 @@ porte `"parent": "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10"` et la cause 
 - [ ] **Changements voulus, seuls autorisés à toucher un de ces tests :** (a) `/agent` lit l'en-tête pour tout jeton ;
       (b) la santé gagne `agentRole` ; (c) la réponse gagne `outcome` ; (d) le texte des consignes gagne la forme «
       Natsume demande » ; (e) `ORIGIN` de `natsume` devient « agent » ; (f) le fil répond un résultat neutre à un outil
-      réservé. **`contract: '1.9'` ne change pas.**
-- [ ] **Preuve :** `npm test` vert sur `main`, puis un commit seul (`test: pin what the agent route does today`).
+      réservé ; (g) la migration additive de la tâche 3 (cause et demande sur les cartes, `parent` sur les
+      traitements), ajoutée le 01/12 : le test des colonnes la fige. **`contract: '1.9'` ne change pas.**
+- [x] **Preuve :** `npm test` vert sur `main` (98 fichiers, 1 485 tests), un commit seul (`bb4c031`, lun-acedia#150) :
+      19 tests. Le test du réglage immédiat échoue si le `validate` forcé est retiré (mutation jouée, annulée). Aucun
+      écart entre le code et ce que le plan en dit.
 - [ ] **Exclu :** les autres sortes, l'écran, le tri.
 
 ### 2. Caractérisation du core (`lun:testeur`, lun-anima#209, C0)
