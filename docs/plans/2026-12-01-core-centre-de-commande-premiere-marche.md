@@ -421,16 +421,19 @@ le poste et l'écran exigent, par le comportement :
 
 *C'est la part de l'étape 2 de l'axe que A écrit (hypothèse S2).*
 
-- [ ] **Fichier :** `standards/contrat-satellite.md`, **qui tient déjà ses 150 lignes**. Sous un titre daté (« Ajouts de
+- [x] **Fichier :** `standards/contrat-satellite.md`, **qui tient déjà ses 150 lignes**. Sous un titre daté (« Ajouts de
       la marche A, 01/12 »), sans numéro de version : `x-lun-cause` sur `/agent`, `demand`, `outcome`, `agentRole`, avec
       les lignes `AgentRequest`, `AgentReply` et `Health` mises à jour en place. Le paragraphe « v1.10 » n'est **pas**
       modifié (choix 11). Le fichier ne dépasse pas ses 150 lignes (`npm run check`) : si cela ne tient pas sans retirer
       de l'utile, CrOliX est prévenu avant, la limite est un contrôle du dépôt. Copies du plugin : `npm run sync`, puis
       `npm run sync:check`.
-- [ ] **À faire aussi :** le champ `parent` d'un fait au socle § 6.3 (aucun autre changement ; le socle n'a pas de ligne
+- [x] **À faire aussi :** le champ `parent` d'un fait au socle § 6.3 (aucun autre changement ; le socle n'a pas de ligne
       « question »).
-- [ ] **Preuve :** `npm run check`, `npm run sync:check`.
-- [ ] **Exclu :** le numéro de version ; tout chemin ou nom de table du core.
+- [x] **Preuve :** `npm run check` et `npm run sync:check` : OK ; `npm test` du dépôt : vert. Fait le 01/12 : les trois
+      types mis à jour en place (`Health.agentRole`, `AgentRequest.demand` avec `from`, `AgentReply.outcome`) et un
+      paragraphe daté en fin de « Versionnement », **sans titre de plus** : le fichier tient exactement ses 150 lignes.
+      Le socle § 6.3 nommait déjà le parent d'un fait : rien à y changer.
+- [x] **Exclu :** le numéro de version ; tout chemin ou nom de table du core.
 
 ### 7. La preuve de bout en bout et la mesure (`lun:testeur`, `lun:dev-front`)
 
