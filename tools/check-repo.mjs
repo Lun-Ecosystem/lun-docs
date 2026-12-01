@@ -130,10 +130,15 @@ export function checkNoInternalAddresses(root) {
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** The names of the private repositories, read in the registry next to this script. */
+/**
+ * The names of the closed repositories, read in the registry next to this script. A satellite is private too,
+ * but its story stays open: lun-docs may write its paths (standards/securite.md).
+ */
 function privateNames() {
   const { projects } = parseProjects(fs.readFileSync(path.join(HERE, '..', 'registry.yaml'), 'utf8'));
-  return projects.filter((p) => p.visibilite === 'prive' && p.depot).map((p) => p.depot.split('/').pop());
+  return projects
+    .filter((p) => p.visibilite === 'prive' && p.role !== 'satellite' && p.depot)
+    .map((p) => p.depot.split('/').pop());
 }
 
 // A GitHub link leaves the line before the search, unless it points into the files (blob/, tree/).

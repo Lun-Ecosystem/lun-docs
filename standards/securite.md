@@ -9,12 +9,17 @@
 
 ## Dépôts publics
 
-Tout est public sauf le core et le site. Dans un dépôt public :
+lun-docs est le seul dépôt public : il sert de journal de développement. Le code est privé, à deux niveaux :
+
+- **le core et le site sont fermés** : lun-docs n'en dit rien de l'intérieur ;
+- **un satellite a son code fermé et son récit ouvert** : lun-docs décrit ses plans, ses choix et ses chemins de code.
+
+Dans lun-docs, et par habitude dans chaque satellite, pour qu'une sortie publique reste possible :
 
 - aucune adresse interne : IP privées, IP Tailscale (`100.64.0.0/10`), noms `*.ts.net`, domaines du NAS ; <!-- allow-address -->
 - aucune donnée personnelle (mails, contacts, contenu d'agenda), y compris dans les fixtures de test :
   on utilise des données inventées ;
-- rien de l'intérieur d'un dépôt privé. Il s'y dit son nom, son rôle, ses issues et ses PR, le contrat public qu'il
+- rien de l'intérieur d'un dépôt fermé. Il s'y dit son nom, son rôle, ses issues et ses PR, le contrat public qu'il
   emploie (`/lun/v1`, l'appairage tel qu'un client le voit) et son adresse locale. Jamais ses chemins, ses tables et
   colonnes, ses commandes et scripts, ses variables d'environnement ni ses fichiers de déploiement.
 
@@ -23,10 +28,10 @@ que « Lun'Anima : n tâches, lun-anima#N ».
 
 ## Le contrôle
 
-`npm run check` de lun-docs, et `check-repo.mjs --public .` dans la CI de chaque satellite public, cherchent :
+`npm run check` de lun-docs, et `check-repo.mjs --public .` dans la CI de chaque satellite, cherchent :
 
 - les adresses internes ;
-- le nom d'un dépôt privé, lu dans `registry.yaml`, suivi d'une barre et d'un chemin, ou en tête d'un paquet (`@nom/`) ;
+- le nom d'un dépôt fermé (privé et non satellite dans `registry.yaml`), suivi d'une barre et d'un chemin, ou en tête d'un paquet (`@nom/`) ;
 - dans lun-docs seulement, les dossiers source du core écrits seuls (`core/src`, `ui/src`) ; <!-- allow-private -->
 - un son, et un modèle sans le `SOURCE.md` qui porte son SHA-256 ([`structure-projet.md`](structure-projet.md)).
 
