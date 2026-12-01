@@ -1,7 +1,8 @@
 # Le core, centre de commande : demander, autoriser, répondre. Cadrage
 
 > Cadrage de lun-docs#266, ouvert le 01/12 après la première marche de l'axe assistant (lun-docs#260).
-> **État : points à trancher. Rien n'est décidé tant que CrOliX n'a pas répondu (§ 6). Rien n'est codé.**
+> **État : neuf points validés par CrOliX le 01/12 sous sa condition, six gardés comme hypothèses de travail (§ 6).
+> Rien n'est codé.**
 > Les mots, les états et la forme d'un fait viennent du socle (`2026-11-30-cycle-de-vie-des-traitements.md`) et de
 > l'axe assistant (`2026-12-01-axe-assistant.md`). La part qui touche l'intérieur du core est dans une issue privée.
 >
@@ -125,7 +126,7 @@ Chaque point dit la question, ce que les sources en disent, notre contexte, et u
 - *Notre contexte.* Le socle a dix états, validés le 01/12, qu'aucun poste n'emploie encore tous. « En attente » y
   attend une ressource et se résout seul ; une question attend CrOliX et doit se voir parmi ce qui l'attend.
 - **Recommandation : un onzième état, celui de la question**, plutôt que de tordre « en attente » ou « proposé ».
-  Son nom est à choisir par CrOliX. C'est maintenant que l'ajout coûte le moins.
+  Nom proposé : « question » ; CrOliX peut le changer. C'est maintenant que l'ajout coûte le moins.
 
 **P4. La réponse de CrOliX reprend-elle la même demande ?**
 
@@ -180,12 +181,15 @@ Elles ont été prises dans lun-docs#242, avant le recadrage. Aucune n'est tenue
 
 **R2. Natsume demande d'abord ce qui manque, le poste en filet** (29/11). Le premier lot est codé et fusionné.
 
-- *Les sources.* Elles vont dans l'autre sens : chez MCP, A2A et OpenAmika, c'est celui qui exécute qui dit ce qui
-  lui manque. Aucune ne fait vérifier d'avance par celui qui orchestre.
-- *Notre contexte.* La question posée par Natsume dépend du modèle : mesurée le 29/11, elle a manqué son seuil sur
-  les créneaux complets (29 sur 40). Le filet du poste n'a jamais été codé.
-- **Recommandation : ajuster, en inversant le poids.** La question typée du poste devient la voie sûre (P2, P3). Ce
-  que Natsume demande d'avance reste, comme un raccourci qui évite un aller-retour, sans qu'on compte dessus.
+- *Les sources.* Chez MCP, A2A et OpenAmika, c'est celui qui exécute qui dit ce qui lui manque. Aucune ne fait
+  vérifier d'avance par celui qui orchestre.
+- *Notre contexte, mesuré le 29/11.* Sur les champs que le poste déclare, la question de Natsume est fiable : 60 sur
+  60 pour un créneau sans jour ou sans heure, 6 sur 6 pour un mail sans destinataire. Son prix : un créneau complet
+  n'est confié avec ses mots que 29 fois sur 40 (seuil : 36), avec six questions de trop. Le filet du poste n'a
+  jamais été codé.
+- **Recommandation : garder les deux voies, et coder celle qui manque.** La question de Natsume reste pour les
+  champs déclarés, où elle est mesurée. La question typée du poste (P2, P3) couvre ce que lui seul peut voir : c'est
+  elle que les sources décrivent.
 
 **R3. Trois niveaux de droit, par poste et par effet** (29/11) : seule, montrer d'abord, jamais.
 
@@ -240,12 +244,42 @@ Elles ont été prises dans lun-docs#242, avant le recadrage. Aucune n'est tenue
 
 ## 6. Les réponses de CrOliX
 
-Une par point, dans ses mots. Aucune pour l'instant.
+**Le 01/12, une seule réponse pour l'ensemble**, dans ses mots : « je ne vais pas valider un à un les points (trop).
+Si tes recommandations se basent sur des faits testés ou des sources confrontées, je les valide telles que
+proposées. »
+
+Chaque point est donc classé selon ce sur quoi sa recommandation repose. Un point qui ne remplit pas la condition
+n'est pas validé : il reste une hypothèse de travail **[avis Claude]**, que le plan fera contester ou mesurer.
+
+| Point | Sur quoi la recommandation repose | État |
+|---|---|---|
+| P1. La demande confiée, un traitement du core | A2A (spécification lue), OpenAmika (code lu) | validé sous sa condition |
+| P2. Le retour déclaré par un outil | Les trois sources rendent un état ; OpenAmika signale sa déduction comme un pis-aller | validé sous sa condition |
+| P4. La réponse reprend la même demande | Les trois sources, unanimes | validé sous sa condition |
+| P5. La cause signée sur la demande à l'agent | A2A et MCP : l'identité vient de la liaison vérifiée ; OpenAmika : une consigne | validé sous sa condition |
+| P6. L'équipage : le poste publie, le core règle la note | A2A (la carte d'agent), OpenAmika (la note de configuration) | validé sous sa condition |
+| R1. La carte, produit fini | OpenAmika (code lu) et un SDK d'agents (page lue) : approuver est binaire | validé sous sa condition |
+| R2. Les deux voies pour ce qui manque | Notre mesure du 29/11, et les trois sources | validé sous sa condition |
+| R5. La table des ordres, les gestes d'abord | OpenAmika (code lu) : seuls les mots de la personne, vérifiés par le code | validé sous sa condition |
+| R6. L'envoi à part, « jamais » | La norme des messageries, lue pour le cadrage de l'axe | validé sous sa condition |
+| P3. Un onzième état pour la question | Les sources sont partagées : deux états chez OpenAmika, un seul chez A2A et MCP | hypothèse |
+| P7. Deux lignes d'étape au Journal | Aucune source ne garde un journal commun avec auteurs. Repose sur ses mots du 01/12 | hypothèse sur la forme ; le principe est le point 4 qu'il a validé |
+| R3. Le droit par sorte de traitement | Les trois niveaux sont appuyés (OpenAmika, par outil). La maille « sorte » vient du socle, pas d'une source | niveaux validés ; maille en hypothèse |
+| R4. Le core envoie le droit | Appuyé en partie : A2A fait décider celui qui exécute selon ses propres règles | hypothèse |
+| S1. La première marche | Un choix de périmètre, sans source | hypothèse |
+| S2. Avant les étapes 3 à 6 de l'axe | Un choix d'ordre, qui modifie l'ordre validé le 01/12 | hypothèse |
+
+**Ce que le plan doit faire des six hypothèses** : les faire attaquer par le contradicteur, et mesurer avec un vrai
+modèle, avant tout autre code, ce qui peut l'être : l'agent appelle-t-il l'outil de question quand une information
+lui manque, et seulement alors ? CrOliX valide ensuite le plan, en une fois.
 
 ## 7. Ce que ce chantier ne porte pas
 
 - Agir sur le PC : gelé le 01/12.
-- L'équipage rendu visible dans la présence.
+- L'équipage rendu visible dans la présence. Une référence pour ce jour-là : OpenAmika dessine le côté de ses
+  assistants sur une petite figure à part, avec six attitudes (reçoit, réfléchit, parle, surprise quand il y a une
+  question ou une approbation, contente, inquiète). Sa voix et son corps sont publiés sous une licence d'usage
+  personnel : ils se lisent, ils ne se reprennent pas.
 - Les étapes 2 à 6 de l'axe présence (lun-docs#261).
 - Le dessin des écrans : ils lisent des vues ; leur forme vient après le modèle.
 
