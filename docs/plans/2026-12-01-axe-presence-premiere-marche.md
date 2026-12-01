@@ -8,11 +8,11 @@
 > **Part du core :** Lun-Ecosystem/lun-anima#202 (issue privée : ce plan n'en garde que la ligne et ce qu'un corps en
 > voit).
 >
-> **Niveau :** à fixer avec CrOliX. Avis : `niveau:critique`, parce que la liaison entre le core et le corps change
+> **Niveau :** `niveau:critique` (validé par CrOliX le 01/12), parce que la liaison entre le core et le corps change
 > et que le core garde un nouveau genre de fait.
 >
 > **État :** rédigé le 01/12, révisé le même jour après la contradiction (voir « Ce que le contradicteur a dit »).
-> À valider par CrOliX.
+> **Validé par CrOliX le 01/12.**
 
 **Besoin :** aujourd'hui, une annonce d'urgence part du core vers le corps, qui la dit ou la jette, et rien ne revient.
 Le core ne sait ni si elle a été dite, ni coupée où, ni jetée, ni même reçue. Cette marche en fait un traitement du
@@ -61,9 +61,9 @@ prouver que l'absence d'attente).
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
-| lun-docs | `docs/axe-presence` | #261 : ce plan, la famille de flux 8, la feuille de route | à fixer |
-| lun-luxuria | `feat/presence-parole` | #261 (tâches 1 à 4) | à fixer |
-| lun-anima (privé) | `feat/presence-parole` | lun-anima#202 | à fixer |
+| lun-docs | `docs/axe-presence` | #261 : ce plan, la famille de flux 8, la feuille de route | critique |
+| lun-luxuria | `feat/presence-parole` | #261 (tâches 1 à 4) | critique |
+| lun-anima (privé) | `feat/presence-parole` | lun-anima#202 | critique |
 
 **Lun'Anima : 5 tâches, lun-anima#202.** Une branche et une PR par dépôt, chacune partie de `main`, jamais empilées.
 
@@ -392,6 +392,8 @@ retenir. Chaque suite est **intégrée** (où) ou **réfutée** (pourquoi).
 | 12 | OpenAmika n'a pas le signal de voix finie dans `brain/PROTOCOL.md` | **Réfutée en partie :** il existe : `docs/ARCHITECTURE.md:97` (`message/inject/protect/commit/speech_done`, entre le cerveau et la voix). Reste vrai : OpenAmika n'a **pas** de « pas dite » envoyé au cerveau ; ce signal est notre ajout, justifié par le choix 5 |
 
 ## Questions pour CrOliX
+
+**Le 01/12, CrOliX a validé ce plan, son niveau et les recommandations ci-dessous** (« Je valide »).
 
 1. **Une urgence incertaine est notifiée avec son, même si elle a peut-être été entendue.** Avis : oui (mieux vaut deux
    avertissements qu'aucun), conforme au cadrage (« une urgence qui n'a pas pu être dite ne se perd pas »). Change ce
