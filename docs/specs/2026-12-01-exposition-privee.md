@@ -22,8 +22,9 @@ Le 1er décembre, trois constats :
 
 ## Décision proposée
 
-1. **Tous les dépôts passent en privé** : lun-docs, lun-acedia, lun-avaritia, lun-luxuria. Le site reste public et ne
-   renvoie plus vers les dépôts.
+1. **Les dépôts de code passent en privé** : lun-acedia, lun-avaritia, lun-luxuria. lun-docs reste public et sert de
+   journal de développement (retenu par CrOliX le 01/12). Le site reste public et ne renvoie plus vers les dépôts de
+   code.
 2. **La promesse « utilisable seul par quelqu'un d'autre » est retirée.** L'écosystème se construit pour une seule
    instance. Un poste continue de tenir quand le core est arrêté : c'est de la résilience, pas un produit.
 3. **Chaque satellite peut porter un membre d'équipage** : un nom, un ton, un monde. Natsume reste le commandant de
@@ -40,7 +41,8 @@ Le 1er décembre, trois constats :
 | Lun'Luxuria est-elle un membre d'équipage ? | Elle est le corps de Natsume ; son mode seul lui donne un agent à elle | Une exception : pas de personnage, c'est Natsume elle-même. Son mode seul n'a plus de raison d'être |
 | Qui parle à CrOliX ? | Natsume seule a une voix ; les agents des postes écrivent des cartes et des lignes | Natsume reste la seule voix. L'équipage s'exprime par écrit, dans son ton ; Natsume peut le citer |
 | Où vit le lore de l'équipage ? | Le nom, le ton et le contexte d'un agent sont déjà des réglages | Il reste une donnée d'instance, même en privé : rien en dur |
-| lun-docs passe-t-il en privé aussi ? | Il porte les plans, les standards et le plugin | Oui : les plans décriront le core, et le monde s'y écrira |
+| lun-docs passe-t-il en privé aussi ? | Il porte les plans, les standards et le plugin | **Non, retenu par CrOliX le 01/12** : il reste public, comme journal de développement |
+| Que peut dire lun-docs d'un satellite devenu privé ? | La règle interdit « l'intérieur d'un dépôt privé », et `npm run check` cherche le nom de tout dépôt privé du registre suivi d'un chemin | Le core seul reste fermé (Natsume, ses pensées, ses émotions). Un satellite a son code fermé et son récit ouvert : ses plans restent dans lun-docs |
 | La protection de `main` | L'offre gratuite ne la donne pas à un dépôt privé : le core n'en a aucune | Prendre l'offre payante avant de basculer, ou accepter de s'en passer |
 | Le site | Il renvoie vers le compte et vers les dépôts | Retirer les liens des dépôts, sans « à venir » : une promesse sans date |
 | L'ordre | | Le site d'abord, puis la bascule, une fois les PR en cours fusionnées |
@@ -90,20 +92,19 @@ pas une autorité.
 **Ce qui ne bouge pas.** Un seul écrivain par poste. Des faits jamais modifiés. La sécurité par les cartes. Un contrat
 net entre les services.
 
-## Avant de basculer lun-docs
+## lun-docs reste public : ce que ça règle, ce que ça ouvre
 
 Relevé dans le code le 01/12. Le passage en privé est le geste de CrOliX, dépôts et images.
 
-- **La CI de cinq dépôts clone lun-docs sans jeton** (`git clone https://github.com/Lun-Ecosystem/lun-docs` dans
-  `ci.yml` de lun-anima, lun-acedia, lun-avaritia, lun-luxuria et du site), pour `check-repo.mjs`, `sync-tokens.mjs` et
-  `sync-kit.mjs`. lun-docs en privé : ce clone échoue, toutes les CI passent au rouge, PR ouvertes comprises.
-- **Le site lit `registry.yaml` sur `main` par une adresse publique**, à son build : il casse aussi.
-- Passer en privé lun-acedia, lun-avaritia et lun-luxuria ne casse aucune CI : elles ne lisent que lun-docs.
-- Non vérifié : le quota de minutes de CI en privé (lun-luxuria a un job sur Windows), et le tirage des images par le
-  NAS une fois les images privées.
-
-Ordre proposé : les trois satellites et leurs images d'abord ; lun-docs en dernier, une fois le clone des CI et la
-lecture du registre par le site adaptés.
+- **Rien ne casse.** La CI de cinq dépôts clone lun-docs sans jeton (`ci.yml` de lun-anima, lun-acedia, lun-avaritia,
+  lun-luxuria et du site), et le site lit `registry.yaml` sur `main` par une adresse publique : les deux continuent.
+- **Le site retire seul les liens** : il ne construit le lien d'un dépôt que si le registre le dit `public`. Passer les
+  trois satellites à `prive` dans `registry.yaml` suffit pour ces liens ; restent ceux vers le compte.
+- **La règle à réécrire** : `standards/securite.md` interdit « l'intérieur d'un dépôt privé », et `tools/check-repo.mjs`
+  lit dans le registre le nom de chaque dépôt `prive`. Dès que le registre dit les satellites privés, un plan qui cite
+  un chemin de leur code est refusé. Le registre ne change donc qu'avec la règle.
+- Non vérifié : combien d'écrits existants de lun-docs le contrôle refuserait, le quota de minutes de CI en privé
+  (lun-luxuria a un job sur Windows), et le tirage des images par le NAS une fois les images privées.
 
 ## Conséquences
 
