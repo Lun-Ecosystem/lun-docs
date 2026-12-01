@@ -10,7 +10,7 @@
 > **PR qui livrera :** lun-acedia#150 et lun-anima#210 (brouillons) ; celle-ci (lun-docs#267) porte le plan.
 >
 > **Niveau :** `niveau:critique`. La demande confiée devient un traitement du core et l'agent d'un poste rend une
-> réponse typée. Rien n'est codé.
+> réponse typée. **Exécuté le 01/12** : les tâches sont cochées avec leurs preuves ; rien n'est fusionné ni déployé.
 >
 > **État :** deuxième version du 01/12. Le contradicteur a jugé la première marche trop grosse (cinq objections
 > bloquantes) ; **la marche est coupée en trois** : A (ce plan), B (la question et la reprise), C (le droit). B et C
@@ -35,37 +35,39 @@ direct. Si l'agent manque d'une information, il le dit dans son texte, sans `out
 Tous vérifiables en local, sans serveur de production. Chacun dit s'il est **prouvé de bout en bout** (preuve de la
 tâche 7, vrai modèle) ou **par test** (faux modèle, déterministe).
 
-- [ ] **Les frontières sont figées avant toute réécriture** (tâches 1 et 2). Commits seuls, verts sur `main`, inchangés
+- [x] **Les frontières sont figées avant toute réécriture** (tâches 1 et 2). Commits seuls, verts sur `main`, inchangés
       ensuite hors la liste des « changements voulus ». *Par test.*
-- [ ] **Aucun droit dans A.** Un poste neuf, sans aucun en-tête, réglage « immédiat » : une carte, jamais un rangement.
+- [x] **Aucun droit dans A.** Un poste neuf, sans aucun en-tête, réglage « immédiat » : une carte, jamais un rangement.
       Avec les en-têtes de A, la même chose. Aucun `x-lun-rights`, aucune table de droits. *Par test, et de bout en bout
       (étape 2).*
-- [ ] **Le poste sait qui demande.** `x-lun-cause: natsume` et `demand` sont lus sur `/agent`, pour tout jeton du
+- [x] **Le poste sait qui demande.** `x-lun-cause: natsume` et `demand` sont lus sur `/agent`, pour tout jeton du
       contrat ; les consignes ont deux formes. `POST /actions/:name` ne change pas : la règle du jeton d'appareil, le
       refus (403) de `natsume` et son test restent intacts. *Par test.*
-- [ ] **La réponse est typée.** `outcome` : `done` ou `failed` (outils réservés), `cards` (calculé) ; une carte en
+- [x] **La réponse est typée.** `outcome` : `done` ou `failed` (outils réservés), `cards` (calculé) ; une carte en
       attente l'emporte ; sinon le premier outil réservé gagne ; sans outil réservé, aucun `outcome`. Un outil réservé
       laisse un résultat neutre dans le fil ; à la reprise après une carte, ils ne sont pas offerts. *Par test ; le bon
       outil au bon moment est mesuré de bout en bout (étape 5).*
-- [ ] **La demande est un traitement du core**, d'identifiant `delegation:<UUID>`, écrit **avant** l'appel : sa ligne
+- [x] **La demande est un traitement du core**, d'identifiant `delegation:<UUID>`, écrit **avant** l'appel : sa ligne
       existe dès son départ. États : `running`, `done`, `failed`, `refused`, `uncertain`, `withdrawn`. Une demande qui
       rend des cartes reste `running` jusqu'à leur décision. *Par test ; vue de bout en bout (étapes 1 et 2).*
-- [ ] **Une carte née d'une demande garde sa cause d'origine** quand elle est acceptée depuis le core : le fait du
+- [x] **Une carte née d'une demande garde sa cause d'origine** quand elle est acceptée depuis le core : le fait du
       rangement dit `natsume`, par la carte, et nomme la demande comme parent ; aucune ligne de Journal de plus. *Par
       test ; de bout en bout (étape 2).*
-- [ ] **Le Journal du core écrit une ligne par demande de la conversation**, avec les textes du choix 8 ; l'ancienne
+- [x] **Le Journal du core écrit une ligne par demande de la conversation**, avec les textes du choix 8 ; l'ancienne
       entrée « Confié à … » n'est plus écrite pour elle ; l'accueil et la nuit gardent la leur. *Par test ; de bout en
       bout.*
-- [ ] **Le rôle publié par le poste prime** : Natsume reçoit le nom et le rôle de l'agent, publiés ; la table du core ne
-      sert plus que pour un poste qui ne publie rien. *Par test ; vu dans la requête assemblée (étape 4).*
-- [ ] **Compatibilité dans les deux sens** : un core d'avant avec le poste neuf, un poste d'avant avec le core neuf.
+- [x] **Le rôle publié par le poste prime** : Natsume reçoit le nom et le rôle de l'agent, publiés ; la table du core ne
+      sert plus que pour un poste qui ne publie rien. *Par test seulement pour ce que Natsume reçoit : l'étape 4 ne
+      s'est pas jouée comme écrite (voir « Ce que la preuve n'a pas vu »). De bout en bout : le rôle publié arrive au
+      core.*
+- [x] **Compatibilité dans les deux sens** : un core d'avant avec le poste neuf, un poste d'avant avec le core neuf.
       *Par test à faux modèle, pas par un vrai modèle (choix 10).*
-- [ ] **Le poste coupé et l'incertain** : la demande passe `uncertain`, n'est jamais renvoyée, un fait du poste qui la
+- [x] **Le poste coupé et l'incertain** : la demande passe `uncertain`, n'est jamais renvoyée, un fait du poste qui la
       nomme la tranche. *Par test (un vrai modèle ne rejoue pas ce cas à volonté).*
-- [ ] **Aucun changement de version du contrat** : le poste sert toujours `'1.9'`. *Par test.*
-- [ ] **Les barrières.** Dans lun-acedia et lun-anima : `npm run lint`, `npm run typecheck`, `npm run format:check`,
+- [x] **Aucun changement de version du contrat** : le poste sert toujours `'1.9'`. *Par test.*
+- [x] **Les barrières.** Dans lun-acedia et lun-anima : `npm run lint`, `npm run typecheck`, `npm run format:check`,
       `npm test`. Dans lun-docs : `npm run check`, `npm run sync:check`.
-- [ ] **Les écrits** (tâche 8) : contrat, fiches de flux, ce plan coché, les issues.
+- [x] **Les écrits** (tâche 8) : contrat, fiches de flux, ce plan coché, les issues.
 
 ## Dépôts
 
@@ -305,10 +307,10 @@ porte `"parent": "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10"` et la cause 
 
 ### 1. Caractérisation du poste (`lun:testeur`, lun-acedia)
 
-- [ ] **But :** figer ce que les frontières touchées répondent aujourd'hui, **sans rien changer au code**, sur `main`.
+- [x] **But :** figer ce que les frontières touchées répondent aujourd'hui, **sans rien changer au code**, sur `main`.
       Chaque test dit « état d'avant » dans son nom. Les tests présents sont listés, pas recopiés (`pina/agent.test.ts`,
       `pina/routes.test.ts`, `contract/catalog.test.ts`, `treatments/paths.test.ts`, `treatments/before.test.ts`).
-- [ ] **Fichier :** `server/src/pina/before-command.test.ts` (provisoire, fondu dans les tests des tâches 3 et 4). Il
+- [x] **Fichier :** `server/src/pina/before-command.test.ts` (provisoire, fondu dans les tests des tâches 3 et 4). Il
       couvre :
   - **`POST /lun/v1/agent`** : le corps `{ request }` seul ; `context` inconnu refusé (400) ; **un champ de plus au
     niveau du corps ignoré** (ce que la compatibilité suppose) ; la réponse exacte pour une lecture, une écriture (une
@@ -323,7 +325,7 @@ porte `"parent": "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10"` et la cause 
     (`treatments/paths.test.ts`) et **ne changent pas dans A**. Sur `/agent`, un en-tête posé est ignoré.
   - **La santé** : `agent: true`, `agentName` seulement s'il diffère de « Agent », pas de rôle, `contract: '1.9'`.
   - **Les consignes** : le texte de `systemPrompt` pour un contexte d'écran, mot pour mot sur les lignes qui changent.
-- [ ] **Changements voulus, seuls autorisés à toucher un de ces tests :** (a) `/agent` lit l'en-tête pour tout jeton ;
+- [x] **Changements voulus, seuls autorisés à toucher un de ces tests :** (a) `/agent` lit l'en-tête pour tout jeton ;
       (b) la santé gagne `agentRole` ; (c) la réponse gagne `outcome` ; (d) le texte des consignes gagne la forme «
       Natsume demande » ; (e) `ORIGIN` de `natsume` devient « agent » ; (f) le fil répond un résultat neutre à un outil
       réservé ; (g) la migration additive de la tâche 3 (cause et demande sur les cartes, `parent` sur les
@@ -331,11 +333,11 @@ porte `"parent": "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10"` et la cause 
 - [x] **Preuve :** `npm test` vert sur `main` (98 fichiers, 1 485 tests), un commit seul (`bb4c031`, lun-acedia#150) :
       19 tests. Le test du réglage immédiat échoue si le `validate` forcé est retiré (mutation jouée, annulée). Aucun
       écart entre le code et ce que le plan en dit.
-- [ ] **Exclu :** les autres sortes, l'écran, le tri.
+- [x] **Exclu :** les autres sortes, l'écran, le tri.
 
 ### 2. Caractérisation du core (`lun:testeur`, lun-anima#209, C0)
 
-- [ ] Détail dans lun-anima#209. Sur `main`, sans changer le code : ce que le core envoie au poste pour une demande
+- [x] Détail dans lun-anima#209. Sur `main`, sans changer le code : ce que le core envoie au poste pour une demande
       (corps seul, aucun en-tête) ; les issues d'une demande de la conversation et leurs lignes de Journal exactes ;
       **le relevé des tests qui lisent « Confié à » ou qui passent par la conversation** (la liste du choix 7, vérifiée)
       ; ce qu'écrivent l'accueil et la nuit ; le texte que Natsume reçoit pour les deux postes connus (instantané mot
@@ -349,18 +351,18 @@ porte `"parent": "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10"` et la cause 
 
 *Repose sur P5 et P6 (validés).*
 
-- [ ] **Fichiers :** `server/src/contract/routes.ts` (`/agent` lit `x-lun-cause` et `demand` ; `/health` ajoute
+- [x] **Fichiers :** `server/src/contract/routes.ts` (`/agent` lit `x-lun-cause` et `demand` ; `/health` ajoute
       `agentRole` ; **l'appel d'une action n'est pas touché**) ; `server/src/types.ts` (`Fact.parent`,
       `PinaSettings.role`) ; `server/src/pina/store.ts` (défaut et lecture du rôle, réglable) ;
       `server/src/pina/prompt.ts` (`systemPrompt` prend « qui demande ») ; `server/src/pina/agent.ts` (`ask` et `loop`
       reçoivent la demande, le message de la demande la porte) ; `server/src/db.ts` (migration additive : cause et
       demande sur `pina_cards`, `parent` sur `treatments`) ; `server/src/treatments/` (le fait et le traitement portent
       `parent`) ; `server/src/treatments/fact.ts` (`ORIGIN`).
-- [ ] **À faire.** Lire la cause (`crolix`, `natsume`, sinon `core`) et `demand.id` (1 à 100 signes sans espace) ; un
+- [x] **À faire.** Lire la cause (`crolix`, `natsume`, sinon `core`) et `demand.id` (1 à 100 signes sans espace) ; un
       identifiant illisible retombe sur « pas de demande », sans erreur. Les consignes ont deux formes (choix 4),
       écrites une fois, dans le seul fichier des consignes. **`validate` reste forcé** pour tout appelant de `/agent`.
       Un `agentRole` vide n'est pas publié.
-- [ ] **Tests d'abord :** la fixture du fil lue ; `natsume` accepté sur `/agent` pour un jeton d'appareil **et**
+- [x] **Tests d'abord :** la fixture du fil lue ; `natsume` accepté sur `/agent` pour un jeton d'appareil **et**
       d'application ; un appel d'action avec `natsume` toujours refusé (403) et l'en-tête toujours lu pour un jeton
       d'appareil seulement (les tests de `paths.test.ts`, inchangés) ; cause ou identifiant illisible sans erreur ;
       `agentRole` publié, absent s'il est vide ; **réglage immédiat, aucun en-tête : une carte** ; `contract: '1.9'` ;
@@ -373,15 +375,15 @@ porte `"parent": "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10"` et la cause 
 
 *Repose sur P2 (validé).*
 
-- [ ] **Fichiers :** `server/src/pina/agent.ts` (`toolsOf`, la boucle, `history`, `resume`, `runCard`),
+- [x] **Fichiers :** `server/src/pina/agent.ts` (`toolsOf`, la boucle, `history`, `resume`, `runCard`),
       `server/src/pina/prompt.ts` (la règle d'usage des deux outils), `server/src/contract/routes.ts` (`outcome` dans la
       réponse ; acceptation d'une carte née d'une demande), `server/src/pina/store.ts` (cause et demande lues sur la
       carte), `server/src/types.ts` (`AgentOutcome`), `server/src/treatments/place.ts` (`parent` écrit avec le fait).
-- [ ] **À faire.** Les trois règles du choix 2. `reply_done` et `reply_failed` terminent le tour sans autre appel au
+- [x] **À faire.** Les trois règles du choix 2. `reply_done` et `reply_failed` terminent le tour sans autre appel au
       modèle et laissent dans le fil un résultat d'outil neutre. **À la reprise après une carte, ils ne sont pas
       offerts.** `cards` est calculé par le code. `summary` reprend le texte déclaré. La carte garde cause et demande
       (choix 5) ; acceptée, elle s'exécute avec `{ natsume, card }`, `via` la carte, `parent` la demande.
-- [ ] **Tests d'abord :** chaque outil (`outcome`, `summary`, tour terminé) ; **une carte en attente l'emporte sur un
+- [x] **Tests d'abord :** chaque outil (`outcome`, `summary`, tour terminé) ; **une carte en attente l'emporte sur un
       outil réservé** ; **deux outils réservés dans un tour : le premier gagne**, l'autre reçoit son résultat ; un appel
       d'écriture et `reply_done` dans le même tour : la carte l'emporte ; un tour sans outil réservé : pas d'`outcome` ;
       **le fil après un outil réservé ne contient jamais `WAITING`** ; **la reprise après une carte n'offre pas les
@@ -448,7 +450,7 @@ simulé par le mode démo du poste, données inventées (Camille, Hugo, Inès), 
 l'agent du poste. Les clés sont chargées par les outils, jamais affichées ; les plafonds de dépense sont bas. Les
 scripts ne sont dans aucun dépôt. Réglage du poste : « immédiat », pour prouver que `validate` reste forcé.
 
-- [ ] **Scénario.**
+- [x] **Scénario.**
       1. **Une lecture : fait.** « Quels mails d'Hugo attendent une réponse ? » Attendu : une ligne au Journal du core,
          **dont la première étape existe avant la réponse** (regarder pendant l'appel), puis « <agent> répond : fait. »,
          pastille « fait » ; Natsume nomme l'agent par son nom.
@@ -467,25 +469,25 @@ scripts ne sont dans aucun dépôt. Réglage du poste : « immédiat », pour pr
          réponse), la ligne « à trancher », la ligne « refusée ». Journal du poste : une ligne par rangement, origine de
          l'agent. **Largeur bureau et largeur téléphone (390 px)** ; console sans erreur au chargement. Aucun dessin
          neuf : tout ce qui sort mal devient une issue.
-- [ ] **Par test, pas de bout en bout :** la compatibilité des deux sens (faux modèle, poste ou core d'avant) ;
+- [x] **Par test, pas de bout en bout :** la compatibilité des deux sens (faux modèle, poste ou core d'avant) ;
       l'expiration d'une carte ; le poste coupé et la demande incertaine (le délai dépassé et le fait qui tranche) ;
       deux outils réservés dans un tour ; la reprise sans outils réservés. *Raison : un vrai modèle ne rejoue pas ces
       cas à volonté.*
-- [ ] **Preuve :** les rejeux de la session qui pilote, captures et scripts hors dépôt ; le plan dit ce qui a été vu et
+- [x] **Preuve :** les rejeux de la session qui pilote, captures et scripts hors dépôt ; le plan dit ce qui a été vu et
       ce qui ne l'a pas été.
-- [ ] **Exclu :** le NAS, l'instance, toute donnée réelle, Gmail réel.
+- [x] **Exclu :** le NAS, l'instance, toute donnée réelle, Gmail réel.
 
 ### 8. Les écrits et les PR
 
-- [ ] Ce plan coché, mis à jour de ce qui s'est fait ; « Ce que la mesure a donné » rempli ; deux PR en brouillon à
+- [x] Ce plan coché, mis à jour de ce qui s'est fait ; « Ce que la mesure a donné » rempli ; deux PR en brouillon à
       ouvrir (lun-acedia, lun-anima), jamais fusionnées par l'agent, avec celle-ci.
-- [ ] **Fiches de flux à mettre à jour** (`docs/flux/`, d'avant le recadrage : à éprouver contre le code d'abord, pas à
+- [x] **Fiches de flux à mettre à jour** (`docs/flux/`, d'avant le recadrage : à éprouver contre le code d'abord, pas à
       recopier) : `02-demande-a-un-poste.md` (S2.1 la carte, S2.9 la demande à voix haute, S2.10 la pause, S2.13 le
       délai dépassé, S2.15 la réponse illisible) ; `03-trancher.md` (une carte née d'une demande, acceptée depuis le
       core) ; `04-mails-entrants.md` (S4.24 : le fait par la demande confiée) ; `docs/architecture-actuelle.md` si la
       liaison y est décrite. S2.5 (la question de l'agent) **n'est pas touchée** : la question est dans la marche B.
-- [ ] **Les issues :** voir « Ce que la marche touche ». Le cadrage reçoit en tête l'état des six hypothèses.
-- [ ] **Preuve :** `npm run check`, `npm run sync:check` dans lun-docs ; les barrières des deux autres dépôts.
+- [x] **Les issues :** voir « Ce que la marche touche ». Le cadrage reçoit en tête l'état des six hypothèses.
+- [x] **Preuve :** `npm run check`, `npm run sync:check` dans lun-docs ; les barrières des deux autres dépôts.
 
 ## Ce que la mesure a donné
 
@@ -521,6 +523,32 @@ retour. C'est le repli prévu, et c'est la question que la marche B doit typer. 
 **Vu aussi, laissé à B :** dans 23 raisons d'échec sur 30, l'agent pose une question ou propose une suite (« Peux-tu me
 donner l'objet exact ? ») : il tutoie alors que la consigne dit de ne pas le faire, et il range une question sous «
 échec ». Rien n'est faux dans le Journal ; la question typée est le remède.
+
+**Le scénario, par la vraie conversation** (étapes 1 à 3) : conforme. La lecture finit « fait » ; l'écriture donne une
+carte malgré le réglage « immédiat », acceptée depuis le core (le mail est rangé, le fait dit qui a demandé, par la
+carte, avec la demande pour parent), refusée, puis acceptée depuis l'écran du poste ; la demande impossible finit «
+échoué » quand l'agent le déclare.
+
+**Les écrans** (étape 6), le 01/12, sur les fronts construits depuis les deux branches, dans un Chrome sans interface,
+à 1440 px et à 390 px, seize captures : Journal du core (la liste, puis le détail d'une demande à trancher, refusée,
+échouée, faite), Bureau du core, journal et réception du poste. Aucune erreur de console, aucun débordement horizontal.
+Dans le Chrome de CrOliX, sur le même banc : la ligne d'une demande **sans pastille pendant l'appel**, puis « fait » ;
+la carte validée depuis le Bureau, sa ligne qui passe « fait » avec l'étape « Carte validée par CrOliX », sans ligne de
+plus ; au journal du poste, le rangement « par Agent ». **Ce Chrome servait le front du core depuis son cache**, d'âge
+inconnu : ces trois gestes sont donc vus sur le serveur de la branche, pas sur son front. Ce qui sort mal est relevé
+sans être corrigé : lun-anima#212 (neuf points, dont le titre d'une ligne, qui est la demande entière) et
+lun-acedia#152 (dans le fil de l'agent, une demande du core s'affiche comme un message de l'utilisateur).
+
+### Ce que la preuve n'a pas vu
+
+- **Ce que Natsume reçoit** (étape 4) : le core fixe l'adresse de son fournisseur, sa requête ne se capture pas. Le nom
+  et le rôle de l'agent dans ses consignes sont prouvés par test ; de bout en bout, seul leur chemin du poste au core
+  est vu. Le nom publié met jusqu'à deux minutes à y arriver.
+- **L'en-tête de cause** : prouvé de bout en bout par son effet (la carte et son fait), pas lu sur le fil.
+- **Une réponse en texte seul au Journal** : le correctif est prouvé par test ; aucun rejeu ne l'a redonnée ensuite.
+- **Une carte expirée, une demande sans réponse à temps** : par test seulement, comme prévu.
+- **Les suites de tests** : lues dans les sorties des agents et dans la CI des deux PR, pas relancées par la session
+  qui pilote.
 
 ## Ce que la marche touche, et les issues
 
@@ -603,6 +631,9 @@ déploiement, quand CrOliX le décidera.
   `done` ou `failed` d'après son texte) et rien de plus.
 - Le texte que Natsume reçoit change par le nom de l'agent et son rôle publié ; son poids dans ses consignes n'a pas été
   mesuré avant.
+- Les fiches de flux touchées (S2.1, S2.9, S2.10, S2.13, S2.15, S3.1, S3.2, S4.24) sont relues contre le code des deux
+  branches, sans rejeu. Les autres fiches de la demande à un poste (S2.2, S2.3, S2.6, S2.7, S2.11, S2.12, S2.14, S2.16)
+  décrivent encore l'ancienne entrée « Confié à » : hors de la liste de la tâche 8, à reprendre avec la marche B.
 
 ## Ce que le contradicteur a dit
 
@@ -640,12 +671,10 @@ cette marche ; R4 tient si l'absence d'en-tête retombe sur la carte ; S1 tombe 
   fichier ; le relevé exact est la tâche 2.
 - Comment les cartes rendues par une demande se rattachent à sa ligne dans le Journal du core : le lien actuel entre une
   carte et son entrée n'a pas été relu en entier (lun-anima#209, C5 et C7 : à trancher avec un test).
-- Que l'écran du Journal du core montre sans défaut une ligne sans pastille (« en cours ») : vérifié à la tâche 7
-  seulement, largeur bureau et téléphone.
-- Ce que la route du Journal du core sert de la demande à un écran ; comment une demande restée « en cours » est
-  rattrapée.
+- Que l'écran du Journal du core montre sans défaut une ligne sans pastille (« en cours ») : **vu à la tâche 7** en
+  largeur bureau, sur un front en cache ; pas à 390 px (les captures sont prises après les réponses).
+- Comment une demande restée « en cours » est rattrapée quand son poste n'est plus relié : lun-anima#211.
 - Un modèle qui appelle deux outils réservés dans un tour : la règle est fixée, la fréquence n'est pas connue.
 - Les fiches de flux d'avant le 30/11 : elles n'ont pas servi de source ; elles sont à relire contre le code avant la
   tâche 8.
-- Le numéro de l'issue ouverte sur la cause de `/actions` : non connu de l'auteur du plan.
 - Aucune durée n'est estimée : la marche précédente a donné des jours de calendrier, pas de temps d'agent mesuré.
