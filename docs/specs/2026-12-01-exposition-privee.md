@@ -61,6 +61,10 @@ Plusieurs choix du cadrage des traitements ([axe assistant](2026-12-01-axe-assis
 | Un contrat versionné, des tests « poste neuf, core d'avant » | Des versions pouvaient se croiser | Tout se déploie ensemble : une seule version | Ne plus en écrire ; ne rien retirer maintenant |
 | Un mode seul et un agent neutre par satellite | La promesse publique | Retirés, chantier par chantier | Oui, sans urgence |
 
+**Validé par CrOliX le 01/12** : « ça me paraît mieux de centraliser demande et autorisation au core
+(centralisation, vrai rôle du core) ». Les cartes et les droits vont au core, les postes exécutent. Le reste de
+cette table reste à trancher.
+
 **Qui porte quoi, après.** Le core décide : les droits, les cartes, le Journal, l'attention. Un poste exécute et
 connaît son métier : ses objets, ses règles de métier, ses faits. Un membre d'équipage est un personnage et un métier,
 pas une autorité.
