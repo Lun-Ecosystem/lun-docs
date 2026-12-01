@@ -44,7 +44,29 @@ Le 1er décembre, trois constats :
 | La protection de `main` | L'offre gratuite ne la donne pas à un dépôt privé : le core n'en a aucune | Prendre l'offre payante avant de basculer, ou accepter de s'en passer |
 | Le site | Il renvoie vers le compte et vers les dépôts | Retirer les liens des dépôts, sans « à venir » : une promesse sans date |
 | L'ordre | | Le site d'abord, puis la bascule, une fois les PR en cours fusionnées |
-| Ce que la liberté rouvre | Les décisions au poste, un agent par poste, un corps neutre | Un cadrage à part, après les deux marches en cours |
+| Ce que ça change dans les flux | Voir la section suivante | Un cadrage à part, après les deux marches en cours |
+
+## Ce que ça change dans les flux
+
+Plusieurs choix du cadrage des traitements ([axe assistant](2026-12-01-axe-assistant.md), § 4) n'étaient gardés que
+« pour qu'un poste marche seul ». Cette raison tombe. Rien ne change dans les deux premières marches en cours (un seul
+écrivain, des faits qui montent) : elles sont la base dans les deux cas. Ce qui change vient après.
+
+| Point de tension | Pourquoi il existait | Ce qu'il peut devenir | Recommandation |
+|---|---|---|---|
+| Une carte vit au poste, le core la relit et se corrige | Un poste devait décider sans core | Une carte vit au core, le poste exécute : le choix majoritaire des projets lus | Oui, à l'étape 3 de l'axe assistant, pas encore planifiée |
+| Deux niveaux de droits : ceux de Natsume, ceux de l'agent du poste | Chaque poste portait sa propre sécurité | Une seule table des ordres, au core ; le module du poste l'applique et refuse | Oui : c'est le cadrage des droits, encore à écrire |
+| Ce qui monte est appauvri, et le poste ne reconnaît pas son core | Le core pouvait être celui de n'importe qui | Le fait monte entier ; le poste connaît son core | Oui. Le masquage des secrets reste, avant qu'un modèle lise |
+| Deux journaux, deux façons de défaire | Le poste avait son historique à lui | Les faits au poste, un seul Journal pour CrOliX | À cadrer : les écrans des postes restent |
+| Un contrat versionné, des tests « poste neuf, core d'avant » | Des versions pouvaient se croiser | Tout se déploie ensemble : une seule version | Ne plus en écrire ; ne rien retirer maintenant |
+| Un mode seul et un agent neutre par satellite | La promesse publique | Retirés, chantier par chantier | Oui, sans urgence |
+
+**Qui porte quoi, après.** Le core décide : les droits, les cartes, le Journal, l'attention. Un poste exécute et
+connaît son métier : ses objets, ses règles de métier, ses faits. Un membre d'équipage est un personnage et un métier,
+pas une autorité.
+
+**Ce qui ne bouge pas.** Un seul écrivain par poste. Des faits jamais modifiés. La sécurité par les cartes. Un contrat
+net entre les services.
 
 ## Conséquences
 
