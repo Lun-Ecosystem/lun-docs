@@ -88,7 +88,8 @@ assistant offre les mêmes gestes (demander, suivre, répondre, arrêter) et ren
 question, une approbation à donner, un résultat. Ses assistants, eux, ne savent pas qui leur parle : la vision de
 CrOliX va plus loin sur ce point.
 
-Direction proposée, à cadrer avec la suite de l'axe assistant, après les deux marches en cours :
+Direction **validée par CrOliX le 01/12** (« je valide »), cadrée dans `2026-12-01-core-centre-de-commande.md`
+(lun-docs#266), qui corrige aussi la lecture d'OpenAmika faite ici sur ses seuls documents :
 
 1. Natsume reçoit le nom et le rôle de chaque agent, et lui « demande ».
 2. Le core dit au poste qui demande, signé comme la cause d'une action ; les consignes de l'agent le disent.
