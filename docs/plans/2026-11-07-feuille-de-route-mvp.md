@@ -658,6 +658,9 @@ les prérequis, les droits, la table des ordres.
 
 **Avec le desktop.** « L'attention sur plusieurs surfaces » (Lun-Ecosystem/lun-docs#240) et « la parole rend
 compte » (Lun-Ecosystem/lun-docs#241) : la présence et la parole ne se prouvent que là.
+La première marche de l'axe présence ([plan](2026-12-01-axe-presence-premiere-marche.md), lun-docs#261, PR
+lun-luxuria#117 et lun-anima#207 en brouillon) est jouée de bout en bout le 01/12 : le vrai corps contre le vrai core,
+sans le son, treize cas conformes. La famille de flux 8 le dit. Reste l'écoute sur le desktop : non faite.
 
 **Rang 3, pendant la semaine.** Aucun code. Les tensions se notent, les questions restées sans fiche aussi ; la part
 de propositions validées sans correction s'accumule par boîte.

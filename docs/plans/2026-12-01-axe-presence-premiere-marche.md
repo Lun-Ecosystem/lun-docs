@@ -51,8 +51,8 @@ route de lecture. Aucun écran, aucun déploiement.
       les signaux de la session sans rien afficher, 410 et 401 ne coupent rien (`src/core.test.ts`). Côté core, d'après
       la PR : un corps d'avant les signaux (aucun signal) fait notifier une fois vers 90 s, et la coupure par la route
       d'aujourd'hui finit la parole sans toucher au texte du fil. Le couple réel n'est pas joué (voir la fin).
-- [ ] **Les écrits** : la famille de flux 8 dit ce qui est vrai après la marche ; la feuille de route est cochée.
-      `npm run check` vert dans lun-docs.
+- [x] **Les écrits** : la famille de flux 8 dit ce qui est vrai après la marche ; la feuille de route dit où elle en
+      est. `npm run check` vert dans lun-docs.
 
 ## Ce qui est exclu
 
@@ -391,13 +391,13 @@ prouvent au core.
 - [x] **Ce plan dit ce qui a été fait** (01/12) : les PR qui livrent, les cases prouvées, les écarts d'exécution.
   Le reste de la tâche attend la preuve de bout en bout (voir « Ce qui reste »).
 
-- [ ] **Ce qui est fait.** `docs/flux/08-presence-et-parole.md` : S8.6 (le core ne tient plus l'urgence « pour dite » :
-      il tient
-  une parole et ses faits), S8.7 (une urgence qui n'a pas été dite est notifiée avec son), S8.10 (inchangé : l'urgence
-  se dit
-  malgré la sourdine), S8.14 (l'annonce coupée par la liaison perdue est signalée une fois), l'en-tête (« Il n'apprend
-  jamais
-  "dit" » n'est plus vrai). La feuille de route est cochée.
+- [x] **Ce qui est fait** (01/12, après la preuve de bout en bout). `docs/flux/08-presence-et-parole.md` : S8.6 (le
+      core ne tient plus l'urgence « pour dite » : il tient une parole et ses faits ; les signaux du corps ; la
+      preuve), S8.7 (une urgence qui n'a pas été dite est notifiée avec son, les 90 secondes, un corps d'avant), S8.9,
+      S8.10, S8.11, S8.12 (la coupure d'une annonce, ce qu'elle rend au core) et S8.14 (l'annonce coupée par la
+      liaison perdue est signalée une fois, rien n'est rejoué), l'en-tête (« Il n'apprend jamais "dit" » n'est plus
+      vrai pour une annonce) et une note sur ce qui n'est pas encore sur `main`. La feuille de route le dit au
+      paragraphe « Avec le desktop » (rien n'y était à cocher).
 - **Preuve :** `npm run check` et `npm run sync:check` dans lun-docs.
 - **Exclu :** toute spec nouvelle ; le mot « une parole » au dictionnaire (question 2).
 
@@ -450,22 +450,39 @@ retenir. Chaque suite est **intégrée** (où) ou **réfutée** (pourquoi).
   haut reposent sur les tests et le banc de chaque PR (le côté core d'après sa PR, non relancé ici).
 - Ce qu'un core d'avant répond sur une route inconnue (404, 401) est figé par un test du core avant le changement ;
   le couple réel n'est pas joué.
-- Les 90 s ne sont pas chronométrées sur une vraie annonce, file d'attente comprise.
+- Les 90 s ne sont pas chronométrées sur une vraie annonce, file d'attente comprise (la preuve du 01/12 a joué le
+  cas d'un corps d'avant les signaux, sans en mesurer la durée sur le desktop).
+- **La preuve de bout en bout ne couvre pas** : le vrai son, le vrai moteur de voix et la vraie fenêtre ; l'envoi réel
+  d'une notification au téléphone ; plusieurs corps à la fois ; le redémarrage du core en pleine parole. Ses scripts
+  sont hors dépôt : le résultat se lit ici, sans pouvoir être rejoué depuis ce dépôt.
+- Le côté core de la fiche de flux (la règle visible, le filet des 90 s, le texte du fil laissé intact) repose sur la
+  preuve du 01/12 et sur la PR du core, que ce dépôt public ne montre pas : non relu dans son code ici.
 - Le niveau « chaîne » du banc n'a pas été relu ni lancé : le plan ne le demande plus.
 - OpenAmika : seuls `docs/ARCHITECTURE.md:97` et le résumé du cadrage ont été relus pour ce plan, pas ses tests.
 
 ## Ce qui reste
 
-Les deux PR sont en brouillon : elles ne se fusionnent pas avant la preuve de bout en bout.
+Les deux PR sont en brouillon : la preuve de bout en bout est faite ; elles attendent l'écoute sur le desktop.
 
-- [ ] **La preuve de bout en bout**, le vrai corps contre le vrai core. Six cas, chacun avec son résultat attendu :
-  - une urgence dite en entier : aucune notification ;
-  - une urgence coupée après quelques mots : aucune notification ;
-  - « Faire taire » avant le premier mot : une notification ;
-  - la fenêtre fermée pendant la parole : une notification ;
-  - un corps d'avant les signaux : une notification vers 90 secondes ;
-  - le panneau ouvert à côté du corps : il ne compte pas comme un corps.
+- [x] **La preuve de bout en bout**, le vrai corps contre le vrai core, jouée le 01/12 puis rejouée par la session qui
+      pilote (deux exécutions, code de sortie 0).
+  - **Montage :** le vrai code du corps (son client du core, son haut-parleur, sa conversation) dans Node, seul le son
+    est faux. En face, le vrai core lancé en local, en processus à part, sur une base neuve. Côté core, seuls le
+    modèle, le poste (un faux poste qui sert une urgence par le contrat) et l'envoi des notifications (un récepteur
+    local qui les compte) sont faux.
+  - **Treize cas, tous conformes** (entre parenthèses, le nombre de notifications) : dite en entier (aucune) ; coupée
+    après quelques mots, par « Faire taire » et par la voix (aucune, le texte du fil intact) ; « Faire taire » avant le
+    premier mot (une, avec son) ; jetée derrière une réponse qu'on fait taire (une) ; liaison tombée après des mots
+    puis revenue (aucune : la coupure tranche) ; liaison tombée avant le premier mot (une) ; corps parti, flux fermé
+    (une) ; aucun corps abonné (une) ; un corps d'avant les signaux (une seule, à 90 secondes) ; le panneau du core
+    ouvert à côté (ne compte pas comme un corps) ; un « fini » qui arrive après la notification (pas de seconde
+    notification, la parole est tranchée « dite ») ; réglage coupé (une) ; voix en échec (une).
+  - **Le format :** les 17 signaux envoyés par le vrai corps sont tous acceptés par le vrai core, aucun refus.
+  - **Une course, du côté sûr** (une notification de trop, jamais une de moins) : quand la liaison tombe après quelques
+    mots puis revient, la parole est un court instant « incertaine » avant d'être tranchée « dite ». Notée dans
+    lun-anima#206.
+  - **Rejouable sur le poste de développement, hors dépôt :** les scripts de la preuve ne sont dans aucun dépôt (dossier
+    de travail de la session).
 - [ ] **L'écoute sur le desktop** : rien n'a été entendu. Le premier mot n'y a pas été mesuré (choix 9).
-- [ ] **Les écrits** : la famille de flux 8 (`docs/flux/08-presence-et-parole.md`) et la feuille de route, à faire quand
-      la marche est prouvée (tâche 5).
+- [x] **Les écrits** : la famille de flux 8 (`docs/flux/08-presence-et-parole.md`) et la feuille de route (tâche 5).
 - **Les issues ouvertes en route :** lun-anima#204, lun-anima#206, lun-luxuria#115, lun-luxuria#116.
