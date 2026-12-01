@@ -6,7 +6,7 @@ core, ce que la porte d'attention du core en fait, et les lectures du core chez 
 gestes de boîte faits dans l'écran de Lun'Acedia (lire, ranger, corbeille, écrire, envoyer).
 La décision sur une carte est à la famille 3 ; la nuit et la lettre du matin à la famille 6.
 
-Lu sur `origin/main` le 27/11 : Lun'Acedia `40c293f`, et le core, dont les preuves sont dans l'annexe privée.
+Lu sur `origin/main` le 27/11 : Lun'Acedia `40c293f`, et le core, dont les preuves sont dans l'annexe privée. La fiche S4.24 est mise à jour le 01/12/2026 pour la marche A du chantier « le core, centre de commande » (lun-docs#266), sur des branches non fusionnées (Lun'Acedia et du core, `feat/centre-de-commande`).
 
 | Id | Titre | En une ligne |
 |---|---|---|
@@ -1158,6 +1158,12 @@ sequenceDiagram
   - Archiver, corbeille, spam, étiquettes et lu n'émettent aucun événement : le core et les autres onglets ne
     l'apprennent pas par eux. Archiver un mail déjà rangé ne change pas ses étiquettes : défaire passe alors.
   - Le rangement émet un événement `mail.fact` d'importance `log`, jamais une notification.
+  - **Un rangement qui vient d'une demande confiée** (mise à jour le 01/12/2026, marche A de lun-docs#266, sur des
+    branches non fusionnées) : la demande de Natsume a produit une carte, et c'est l'acceptation de cette carte, au core
+    ou à l'écran du poste, qui range. Le fait écrit dit alors que la demande vient de Natsume, par une carte, et a la
+    demande pour parent ; son origine est celle de l'agent, et la phrase se lit comme un rangement de l'agent, non « à la
+    main ». Le core s'en sert pour régler une demande restée incertaine (« Constaté par <agent> : … », S2.13). Sans
+    l'en-tête de Natsume, la carte garde la demande pour parent mais la cause reste celle de l'agent.
 - **Écart avec les décisions** : F5 : seul le rangement est signalé au core (par son fait). Les autres gestes d'un
   mail, faits dans l'écran du satellite, ne le sont toujours nulle part.
 - **Preuve** : rejoué le 01/12 en local (plan de l'axe assistant, tâche 6), vrai core, vrai poste, Gmail simulé.
