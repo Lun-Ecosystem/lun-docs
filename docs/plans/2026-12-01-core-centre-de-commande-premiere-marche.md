@@ -7,7 +7,7 @@
 > états, § 6.3 la forme d'un fait) et l'axe `docs/specs/2026-12-01-axe-assistant.md` (§ 2 le modèle, § 7 l'ordre).
 > **Part du core :** Lun'Anima : 7 tâches, lun-anima#209 (privé, voir « Ce que le poste et l'écran voient du core »).
 >
-> **PR qui livrera :** lun-acedia#150 (brouillon) ; celle de lun-anima à ouvrir ; celle-ci (lun-docs#267) porte le plan.
+> **PR qui livrera :** lun-acedia#150 et lun-anima#210 (brouillons) ; celle-ci (lun-docs#267) porte le plan.
 >
 > **Niveau :** `niveau:critique`. La demande confiée devient un traitement du core et l'agent d'un poste rend une
 > réponse typée. Rien n'est codé.
@@ -335,7 +335,9 @@ porte `"parent": "delegation:5b1c9a2e-0f4d-4c1a-9a57-3d2e7f6a1b10"` et la cause 
       ; ce qu'écrivent l'accueil et la nuit ; le texte que Natsume reçoit pour les deux postes connus (instantané mot
       pour mot) ; le relais d'une action et d'une décision de carte ; le fait d'un poste de cause `natsume` (gardé, non
       montré).
-- [ ] **Preuve :** `npm test` du core vert sur `main`, un commit seul.
+- [x] **Preuve :** `npm test` du core vert sur `main` (251 fichiers, 4 363 tests), un commit seul (lun-anima#210) : 20
+      tests neufs, les frontières déjà tenues citées sans être recopiées. Quatre écarts entre le relevé et la part du
+      core, corrigés dans les consignes du développeur (détail dans lun-anima#209).
 
 ### 3. Le fil : cause, demande, santé, consignes (lun-acedia, développeur général)
 
