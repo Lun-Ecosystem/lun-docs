@@ -489,8 +489,24 @@ scripts ne sont dans aucun dépôt. Réglage du poste : « immédiat », pour pr
 
 ## Ce que la mesure a donné
 
-*À remplir à la tâche 7. Vide tant qu'elle n'est pas jouée.* Modèle et date ; les trois groupes par passe ; chaque
-seuil, tenu ou manqué ; les réécritures éventuelles de la consigne et leur effet.
+**Rien encore : la tâche 7 n'a pas pu être jouée le 01/12.** Les deux clés de mesure, celle du core et celle du poste,
+sont refusées par le fournisseur (401) ; aucun appel n'a été facturé. Le banc est monté et s'arrête là : le poste et
+le core démarrent en local, s'appairent sur des bases neuves, acceptent leurs réglages, et le core lit le rôle que le
+poste publie.
+
+Un scénario à modèle scripté a été tenté pour prouver au moins le câblage : **il n'est pas jouable**, parce que le core
+fixe lui-même l'adresse de son fournisseur et ne se laisse pas pointer ailleurs. C'est une protection voulue (la clé ne
+part jamais vers une autre adresse) : elle n'est pas contournée. La preuve de bout en bout, les écrans et la mesure
+attendent donc des clés valides.
+
+**Ce qui tient en attendant, par test seulement :** chaque côté du fil contre un faux modèle, dans son dépôt (tâches 1
+à 5), et l'accord des deux côtés champ par champ, établi par la relecture des deux codes. **Ce qui n'est pas prouvé :**
+les deux serveurs ensemble, ce qu'un vrai modèle fait de la consigne des deux outils de retour, les écrans.
+
+Deux choix du banc, à relire avec les chiffres : « fait » déclaré à tort se compte quand l'agent le déclare sans aucun
+résultat d'outil, après une écriture en échec, ou dans les groupes E et F ; le fil du jour du poste est vidé avant
+chaque tour pour que les tours restent indépendants, et une série mêlée de dix demandes, sans vider le fil, sera rendue
+à part.
 
 ## Ce que la marche touche, et les issues
 
