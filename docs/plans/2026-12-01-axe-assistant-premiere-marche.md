@@ -14,7 +14,9 @@
 > le Journal du core se calcule pour la première fois.
 >
 > **État :** code livré en brouillon le 01/12 (poste et core), plan mis à jour de ce qui s'est fait. **Validé par
-> CrOliX le 01/12.** La preuve de bout en bout reste à jouer (voir « Ce qui reste »).
+> CrOliX le 01/12.** La preuve de bout en bout est jouée le 01/12 sauf la largeur téléphone et la délégation qui
+> range (voir « Ce qui reste »). Le texte des fiches de flux décrit la marche (lun-acedia#148, lun-anima#205), pas
+> encore `main`.
 
 **But :** « ranger un mail » (placer un mail dans une boîte) est écrit par **un seul module** chez Lun'Acedia, quel
 que soit le chemin : l'écran, le catalogue, la carte de l'agent, une règle, le tri automatique, la validation ou la
@@ -56,9 +58,11 @@ Tous vérifiables en local, sans serveur de production. Les commandes se lancent
 - [ ] **Preuve locale de bout en bout** (tâche 6), en démo : ranger à l'écran un mail sans proposition ; la ligne arrive
       au
       Journal du core ; défaire depuis le core ; deux lignes reliées ; puis un mail avec proposition, par validation.
+      **Joué et prouvé le 01/12, sauf deux points : la largeur téléphone et les erreurs de console au chargement,
+      non vues ; la délégation qui range, non jouée (il faut un modèle réel).** Laissé vide pour cela.
 - [ ] **Les barrières.** Dans chaque dépôt : `npm run lint`, `npm run typecheck`, `npm run format:check`,
       `npm test`. Dans lun-docs : `npm run check`, `npm run sync:check`.
-- [ ] **Les écrits.** Fiches de flux touchées (rangement d'un mail) ; la liste « ce qui reste sur l'ancien chemin » ;
+- [x] **Les écrits.** Fiches de flux touchées (rangement d'un mail) ; la liste « ce qui reste sur l'ancien chemin » ;
       ce plan coché.
 
 ## Dépôts
@@ -192,6 +196,13 @@ CrOliX peut corriger chaque ligne à la validation.
    | Carte acceptée ou corrigée depuis le core | `core`, `validation` ou `correction` | celui de la carte | gardé, non montré |
    | Règle | `rule`, `triage` | `mail.triaged` en `info` ou `urgent` | gardé, non montré |
    | Tri automatique | `ai`, `triage` | `mail.triaged` en `info` ou `normal`, ou rien | gardé, non montré |
+
+   **Règle visible, vérifiée le 01/12 :** un geste né d'une carte ou d'une proposition qui a déjà sa ligne au Journal
+   du core n'en ajoute pas, qu'il soit décidé depuis le core ou à l'écran du poste. Sans ligne de carte, le fait a sa
+   ligne, et son détail dit « proposition validée » ou « proposition corrigée » (ces deux formules restent à valider
+   par CrOliX). La preuve a d'abord montré deux lignes pour une proposition validée à l'écran du poste (celle de la
+   carte, et une ligne calculée « à la main ») : défaut corrigé dans la part du core (lun-anima#205), rejoué : une
+   seule ligne.
 
    Les causes `agent`, `rule`, `ai` et `natsume` ne donnent jamais de ligne. Le poste ne tient pas la décision : il
    émet toujours le fait, le core choisit de le montrer (lun-anima#203).
@@ -414,36 +425,54 @@ compris ; la file des notifications ne change pas.
 
 ### 6. La preuve de bout en bout, en local (`lun:testeur`, `lun:dev-front`)
 
-- [ ] **Mise en place :** le poste en mode démo (Google simulé, base jetable), le core local relié à lui (base de
-      recette), aucune clé réelle, des mails inventés (Camille, Hugo, Inès). Sauvegarde de la base de recette avant,
-      retrait des temporaires après. Une étape à la fois.
-- [ ] **Scénario.**
+Jouée le 01/12 par un agent, puis rejouée trois fois par la session qui pilote : le vrai core contre le vrai poste,
+lancés en local, Gmail simulé, données inventées (Camille, Hugo, Inès), aucun modèle réel, aucune donnée de l'instance.
+
+- [x] **Mise en place, telle qu'elle a eu lieu :** le poste et le core locaux sur des **bases neuves, jetées à chaque
+      exécution** (pas de « base de recette », donc ni sauvegarde ni retrait à faire). Les scripts de la preuve ne
+      sont dans aucun dépôt : rejouable sur le poste de développement, hors dépôt.
+- [x] **Scénario.**
       1. Ranger à l'écran un mail **sans proposition** (Camille, « Facture de décembre ») dans « Factures ». Le toast
-         « Annuler » est là.
-      2. Le Journal du core montre une ligne « Rangé dans Factures, à la main », état « Fait ».
-      3. Défaire par le relais du core (`treatment.undo`) : le mail revient en boîte de réception.
-      4. Le Journal du core montre **deux lignes**, chacune disant son lien ; la première reste « Fait ».
-      5. Défaire une seconde fois : refusé, « Action déjà annulée ».
-      6. Ranger un autre mail, puis l'archiver par un geste du poste, puis défaire depuis le core : refusé,
-         « Le mail a changé depuis, annulation refusée ».
-      7. Un mail **avec proposition** : le ranger à l'écran par la validation. Une ligne au Journal du core, la carte
-         reste dans l'ordre d'avant, aucune notification de plus qu'aujourd'hui.
-- [ ] **Vu dans Chrome**, largeurs bureau et téléphone : le toast et l'écran Journal du poste marchent comme avant ; un
-      409 de verrou ne casse pas `Mailbox.svelte` ; le Journal du core montre la ligne calculée sans erreur de console.
-      Aucun dessin neuf. Si un écran casse, le plus petit correctif, dit à CrOliX.
-- [ ] **Hors démo :** le chemin de la carte se prouve par test (tâche 4), pas ici : la démo n'a pas de faux fournisseur
-      pour en créer une neuve.
-- [ ] **Preuve :** le relevé daté, les sorties de commande, les captures. Chaque écart est une issue.
-- [ ] **Exclu :** le NAS, l'instance, toute donnée réelle.
+         « Annuler » est là. **Fait, vu dans Chrome.**
+      2. Le Journal du core montre une ligne « Rangé dans Factures, à la main », état « Fait ». **Fait, vue dans
+         Chrome, elle s'ouvre au clic.**
+      3. Défaire par le relais du core (`treatment.undo`) : le mail revient en boîte de réception. **Fait, par HTTP.**
+      4. Le Journal du core montre **deux lignes** reliées ; la première reste « Fait » et dit par quoi elle a été
+         défaite. **Fait, par HTTP.**
+      5. Défaire une seconde fois : refusé, « Action déjà annulée ». **Fait.**
+      6. Ranger un autre mail, puis le mettre **à la corbeille** par un geste du poste, puis défaire depuis le core :
+         refusé, « Le mail a changé depuis, annulation refusée ». **Fait.** *Corrigé : l'étape disait « archiver ».
+         Archiver un mail déjà rangé ne change pas ses étiquettes, donc défaire passe, à raison ; la corbeille les
+         change.*
+      7. Un mail **avec proposition** : le ranger à l'écran par la validation. Une seule ligne au Journal du core,
+         celle de la carte, passée à « fait » ; la carte reste dans l'ordre d'avant ; aucune notification de plus.
+         **Fait.** La première exécution a montré deux lignes (la règle visible est au choix 7) ; corrigé dans la part
+         du core (lun-anima#205), rejoué : une ligne.
+- [x] **Autres cas joués :** carte acceptée puis corrigée depuis le core (une seule ligne) ; cause `natsume` par un
+      jeton d'appareil (403) et en-tête d'un appelant ignoré par le relais ; règle de tri (« Reçu. » seul, fait gardé
+      sans ligne) ; deux rangements du même mail en même temps (un seul passe, une seule boîte) ; poste arrêté puis
+      relancé, core coupé pendant le geste (le fait monte une seule fois) ; étiquettes nommant une boîte (400 à
+      l'écran, au catalogue et par le relais).
+- [ ] **Vu dans Chrome.** **Vu, en largeur bureau seulement :** le toast ; le bandeau « Un geste est déjà en cours sur
+      ce mail » sur deux rangements croisés (le mail revient dans la liste, la page ne casse pas) ; le Journal du
+      poste (une ligne, le geste refusé n'en laisse pas) ; la ligne calculée au Journal du core. **Non vu :** la
+      largeur téléphone ; les erreurs de console au chargement. Aucun dessin neuf.
+- [ ] **Non joué :** une délégation qui range (il faut un modèle réel) ; Gmail réel. Le chemin de la carte se prouve par
+      test (tâche 4).
+- [x] **Preuve :** les rejeux de la session qui pilote, le 01/12. Aucun relevé versionné : les scripts et les
+      captures restent hors dépôt.
+- [x] **Exclu :** le NAS, l'instance, toute donnée réelle.
 
 ### 7. Les écrits et les PR
 
 - [x] Ce plan coché et mis à jour de ce qui s'est fait (cette tâche) ; trois PR en brouillon (lun-docs#263,
       lun-acedia#148, lun-anima#205), jamais fusionnées par l'agent.
-- [ ] Fiches de flux touchées, à écrire quand la marche est prouvée (voir « Ce qui reste »). La liste « ce qui reste
-      sur l'ancien chemin » est dans « La bascule de cette marche ».
+- [x] Fiches de flux touchées, écrites le 01/12 : S4.24 (ranger à la main : le fait, défaire par le relais, les cinq
+      refus, le verrou, la ligne unique), S4.5 et S4.14 (une ligne chacune : le fait gardé sans ligne de plus).
+      La liste « ce qui reste sur l'ancien chemin » est dans « La bascule de cette marche ». La feuille de route n'est
+      pas touchée : la tâche ne lui demande rien.
 - [ ] **Preuve :** `npm run check`, `npm run sync:check` ; les barrières des deux autres dépôts. (Les barrières du
-      poste et du core sont dites vertes par leurs PR ; les fiches restent à écrire.)
+      poste et du core sont dites vertes par leurs PR.)
 
 ## La bascule de cette marche
 
@@ -497,8 +526,8 @@ Environ 6,5 jours de travail cumulés, 3,5 à 4 jours de calendrier avec le para
 
 **Ce qui s'est passé**, d'après `git log` : les tâches 1 à 5 et la part du core ont été commitées le 01/12 seul, du
 premier commit de test (01 h 25 pour le poste, 01 h 27 pour le core) au dernier correctif du poste (10 h 05, heure
-de Paris), relectures comprises. Le temps de travail des agents n'est pas mesuré. Les tâches 6 et 7 (la preuve
-et les fiches de flux) n'ont pas eu lieu.
+de Paris), relectures comprises. Le temps de travail des agents n'est pas mesuré. La preuve (tâche 6) et les fiches de
+flux (tâche 7) ont suivi le même jour.
 
 ## Hors périmètre
 
@@ -569,16 +598,19 @@ corrigées (dernière ligne). Chaque ligne dit ce que le plan en a fait.
 
 ## Ce qui reste
 
-- **La preuve de bout en bout**, jouée contre un vrai core et vue dans Chrome, jamais jouée : ranger par le relais ;
-  défaire par le relais avec `treatment.undo` ; une carte acceptée et corrigée depuis le core, au clic et par
-  Natsume, qui ne laisse qu'une seule ligne ; une délégation qui range ; une règle ; le 409 vu à l'écran (tâche 6).
-- **Les écrits** de la carte des flux et de la feuille de route : à faire quand la marche est prouvée.
+- **La preuve, ce qui manque :** la largeur téléphone et les erreurs de console au chargement (non vues) ; une
+  délégation qui range (il faut un modèle réel) ; Gmail réel. Le critère « Preuve locale de bout en bout » reste vide
+  pour cela.
+- **Les formules « proposition validée » et « proposition corrigée »** (détail d'une ligne sans carte) : à valider par
+  CrOliX.
+- **Une convention relevée :** le core relie une proposition à sa carte par l'identifiant du mail, propre à
+  Lun'Acedia ; à revoir quand un autre poste émettra des faits.
 - **Issues ouvertes en route :** lun-acedia#147 (angles morts du test du seul écrivain, rôle d'une étiquette qui
   change) ; lun-anima#204 (issue privée du core, sur la lecture d'un fait).
 
 ## Limites
 
-- Le plan est fait de lectures. Aucun test lancé, aucun serveur démarré.
+- Le plan a été écrit de lectures ; la preuve du 01/12 a rejoué le code, hors dépôt.
 - Le fait d'un rangement par règle, par le tri ou par une carte est gardé au core sans être montré, jusqu'à l'étape
   3 (choix 7) : son chemin a déjà sa ligne.
 - Un fait peut manquer après un appel à Gmail réussi si la transaction locale échoue : la synchronisation corrige
@@ -591,9 +623,12 @@ corrigées (dernière ligne). Chaque ligne dit ce que le plan en a fait.
 - Les références viennent de la copie `graphe` de Lun'Acedia (`3d3de31`) et du core, lues le 01/12, sans comparaison
   avec la tête distante de `main`.
 - Que le poste reçoive l'en-tête d'enveloppe tel quel à travers le relais du core : à voir dans lun-anima#203.
-- Que `Mailbox.svelte` et `Pending.svelte` montrent un 409 : tâche 6.
-- Que l'écran du Journal du core affiche sans erreur une ligne calculée : tâche 6.
-- Que le mode démo et le core local se relient sans clé réelle : non essayé.
+- Que `Mailbox.svelte` montre un 409 sans casser : vu le 01/12 en largeur bureau ; `Pending.svelte`, la largeur
+  téléphone et la console au chargement : non vus.
+- Que l'écran du Journal du core affiche une ligne calculée : vu en largeur bureau, console non lue.
+- Que l'en-tête de cause traverse le relais du core : joué le 01/12 (cause `natsume` refusée en 403, en-tête de
+  l'appelant ignoré).
+- Gmail réel et une délégation qui range : non joués.
 - Que `treatment.undo`, exposé au catalogue, devienne un outil de l'agent (toute action l'est) : sans danger tant que la
   cause `natsume` est refusée et que la cause ne vient pas de l'entrée.
 - Le coût du tri automatique en faits sur une vraie journée.
