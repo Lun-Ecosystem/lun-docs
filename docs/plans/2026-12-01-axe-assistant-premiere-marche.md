@@ -173,8 +173,19 @@ CrOliX peut corriger chaque ligne à la validation.
    **Jamais deux lignes au Journal du core pour un même geste.** Une règle et le tri émettent déjà `mail.triaged`,
    une carte de l'agent a déjà sa ligne : leur fait est gardé, mais la vue ne le montre pas dans cette marche. La
    vue montre le fait d'un geste de CrOliX ou du core, que rien ne montrait. C'est le tri à l'affichage du cadrage
-   (§ 2.3), par la cause ; la table exacte (chemin, ce qu'il montre aujourd'hui, montré ou gardé) se fixe à la fin
-   des tâches 1 et 2, sur ce que la caractérisation relève. Les lignes se fondent à l'étape 3.
+   (§ 2.3), par la cause. La table, relevée par les tests de caractérisation des tâches 1 et 2 (01/12) :
+
+   | Chemin | Ce qu'il émet aujourd'hui | Sa ligne au Journal du core aujourd'hui | Son fait |
+   | --- | --- | --- | --- |
+   | Écran (un mail, un lot), catalogue | rien | aucune | montré |
+   | Valider, corriger | `mail.changed` en `log` | aucune | montré |
+   | Défaire depuis le core | rien | aucune | montré |
+   | Carte de l'agent | `card.changed` en `log` | celle de la carte | gardé, non montré |
+   | Règle | `mail.triaged` en `info` ou `urgent` | « Reçu. » ou « Reçue. » | gardé, non montré |
+   | Tri automatique | `mail.triaged` en `info` ou `normal`, ou rien | « Reçu. », ou aucune | gardé, non montré |
+
+   Un événement `log` ne laisse aujourd'hui ni ligne au Journal ni entrée dans la file des notifications : un fait
+   n'ajoute donc aucune notification. Les lignes se fondent à l'étape 3.
 8. **Le core reconnaît un fait à état** à un `fact` valide : `treatment` non vide, `rank` entier au moins 1, `kind`
    et `state` textes. Sinon, événement d'avant, traité comme aujourd'hui. Un état inconnu se montre tel quel.
 9. **La cause vient du contexte, jamais de l'entrée d'une action** (toute action du catalogue est un outil de
@@ -537,7 +548,5 @@ corrigées (dernière ligne). Chaque ligne dit ce que le plan en a fait.
 - Que le mode démo et le core local se relient sans clé réelle : non essayé.
 - Que `treatment.undo`, exposé au catalogue, devienne un outil de l'agent (toute action l'est) : sans danger tant que la
   cause `natsume` est refusée et que la cause ne vient pas de l'entrée.
-- Ce que chaque chemin montre aujourd'hui au Journal du core (validation et correction surtout) : la table du choix 7
-  attend la caractérisation.
 - Le coût du tri automatique en faits sur une vraie journée.
 - Les sources de la veille n'ont pas été rouvertes (cadrage § 10).
