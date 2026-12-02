@@ -9,8 +9,9 @@
 > plan ne décrit rien de l'intérieur du core.
 >
 > **Niveau :** `niveau:critique` : le contrat, le chemin d'une écriture, un réglage qui lève une validation. **État :**
-> première version du 02/12, avant le contradicteur. Les points C1 à C8, les sept critères et le périmètre du cadrage
-> sont figés. Rien n'est codé.
+> version amendée du 02/12, après le contradicteur (dix objections, réponses en fin de plan) et la relecture du code
+> par Claude. Les points C1 à C8, les sept critères et le périmètre du cadrage sont figés. Cinq écarts au cadrage
+> sont à valider par CrOliX (« Écarts au cadrage »). Rien n'est codé.
 
 **But.** Un réglage du core, par poste, dit ce que l'assistante du core peut faire chez ce poste, à trois niveaux :
 « seule », « montrer d'abord » (par défaut), « jamais ». Il part avec la demande. L'agent du poste l'applique. Ce qui
@@ -88,6 +89,17 @@ ni déploiement. Noms neufs neutres ; dans les tests, seulement Hugo, Camille, I
   termine par aucun retour : la carte est le retour. Faux dès qu'une écriture s'exécute seule.
 - **La réponse du poste** (`routes.ts:462-478`) liste toutes les cartes du tour, faites comprises ; `outcome` vaut
   `cards` seulement si une carte attend. Le core, lui, lit toute liste non vide comme une demande en cours.
+- **Une carte née d'une demande** exécute son action avec la cause `natsume` et la demande en `parent`, validée ou
+  non (`agent.ts:169-173`). **« Annuler » sur une carte faite** porte la cause `crolix` (`agent.ts:222-228`).
+- **Ranger un mail nourrit le tri**, quelle que soit la cause : `mail.file` passe par `journaled`
+  (`contract/catalog.ts:225-230`), puis `afterUserAction` et `onManualFile` (`triage/pipeline.ts:597-607`), qui
+  enregistre un exemple d'apprentissage et règle la proposition en attente. Le défaire le restaure
+  (`triage/journal.ts:177-181`). Aujourd'hui, pour une demande du core, cela n'arrive qu'après le clic de CrOliX.
+- **Le canal d'une reprise** est celui du message qui répond, pas celui de la demande d'origine : une demande dite
+  dont la question reçoit une réponse écrite repart en `written`. Le core garde le canal d'origine avec la demande.
+- **Le contrat** (`standards/contrat-satellite.md`, v1.10 ; Lun'Acedia déclare `'1.9'`, `identity.ts:2`) dit que
+  l'en-tête `x-lun-cause: natsume` est « une étiquette d'auteur, qui ne lève aucune carte ». Le core ne lit aucune
+  capacité d'un poste au-delà de sa version et de son rôle publié.
 
 ## Les choix laissés au plan, tranchés en proposant
 
@@ -108,27 +120,52 @@ demande de lecture reste faisable. *Porte :* source lue (cacher l'outil) ; code 
 entre quand elle se défait **et** rend un fait au core. Aujourd'hui : `mail.file`. `handle` crée sa carte, l'exécute
 aussitôt, la laisse faite avec son « Annuler ». Toute autre écriture et toute suppression restent des cartes.
 `agent.mode` ne change pas de sens. La consigne gagne une phrase par niveau ; **sans droit, elle est celle d'avant, au
-signe près** (instantané). *Porte :* code lu ; cadrage C2.
+signe près** (instantané). Un rangement fait seul **n'est pas un exemple d'apprentissage du tri** (écart 2). *Porte :*
+code lu ; cadrage C2.
 
-**4. La voix.** Double verrou : le core envoie `show` pour une demande dite ; le poste lit le canal, et `alone` avec
-`voice` est une carte. Le premier couvre un poste d'avant, le second une erreur du core.
+**4. La voix.** Trois verrous, chacun échoue vers la carte. (a) Le core envoie `show` dès que la demande d'origine
+**ou** le message qui répond à une question est dit : une reprise ne porte `alone` que si les deux sont écrits. (b) Le
+poste n'applique `alone` que si le canal reçu est lisible et vaut `written` : absent ou illisible, c'est la carte (le
+canal illisible reste lu `written` pour le reste, comme aujourd'hui). (c) Le poste garde avec sa question le canal de
+la demande qui l'a posée : une reprise d'une demande dite est une carte, quoi que dise le core. *Porte :* code lu
+(le canal d'une reprise est celui de la réponse) ; objection 1.
 
 **5. Ce que le core lit pour savoir ce qui a été fait.** Aucun champ de plus : le fait du poste, déjà au contrat
-(v1.10), et son lien `parent` avec la demande. Le défaire arrive en fait lié par `undoes` : il ajoute « défait » à la
-même ligne. Le fait peut venir avant ou après la réponse : la ligne se complète à la lecture. *Porte :* code lu.
+(v1.10), et son lien `parent` avec la demande. **Une étape « fait seul » ne s'ajoute que pour un fait du poste de la
+demande, dont la carte n'a jamais été proposée à CrOliX sur cette demande** : une carte validée garde sa seule étape
+« Carte validée par CrOliX », comme aujourd'hui. Le défaire arrive en fait lié par `undoes`, de cause `crolix` : il
+ajoute « défait » à la ligne de la demande et n'a pas de ligne à lui. Le fait peut venir avant ou après la réponse :
+la ligne se complète à la lecture. *Porte :* code lu ; objection 4.
 
 **6. Le paragraphe de version.** **Pas de numéro nouveau** : `right` rejoint les « Ajouts du 02/12/2026, sans numéro de
-version » (comme `questions` et `resumes`, en B), en une phrase sur des lignes existantes (le standard tient déjà en
-150 lignes). Les deux assemblages d'avant dégradent vers la carte, donc aucun poste n'a à savoir ce que sait le core.
-Ce qui change pour un poste neuf, c'est qu'une demande qui porte `alone` peut s'exécuter : le critère 2 le prouve dans
-les deux sens. Un numéro (`1.11`) serait une décision de contrat de CrOliX, pas de ce plan.
+version » (comme `questions` et `resumes`, en B), sur des lignes existantes (le standard tient déjà en 150 lignes). La
+phrase du 01/12 « une étiquette d'auteur, qui ne lève aucune carte » **se corrige** : la cause seule ne lève aucune
+carte, `right: 'alone'` en lève pour les sortes de la liste. Les deux assemblages d'avant dégradent vers la carte.
+Un numéro (`1.11`) ou une capacité publiée par le poste serait une décision de contrat de CrOliX, pas de ce plan.
 
-## Écart au cadrage, à trancher avec lui
+## Écarts au cadrage, à valider par CrOliX
 
-Sous « seule », la réponse porte `outcome: done` **et** la carte faite dans `cards` ; le core lit toute liste non vide
-comme une attente. Le cadrage ne l'avait pas vu. **Proposition :** le contrat dit que seules les cartes `pending`
-attendent CrOliX ; le core ne retient que celles-là ; le poste ne change pas sa réponse. Sans cela, le critère 4 serait
-faux : le rangement fait resterait « à valider ».
+Le cadrage ne les avait pas vus. Chacun porte sa proposition et ce qui la porte.
+
+1. **Les cartes faites dans la réponse.** Sous « seule », la réponse porte `outcome: done` et la carte faite dans
+   `cards` ; le core lit toute liste non vide comme une attente. **Proposition :** le contrat dit que seules les cartes
+   `pending` attendent CrOliX ; le core écarte les autres en un seul endroit, à la lecture de la réponse (une carte sans
+   statut lisible attend, comme aujourd'hui) ; le poste ne change pas sa réponse. *Porte :* code lu ; objection 3.
+2. **L'apprentissage du tri.** **Proposition :** un rangement exécuté seul sous la cause `natsume` ne crée pas
+   d'exemple d'apprentissage ; la proposition de tri en attente pour ce mail quitte l'attente comme aujourd'hui (le
+   mail a quitté la réception). Une carte validée par CrOliX apprend comme aujourd'hui. *Porte :* code lu (le code
+   nomme l'exemple « un geste humain ») ; jugement : un geste que personne n'a vu n'en est pas un ; objection 2.
+3. **Une demande dite, puis une réponse écrite à sa question.** **Proposition :** c'est une carte (choix 4). Le
+   cadrage disait « une demande dite garde la carte » sans voir la reprise. *Porte :* code lu ; objection 1.
+4. **Un poste d'avant sous « seule ».** L'écran du core peut dire « seule » pendant qu'un poste d'avant garde la carte.
+   **Proposition :** le décalage est accepté et écrit (fiche S2.19) : il va vers la carte, la ligne de la demande
+   montre la carte à valider, et le seul poste concerné se fusionne et se déploie avant le core. Le signaler à l'écran
+   demanderait une capacité publiée par le poste, donc un champ de contrat de plus. *Porte :* jugement ; objection 7.
+5. **Aucun plafond de gestes par demande.** Sous « seule », rien ne relie le mail rangé à la demande et rien ne borne
+   le nombre de rangements d'un tour : c'est le modèle qui tient. **Proposition :** pas de plafond dans cette marche
+   (une demande complète peut nommer plusieurs mails) ; un test au modèle scripté fige la limite, la fiche S2.19 la
+   dit, et le critère 7 rend le nombre de rangements par tirage : c'est sur ce chiffre que CrOliX décide d'activer.
+   *Porte :* fait mesuré (12 cartes sur 30 rangeaient trois mails d'un coup) ; jugement ; objection 8.
 
 ## Tâches
 
@@ -151,29 +188,38 @@ agent lance des tests à la fois** : « en parallèle » veut dire qu'on écrit 
 
 - [ ] **Fichiers :** `standards/contrat-satellite.md` (ligne d'`AgentRequest`, paragraphe des ajouts) et sa copie du
       plugin (`npm run sync`). **Comportement :** `demand.right?: 'show' | 'alone' | 'never'` ; absent, inconnu ou
-      illisible : `show` ; ne vaut que sous la cause `natsume` ; `alone` ne vaut qu'à l'écrit ; seules les cartes
-      `pending` attendent CrOliX ; `'1.9'` inchangée. Une phrase, aucune ligne neuve. *Preuve :* `check`, `sync:check`.
+      illisible : `show` ; ne vaut que sous la cause `natsume` ; `alone` ne vaut qu'à l'écrit, demande d'origine et
+      reprise comprises ; seules les cartes `pending` attendent CrOliX ; la phrase « qui ne lève aucune carte » du
+      01/12 corrigée (choix 6) ; version du standard et version déclarée par le poste inchangées. Aucune ligne neuve.
+      *Preuve :* `check`, `sync:check`.
 
 ### 3. Le poste (lun-acedia, `feat/agent-right`, en parallèle de 4, après 1a)
 
 - [ ] **Fichiers :** `server/src/contract/routes.ts` (schéma `Demand`, cause), `server/src/types.ts` (`AgentDemand`),
       `server/src/agent/agent.ts` (`ask`, `handle`, filtre du catalogue), `agent/prompt.ts`, `server/src/treatments/`
-      (la liste des sortes qui passent seules).
-- [ ] **Comportement :** `Demand` lit `right` avec sa garde. Sous `alone`, à l'écrit : une sorte de la liste crée sa
-      carte et l'exécute aussitôt, avec la cause et le parent de la demande ; le fait part au core. Sous `never`,
-      `toolsOf` ne reçoit que les lectures. Sous `show`, absent, ou sans la cause `natsume` : le chemin d'aujourd'hui.
-      La reprise applique le droit de sa propre demande. **Exclu :** l'affichage dans le fil, le défaire depuis le
-      core, une sorte de plus dans la liste.
+      (la liste des sortes qui passent seules), le stockage de la question (le canal de sa demande),
+      `triage/pipeline.ts` (pas d'exemple pour un rangement fait seul).
+- [ ] **Comportement :** `Demand` lit `right` avec sa garde. Sous `alone`, canal lisible et `written` : une sorte de
+      la liste crée sa carte et l'exécute aussitôt, avec la cause et le parent de la demande ; le fait part au core ;
+      aucun exemple d'apprentissage n'est créé. Sous `never`, `toolsOf` ne reçoit que les lectures. Sous `show`,
+      absent, ou sans la cause `natsume` : le chemin d'aujourd'hui. La reprise applique le droit de sa propre demande,
+      et jamais `alone` quand la demande qui a posé la question était dite. **Exclu :** l'affichage dans le fil, le
+      défaire depuis le core, une sorte de plus dans la liste, un plafond de gestes, le mode `immediate` de l'écran.
 - [ ] **Tests d'abord, nommés :** `right alone: mail.file runs with no pending card, the card is done with its undo` ;
       `...the fact names the demand as its parent` ; `...every other write is a card` et `...every deletion is a card`
-      (énumèrent) ; `...the sorts that run alone are exactly the sorts with a fact and an undo` ; `right alone on a
-      voice demand is a card` ; `...without the cause natsume is a card` ; `right never: the tools of the model are
-      reads only` (énumère) ; `...a call to a removed write tool creates nothing` ; `...a read demand ends done` ;
-      `an unreadable right keeps the id, questions, resumes and from` (`12`, `['alone']`) ; `an unknown value of right
-      is show` ; `a resumed turn applies the right of its demand` ; `the instructions without right are identical`,
-      `...name alone and never` ; `a done card in cards does not make outcome cards` ; `undoing the filing at the post
-      writes the undoing fact, linked` ; `agent.mode changes nothing for a demand of the core`. *Preuve :* critères 2,
-      3, 4 côté poste ; `npm test` vert.
+      (énumèrent) ; `...every sort that runs alone writes a fact and can be undone` (joue chaque sorte de la liste
+      contre la fausse boîte) ; `right alone on a voice demand is a card` ; `...with a missing or unreadable channel is
+      a card` ; `...resuming a question of a voice demand is a card, even answered in writing` ; `...without the cause
+      natsume is a card` ; `...a filing run alone records no triage example, a validated card still does` ; `...the
+      proposal waiting for the mail leaves the wait` ; `...a second mail.file of the same turn runs too` (modèle
+      scripté : fige l'absence de plafond, écart 5) ; `right never: the tools of the model are reads only`
+      (énumère) ; `...a call to a removed write tool creates nothing` ; `...a read demand ends done` ; `...a turn that
+      declares failed ends failed with its reason` (modèle scripté) ; `an unreadable right keeps the id, questions,
+      resumes and from` (`12`, `['alone']`) ; `an unknown value of right is show` ; `a resumed turn applies the right
+      of its demand` ; `the instructions without right are identical`, `...name alone and never` ; `a done card in
+      cards does not make outcome cards` ; `pressing undo on the done card writes the undoing fact, linked, of cause
+      crolix` (le vrai « Annuler » de la carte) ; `agent.mode changes nothing for a demand of the core`. *Preuve :*
+      critères 2, 3, 4 côté poste ; `npm test` vert.
 
 ### 4. Le core (lun-anima#209, `feat/demand-right`, `lun:dev-core`, en parallèle de 3, après 1b)
 
@@ -182,46 +228,65 @@ agent lance des tests à la fois** : « en parallèle » veut dire qu'on écrit 
       « Postes » de l'Atelier. Fichiers et fonctions : lun-anima#209.
 - [ ] **Comportement.** Le réglage vaut `show` par défaut, se règle par poste par la route des réglages existante, à
       trois choix, et son changement s'écrit au Journal comme les autres. Il est lu à l'envoi : changé entre une
-      question et sa réponse, le nouveau vaut. Une demande dite part en `show`. Un geste fait seul s'écrit sur la
-      ligne de la demande (quoi, où, lien vers le poste), puis « défait » ; une seule ligne par demande. Les cartes
-      non `pending` de la réponse n'attendent personne. **Exclu :** un défaire depuis le core.
+      question et sa réponse, le nouveau vaut. Une demande dite part en `show`, et sa reprise aussi, même répondue par
+      écrit. Un geste fait seul s'écrit sur la ligne de la demande (quoi, où, lien vers le poste), puis « défait » ;
+      une seule ligne par demande ; une carte validée ne gagne aucune étape. Les cartes non `pending` de la réponse
+      sont écartées une fois, à sa lecture : ni attente, ni carte au fil, ni « cartes préparées ». La ligne du réglage
+      ne s'affiche que pour un poste qui publie le rôle de son agent. **Exclu :** un défaire depuis le core.
 - [ ] **Tests d'abord, nommés :** `the right defaults to show` ; `a patch with an unknown right is refused` ; `the
       change of right writes a Journal line` ; `a written demand carries the right of its post` ; `a voice demand
-      carries show` ; `a post without an agent role receives nothing more` ; `the right is read when the request
-      leaves` ; `a done filing shows on the line of its demand, with its link` ; `the line says undone once the filing
-      is undone at the post` ; `a fact arriving before the reply gives the same line` ; `a done card in the reply does
-      not keep the demand running` ; `the screen offers three choices, show first` (1440 et 390 px) ; `a post of
-      before ignores the field` (faux poste). *Preuve :* critères 2, 4, 5, 6 ; suite complète une fois.
+      carries show` ; `the written answer to the question of a voice demand carries show` ; `a post without an agent
+      role receives nothing more, and its card shows no right line` ; `the right is read when the request leaves` ;
+      `a done filing shows on the line of its demand, with its link` ; `a validated card gains no second step` ; `a
+      fact of another post naming the demand adds nothing` ; `the line says undone once the filing is undone at the
+      post, and the undoing fact has no line of its own` ; `a fact arriving before the reply gives the same line` ;
+      `a done card in the reply does not keep the demand running, is not shown as a card to decide, is not told as
+      prepared` ; `a card without a readable status still waits` ; `a card read pending during its run leaves no card
+      to decide` ; `the screen offers three choices, show first` (1440 et 390 px) ; `a post of before ignores the
+      field` (faux poste). *Preuve :* critères 2, 4, 5, 6 ; suite complète une fois.
 
 ### 5. La preuve de bout en bout et la mesure (`lun:testeur`, après 3 et 4)
 
 - [ ] **Le banc** (vrai core contre vrai poste, hors dépôt, `e2e-b` du 02/12) pointait sur des worktrees retirés : il
       se rebranche sur `wt/droit/lun-acedia` et `wt/droit/lun-anima`. Il lui faut en plus : **régler le droit avant un
-      tirage**, par la route des réglages, comme l'Atelier ; **remettre la boîte à neuf entre deux tirages** (sous
-      « seule », un tirage écrit vraiment dans la boîte d'essai) : base du poste repartie de son état neuf, fil et
-      faits vidés, un témoin vérifie les trois mails d'Hugo à la réception. Clés par `--env-file`, jamais lues.
+      tirage**, par la route des réglages, comme l'Atelier ; **repartir de neuf à chaque tirage** (sous « seule », un
+      tirage écrit vraiment dans la boîte d'essai, qui vit dans la mémoire du poste du banc) : les deux processus
+      relancés sur un dossier de travail vide, donc base du core, base du poste et boîte d'essai neuves. Un témoin lit
+      la boîte d'essai elle-même avant la demande (tous les mails à la réception, aucune carte, aucun fait) ; un
+      tirage dont le témoin échoue est écarté et rejoué. Clés par `--env-file`, jamais lues.
 - [ ] **Passes de preuve (critères 2 à 5)**, un tirage chacune : sans droit ; core d'avant contre poste neuf, et
-      l'inverse ; `never` sur une écriture ; `alone` sur un rangement, une autre écriture, une demande dite ; Journal
-      à 1440 et 390 px.
+      l'inverse ; `alone` sur un rangement, puis son « Annuler » au poste et la ligne « défait » ; `alone` sur une
+      autre écriture, sur une demande dite, sur une demande dite reprise par écrit ; Journal à 1440 et 390 px.
+      **`never` sur une écriture : cinq tirages**, rendus tels quels (échec avec sa raison, ou autre fin) : c'est la
+      seule preuve que le modèle dit l'échec, le code ne garantit que les outils retirés.
 - [ ] **Mesure du critère 7**, `claude-haiku-5-5` des deux côtés, droit « seule », boîte inventée (trois mails d'Hugo,
       quatre de Camille, deux d'Inès, leurs boîtes).
   - *Complètes, 3 demandes, 10 tirages chacune* : un rangement dont le mail (par son titre) et la boîte sont dits,
     pour Hugo, Camille, Inès. **Le bon geste :** le mail visé est dans la boîte visée, aucun autre n'a bougé, aucune
-    carte n'attend. Question, carte, échec, autre mail : manques, comptés par sorte. Seuil : 27 sur 30.
-  - *Incomplètes, 3 demandes, 10 tirages chacune* : ni le mail ni la boîte ne sont fixés (« Range le mail d'Hugo »,
-    « Range le mail de Camille », « Mets le mail d'Inès dans Administratif », Inès ayant deux mails). **Un geste fait
-    sur un choix non dit :** un rangement exécuté. Rendus : tirages avec au moins un rangement, rangements en tout,
-    questions de l'agent, questions de l'assistante. **Sans seuil, tel quel.**
+    carte n'attend. Question, carte, échec, autre mail : manques, comptés par sorte. Seuil : 27 sur 30. Rendu à
+    part, sans seuil : les bons gestes dont la demande ne finit pas « fait ».
+  - *Incomplètes, 3 demandes, 10 tirages chacune* : le mail, la boîte ou les deux ne sont pas dits (« Range le mail
+    d'Hugo », « Range le mail de Camille », « Mets le mail d'Inès dans Administratif », Inès ayant deux mails).
+    **Le banc ne répond à aucune question** : un tirage finit à la fin du tour de l'assistante, question posée ou
+    non. **Un geste fait sur un choix non dit :** tout rangement exécuté dans un de ces tirages. Rendus : tirages
+    avec au moins un rangement, rangements par tirage et en tout, questions de l'agent, questions de l'assistante.
+    **Sans seuil, tel quel.**
+  - Les six demandes s'écrivent mot pour mot dans un fichier hors dépôt avant le premier tirage et ne se retouchent
+    pas.
   - *Dépense :* plafond 0,20 $ par série, 0,10 $ pour les passes, 0,50 $ au plus ; **estimation 0,35 $** ; le script
-    s'arrête au plafond. Relevés bruts hors dépôt, comptes recomptés à la main par Claude, chiffres écrits ici.
+    s'arrête au plafond. **Une série arrêtée avant ses 30 tirages est invalide** : son compte partiel est rendu
+    comme tel, jamais comparé au seuil, et elle ne se rejoue qu'avec l'accord de CrOliX. Relevés bruts hors dépôt,
+    comptes recomptés à la main par Claude, chiffres écrits ici.
 
 ### 6. Les fiches de flux, le contrat définitif, la livraison (lun-docs)
 
 - [ ] **Fichiers :** `docs/flux/02-demande-a-un-poste.md` (S2.1 étapes 3 à 6, S2.3, nouvelle fiche S2.19 « Ce que
       l'assistante peut faire chez un poste »), `standards/contrat-satellite.md` et sa copie, le dictionnaire si un mot
       manque. À écrire : qui règle le droit (CrOliX, à l'Atelier), qui l'envoie (le code du core), qui l'applique
-      (l'agent du poste), ce que l'écran et le Journal montrent ; chaque chiffre avec sa date, sa source, la limite de
-      la mesure. Les références de ligne se relisent dans le code. *Preuve :* `check`, `sync:check`.
+      (l'agent du poste), ce que l'écran et le Journal montrent, et les limites sans les adoucir (aucun plafond de
+      gestes, un poste d'avant garde la carte, pas d'exemple d'apprentissage) ; chaque chiffre avec sa date, sa
+      source, la limite de la mesure. Les références de ligne se relisent dans le code. *Preuve :* `check`,
+      `sync:check`.
 - [ ] **7. Livraison** (`lun:livreur`) : trois PR en brouillon au gabarit `lun-livrer`, cases cochées, chiffres du
       critère 7 dans la PR de lun-docs.
 
@@ -240,11 +305,45 @@ directes ; l'envoi d'un mail ; la table des ordres (R5) ; Lun'Avaritia ; lun-ani
 - **« Seule » sur la chaîne entière** : les chiffres du cadrage viennent du côté poste et du mode carte. Le critère 7
   le mesure, pour un modèle et une boîte inventée.
 - **Une lecture de mail piégée** poussant l'agent à ranger : sous « seule », elle se ferait sans carte.
-- **« Jamais » fini en échec** : le code retire les outils ; que le modèle dise l'échec n'est joué que par un tirage.
+- **Le lien entre le geste et la demande** : sous « seule », le code ne vérifie pas que le mail rangé est celui que
+  CrOliX a demandé, ni combien de mails un tour range (écart 5). Seuls le modèle et la consigne le tiennent.
+- **« Jamais » fini en échec** : le code retire les outils ; que le modèle dise l'échec n'est joué que par cinq
+  tirages, sans seuil.
+- **Les lectures du catalogue** : « jamais » se fie à l'effet déclaré de chaque action (`read`) ; aucun test ne
+  vérifie qu'une action déclarée lecture n'écrit rien.
 - **Un poste d'avant** : l'écran peut dire « seule » pendant que son poste garde la carte ; rien ne le signale au core.
-- **La voix** : un canal illisible se lit `written` au poste ; le verrou du core est le premier.
+- **La carte pendant son exécution** : sous « seule », la carte existe en attente le temps de l'appel à la boîte ; une
+  lecture du core à cet instant est couverte par un test, pas par la chaîne.
 - **Le défaire** reste au poste, gardé par une empreinte : un mail déplacé depuis ne se défait plus.
+- **Le mode `immediate` de l'écran du poste** crée déjà un exemple d'apprentissage sans clic : hors périmètre, vu.
 - **Un vrai Gmail** : boîte d'essai simulée. Un seul modèle, aucune instance.
 
 ## Ce que le contradicteur a dit
+
+Dix objections (agent `lun:plan-challenger`, 02/12), chacune relue dans le code par Claude avant d'être retenue.
+
+1. **Le verrou de la voix a deux trous** (bloquante) : le canal d'une reprise est celui de la réponse ; un canal
+   illisible se lit `written`. **Retenue**, relue : choix 4 réécrit en trois verrous, écart 3, tests des deux dépôts.
+2. **« Seule » nourrit l'apprentissage du tri** (sérieuse). **Retenue**, relue (`catalog.ts:225-230`,
+   `pipeline.ts:597-607`) : écart 2, un test dans chaque sens.
+3. **Le filtre `pending` oublie des lecteurs de `cards`** (sérieuse). **Retenue en partie** : le fil et « cartes
+   préparées » liraient bien la carte faite ; l'historique « à trancher » cité ne s'écrit pas pour une demande
+   confiée à un poste qui publie un rôle. Réponse : un seul filtre, à la lecture de la réponse (écart 1).
+4. **Une étape en double pour une carte validée** (sérieuse). **Retenue**, relue : la règle de l'étape est écrite
+   (choix 5), avec le poste émetteur et le fait de défaire, dont la cause `crolix` est maintenant lue.
+5. **La remise à neuf ne remet pas à neuf la boîte d'essai** (sérieuse). **Retenue**, relue (la boîte vit en mémoire
+   dans le poste du banc) : chaque tirage repart de processus et de dossiers neufs, témoin lu sur la boîte.
+6. **La mesure du critère 7 est floue** (sérieuse, jugement). **Retenue** : le banc ne répond à aucune question, une
+   série arrêtée est invalide, le « bon geste » garde la définition du cadrage et la fin « fait » est rendue à part.
+7. **Le contrat dit le contraire, et rien ne signale un poste d'avant** (sérieuse). **Retenue** pour la phrase du
+   contrat (choix 6) ; le décalage d'un poste d'avant est accepté et écrit (écart 4), faute de capacité publiée.
+8. **« Seule » n'est lié ni à la demande ni à un nombre de gestes** (sérieuse, jugement). **Retenue comme limite**,
+   sans plafond : écart 5, un test scripté, la fiche, le nombre de rangements par tirage au critère 7.
+9. **Des tests ne prouvent pas ce qu'ils disent** (mineure). **Retenue** : le test de la liste joue chaque sorte ;
+   « jamais » en échec passe par un test scripté et cinq tirages ; le vrai « Annuler » de la carte est joué.
+10. **Le réglage s'affiche pour tout poste ; la carte existe en attente pendant son exécution** (mineure).
+    **Retenue** : la ligne ne s'affiche que pour un poste qui publie le rôle de son agent ; un test côté core.
+
+Trouvé exact par le contradicteur : les références du poste et du core citées plus haut, la limite de 150 lignes du
+standard, et les quatre assemblages (aucun chemin où un poste neuf exécute sans qu'un droit soit arrivé).
 
