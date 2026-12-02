@@ -13,8 +13,8 @@
 > plan). **Validé par CrOliX le 02/12** (« je valide »), avec les trois écarts au cadrage dits plus bas. PR du plan :
 > Lun-Ecosystem/lun-docs#271.
 >
-> **Arrêté le 02/12 : la mesure d'entrée (tâche 1) a manqué son seuil.** Rien n'est codé, rien n'est livré. Les
-> chiffres sont dans « Ce que la mesure d'entrée a donné ». Les tâches 2 à 7 ne sont pas faites.
+> **Arrêté le 02/12 : la mesure d'entrée (tâche 1) a manqué son seuil, trois formes sur trois.** Rien n'est codé,
+> rien n'est livré. Les chiffres sont dans « Ce que la mesure d'entrée a donné ». Les tâches 2 à 7 ne sont pas faites.
 
 **But.** Quand CrOliX dit « Range le mail d'Hugo » et que trois mails d'Hugo existent, la question doit venir de celui
 qui voit la boîte, l'agent du poste, avec les vrais choix. Aujourd'hui l'assistante du core complète la demande avant
@@ -86,7 +86,19 @@ aucun en erreur ni écarté, 0,85 $. Relevés recomptés par Claude, chaque ques
   distinctes relevées le 02/12, dix gardées). Un seul modèle. Le témoin a été joué après les deux formes, par Claude.
   Six des dix demandes invitent d'elles-mêmes à demander en cas de doute.
 
-Les deux formes et le diff de l'essai sont gardés dans lun-anima#215. Rien n'en est commité dans le dépôt du poste.
+**Un dernier essai, inversé (02/12, validé par CrOliX après ce résultat).** Mesure seule, une forme, écrite avant
+son premier tirage : la demande que l'agent reçoit est ce que CrOliX a dit, mot pour mot, et le texte de l'assistante
+n'est plus qu'une précision donnée à côté. Jeu A : **question seule 13 fois sur 30** (dont 6 nomment les trois mails),
+15 cartes, 2 échecs ; trois paires à 0 sur 3. C'est moins bien que les deux premières formes. Les jeux B et C n'ont
+pas été joués : le jeu A suffisait à écarter la forme. 0,15 $, soit 1,00 $ pour toute la mesure.
+
+- **Ce que les trois formes disent ensemble** : dès que le texte de l'assistante est sous les yeux de l'agent, comme
+  demande ou comme précision, il le suit le plus souvent. Les 30 sur 30 de la marche B valaient pour une demande
+  reçue sans ce texte.
+- **Arrêt définitif de ce chantier.** Ce qui fait naître ou non la question est ce que l'assistante du core écrit en
+  confiant : c'est sa consigne, que ce chantier s'interdisait de toucher.
+
+Les trois formes et les diffs des essais sont gardés dans lun-anima#215. Rien n'en est commité dans le dépôt du poste.
 
 ## Trois écarts au cadrage, validés avec le plan
 
