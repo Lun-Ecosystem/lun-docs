@@ -11,8 +11,10 @@
 >
 > **État :** deuxième version du 02/12, après le contradicteur (« à amender », douze objections, section en fin de
 > plan). **Validé par CrOliX le 02/12** (« je valide »), avec les trois écarts au cadrage dits plus bas. PR du plan :
-> Lun-Ecosystem/lun-docs#271. **Tout l'effet attendu de l'option B est une hypothèse** tant que la tâche 1 n'est pas
-> passée.
+> Lun-Ecosystem/lun-docs#271.
+>
+> **Arrêté le 02/12 : la mesure d'entrée (tâche 1) a manqué son seuil.** Rien n'est codé, rien n'est livré. Les
+> chiffres sont dans « Ce que la mesure d'entrée a donné ». Les tâches 2 à 7 ne sont pas faites.
 
 **But.** Quand CrOliX dit « Range le mail d'Hugo » et que trois mails d'Hugo existent, la question doit venir de celui
 qui voit la boîte, l'agent du poste, avec les vrais choix. Aujourd'hui l'assistante du core complète la demande avant
@@ -58,6 +60,33 @@ Les sept du cadrage. Ce que le contradicteur y a fait ajouter est dit « amendé
 - [ ] **7. Un poste d'avant ignore le champ ; un core d'avant contre le poste neuf se comporte comme aujourd'hui.**
       *Amendé :* un champ illisible ne fait perdre ni l'identifiant ni la question. *Test, et une fois sur la chaîne.*
 - [ ] **Barrières** : `lint`, `typecheck`, `format:check`, `npm test` (acedia, anima) ; `check`, `sync:check` (docs).
+
+## Ce que la mesure d'entrée a donné (02/12, tâche 1)
+
+Côté poste seul, `claude-haiku-5-5`, boîte inventée (trois mails d'Hugo, quatre de Camille, deux d'Inès), 210 tirages,
+aucun en erreur ni écarté, 0,85 $. Relevés recomptés par Claude, chaque question relue à la main.
+
+| Jeu | Sans les mots (témoin) | Forme 1 | Forme 2 | Seuil |
+|---|---|---|---|---|
+| A, incomplet : question seule | 9 sur 30 | 19 sur 30 | 18 sur 30 | 27 |
+| A : dont la question nomme les trois mails | 3 | 8 | 8 | |
+| A : paires à 0 sur 3 | 6 | 2 | 1 | 0 |
+| B, complet : aucune question | non joué | 30 sur 30 | 30 sur 30 | 27 |
+| C, complété à bon droit : aucune question | non joué | 30 sur 30 | 30 sur 30 | 27 |
+
+- **Le critère 1 est manqué par les deux formes.** Le chantier s'arrête, comme écrit. La réserve n'est pas jouée.
+- **Les mots ont un effet, insuffisant** : la question passe de 9 à 19 puis 18 sur 30. Dans plus de la moitié de ces
+  questions, l'agent garde le choix du mail fait par l'assistante (« le dernier ») et ne demande que la boîte.
+- **La demande écrite par l'assistante pèse plus que les mots.** Quand elle dit de choisir « le classement le plus
+  logique », l'agent range, avec ou sans les mots (0 sur 3, puis 0 et 1 sur 3). Quand elle dit de demander en cas de
+  doute, il demande, même sans les mots (3 sur 3 pour deux paires du témoin).
+- **Aucune question de trop** : sur une demande complète ou complétée à bon droit, 60 sur 60 pour chaque forme, et
+  chaque carte vise le bon mail et la bonne boîte.
+- **Limites.** Les dix paires du jeu A viennent toutes de la même phrase (« Range le mail d'Hugo. », 16 demandes
+  distinctes relevées le 02/12, dix gardées). Un seul modèle. Le témoin a été joué après les deux formes, par Claude.
+  Six des dix demandes invitent d'elles-mêmes à demander en cas de doute.
+
+Les deux formes et le diff de l'essai sont gardés dans lun-anima#215. Rien n'en est commité dans le dépôt du poste.
 
 ## Trois écarts au cadrage, validés avec le plan
 
