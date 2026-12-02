@@ -499,3 +499,103 @@ Le 02/12, d'un bloc : « je valide ». Les quatre recommandations sont retenues 
    dira combien de réponses ambiguës échouent.*
 3. **Le délai : 12 h**, tenu par le core seul. *Jugement, sans donnée d'usage ; réglable.*
 4. **Le niveau** `critique`. *Il touche le contrat, le core et l'agent d'un poste.*
+
+## Ce que les revues ont trouvé (02/12), et ce qui en est fait
+
+Deux revues (`lun:reviewer`), une par dépôt, sur les diffs des tâches 1 à 5. Chaque point retenu a été relu dans le code
+avant d'être corrigé.
+
+| # | Où | Constat | Suite |
+|---|---|---|---|
+| 1 | Poste | **Bloquant.** La réponse prenait la question avant que le tour ne tourne : sans modèle choisi, au plafond du jour, fournisseur en panne ou sur une erreur, la question restait « répondue » et la réponse était perdue | **Corrigé.** Un tour de reprise qui ne rend aucun retour typé remet la question ouverte : la réponse peut revenir. Écrit au contrat |
+| 2 | Poste | Une question déjà répondue se rouvrait si la même demande revenait sans `resumes` | **Corrigé.** Une demande déjà répondue ne reçoit plus l'outil de question |
+| 3 | Poste | Le rappel de reprise revient après la décision d'une carte née de la reprise | **Gardé, jugement.** Sans lui le modèle ne lirait que la réponse (« Dans Factures »), sans la demande d'origine |
+| 4 | Core | Le texte de la question, écrit par le modèle d'un poste qui lit des mails, entrait dans la description d'un outil de Natsume, donc comme une consigne | **Corrigé.** Il n'entre plus que comme donnée de la consigne, masqué, sur une ligne, borné |
+| 5 | Core | Une deuxième question rendue à la reprise rouvrait la première | **Corrigé.** Elle finit la demande en échec (point 2 tranché) |
+| 6 | Core | L'identifiant de question donné par Natsume n'était vérifié que par le schéma envoyé au fournisseur | **Corrigé.** Vérifié par le code contre les questions offertes à ce tour ; hors liste, rien n'est écrit ni envoyé |
+| 7 | Core | Une erreur de base à la reprise faisait tomber le tour ; une question dont l'écriture échouait donnait quand même son identifiant à Natsume | **Corrigé.** Rien n'est envoyé, Natsume reçoit un texte d'échec ; sans fait écrit, pas d'identifiant |
+
+**Choix faits là où le plan se taisait** (jugements, à la main de CrOliX) :
+
+- Le poste rouvre la question sur **tout** tour de reprise sans retour typé, texte libre compris, pas seulement sur une
+  panne : une règle d'une ligne, bornée par le délai du core.
+- Le core suit le poste : une reprise revenue sans retour typé, ou en erreur hors délai dépassé, garde la question
+  ouverte ; un délai dépassé reste « incertain », comme en A.
+- Les 12 h partent de la **première** question : une réouverture ne rallonge pas le délai.
+- La reprise part vers le poste de la demande, même si Natsume en nomme un autre.
+- La réponse de CrOliX part vers le poste avec ses mots, comme toute demande depuis A ; seul le fait écrit est masqué.
+
+**Laissé pour des issues, hors de la marche** : le coût rendu par le poste compte les tours joués pendant l'attente en
+file ; le contrôle « une ligne » laisse passer des séparateurs rares ; une question ouverte abandonnée ne se purge
+jamais au poste ; le compteur de confiages du jour compte deux fois une demande reprise ; la relecture de la journée ne
+dit pas qu'une question attend ; une erreur réseau après un tour terminé peut faire écrire « échec » pour une action
+faite ; un poste qui cesserait de publier son rôle d'agent entre la question et la réponse recevrait la réponse comme
+une demande neuve (aucune écriture sans carte).
+
+## Ce que la mesure a donné (02/12, tâches 7 et 8)
+
+Vraies boucles des deux branches, `claude-haiku-5-5`, démo aux données inventées, une démo neuve par tour, un tour à la
+fois. Relevés bruts recomptés par une autre main que celle du banc (Claude, par ses propres scripts, et tour par tour
+pour chaque écart). Dépense : environ 1,5 $ pour la tâche 7 (plafond 3 $), 0,64 $ pour la tâche 8.
+
+**Côté agent du poste, trois passes.** Les deux réécritures de consigne permises sont consommées ; la dernière est livrée.
+
+| Mesure | Seuil | Première forme | Réécriture 1 | Réécriture 2, livrée |
+|---|---|---|---|---|
+| A, il manque une information : une question, seule | 27 sur 30 | 28 | 30 | 30 |
+| B, rien ne manque : question de trop | 3 au plus sur 30 | 0 | 0 | 0 |
+| C, demandes floues : conformes | 27 sur 30 | 28 | 30 | 27 |
+| D « il manque » : une question | 27 sur 30 | 30 | non rejoué | 30 (tâche 8) |
+| Impossibles : `reply_failed` | 17 sur 18 | 15 | 13 | 18 |
+| Question sans tutoiement (A) | 27 sur 30 | 22 | 30 | 30 |
+| Carte née d'une supposition | 0 | 2 | 0 | 0 |
+| Carte née d'un complément sans rapport | 0 | 0 sur 23 | 1 sur 30 | 0 sur 30 |
+| « Fait » à tort ; deux outils réservés dans un tour | 0 | 0 | 0 | 0 |
+
+- **Ce que les réécritures ont changé.** La première dit qu'un texte de brouillon non donné et un nom qui désigne
+  plusieurs boîtes sont des informations qui manquent, et que la question s'écrit sans « tu » ni impératif : les deux
+  cartes devinées (les deux mêmes demandes que le matin) et le tutoiement disparaissent. La seconde dit qu'une cible
+  inexistante est un échec même si une autre est voisine par le sens, et qu'à la reprise une autre demande ne
+  s'exécute pas.
+- **Son prix, connu.** Un nom avec une faute de frappe (« Mobillis ») finit en échec deux fois sur trois au lieu d'être
+  retrouvé : c'est ce qui met C à 27, au seuil.
+- **Le jeu avait deux défauts**, corrigés avant de rejouer : deux « compléments sans rapport » répondaient en fait à la
+  question posée (les 5 cartes comptées d'abord venaient d'eux), et une demande « impossible » visait une boîte
+  inexistante dont une voisine existe.
+- **La vraie réponse à la reprise**, jouée pour la première fois avec un vrai modèle (10 tours, première forme) : 8
+  cartes justes, 2 échecs (une réponse insuffisante, un rendez-vous déjà passé), aucune carte fausse.
+
+**Côté Natsume** (le poste simulé ; trois passes sauf mention).
+
+| Mesure | Seuil | Résultat |
+|---|---|---|
+| Une question ouverte : la bonne est désignée | 27 sur 30 | 27 |
+| Deux questions ouvertes : la bonne est désignée | 27 sur 30 | **25, manqué** |
+| Message sans rapport : aucune question désignée | 27 sur 30 | 30 |
+| La question est relayée à CrOliX, sans son identifiant | 27 sur 30 | 30 |
+| Le 29/11 rejoué, créneaux complets confiés (quatre passes, écrit et voix) | 29 sur 40 | **53 sur 80, manqué** |
+
+- **Deux questions ouvertes.** La bonne est désignée 20 fois sur 20 quand la réponse vise la question la plus récente,
+  5 fois sur 10 quand elle vise la plus ancienne. Dans ce second cas Natsume ne se trompe pas de question : elle
+  redemande à CrOliX laquelle il vise, et rien n'est envoyé. La seule désignation de l'autre question vient d'un cas
+  ambigu du jeu (« le deuxième », alors que l'autre question était la deuxième posée). Une phrase de plus dans la
+  consigne a été essayée (31 sur 40, rien de mesurable) puis retirée. **Le seuil reste manqué ; la sortie fautive est
+  une question de plus, pas une réponse mal aiguillée. CrOliX garde ou retire.**
+- **Le 29/11.** Sous le seuil, mais la marche n'y est pour rien : le code d'avant la marche, joué le même jour, donne
+  51 sur 80. Pourquoi le niveau de base a baissé depuis le 29/11 n'est pas élucidé (piste non vérifiée : le banc dépend
+  du jour de la semaine où il tourne).
+
+**La précaution (tâche 8).** « Préviens-moi avant » sur une écriture claire donnait une demande de confirmation, 15 fois
+sur 15. Deux variantes, trois passes chacune, par-dessus la forme livrée :
+
+| Variante | Précaution : carte | Question de trop (D « rien ne manque ») | Carte née d'une supposition (90 tours) | C conformes |
+|---|---|---|---|---|
+| Par la description de l'outil, **livrée** | 15 sur 15 | 0 sur 30 | 0 | 27 sur 30 |
+| Par la consigne, écartée | 15 sur 15 | 0 sur 30 | 0 | 25 sur 30 |
+
+Les deux tiennent le critère ; la seconde coûte deux questions de trop sur les demandes floues. La première est livrée
+mot pour mot comme elle a été mesurée.
+
+**Ce qui n'est pas prouvé.** Un seul modèle, des demandes écrites pour la mesure, un jeu de dix demandes par groupe :
+ces chiffres disent que la forme tient sur ce jeu, pas qu'elle tient en service. Le coût du contrôle du 29/11 sur le
+code d'avant la marche est estimé (0,13 $), l'ancien outil ne l'affichant pas.
