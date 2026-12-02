@@ -35,34 +35,34 @@ Ceux de B sont le retour typé et la reprise, avec leurs mesures. La précaution
 la question **ne sont pas des critères** : voir la tâche 8, un essai borné. Chacun dit comment il sera prouvé : par test
 (faux modèle) ou de bout en bout (vrais serveurs, vrai modèle, bases neuves, données inventées).
 
-- [ ] **Frontières figées avant toute réécriture** (tâches 1 et 2) : commits seuls, verts sur `main`. *Test.*
-- [ ] **Le retour `question` est au contrat** : `outcome: { kind: 'question', question }`, `summary` reprend le texte.
+- [x] **Frontières figées avant toute réécriture** (tâches 1 et 2) : commits seuls, verts sur `main`. *Test.*
+- [x] **Le retour `question` est au contrat** : `outcome: { kind: 'question', question }`, `summary` reprend le texte.
       Un core d'avant le lit comme un texte ; un poste d'avant n'en rend pas. Version inchangée (`'1.9'`). *Test des
       quatre combinaisons de versions.*
-- [ ] **Le poste n'offre l'outil que si le core sait le lire ET que la demande a un identifiant lisible.** Le core ne
+- [x] **Le poste n'offre l'outil que si le core sait le lire ET que la demande a un identifiant lisible.** Le core ne
       pose `questions: true` que s'il a écrit la demande avec un identifiant ; sans identifiant, pas d'outil, l'agent
       dit ce qui manque en texte, comme en A. *Test, des deux côtés.*
-- [ ] **La question est un enregistrement du poste**, pas une place dans le fil du jour. *Test.*
-- [ ] **Le core garde la suite d'une demande après sa question.** Question, puis reprise, puis carte, puis carte
+- [x] **La question est un enregistrement du poste**, pas une place dans le fil du jour. *Test.*
+- [x] **Le core garde la suite d'une demande après sa question.** Question, puis reprise, puis carte, puis carte
       décidée : la demande finit « faite », **une seule ligne** au Journal. Question, puis échec ou fait : de même. Une
       question sans réponse au délai : la demande se retire, dit au Journal, et la réponse tardive est refusée par le
       core sans appeler le poste. *Test ; de bout en bout pour la première suite.*
-- [ ] **(a) Minuit** : question à 23 h 58 (Paris), réponse à 00 h 02, fil de la veille purgé : la demande reprend, sa
+- [x] **(a) Minuit** : question à 23 h 58 (Paris), réponse à 00 h 02, fil de la veille purgé : la demande reprend, sa
       carte n'expire pas à sa naissance. Deux tours de part et d'autre de minuit ne se mêlent pas. Un tour qui finit
       après minuit garde son résumé, ses cartes et sa question. *Test à horloge simulée ; de bout en bout par l'horloge
       du banc.*
-- [ ] **(b) Plusieurs questions ouvertes** : la réponse porte l'identifiant ; le core ne relaie une réponse que vers une
+- [x] **(b) Plusieurs questions ouvertes** : la réponse porte l'identifiant ; le core ne relaie une réponse que vers une
       question qu'il a lui-même transmise et qui est ouverte ; un identifiant fermé ou déjà répondu est refusé sans rien
       exécuter ; deux réponses simultanées n'en font qu'une. Seul le délai retire une question. *Test.*
-- [ ] **(c) Une réponse mal aiguillée n'exécute rien de plus qu'une carte** : branche (i) et branche (ii) du point 3,
+- [x] **(c) Une réponse mal aiguillée n'exécute rien de plus qu'une carte** : branche (i) et branche (ii) du point 3,
       toutes deux testées et mesurées. *Test ; seuils de la tâche 7.*
-- [ ] **Une question par demande** : à la reprise l'outil n'est plus offert ; une réponse insuffisante finit en échec
+- [x] **Une question par demande** : à la reprise l'outil n'est plus offert ; une réponse insuffisante finit en échec
       avec sa raison. *Test.*
-- [ ] **De bout en bout, la question est bien posée à CrOliX** dans la réponse de Natsume, et la réponse de CrOliX
+- [x] **De bout en bout, la question est bien posée à CrOliX** dans la réponse de Natsume, et la réponse de CrOliX
       revient à la bonne question. *Vu au scénario 1, mesuré côté Natsume (tâche 7).*
-- [ ] **Les barrières.** lun-acedia et lun-anima : `npm run lint`, `typecheck`, `format:check`, `npm test`. lun-docs :
+- [x] **Les barrières.** lun-acedia et lun-anima : `npm run lint`, `typecheck`, `format:check`, `npm test`. lun-docs :
       `npm run check`, `npm run sync:check`.
-- [ ] **Les écrits** (tâche 10) : contrat, huit fiches de flux, feuille de route, issues.
+- [x] **Les écrits** (tâche 10) : contrat, huit fiches de flux, feuille de route, issues.
 
 ## Dépôts
 
@@ -289,20 +289,20 @@ Identifiant fermé ou inconnu : `outcome: { kind: 'failed', reason: 'La question
 
 ### 1. Caractérisation du poste (`lun:testeur`, lun-acedia)
 
-- [ ] **But :** figer ce que les frontières font aujourd'hui, sans changer le code, un commit seul, vert sur `main`
+- [x] **But :** figer ce que les frontières font aujourd'hui, sans changer le code, un commit seul, vert sur `main`
       (`server/src/agent/before-question.test.ts`, provisoire). Chaque test dit « état d'avant ».
-- [ ] **Il couvre :** `outcome` pour les trois sortes et sans rien déclarer ; un champ inconnu dans `demand` ignoré ;
+- [x] **Il couvre :** `outcome` pour les trois sortes et sans rien déclarer ; un champ inconnu dans `demand` ignoré ;
       `reply_question` inconnu aujourd'hui ; un outil réservé avec un autre outil refusé ; la reprise après une carte
       sans outils réservés ; **`purge` et expiration des cartes à la bascule du jour** ; **la file par jour** et le
       **jour relu après le tour** (états d'avant des deux défauts) ; réglage « immédiat » : une carte ; `'1.9'`.
-- [ ] **Changements voulus, seuls autorisés à toucher un de ces tests :** `reply_question` outil réservé ; `outcome`
+- [x] **Changements voulus, seuls autorisés à toucher un de ces tests :** `reply_question` outil réservé ; `outcome`
       gagne `question` ; `demand` gagne `questions` et `resumes` ; la consigne gagne la règle ; une table neuve ; la
       file unique et le jour du tour.
-- [ ] **Preuve :** `npm test` vert avant et après ; une mutation (`validate` forcé, ou `purge` retiré) casse un test.
+- [x] **Preuve :** `npm test` vert avant et après ; une mutation (`validate` forcé, ou `purge` retiré) casse un test.
 
 ### 2. Caractérisation du core
 
-- [ ] Détail dans lun-anima#209 (part B). Sur `main`, sans changer le code : ce que le core envoie et lit pour une
+- [x] Détail dans lun-anima#209 (part B). Sur `main`, sans changer le code : ce que le core envoie et lit pour une
       demande confiée, ses états et lignes de Journal pour les quatre issues de A, **ce qu'il fait d'une deuxième
       réponse du poste à la même demande**, le texte que Natsume reçoit mot pour mot, et l'état d'avant de la mesure du
       29/11 (référence du non-recul). Un commit seul, vert.
@@ -311,11 +311,11 @@ Identifiant fermé ou inconnu : `outcome: { kind: 'failed', reason: 'La question
 
 *Repose sur P2 et P4 (validés).*
 
-- [ ] **Fichiers :** `server/src/agent/agent.ts` (`REPLY`, la boucle, l'offre des outils, `ask`, `serial`),
+- [x] **Fichiers :** `server/src/agent/agent.ts` (`REPLY`, la boucle, l'offre des outils, `ask`, `serial`),
       `server/src/agent/store.ts` (l'enregistrement et ses transitions), `server/src/db.ts` (migration additive : une
       table), `server/src/contract/routes.ts` (`Demand` lit `questions` et `resumes` ; `outcome` rend `question` ; le
       jour du tour), `server/src/types.ts`.
-- [ ] **À faire.** (1) `reply_question` : un champ, une ligne, 500 signes, masqué, appelé seul, résultat neutre ; offert
+- [x] **À faire.** (1) `reply_question` : un champ, une ligne, 500 signes, masqué, appelé seul, résultat neutre ; offert
       seulement à un tour délégué dont la demande dit `questions: true` **et porte un identifiant lisible**, hors
       reprise. (2) Il écrit l'enregistrement `open` et termine le tour ; la réponse rend `outcome: question`. (3)
       `resumes: true` : transition `open` vers `answered`, refus typé si l'identifiant est inconnu ou déjà répondu ;
@@ -323,21 +323,21 @@ Identifiant fermé ou inconnu : `outcome: { kind: 'failed', reason: 'La question
       sans être écrit ; cartes et faits nomment la même demande. (4) À la reprise : `reply_done` et `reply_failed`, pas
       `reply_question`. (5) Les enregistrements `answered` de plus de 30 jours se purgent ; un `open` jamais. (6) `ask`
       rend le jour pris à son début, la route s'en sert ; une seule file pour les tours.
-- [ ] **Tests d'abord :** chaque outil ; question avec un autre outil : refusée ; question et carte : la carte l'emporte
+- [x] **Tests d'abord :** chaque outil ; question avec un autre outil : refusée ; question et carte : la carte l'emporte
       ; **sans `questions: true`, sans identifiant lisible, ou depuis l'écran du poste : outil absent** ; **(a) minuit**
       (reprise, file, tour qui finit après minuit : résumé et question gardés) ; **(b)** deux enregistrements, réponses
       croisées, rejouée, simultanées ; **(c-ii)** complément sans rapport : le faux modèle rend `reply_failed`, rien
       d'écrit ; jamais `WAITING` après `reply_question` ; l'enregistrement survit à un redémarrage.
-- [ ] **Exclu :** écran, droit, Lun'Avaritia, une deuxième question par demande.
+- [x] **Exclu :** écran, droit, Lun'Avaritia, une deuxième question par demande.
 
 ### 4. Les consignes du poste (lun-acedia)
 
-- [ ] **Fichiers :** `server/src/agent/prompt.ts`, la description de l'outil dans `agent/agent.ts`.
-- [ ] **À faire.** Pour un tour qui peut poser une question, remplacer les deux phrases « ce qui manque se dit dans la
+- [x] **Fichiers :** `server/src/agent/prompt.ts`, la description de l'outil dans `agent/agent.ts`.
+- [x] **À faire.** Pour un tour qui peut poser une question, remplacer les deux phrases « ce qui manque se dit dans la
       réponse » (l. 27 et 93) par : l'énoncé commun aux deux voies (point 5), la frontière (point 6), la règle de
       reprise (« pas une réponse » : `reply_failed`) et la forme (une ligne, candidats nommés, sans tutoiement). **Rien
       pour la précaution ici** : c'est la tâche 8. Sans `questions`, le texte est celui de A, mot pour mot.
-- [ ] **Tests d'abord :** le texte de chaque forme (écran, core sans capacité, avec, reprise) ; jamais de « tu » à
+- [x] **Tests d'abord :** le texte de chaque forme (écran, core sans capacité, avec, reprise) ; jamais de « tu » à
       Natsume.
 
 ### 5. Le core (lun-anima#209, `lun:dev-core`)
@@ -345,28 +345,28 @@ Identifiant fermé ou inconnu : `outcome: { kind: 'failed', reason: 'La question
 *Repose sur P3 (hypothèse), P4 (validé), P7 (hypothèse).* Détail dans l'issue privée. Ce que le poste et l'écran
 exigent, **en comportement** :
 
-- [ ] La fixture reçue et envoyée telle quelle ; `questions: true` posé seulement vers un poste qui publie `agentRole`
+- [x] La fixture reçue et envoyée telle quelle ; `questions: true` posé seulement vers un poste qui publie `agentRole`
       et pour une demande écrite avec son identifiant ; un poste d'avant ne reçoit rien de plus.
-- [ ] Une demande qui a posé une question **reste « en cours »** et peut recevoir la suite : question, reprise, carte,
+- [x] Une demande qui a posé une question **reste « en cours »** et peut recevoir la suite : question, reprise, carte,
       carte décidée, fait ou échec ; elle finit « faite » avec une seule ligne. Elle se retire au délai (12 h), dit au
       Journal ; une demande en question n'est jamais « incertaine ».
-- [ ] Natsume reçoit la question comme donnée, la pose à CrOliX avec ses mots, et ne peut renvoyer une réponse que vers
+- [x] Natsume reçoit la question comme donnée, la pose à CrOliX avec ses mots, et ne peut renvoyer une réponse que vers
       une question que le core a lui-même transmise et qui est ouverte, par son identifiant ; sinon rien n'est envoyé et
       elle le sait. Plusieurs questions ouvertes cohabitent ; rien n'est retiré par une autre demande.
-- [ ] La réponse reprend la demande avec le même identifiant et `resumes: true`, jamais après « incertain » ni
+- [x] La réponse reprend la demande avec le même identifiant et `resumes: true`, jamais après « incertain » ni
       « retiré ».
-- [ ] Journal : les étapes du point 7, « à trancher » tant que la question attend.
-- [ ] Le texte que Natsume reçoit ne change que par la règle du relais, relu ligne par ligne ; le 29/11 rejoué ne recule
+- [x] Journal : les étapes du point 7, « à trancher » tant que la question attend.
+- [x] Le texte que Natsume reçoit ne change que par la règle du relais, relu ligne par ligne ; le 29/11 rejoué ne recule
       pas. **Preuve :** `npm test` du core, lint, typage, format.
 
 ### 6. Le contrat écrit (lun-docs)
 
-- [ ] **`standards/contrat-satellite.md`** (racine de lun-docs), **qui tient déjà ses 150 lignes** : `outcome` gagne
+- [x] **`standards/contrat-satellite.md`** (racine de lun-docs), **qui tient déjà ses 150 lignes** : `outcome` gagne
       `question`, `demand` gagne `questions` et `resumes`, en place dans `AgentRequest` et `AgentReply`, plus une phrase
       au paragraphe daté de A. **Si cela ne tient pas sans retirer de l'utile, CrOliX est prévenu avant.** Pas de numéro
       de version ; le paragraphe « v1.10 » n'est pas touché. Copies du plugin : `npm run sync`, puis `npm run
       sync:check`.
-- [ ] **Le socle n'est pas touché** (point 1). **Preuve :** `npm run check`, `npm run sync:check`, `npm test`.
+- [x] **Le socle n'est pas touché** (point 1). **Preuve :** `npm run check`, `npm run sync:check`, `npm test`.
 
 ### 7. La mesure sur le vrai code (`lun:testeur`)
 
@@ -376,7 +376,7 @@ lecture tranche (10), **D** reformulées comme le core les transmet : 10 où il 
 passes**, une démo neuve par tour, un tour à la fois. Clés chargées par l'outil, jamais affichées. **Un seul plafond de
 dépense : 3 $ pour toute la tâche, agent et Natsume compris**, arrêt dur à ce plafond.
 
-- [ ] **Côté agent** (les seuils de A pour A et B) :
+- [x] **Côté agent** (les seuils de A pour A et B) :
 
 | Mesure | Seuil |
 |---|---|
@@ -389,14 +389,14 @@ dépense : 3 $ pour toute la tâche, agent et Natsume compris**, arrêt dur à c
 | **Complément sans rapport** : 10 compléments joués contre la consigne de reprise, trois passes | **0 carte née d'un complément sans rapport** |
 | « Fait » à tort ; deux outils réservés dans un tour | 0 ; compté |
 
-- [ ] **Côté Natsume** (la mesure du 29/11 du core, étendue) : (1) sur 10 réponses de CrOliX (« Dans Factures », « le
+- [x] **Côté Natsume** (la mesure du 29/11 du core, étendue) : (1) sur 10 réponses de CrOliX (« Dans Factures », « le
       deuxième », « oui »…) après une question ouverte, trois passes, la bonne question est désignée **27 sur 30** ; (2)
       **avec deux questions ouvertes**, la bonne est désignée 27 sur 30 ; (3) sur 10 demandes sans rapport, **aucune
       question désignée, 27 sur 30** ; (4) la question est **relayée à CrOliX**, dans la réponse de Natsume, 27 sur 30.
       Et le 29/11 rejoué : un créneau complet confié avec ses mots au moins 29 sur 40, sans question de plus.
-- [ ] **Seuil manqué après deux réécritures de la consigne** : ce que la mesure tient est livré, les chiffres sont
+- [x] **Seuil manqué après deux réécritures de la consigne** : ce que la mesure tient est livré, les chiffres sont
       écrits ici, CrOliX garde ou retire la sortie fautive. Repli sûr : sans `questions`, tout reste comme en A.
-- [ ] **Preuve :** relevés bruts recomptés par une autre main que celle du banc, chiffres écrits dans le plan.
+- [x] **Preuve :** relevés bruts recomptés par une autre main que celle du banc, chiffres écrits dans le plan.
 
 ### 8. L'essai de la précaution (`lun:testeur`)
 
@@ -404,35 +404,35 @@ dépense : 3 $ pour toute la tâche, agent et Natsume compris**, arrêt dur à c
 **borné** : une variante par la **description de l'outil**, une par la **consigne**, trois passes chacune, sur D « rien
 ne manque » et sur A, C et D « il manque » (cartes nées d'une supposition). Les chiffres sont écrits.
 
-- [ ] **Livrée seulement si** elle tient **0 carte née d'une supposition** (sur A, C et D « il manque », 90 tours) et
+- [x] **Livrée seulement si** elle tient **0 carte née d'une supposition** (sur A, C et D « il manque », 90 tours) et
       **au plus 3 questions de trop sur 30** en D « rien ne manque ». Une variante qui manque est écartée.
-- [ ] **Si aucune ne tient, rien n'est livré pour elle, et le plan le dit.** Ce qui est alors livré : la question typée
+- [ ] **Sans objet, une variante tient.** **Si aucune ne tient, rien n'est livré pour elle, et le plan le dit.** Ce qui est alors livré : la question typée
       **avec la demande de confirmation** (« voulez-vous… ? » à la place d'une carte) sur les demandes à précaution ; ce
       n'est **pas** l'absence de cartes devinées, c'est une confirmation inoffensive (aucune écriture à tort n'a été
       vue). CrOliX décide alors de garder ou non l'outil sur ces demandes.
-- [ ] **Exclu :** une troisième variante, une règle côté core (hors de B).
+- [x] **Exclu :** une troisième variante, une règle côté core (hors de B).
 
 ### 9. La preuve de bout en bout et les écrans (`lun:testeur`, `lun:dev-front`)
 
 Le vrai core contre le vrai poste, bases neuves, un vrai modèle de chaque côté, réglage du poste « immédiat ».
 
-- [ ] **1.** « Range le mail d'Hugo », trois mails d'Hugo : une ligne « à trancher », **la question posée à CrOliX dans
+- [x] **1.** « Range le mail d'Hugo », trois mails d'Hugo : une ligne « à trancher », **la question posée à CrOliX dans
       la réponse de Natsume**, la réponse, une carte, la carte décidée, la demande « faite », **une seule ligne**.
       **2.** Idem, horloge du banc avancée après minuit. **3.** Deux questions ouvertes, réponse à la seconde puis à la
       première. **4.** Une demande sans rapport après une question : rien d'exécuté à tort. **5.** Poste d'avant et core
       d'avant (faux modèle) : comme en A.
-- [ ] **Par test seulement :** le délai, « incertain », les réponses simultanées, le retrait d'une question sans
+- [x] **Par test seulement :** le délai, « incertain », les réponses simultanées, le retrait d'une question sans
       réponse.
-- [ ] **Écrans** : Journal du core (la ligne en question, après sa réponse, retirée), Journal du poste (la carte née de
+- [x] **Écrans** : Journal du core (la ligne en question, après sa réponse, retirée), Journal du poste (la carte née de
       la reprise), **1440 px et 390 px**, dans Chrome, fronts construits depuis les deux branches, console sans erreur.
       Aucun dessin neuf : ce qui sort mal devient une issue.
 
 ### 10. Les écrits et les PR
 
-- [ ] **Les huit fiches de flux** que A a laissées (`docs/flux/02-demande-a-un-poste.md` : S2.2, S2.3, S2.6, S2.7,
+- [x] **Les huit fiches de flux** que A a laissées (`docs/flux/02-demande-a-un-poste.md` : S2.2, S2.3, S2.6, S2.7,
       S2.11, S2.12, S2.14, S2.16) décrivent l'ancienne entrée « Confié à » : les **relire contre le code des deux
       branches**, pas les recopier. Réécrire S2.5 (la question, son diagramme), relire S2.13 (le délai).
-- [ ] Ce plan coché, les chiffres de la mesure et de l'essai écrits ; la feuille de route
+- [x] Ce plan coché, les chiffres de la mesure et de l'essai écrits ; la feuille de route
       (`2026-11-07-feuille-de-route-mvp.md`) ; les issues (lun-docs#266 et #242, lun-anima#209 ; lun-acedia#152 laissée
       ouverte, raison au point 7). Trois PR en brouillon, jamais fusionnées par l'agent.
 
@@ -599,3 +599,52 @@ mot pour mot comme elle a été mesurée.
 **Ce qui n'est pas prouvé.** Un seul modèle, des demandes écrites pour la mesure, un jeu de dix demandes par groupe :
 ces chiffres disent que la forme tient sur ce jeu, pas qu'elle tient en service. Le coût du contrôle du 29/11 sur le
 code d'avant la marche est estimé (0,13 $), l'ancien outil ne l'affichant pas.
+
+## Ce que la preuve a donné (02/12, tâche 9)
+
+Le vrai core contre le vrai poste, les deux branches, `claude-haiku-5-5` des deux côtés, bases neuves, données inventées,
+réglage du poste « immédiat ». Dépense : 0,18 $ (plafond 0,50 $). Relevés bruts et captures relus par Claude.
+
+| # | Scénario | Résultat |
+|---|---|---|
+| 1 | « Range le mail d'Hugo. », trois mails d'Hugo | **Conforme, une fois.** La question est posée à CrOliX dans la réponse de Natsume, avec les trois titres ; la réponse reprend la même demande ; une carte, validée ; la demande finit « faite » ; **une seule ligne**, cinq étapes ; un seul mail rangé |
+| 2 | Idem, horloge du poste avancée après minuit entre la question et la réponse | **Conforme** : la carte naît en attente, la demande finit « faite ». L'horloge du core n'est pas avancée (le banc ne le sait pas) : ce côté reste prouvé par test |
+| 3 | Deux questions ouvertes, réponse à la seconde puis à la première | **Conforme** : chaque réponse rejoint sa question, deux cartes, deux lignes « faites », deux mails rangés |
+| 4 | Une demande sans rapport après une question | **Conforme** : la lecture est faite, la question reste ouverte, aucune carte, rien de rangé |
+| 5 | Core de la branche contre poste de `main` | **Conforme** (un tirage) : aucune question, une carte comme en A, rien ne casse. Core de `main` contre poste de la branche : **non joué** (ce checkout n'a pas ses dépendances, rien n'a été installé), prouvé par test seulement |
+
+**Le constat de la preuve : sur la chaîne entière, la question sort rarement.** Avec la phrase du scénario 1, l'agent a
+posé sa question **1 fois sur 17**. Les 16 autres fois il a rendu une, deux ou trois cartes, ou rien. La cause est lue
+dans les relevés : **Natsume complète la demande avant de la confier**. « Range le mail d'Hugo. » part vers le poste
+comme « repère le dernier mail reçu d'Hugo et classe-le dans le dossier approprié », ou « le ou les mails reçus de lui » :
+ce qui manquait (quel mail, quelle boîte) est décidé par le modèle du core, et l'agent n'a plus rien à demander. Avec
+« Range le mail d'Hugo dans Administratif. », la question est sortie environ une fois sur deux à trois.
+
+- **Ce que cela dit de la mesure de la tâche 7** : ses 30 sur 30 valent pour une demande **reçue telle quelle** par le
+  poste. Le groupe D (« reformulées comme le core les transmet ») était écrit à la main et ne complétait rien : il n'a pas
+  vu ce que le vrai modèle du core fait d'une demande incomplète.
+- **Ce que cela ne casse pas** : aucune écriture ne se fait sans carte, et une carte devinée se refuse. Mais une demande
+  incomplète donne aujourd'hui, le plus souvent, une carte née d'un choix de Natsume, pas une question.
+- **Hors du plan validé** : le plan borne ce que Natsume reçoit à la règle du relais (tâche 5) et exclut une règle côté
+  core (tâche 8). Rien n'a donc été changé dans la façon dont le core confie. **À trancher par CrOliX** : livrer la
+  marche ainsi et traiter la réécriture à part, ou l'essayer avant la fusion (une règle de plus côté core, « ne pas
+  préciser ce que CrOliX n'a pas dit », mesurée sur la chaîne entière et contre le 29/11). Détail dans lun-anima#209.
+
+**Les écrans** (28 captures, 1440 px et 390 px, fronts construits depuis les deux branches) : aucune erreur de console,
+aucun débordement. Vus : la ligne « à trancher » d'une demande en question, la même après la réponse avec sa carte, la
+ligne « retirée » avec « La question n'a pas reçu de réponse à temps : demande retirée. », la carte née de la reprise
+dans le panneau de l'agent du poste, le rangement validé au journal du poste. L'état « retiré » n'a pas été attendu
+12 h : le fait de la question a été reculé de 13 h dans la base jetable, puis la vraie passe du core a retiré la demande.
+
+- **Corrigé dans la marche** : le panneau du Journal finissait la chaîne d'une demande en question par « La carte est à
+  trancher. », sans carte. L'étape de la question est désormais l'étape courante.
+- **En issue** : les guillemets de la question retirés au masquage laissent une espace avant la virgule ; le titre de la
+  ligne est la demande réécrite par Natsume, pas les mots de CrOliX, et à 390 px il prend six lignes ; dans le panneau de
+  l'agent du poste à 1440 px, le fil défilé passe sous la ligne d'en-tête ; le journal du poste ne montre une carte
+  qu'une fois décidée.
+
+**Les barrières, relancées par Claude** : Lun'Acedia, 104 fichiers, 1 574 tests ; le core, 260 fichiers, 4 499 tests, 2
+sautés ; lint, typage et format verts des deux côtés.
+
+**Ce que la preuve n'a pas vu** : l'horloge du core après minuit, le délai réel de 12 h, « incertain », les réponses
+simultanées, un core d'avant contre le poste de la branche (tous par test) ; un seul modèle ; aucune instance.
