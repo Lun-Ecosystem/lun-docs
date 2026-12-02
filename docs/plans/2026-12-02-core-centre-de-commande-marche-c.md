@@ -152,8 +152,9 @@ Le cadrage ne les avait pas vus. Chacun porte sa proposition et ce qui la porte.
    `pending` attendent CrOliX ; le core écarte les autres en un seul endroit, à la lecture de la réponse (une carte sans
    statut lisible attend, comme aujourd'hui) ; le poste ne change pas sa réponse. *Porte :* code lu ; objection 3.
 2. **L'apprentissage du tri.** **Proposition :** un rangement exécuté seul sous la cause `natsume` ne crée pas
-   d'exemple d'apprentissage ; la proposition de tri en attente pour ce mail quitte l'attente comme aujourd'hui (le
-   mail a quitté la réception). Une carte validée par CrOliX apprend comme aujourd'hui. *Porte :* code lu (le code
+   d'exemple d'apprentissage ; la proposition de tri en attente pour ce mail quitte l'attente (le mail a quitté la
+   réception) **sans passer à « acceptée »** : la revue du 02/12 a montré que cet état compte, dans le résumé du
+   jour, comme un rangement fait avec l'accord de CrOliX. Une carte validée par CrOliX apprend comme aujourd'hui. *Porte :* code lu (le code
    nomme l'exemple « un geste humain ») ; jugement : un geste que personne n'a vu n'en est pas un ; objection 2.
 3. **Une demande dite, puis une réponse écrite à sa question.** **Proposition :** c'est une carte (choix 4). Le
    cadrage disait « une demande dite garde la carte » sans voir la reprise. *Porte :* code lu ; objection 1.
@@ -346,6 +347,12 @@ Dix objections (agent `lun:plan-challenger`, 02/12), chacune relue dans le code 
    « jamais » en échec passe par un test scripté et cinq tirages ; le vrai « Annuler » de la carte est joué.
 10. **Le réglage s'affiche pour tout poste ; la carte existe en attente pendant son exécution** (mineure).
     **Retenue** : la ligne ne s'affiche que pour un poste qui publie le rôle de son agent ; un test côté core.
+
+**Revue du code du poste (agent `lun:reviewer`, 02/12), rien de bloquant.** Deux corrections faites : un tour repris
+après la décision d'une carte n'applique plus « seule » (le droit a pu changer entre-temps, et la consigne de ce tour
+ne le dit pas) ; la proposition de tri ne passe plus à « acceptée » (écart 2). Laissé tel quel, dit ici : sous
+« jamais », la consigne de base nomme encore la préparation d'un brouillon, que l'agent n'a plus ; au pire un tour
+de plus, rien n'est créé.
 
 Trouvé exact par le contradicteur : les références du poste et du core citées plus haut, la limite de 150 lignes du
 standard, et les quatre assemblages (aucun chemin où un poste neuf exécute sans qu'un droit soit arrivé).
