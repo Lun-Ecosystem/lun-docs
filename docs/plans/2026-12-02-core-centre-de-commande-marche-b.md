@@ -7,12 +7,13 @@
 > (A, fusionnée le 01/12, pas déployée). **Part du core :** Lun'Anima, issue privée lun-anima#209 (le plan public ne
 > décrit rien de l'intérieur du core : il dit ce que le core doit tenir, au contrat).
 >
-> **Niveau :** `niveau:critique` proposé, **à confirmer par CrOliX** : le contrat, le core et l'agent d'un poste
-> changent ensemble.
+> **Niveau :** `niveau:critique`, confirmé par CrOliX le 02/12 : le contrat, le core et l'agent d'un poste changent
+> ensemble.
 >
 > **État :** deuxième version du 02/12, après le contradicteur (« à amender », douze objections, section plus bas).
-> Rien n'est codé, pas de PR. La mesure de la question (première tâche de B dans le plan de A) est faite. Ce qui n'a ni
-> fait mesuré ni source lue est écrit **hypothèse** : CrOliX le valide ou le corrige.
+> **Validé par CrOliX le 02/12** (« je valide »), avec les quatre recommandations de la fin du plan. PR du plan :
+> Lun-Ecosystem/lun-docs#269. La mesure de la question (première tâche de B dans le plan de A) est faite. Ce qui n'a
+> ni fait mesuré ni source lue reste écrit **hypothèse** jusqu'à sa preuve.
 
 **But de la marche B.** Quand une information manque et que seul le poste peut le voir, l'agent d'Acedia le dit par un
 retour typé, la question. Le core la lit, Natsume la pose à CrOliX, et la réponse revient à **la même demande** : après
@@ -488,7 +489,9 @@ reste sérieux. Les lignes de code qu'il cite ont été relues avant d'être ret
 | 11 | Dépôt public : l'intérieur du core | **Retenue.** Reformulé en comportement ; détail dans la part privée |
 | 12 | Affirmations fausses (« le filet existant », « la pastille existante ») | **Retenue.** Corrigées ; chiffres du 29/11 cités au cadrage, non relus |
 
-## Ce que CrOliX doit trancher
+## Ce que CrOliX a tranché
+
+Le 02/12, d'un bloc : « je valide ». Les quatre recommandations sont retenues telles qu'écrites.
 
 1. **P3 : un fait typé, sans état neuf (recommandé)**, ou un onzième état. *Porté par le code relu : la pastille vient
    des faits ; un état neuf touche beaucoup de lecteurs pour une valeur que les faits portent.*
