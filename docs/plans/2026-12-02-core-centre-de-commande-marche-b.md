@@ -137,7 +137,7 @@ Pour chacun : ce que le code ou la mesure dit, les options, la recommandation, *
 ### 1. P3, où vit la question : un fait typé, sans état neuf
 
 - *Options.* (a) **Un état existant, « en cours », avec un fait typé** : la demande reste en cours, la question est un
-  fait de la demande (`reply: 'question'`), pas une raison en texte. C'est l'option que le plan A nommait (« un état
+  fait de la demande, d'une sorte que le code lit, pas une raison en texte. C'est l'option que le plan A nommait (« un état
   existant avec une raison »), précisée : la raison est un fait que le code lit, pas un texte. (b) Un onzième état
   `question`. (c) « Proposé » : c'est une carte (accepter, refuser, modifier) ; une question n'a qu'une réponse libre.
 - **Recommandation : (a).** *Ce qui la porte : le code relu.* « À trancher » vient déjà des faits de la demande, pas de
