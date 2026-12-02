@@ -673,7 +673,8 @@ réponse de CrOliX reprend la même demande, une seule ligne au Journal, 12 h de
 vrai modèle : le poste tient tous ses seuils quand il reçoit la demande telle quelle ; deux seuils du core sont manqués
 (deux questions ouvertes, 25 sur 30 ; la mesure du 29/11 rejouée, sous son seuil avant comme après la marche). La
 preuve de bout en bout montre que la question sort rarement sur la chaîne entière, Natsume complétant la demande avant
-de la confier : à trancher par CrOliX (fin du plan). Restent la marche C (le droit), et ce que les écrans ont montré
+de la confier ; un essai borné d'une règle de plus côté core a manqué son seuil (17 sur 30 au mieux) et n'est pas
+livré : ce point devient un cadrage à part. Restent la marche C (le droit), et ce que les écrans ont montré
 (lun-anima#212, lun-acedia#152).
 
 **Rang 3, pendant la semaine.** Aucun code. Les tensions se notent, les questions restées sans fiche aussi ; la part
