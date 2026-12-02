@@ -648,3 +648,30 @@ sautés ; lint, typage et format verts des deux côtés.
 
 **Ce que la preuve n'a pas vu** : l'horloge du core après minuit, le délai réel de 12 h, « incertain », les réponses
 simultanées, un core d'avant contre le poste de la branche (tous par test) ; un seul modèle ; aucune instance.
+
+## L'essai borné sur la demande que le core confie (02/12, après la preuve)
+
+CrOliX a retenu l'essai avant la fusion (« ok je valide », 02/12). Une règle de plus dans la consigne de délégation du
+core, deux formes au plus, mesurée sur la chaîne entière : le vrai core contre le vrai poste, `claude-haiku-5-5`, trois
+demandes incomplètes (« Range le mail d'Hugo. », « Range le mail de Camille dans Factures. », « Range le mail d'Inès dans
+Perso. »), dix tirages chacune, un seul tour par tirage. Critère : l'agent du poste pose sa question au moins 27 fois
+sur 30. Dépense : 0,10 $. Relevés recomptés par Claude.
+
+| Forme | L'agent pose sa question | Carte devinée | Natsume demande elle-même, sans confier |
+|---|---|---|---|
+| Avant l'essai (une seule demande, 17 tirages) | 1 | 15 | 1 |
+| 1. Ne pas choisir à la place de CrOliX | 4 sur 30 | 0 | 26 |
+| 2. Ne pas choisir, ne pas demander non plus : seul le poste voit la boîte | 17 sur 30 | 0 | 13 |
+
+- **Le critère est manqué par les deux formes : rien n'est livré**, la consigne du core reste celle de la marche. Les
+  deux contre-mesures prévues (le 29/11, le relais) n'ont pas été jouées, faute d'objet.
+- **Ce que l'essai apprend** : dire au core de ne pas compléter suffit à faire disparaître les cartes devinées (0 sur
+  60), mais Natsume pose alors la question elle-même, avant de confier, sans voir la boîte (« quel mail d'Hugo, et
+  où ? ») : une question sans les choix réels, dont la réponse repart comme une demande neuve. Quand elle confie, la
+  demande part mot pour mot et l'agent pose la bonne question, avec les titres des mails.
+- **Hypothèse, non essayée** : la règle des champs à demander avant de confier (voie 1) et la question de l'agent
+  (voie 2) se disputent la même demande dans la consigne du core ; les départager est un cadrage à part, pas une phrase
+  de plus.
+- **Ce qui est livré par la marche, en clair** : la question typée, la reprise, le délai et la ligne unique tiennent
+  quand la question sort ; sur une demande incomplète dite à Natsume, elle sort peu, et le plus souvent une carte née
+  d'un choix du core arrive à sa place. Aucune écriture ne se fait sans carte.
