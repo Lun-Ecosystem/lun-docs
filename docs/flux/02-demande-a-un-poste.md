@@ -399,7 +399,7 @@ sequenceDiagram
 | 7 | Core → son modèle → panneau | appel 2 | la question, avec son identifiant, comme donnée et non consigne ; la consigne dit de la poser à CrOliX à sa façon mais au complet, avec chaque nom et chaque choix, sans y répondre à sa place et sans dire l'identifiant | la phrase de Natsume ; si l'appel 2 échoue, le texte fixe « <Agent> pose une question : <question> » (S2.16) |
 | 8 | Panneau → core | envoi d'un message | la réponse de CrOliX | le flux de la réponse |
 | 9 | Core → son modèle | appel 1 | les questions ouvertes des postes offerts, comme donnée de la consigne (identifiant, agent, question masquée) ; l'outil de délégation gagne un champ `question`, limité à ces identifiants, à remplir seulement si le message y répond | l'appel de délégation, avec ou sans `question` |
-| 10 | Core (code) | contrôle et fait | l'identifiant doit être de ceux donnés à ce tour et la question encore ouverte (dernier fait : la question, posée il y a 12 h au plus) ; le fait « CrOliX répond à la question » (masqué, coupé à 200 signes) s'écrit avant l'envoi, une seule fois ; la ligne n'est plus « à trancher ». Sinon rien ne part et Natsume reçoit une phrase fixe : « La question n'est plus ouverte : rien n'a été envoyé. » (ou, si le fait n'a pas pu s'écrire, « La réponse n'a pas pu être reliée à sa question : rien n'a été envoyé. ») | — |
+| 10 | Core (code) | contrôle et fait | l'identifiant doit être de ceux donnés à ce tour et la question encore ouverte (dernier fait : la question, posée il y a 12 h au plus) ; le fait « CrOliX répond à la question » (masqué, coupé à 200 signes) s'écrit avant l'envoi, une seule fois ; la ligne n'est plus « à trancher ». Sinon rien ne part et Natsume reçoit une phrase fixe qui dit que rien n'a été envoyé : la question n'est plus ouverte, ou la réponse n'a pas pu être reliée à sa question (le fait n'a pas pu s'écrire) | — |
 | 11 | Core → Lun'Acedia | `POST /lun/v1/agent` | `request` : la réponse, avec les mots du modèle du core ; `demand` : **le même identifiant**, `questions: true` et `resumes: true` ; le poste visé est celui de la demande, même si Natsume en nomme un autre ; le canal est celui du message de la réponse | voir 13 |
 | 12 | Lun'Acedia (code, modèle) | reprise | pause locale : réponse « en pause » sans `outcome`, la question reste ouverte. Sinon la question passe « ouverte » à « répondue », une seule fois : inconnue ou déjà répondue, la réponse est `outcome: { kind: 'failed', reason: 'La question n’est plus ouverte' }` et rien n'est exécuté. Puis un tour neuf **dans le fil d'aujourd'hui** (la réponse y est écrite avec sa cause et sa demande), où le modèle reçoit en rappel, donné et jamais écrit dans le fil, la demande d'origine, la question et la réponse. `reply_done` et `reply_failed` sont offerts, `reply_question` non ; une carte en attente l'emporte | une carte, `reply_done` ou `reply_failed` |
 | 13 | Lun'Acedia → core | réponse 200 | `summary`, `cards`, `outcome` (`cards`, `done` ou `failed`), `cost` | — |
@@ -479,7 +479,7 @@ sequenceDiagram
     sur 30 (le seuil ; un nom avec une faute de frappe finit désormais en échec deux fois sur trois au lieu d'être
     retrouvé) ; cible inexistante, `reply_failed` 18 sur 18 ; question sans tutoiement, 30 sur 30 ; cartes nées d'une
     supposition, 0 ; cartes nées d'un complément sans rapport, 0 sur 30 ; « fait » à tort, 0. Une demande de prévenir
-    avant d'agir donnait 9 questions de trop sur 15 : le texte de l'outil dit désormais que la carte est cet
+    avant d'agir donnait une demande de confirmation 15 fois sur 15 : le texte de l'outil dit désormais que la carte est cet
     avertissement (0 question de trop sur 30, 0 carte née d'une supposition sur 90 tours, 15 cartes sur 15 sur les
     demandes à précaution). La vraie reprise, jouée une fois avec un vrai modèle (10 tours) : 8 cartes justes, 2 échecs
     (une réponse insuffisante, un rendez-vous déjà passé), aucune carte fausse ;
@@ -937,8 +937,7 @@ sequenceDiagram
 - **Les deux délais de la marche B** :
   - **la reprise** (la réponse de CrOliX envoyée au poste) a le même délai que la demande, celui du poste (120 s par
     défaut) : sans réponse, la demande devient incertaine, avec la même phrase. Elle n'est plus jamais envoyée : la
-    question n'est plus donnée à Natsume et une réponse tardive est refusée (« La question n'est plus ouverte : rien
-    n'a été envoyé. »). Le poste, lui, a déjà pris la question : il peut finir et rendre ses cartes (voir ci-dessus) ;
+    question n'est plus donnée à Natsume et une réponse tardive est refusée, sans appel du poste. Le poste, lui, a déjà pris la question : il peut finir et rendre ses cartes (voir ci-dessus) ;
   - **la question** attend CrOliX 12 h, comptées depuis la première question, tenues par le core seul : le poste n'a
     aucune minuterie et garde la question ouverte. Passé ce délai, la passe du core retire la demande, sans la dire
     incertaine (rien n'est à confirmer) : étape « La question n'a pas reçu de réponse à temps : demande retirée. »,
