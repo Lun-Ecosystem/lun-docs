@@ -42,7 +42,7 @@ sur les actions directes. La consigne de l'assistante du core. La question de l'
 
 Les sept du cadrage, dans leur sens et leurs seuils, chacun avec sa preuve.
 
-- [ ] **1. Les frontières sont figées par des tests avant toute réécriture**, dans les deux dépôts. *Commits seuls,
+- [x] **1. Les frontières sont figées par des tests avant toute réécriture**, dans les deux dépôts. *Commits seuls,
       verts sur `main` (tâches 1a, 1b).*
 - [ ] **2. Sans droit, droit illisible, autre cause : tout se passe comme aujourd'hui.** Un poste d'avant ignore le
       champ ; un core d'avant n'en envoie pas. *Par test, et une fois sur la chaîne (tâches 3, 4, 5).*
@@ -174,15 +174,18 @@ agent lance des tests à la fois** : « en parallèle » veut dire qu'on écrit 
 
 ### 1. Les frontières figées (`lun:testeur`, 1a et 1b en parallèle, avec la tâche 2)
 
-- [ ] **1a. lun-acedia.** Commit seul, vert sur `main`, aucun code de production. **Tests nommés :** `a demand
+- [x] **1a. lun-acedia.** Commit seul, vert sur `main`, aucun code de production. **Tests nommés :** `a demand
       without right turns every write of the catalogue into a card` (énumère) ; `the immediate mode of the screen
       does not lift a card for a demand of the core` ; `a deletion is a card whatever the mode` ; `a delegated turn
       is offered the whole catalogue` ; `an unknown field of demand is ignored` ; `from is cleaned and cut at 40
       signs` ; `the instructions of a delegated turn without right are identical` (instantané). Le refus de `natsume`
       reste celui de `paths.test.ts`. *Preuve :* `npm test` vert ; une mutation de `handle` casse un test.
-- [ ] **1b. lun-anima.** Commit seul, vert sur `main`. Fige : ce qui part vers un poste avec et sans rôle d'agent, la
+      *Fait le 02/12 :* huit tests neufs (`server/src/agent/demand-frontiers.test.ts`), 1 582 tests verts, la mutation
+      de `handle` en casse trois ; `from` coupé à 40 signes était déjà figé (`command.test.ts`).
+- [x] **1b. lun-anima.** Commit seul, vert sur `main`. Fige : ce qui part vers un poste avec et sans rôle d'agent, la
       lecture d'une réponse, les réglages par poste, la ligne de la demande au Journal, le verrou de la voix. Noms :
-      lun-anima#209. *Preuve :* suite verte ; une mutation casse un test.
+      lun-anima#209. *Preuve :* suite verte ; une mutation casse un test. *Fait le 02/12 :* huit tests neufs, 4 507 tests
+      verts, deux mutations jouées.
 
 ### 2. Le contrat : un champ de plus (lun-docs, en parallèle de 1)
 
