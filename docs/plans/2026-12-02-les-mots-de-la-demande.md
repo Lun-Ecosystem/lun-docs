@@ -10,8 +10,9 @@
 > **Niveau :** `niveau:critique` : le contrat des postes et le chemin d'une demande changent.
 >
 > **État :** deuxième version du 02/12, après le contradicteur (« à amender », douze objections, section en fin de
-> plan). **À valider par CrOliX**, avec les trois écarts au cadrage dits plus bas. **Tout l'effet attendu de
-> l'option B est une hypothèse** tant que la tâche 1 n'est pas passée.
+> plan). **Validé par CrOliX le 02/12** (« je valide »), avec les trois écarts au cadrage dits plus bas. PR du plan :
+> Lun-Ecosystem/lun-docs#271. **Tout l'effet attendu de l'option B est une hypothèse** tant que la tâche 1 n'est pas
+> passée.
 
 **But.** Quand CrOliX dit « Range le mail d'Hugo » et que trois mails d'Hugo existent, la question doit venir de celui
 qui voit la boîte, l'agent du poste, avec les vrais choix. Aujourd'hui l'assistante du core complète la demande avant
@@ -58,7 +59,7 @@ Les sept du cadrage. Ce que le contradicteur y a fait ajouter est dit « amendé
       *Amendé :* un champ illisible ne fait perdre ni l'identifiant ni la question. *Test, et une fois sur la chaîne.*
 - [ ] **Barrières** : `lint`, `typecheck`, `format:check`, `npm test` (acedia, anima) ; `check`, `sync:check` (docs).
 
-## Trois écarts au cadrage, à valider avec le plan
+## Trois écarts au cadrage, validés avec le plan
 
 1. **La reprise ne porte pas les mots.** Le cadrage disait « et à la reprise de la même façon ». À la reprise, le
    message de CrOliX est sa réponse, que le poste reçoit déjà et donne à son agent ; l'agent n'a plus de question à
