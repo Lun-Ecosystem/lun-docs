@@ -47,6 +47,7 @@
 |---|---|---|
 | **une carte** | Une proposition de traitement préparée par un agent, ou par le tri d'un poste, qui attend dans une file que CrOliX la tranche. Elle appartient au poste qui l'a créée ; le core la relaie | la validation d'une action immédiate |
 | **une permission** | La validation d'une action immédiate sur le poste : elle bloque l'action tant que CrOliX n'a pas répondu (une fois, toujours, refuser) | une carte ; les accès Google d'Acedia |
+| **le droit** | Ce que Natsume peut faire chez un poste, réglé par CrOliX à l'Atelier, poste par poste : montrer d'abord (une carte, le défaut), seule (le geste fait sans carte, pour les sortes d'une liste fermée), jamais (02/12) | une permission ; les accès Google d'Acedia ; le mode de l'agent réglé à l'écran de son poste |
 | **un geste** | Ce que CrOliX fait sur une carte : valider, modifier, refuser | une action d'un agent |
 | **la validation groupée** | Un geste qui valide plusieurs cartes d'un coup, au-dessus du seuil de validation groupée ; elle s'ouvre pour corriger une carte (25/11) | « le lot » (le traitement quotidien de la bibliothèque) ; une carte qui envoie ou qui a des options |
 | **le seuil de validation groupée** | La confiance au-dessus de laquelle une proposition de tri entre dans la validation groupée ; jamais au-dessus du seuil par boîte (dans le code d'Acedia : `bulkThreshold`) | « le seuil de lot » |
