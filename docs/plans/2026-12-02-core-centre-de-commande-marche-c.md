@@ -11,7 +11,7 @@
 > **Niveau :** `niveau:critique` : le contrat, le chemin d'une écriture, un réglage qui lève une validation. **État :**
 > version amendée du 02/12, après le contradicteur (dix objections, réponses en fin de plan) et la relecture du code
 > par Claude. Les points C1 à C8, les sept critères et le périmètre du cadrage sont figés. Cinq écarts au cadrage
-> sont à valider par CrOliX (« Écarts au cadrage »). Rien n'est codé.
+> ont été validés par CrOliX avec le plan le 02/12 à 19 h 45 (« je valide », sans plafond de gestes). PR : #272.
 
 **But.** Un réglage du core, par poste, dit ce que l'assistante du core peut faire chez ce poste, à trois niveaux :
 « seule », « montrer d'abord » (par défaut), « jamais ». Il part avec la demande. L'agent du poste l'applique. Ce qui
@@ -143,7 +143,7 @@ phrase du 01/12 « une étiquette d'auteur, qui ne lève aucune carte » **se co
 carte, `right: 'alone'` en lève pour les sortes de la liste. Les deux assemblages d'avant dégradent vers la carte.
 Un numéro (`1.11`) ou une capacité publiée par le poste serait une décision de contrat de CrOliX, pas de ce plan.
 
-## Écarts au cadrage, à valider par CrOliX
+## Écarts au cadrage, validés par CrOliX le 02/12
 
 Le cadrage ne les avait pas vus. Chacun porte sa proposition et ce qui la porte.
 
@@ -186,7 +186,7 @@ agent lance des tests à la fois** : « en parallèle » veut dire qu'on écrit 
 
 ### 2. Le contrat : un champ de plus (lun-docs, en parallèle de 1)
 
-- [ ] **Fichiers :** `standards/contrat-satellite.md` (ligne d'`AgentRequest`, paragraphe des ajouts) et sa copie du
+- [x] **Fichiers :** `standards/contrat-satellite.md` (ligne d'`AgentRequest`, paragraphe des ajouts) et sa copie du
       plugin (`npm run sync`). **Comportement :** `demand.right?: 'show' | 'alone' | 'never'` ; absent, inconnu ou
       illisible : `show` ; ne vaut que sous la cause `natsume` ; `alone` ne vaut qu'à l'écrit, demande d'origine et
       reprise comprises ; seules les cartes `pending` attendent CrOliX ; la phrase « qui ne lève aucune carte » du
