@@ -148,9 +148,10 @@ const gestures = [
   { name: 'start', slots: ['app'], calls: (s, [a]) => [compose('up', '-d', a)] },
   { name: 'stop', slots: ['app'], calls: (s, [a]) => [compose('stop', a)] },
   { name: 'restart', slots: ['app'], calls: (s, [a]) => [compose('restart', a)] },
-  { name: 'pull', slots: [], calls: (s) => [compose('pull'), ['docker', 'logout', 'registry.example.test']] },
+  { name: 'pull', slots: [], calls: (s) => [compose('pull')] },
   { name: 'volumes-create', slots: [], calls: () => ['app-a-data', 'app-b-data', 'app-c-data'].map((v) => ['docker', 'volume', 'create', v]) },
-  { name: 'deploy', slots: ['app', 'version'], calls: (s, [a, v]) => [['deploy.sh', a, v], ['docker', 'logout', 'registry.example.test']] },
+  { name: 'deploy', slots: ['app', 'version'], calls: (s, [a, v]) => [['deploy.sh', a, v]] },
+  { name: 'logout', slots: [], calls: () => [['docker', 'logout', 'registry.example.test']] },
   { name: 'trial-load', slots: ['app', 'date'], calls: (s, [a, d]) => [trial('run', '--rm', '--entrypoint', 'cp', `trial-${a}`, `/copies/${a}-${d}.db`, `data/${a}.db`)] },
   { name: 'trial-up', slots: ['app'], calls: (s, [a]) => [trial('up', '-d', `trial-${a}`)] },
   { name: 'trial-health', slots: ['app'], calls: (s, [a]) => [trial('ps', '-q', `trial-${a}`), ['docker', 'inspect', '--format', '{{.State.Health.Status}}', `id-trial-${a}`]] },
@@ -175,11 +176,11 @@ test('gesture deploy: the word rollback, on each app of the list', () => {
   for (const a of ['app-a', 'app-b', 'app-c']) {
     const s = sandbox();
     assert.equal(play(s, `deploy ${a} rollback`).status, 0);
-    assert.deepEqual(shape(s), [['deploy.sh', a, 'rollback'], ['docker', 'logout', 'registry.example.test']]);
+    assert.deepEqual(shape(s), [['deploy.sh', a, 'rollback']]);
   }
   const s = sandbox();
   assert.equal(play(s, 'deploy app-b 10.20.30').status, 0);
-  assert.deepEqual(shape(s), [['deploy.sh', 'app-b', '10.20.30'], ['docker', 'logout', 'registry.example.test']]);
+  assert.deepEqual(shape(s), [['deploy.sh', 'app-b', '10.20.30']]);
 });
 test('gesture env-length: the length of one value, never the value', () => {
   const s = sandbox();
@@ -199,12 +200,12 @@ test('gesture copy-line: only the fixed line of the log, never the pairing code'
   assert.match(r.out, /Base copied/);
   assert.doesNotMatch(r.out + r.err, /123456|Pairing|another line/);
 });
-test('gesture pull: the registry is left even when the pull fails, and the pull code is returned', () => {
+test('gesture pull: the registry is not left even when the pull fails, and the pull code is returned', () => {
   const s = sandbox();
   fs.writeFileSync(path.join(s.dir, 'state', 'fail-compose-pull'), '5');
   const r = play(s, 'pull');
   assert.equal(r.status, 5);
-  assert.deepEqual(shape(s), [compose('pull'), ['docker', 'logout', 'registry.example.test']]);
+  assert.deepEqual(shape(s), [compose('pull')]);
 });
 test('the code of the command is returned when a gesture ran', () => {
   const s = sandbox();
@@ -357,13 +358,13 @@ test('the values of the instance are in the door: the environment changes none, 
   assert.equal(play(s, 'env-length app-a OTHER_TOKEN', { env }).status, 66);
   assert.equal(play(s, 'start app-a', { env }).status, 0);
   assert.equal(play(s, 'pull', { env }).status, 0);
-  assert.deepEqual(shape(s), [compose('up', '-d', 'app-a'), compose('pull'), ['docker', 'logout', 'registry.example.test']]);
+  assert.deepEqual(shape(s), [compose('up', '-d', 'app-a'), compose('pull')]);
   assert.ok(!fs.existsSync(path.join(s.dir, 'state', 'evil-ran')));
   assert.equal(logLines(s).length, 4);
 });
 test('the journal cannot be written: nothing runs, 67', () => {
   const s = sandbox({ logDir: path.join(os.tmpdir(), 'gate-no-such-dir', 'sub') });
-  for (const req of ['ps', 'start app-a', 'deploy app-a 1.2.3']) {
+  for (const req of ['ps', 'start app-a', 'deploy app-a 1.2.3', 'logout']) {
     const r = play(s, req);
     assert.equal(r.status, 67, req);
     assert.equal(r.out, '');
@@ -621,12 +622,12 @@ test('a connection cut during a deployment: the deploy script reaches its own re
   assert.ok(fs.existsSync(stateOf(s, 'rescued')), 'the recovery of the deploy script ran');
   assert.ok(!fs.existsSync(stateOf(s, 'finished')), 'it left by its error path, at the failed write');
 });
-test('a connection cut during a pull: the registry is left all the same', async () => {
+test('a connection cut during a pull: the registry is not left', async () => {
   const s = sandbox();
   const calls = toSh(stateOf(s, 'calls'));
   fakeIn(s, 'bin', 'docker', `printf '@@ docker x\\n' >> '${calls}'\nfor a in "$@"; do printf '%s\\n' "$a" >> '${calls}'; done\ncase " $* " in *" pull "*) set -e\n${SLOW_WRITES};; esac\n`);
   await cutWhileRunning(s, 'pull');
-  assert.deepEqual(shape(s), [compose('pull'), ['docker', 'logout', 'registry.example.test']]);
+  assert.deepEqual(shape(s), [compose('pull')]);
 });
 
 test('the commands get an empty environment: the search path of the door, the home folder, nothing of the session', () => {
@@ -685,10 +686,10 @@ test('an error of the stack tool or of the deploy script stays on the host: one 
 
 test('the deploy folder cannot be entered: nothing runs, 68, and the journal says refused', () => {
   const s = sandbox({ header: { LUN_DEPLOY_DIR: '/no/such/folder' } });
-  for (const req of ['ps', 'start app-a', 'deploy app-a 1.2.3']) assert.equal(play(s, req).status, 68, req);
+  for (const req of ['ps', 'start app-a', 'deploy app-a 1.2.3', 'logout']) assert.equal(play(s, req).status, 68, req);
   assert.deepEqual(shape(s), []);
   const lines = logLines(s);
-  assert.equal(lines.length, 3);
+  assert.equal(lines.length, 4);
   for (const l of lines) assert.match(l, / refused$/);
 });
 test('env-length: the first line of that name, the value as written, quotes counted', () => {
@@ -769,7 +770,7 @@ test('a trial file with a name of its own passes, in a folder or not', () => {
 test('the errors file cannot be written: nothing runs, the journal says refused, 67', () => {
   const s = sandbox();
   fs.mkdirSync(`${s.logFile}.errors`); // a folder where the file should be
-  for (const req of ['up', 'deploy app-a 1.2.3', 'ps', 'gestes']) {
+  for (const req of ['up', 'deploy app-a 1.2.3', 'ps', 'gestes', 'logout']) {
     const r = play(s, req);
     assert.equal(r.status, 67, req);
     assert.equal(r.out, '');
@@ -777,37 +778,85 @@ test('the errors file cannot be written: nothing runs, the journal says refused,
   }
   assert.deepEqual(shape(s), [], 'nothing ran');
   const lines = logLines(s);
-  assert.equal(lines.length, 4);
+  assert.equal(lines.length, 5);
   for (const l of lines) assert.match(l, / refused$/);
 });
 
 // ---------------------------------------------------------------------------------------------------
-// 10. A deployment may pull an image: the registry is left whatever it gave, as after a pull.
+// 10. The door keeps the registry: pull and deploy never leave it, even when they fail or the connection is cut;
+//     the gesture logout leaves it, and nothing else (lun-docs#230).
 // ---------------------------------------------------------------------------------------------------
 const LOGOUT = ['docker', 'logout', 'registry.example.test'];
-test('gesture deploy: the registry is left after a deployment that succeeds, and its code is returned', () => {
+const noLogout = (s) => assert.ok(!shape(s).some((c) => c[0] === 'docker' && c[1] === 'logout'), 'docker logout was played');
+test('gesture deploy: the registry is not left after a deployment that succeeds, and its code is returned', () => {
   const s = sandbox();
   assert.equal(play(s, 'deploy app-a 1.2.3').status, 0);
-  assert.deepEqual(shape(s), [['deploy.sh', 'app-a', '1.2.3'], LOGOUT]);
+  assert.deepEqual(shape(s), [['deploy.sh', 'app-a', '1.2.3']]);
+  noLogout(s);
 });
-test('gesture deploy: the registry is left after a deployment that fails, and the code of the deployment is returned', () => {
+test('gesture deploy: the registry is not left after a deployment that fails, and the code of the deployment is returned', () => {
   const s = sandbox();
   const calls = toSh(s.callsFile);
   fakeIn(s, 'deploy', 'deploy.sh', `printf '@@ deploy.sh x\\n' >> '${calls}'\nfor a in "$@"; do printf '%s\\n' "$a" >> '${calls}'; done\nexit 3\n`);
   assert.equal(play(s, 'deploy app-a rollback').status, 3);
-  assert.deepEqual(shape(s), [['deploy.sh', 'app-a', 'rollback'], LOGOUT]);
-  // The code of the deployment, not the one of leaving the registry.
-  fs.writeFileSync(path.join(s.dir, 'state', 'fail-logout-registry.example.test'), '9');
-  assert.equal(play(s, 'deploy app-a 1.2.3').status, 3);
+  assert.deepEqual(shape(s), [['deploy.sh', 'app-a', 'rollback']]);
+  noLogout(s);
 });
-test('gesture deploy: the registry is left even when the connection is cut during the deployment', async () => {
+test('gesture deploy: the registry is not left when the connection is cut during the deployment', async () => {
   const s = sandbox();
   fakeIn(s, 'deploy', 'deploy.sh', `set -e\n${SLOW_WRITES}`);
   await cutWhileRunning(s, 'deploy app-a 1.2.3');
-  assert.deepEqual(shape(s), [LOGOUT]);
+  assert.deepEqual(shape(s), []);
 });
-test('gestes says that deploy leaves the registry, and the door is at version 4', () => {
+test('gesture pull: the registry is not left after a pull that succeeds, and a failing leave would change nothing', () => {
   const s = sandbox();
-  assert.match(play(s, 'gestes').out, /^deploy <app> <version\|rollback>.*then leave the registry/m);
-  assert.equal(play(s, 'version').out.trim(), '4');
+  fs.writeFileSync(path.join(s.dir, 'state', 'fail-logout-registry.example.test'), '9');
+  assert.equal(play(s, 'pull').status, 0);
+  assert.deepEqual(shape(s), [compose('pull')]);
+  noLogout(s);
+});
+test('gesture logout: plays docker logout of the registry and nothing else, never compose nor the deploy script', () => {
+  const s = sandbox();
+  const r = play(s, 'logout');
+  assert.equal(r.status, 0, r.err);
+  assert.deepEqual(shape(s), [LOGOUT]);
+  assert.ok(!callsOf(s).some((c) => c.cmd === 'deploy.sh' || c.args[0] === 'compose'));
+  assert.doesNotMatch(r.out + r.err, /registry\.example/);
+  assert.equal(logLines(s).length, 1);
+  assert.match(logLines(s)[0], /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ logout accepted$/);
+});
+test('gesture logout: the code of docker logout is returned, and its failure shows no registry name', () => {
+  const s = sandbox();
+  fs.writeFileSync(path.join(s.dir, 'state', 'fail-logout-registry.example.test'), '9');
+  const r = play(s, 'logout');
+  assert.equal(r.status, 9);
+  assert.deepEqual(shape(s), [LOGOUT]);
+  assert.doesNotMatch(r.out + r.err, /registry\.example/);
+  assert.equal(logLines(s).length, 1);
+  assert.match(logLines(s)[0], / logout accepted$/);
+});
+test('gesture logout: what the engine says of the registry stays on the host', () => {
+  const s = sandbox();
+  fakeIn(s, 'bin', 'docker', "echo 'Removing login credentials for registry.example.test'\necho 'no credentials for registry.example.test' >&2\nexit 4\n");
+  const r = play(s, 'logout');
+  assert.equal(r.status, 4);
+  assert.doesNotMatch(r.out + r.err, /registry\.example/);
+  assert.match(r.err, /the gesture failed \(4\)/);
+});
+test('gesture logout: an argument too many is refused, 66, and nothing runs', () => {
+  const s = sandbox();
+  for (const req of ['logout app-a', 'logout registry.example.test', 'logout -a']) assert.equal(play(s, req).status, 66, req);
+  assert.deepEqual(shape(s), []);
+  for (const l of logLines(s)) assert.match(l, / logout refused$/);
+});
+test('gestes lists pull, deploy and logout in their words, logout right after deploy, and the door is at version 5', () => {
+  const s = sandbox();
+  const lines = listed(play(s, 'gestes'));
+  const at = (name) => lines.findIndex((l) => l.split(/\s+/)[0] === name);
+  assert.ok(lines.includes('pull'.padEnd(33) + 'pull the images'), 'pull');
+  assert.ok(lines.includes('deploy <app> <version|rollback>  put one app at a version, or back at the one before'), 'deploy');
+  assert.ok(lines.includes('logout'.padEnd(33) + 'leave the registry'), 'logout');
+  assert.equal(at('logout'), at('deploy') + 1, 'logout follows deploy');
+  assert.doesNotMatch(lines.join('\n'), /then leave the registry/);
+  assert.equal(play(s, 'version').out.trim(), '5');
 });

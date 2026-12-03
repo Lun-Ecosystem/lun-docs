@@ -131,9 +131,10 @@ case "$gesture" in
       'start <app>                      start one app' \
       'stop <app>                       stop one app' \
       'restart <app>                    restart one app' \
-      'pull                             pull the images, then leave the registry' \
+      'pull                             pull the images' \
       'volumes-create                   create the volumes of the bases' \
-      'deploy <app> <version|rollback>  put one app at a version, or back at the one before, then leave the registry' \
+      'deploy <app> <version|rollback>  put one app at a version, or back at the one before' \
+      'logout                           leave the registry' \
       'trial-load <app> <date>          load the copy of a day into the trial of one app' \
       'trial-up <app>                   start the trial of one app' \
       'trial-health <app>               the health of the trial of one app'
@@ -141,7 +142,7 @@ case "$gesture" in
 
   version)
     words 1 "$#"; accept
-    printf '%s\n' '4'
+    printf '%s\n' '5'
     ;;
 
   ps)
@@ -235,12 +236,9 @@ case "$gesture" in
     compose restart "$2"
     ;;
 
-  pull) # the registry is left whatever the pull gave
+  pull) # the registry is kept: CrOliX enters it himself, the gesture logout leaves it (lun-docs#230)
     words 1 "$#"; accept
     compose pull
-    pulled=$?
-    docker logout "$LUN_REGISTRY"
-    exit "$pulled"
     ;;
 
   volumes-create) # creating a volume that exists changes nothing
@@ -250,12 +248,14 @@ case "$gesture" in
     done
     ;;
 
-  deploy) # the deploy script of the stack; it may pull: the registry is left whatever it gave
+  deploy) # the deploy script of the stack; it may pull: the registry is kept, as after a pull
     words 3 "$#"; is_app "$2"; is_version "$3"; accept
     quiet "$LUN_DEPLOY_DIR/$LUN_DEPLOY_SCRIPT" "$2" "$3"
-    deployed=$?
-    docker logout "$LUN_REGISTRY"
-    exit "$deployed"
+    ;;
+
+  logout) # what the engine says names the registry: it stays on the host
+    words 1 "$#"; accept
+    quiet docker logout "$LUN_REGISTRY" > /dev/null
     ;;
 
   trial-load) # apart from the real base: the trial stack only

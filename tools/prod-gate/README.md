@@ -22,7 +22,7 @@ porte, parce qu'elle est posée **hors d'atteinte** du compte de la session.
 `health <app>`, `volumes`, `versions`, `memory`, `container-memory`, `space`, `services`, `copy-line <app>`,
 `copies <app>`, `node-time <app>`, `image-digest <app>`, `env-length <app> <name>`. Action : `up`,
 `start <app>`, `stop <app>`, `restart <app>`, `pull`, `volumes-create`, `deploy <app> <version|rollback>`,
-`trial-load <app> <date>`, `trial-up <app>`, `trial-health <app>`. Chaque geste est un bloc court de
+`logout`, `trial-load <app> <date>`, `trial-up <app>`, `trial-health <app>`. Chaque geste est un bloc court de
 `prod-gate.sh`, avec sa commande en clair.
 
 Une demande tient en 200 caractères et quatre mots, séparés par une seule espace, dans `[A-Za-z0-9./_ -]`.
@@ -47,8 +47,16 @@ Une demande tient en 200 caractères et quatre mots, séparés par une seule esp
   écrit dans son en-tête), fixe son chemin de recherche et coupe l'entrée de la session.
 - **Une connexion coupée** pendant un geste ne tue rien : le script de déploiement va au bout, ou à son
   rattrapage s'il échoue.
-- **Le registre est toujours quitté** après `pull` et après `deploy` (qui peut tirer une image), quoi que le
-  geste ait rendu : son code de sortie reste celui du tirage ou du déploiement.
+- **Le registre n'est plus quitté** après `pull` ni après `deploy` (décidé par CrOliX le 03/12/2026,
+  lun-docs#230) : les images sont privées, et une connexion faite une fois sert à tous les gestes qui
+  tirent. La porte ne s'y connecte jamais elle-même : c'est CrOliX qui le fait, depuis le compte de la
+  session (« Le registre », plus bas). Le geste `logout` le quitte ; ce que le moteur en dit reste sur
+  l'hôte.
+- **Ce que cela laisse sur l'hôte** : le jeton du registre, lisible dans le dossier de configuration du
+  moteur de ce compte, jusqu'au geste `logout` ou à sa date de fin. Qui prend ce compte pilote le
+  moteur de conteneurs de l'hôte, jeton ou non ; le jeton y ajoute la lecture des paquets privés que son propriétaire
+  peut lire, ceux de la pile et les autres, donc le code construit des apps. Rien de plus s'il ne donne
+  que la lecture des paquets.
 
 ## La poser
 
@@ -91,8 +99,8 @@ avec son propre compte.
    si le système de fichiers le permet, les passer en ajout seul (`chattr +a`).
 4. **Le compte de la session.** Sans mot de passe utilisable (`passwd -l`). Son dossier personnel
    appartient à root et ne garde **aucun fichier de clés** ni fichier de démarrage du shell ; seul le dossier
-   de configuration du moteur de conteneurs y appartient au compte (le tirage s'y connecte et s'en
-   déconnecte). Son shell de connexion est un `sh` : c'est lui qui lance la porte.
+   de configuration du moteur de conteneurs y appartient au compte (la connexion au registre s'y écrit, le
+   geste `logout` l'en retire). Son shell de connexion est un `sh` : c'est lui qui lance la porte.
 5. **Le bloc du serveur SSH, pour ce compte seulement.** Ne pas changer le fichier des clés autorisées de
    tout le serveur : cela retirerait leurs clés à tous les autres comptes, celui de CrOliX compris.
 
@@ -183,6 +191,28 @@ Depuis le terminal de CrOliX, avec la clé de la session :
 Retirer la ligne du fichier des clés du compte : la clé n'ouvre plus rien. Puis retirer le bloc `Match`,
 recharger le serveur SSH, supprimer le script et, si on ne les garde pas, le journal et son fichier
 d'erreurs.
+
+## Le registre
+
+Les images sont privées : sans connexion, ni `pull` ni `deploy` ne tirent rien. La connexion est un geste de
+CrOliX, jamais de la session ni de la porte.
+
+1. **Le jeton** : créé par CrOliX chez l'hébergeur des images, avec **la lecture des paquets pour seul droit**
+   et **une date de fin**. Jamais un jeton qui écrit, ni un jeton d'administration.
+2. **La connexion**, depuis un compte d'administration de l'hôte, au nom du compte de la session et avec son
+   dossier personnel (c'est là que le moteur écrit) ; le jeton se tape à la demande, il n'est pas dans la
+   commande :
+
+   ```
+   sudo -u session-example -H docker login registry.example.test -u <compte>
+   ```
+
+   **À vérifier sur l'hôte** : que le moteur a écrit dans le dossier personnel que la porte fixe (`LUN_HOME`).
+   La preuve est un `pull` joué par la porte, qui réussit.
+3. **La durée** : la connexion tient jusqu'au geste `logout` ou à la fin du jeton. À la fin du jeton, un
+   tirage échoue (un `deploy` dont l'image est déjà sur l'hôte passe encore) : refaire les étapes 1 et 2.
+4. **Pour la couper** : le geste `logout`, par la session ou par CrOliX ; ou révoquer le jeton chez
+   l'hébergeur, ce qui vaut partout. Un `logout` refusé (67 ou 68) n'a rien quitté : révoquer le jeton.
 
 ## Ajouter un geste
 
