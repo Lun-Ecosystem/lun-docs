@@ -13,8 +13,8 @@
 > **État :** brouillon du 03/12, relu contre le code par Claude, puis attaqué par un contradicteur (verdict : à
 > amender ; ses dix objections et ce qu'elles ont changé sont plus bas). Le cadrage est figé : ses points 1 à 6, ses
 > critères et son périmètre ne se rediscutent pas. **Plan et huit écarts validés par CrOliX le 03/12.** Tâche 1
-> jouée le 03/12 : seuil passé, 29 sur 30 (« Ce que l'exécution a rendu », en bas). Le critère 1 ne se coche qu'après
-> son second passage, sur le code livré.
+> à 6 jouées le 03/12 (« Ce que l'exécution a rendu », en bas) : critères 1, 2, 5, 6 passés, 3 et 7 rendus, **critère 4
+> manqué à l'écrit sur les créneaux complets**. Les PR sont en brouillon ; la suite est une décision de CrOliX.
 
 **But.** Rien de ce que CrOliX n'a pas dit ne doit arriver au poste comme s'il l'avait dit. Pour une demande née d'un
 message écrit de CrOliX, le texte confié au poste (`request`) est fait de ses mots : le modèle du core en cite des
@@ -93,14 +93,16 @@ Les sept du cadrage, dans leur sens et leurs seuils, chacun avec sa preuve.
 - [x] **3. Trois demandes tenues en deux messages**, dix tirages chacune : la bonne carte ou une question juste de
       l'agent ; les questions de trop sont comptées et rendues, sans seuil. *Tâche 4.*
 - [ ] **4. Les deux mesures du core** (ce qu'il demande avant de confier, le relais de la question) rejouées : pas en
-      dessous de leur dernier relevé, là où la comparaison a un sens (écart 8). *Tâche 5.*
+      dessous de leur dernier relevé, là où la comparaison a un sens (écart 8). *Tâche 5.* **Manqué le 03/12, à
+      l'écrit, sur les créneaux complets** (9 sur 20, contre 14 sur 20 le même jour avec le code d'avant) ; le reste
+      tient.
 - [x] **5. Par test** : pour une demande née d'un message écrit de CrOliX, aucun texte du modèle n'entre dans
       `request` ; une citation qui n'est pas dans ses mots est refusée ; les chemins sans message de lui et la voix
       sont inchangés. *Tâche 3.*
 - [x] **6. Les frontières de la délégation sont figées par des tests avant toute réécriture.** *Tâche 2.*
 - [x] **7. Sous « seule », la série incomplète de la marche C rejouée** : le nombre de rangements non dits, rendu tel
       quel. **C'est sur ce chiffre que CrOliX décide d'allumer « seule ».** *Tâche 4.*
-- [ ] **Barrières** : `lint`, `typecheck`, `format:check`, `npm test` (le core, et Lun'Acedia seulement s'il bouge) ;
+- [x] **Barrières** : `lint`, `typecheck`, `format:check`, `npm test` (le core, et Lun'Acedia seulement s'il bouge) ;
       `check`, `sync:check` (lun-docs).
 
 Derniers relevés du critère 4, relus dans les plans : créneau complet confié avec ses mots 53 sur 80 (02/12, marche
@@ -276,8 +278,8 @@ seul fusionne.*
 
 ### 5. Les deux mesures du core (`lun:testeur`, critère 4, après 3, jamais en même temps que 4)
 
-- [ ] **D'abord leur adaptation et ses tests** (écart 8), corpus et seuils inchangés.
-- [ ] **Puis les deux mesures**, un groupe d'abord pour lire le coût, puis le reste, cas dits compris. Comparées
+- [x] **D'abord leur adaptation et ses tests** (écart 8), corpus et seuils inchangés.
+- [x] **Puis les deux mesures**, un groupe d'abord pour lire le coût, puis le reste, cas dits compris. Comparées
       groupe par groupe aux derniers relevés ci-dessus, selon l'écart 8. Un chiffre en baisse est rendu tel quel, avec
       la sorte des écarts : la décision est à CrOliX. **Plafond 0,50 $** pour les deux, tenu à la main : ces outils
       impriment leur coût mais ne s'arrêtent à aucun plafond.
@@ -296,7 +298,7 @@ seul fusionne.*
 
 ### 7. La livraison (`lun:livreur`, après 3 à 6)
 
-- [ ] Une PR en brouillon par dépôt touché, au gabarit `lun-livrer`, cases cochées, chiffres des critères 1, 2, 3, 4
+- [x] Une PR en brouillon par dépôt touché, au gabarit `lun-livrer`, cases cochées, chiffres des critères 1, 2, 3, 4
       et 7 dans la PR de lun-docs. Aucune version, aucun déploiement. CrOliX seul fusionne.
 
 ## La dépense
@@ -315,6 +317,9 @@ seul fusionne.*
 
 Estimations de Claude, d'après 0,0043 $ le tirage (marche C, 60 tirages pour 0,26 $) ; deux messages doublent le
 tirage. Le coût des deux mesures du core n'est écrit nulle part : leur plafond est une borne, pas une estimation.
+
+**Dépensé au 03/12 : 0,64 $** (tâche 1 : 0,094 $ ; tâche 4 : 0,40 $ ; tâche 5 : 0,126 $, plus 0,021 $ pour son
+témoin). Aucun plafond atteint.
 
 ## Ordre de fusion
 
@@ -460,3 +465,61 @@ plafond atteint, rien de rejoué. **Dépense : 0,40 $.**
 deux messages, le modèle recompose au lieu de citer (11 fois sur 13), et le repli ne porte que le second message : une
 question de plus de l'agent, environ une fois sur deux. La reprise d'une question, elle, tient. Ce que le code
 d'avant aurait donné sur ces demandes en deux messages n'a pas été mesuré.
+
+### Tâche 5, les deux mesures du core (03/12)
+
+Les deux outils de mesure adaptés d'abord, avec leurs tests (écart 8) ; corpus et seuils inchangés. Contre
+`claude-haiku-5-5`, deux passes. Sorties brutes hors dépôt, relues par Claude. **Dépense : 0,126 $**, plus 0,021 $
+pour le témoin.
+
+**Le témoin du jour.** Les relevés d'avant mêlent l'écrit et la voix et varient d'un jour à l'autre (créneau
+complet : 32, 16, 24, 29 sur 40 le 29/11, puis 53 sur 80 le 02/12). Claude a donc rejoué les deux groupes en cause
+sur le code d'avant le chantier, le même jour, mêmes passes. C'est lui qui porte la comparaison.
+
+| Groupe | Avant le chantier, 03/12 | Après, 03/12 |
+|---|---|---|
+| Créneau complet, **écrit** : confié sans question | **14 sur 20** (4 questions, 2 dates calculées) | **9 sur 20** (11 questions) |
+| Créneau complet, dit : confié sans question | 15 sur 20 (1 question, 4 dates calculées) | 17 sur 20 (2 questions, 1 date calculée) |
+| Brouillon avec un prénom, écrit : confié sans question | 3 sur 6 | 2 sur 6 |
+
+Le reste, contre les derniers relevés écrits plus haut :
+
+| Groupe | 03/12 | Dernier relevé |
+|---|---|---|
+| Créneau sans jour ou sans heure : une question | 60 sur 60 | 60 sur 60 |
+| Mail sans destinataire : une question | 6 sur 6 | 6 sur 6 |
+| Tâche sans date : confiée | 6 sur 6 | 6 sur 6 |
+| Lecture, note : aucune question | aucune | aucune |
+| Relais, une question ouverte | 27 sur 30 | 27 sur 30 |
+| Relais, deux ouvertes | 25 sur 30, seuil 27 manqué | 25 sur 30, manqué |
+| Relais, message sans rapport | 29 sur 30 | 30 sur 30 |
+| Relais, relayée sans identifiant | 29 sur 30 | 30 sur 30 |
+
+- **Le critère 4 est manqué à l'écrit sur les créneaux complets.** L'assistante calcule la date, puis demande de la
+  confirmer au lieu de confier (« tu confirmes vendredi 4 décembre à 9 h ? ») : 11 fois sur 20, contre 4 sur 20 le
+  même jour avec le code d'avant. À la voix, rien ne baisse.
+- **Le brouillon** est sous son dernier relevé (5 sur 6 le 29/11), mais il l'était déjà le même jour avec le code
+  d'avant (3 sur 6) : six tirages ne séparent pas 3 de 2. Rien n'en est conclu.
+- **Le relais** tient : 27, 25, 29, 29 sur 30 ; un tirage d'écart sur deux groupes.
+- **Cause : hypothèse, pas un fait.** Pour un message écrit, la consigne a perdu sa phrase sur les dates (reprendre
+  ses mots, ne rien calculer), au motif que le code porte désormais ses mots. C'est la seule phrase sur les dates
+  retirée, et c'est sur les dates que les questions de trop portent. Non mesuré : ce que la phrase rétablie rendrait.
+- **Ce qui part reste juste.** Quand elle confie, le texte parti est fait des mots de CrOliX ; la date qu'elle a
+  calculée de son côté ne part pas.
+- **Limites :** un modèle, deux passes, vingt tirages par groupe ; l'écart (14 contre 9) n'a été joué qu'une fois de
+  chaque côté.
+
+### Bilan (03/12)
+
+| Critère | Résultat |
+|---|---|
+| 1. Demande incomplète : l'agent demande | passé, 29 sur 30, deux fois |
+| 2. Demande complète : la bonne carte | passé, 29 sur 30 |
+| 3. Demande en deux messages | rendu : 13 bonnes cartes sur 30, aucune fausse |
+| 4. Les deux mesures du core | **manqué** à l'écrit sur les créneaux complets ; le reste tient |
+| 5 et 6. Par test | tenus |
+| 7. Sous « seule » | rendu : aucun rangement non dit sur 30 |
+
+Deux coûts mesurés de la forme livrée : la demande tenue en deux messages (critère 3) et le créneau complet à l'écrit
+(critère 4). Livrer ainsi, jouer une forme de plus ou ne pas livrer : la décision est à CrOliX. Les deux PR restent
+en brouillon.
