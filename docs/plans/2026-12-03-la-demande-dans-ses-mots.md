@@ -12,8 +12,9 @@
 >
 > **État :** brouillon du 03/12, relu contre le code par Claude, puis attaqué par un contradicteur (verdict : à
 > amender ; ses dix objections et ce qu'elles ont changé sont plus bas). Le cadrage est figé : ses points 1 à 6, ses
-> critères et son périmètre ne se rediscutent pas. **Huit écarts, dits plus bas, sont à valider par CrOliX avant la
-> tâche 1.** Rien n'est codé ni mesuré. **Rien n'est livré tant que la tâche 1 n'a pas passé son seuil.**
+> critères et son périmètre ne se rediscutent pas. **Plan et huit écarts validés par CrOliX le 03/12.** Tâche 1
+> jouée le 03/12 : seuil passé, 29 sur 30 (« Ce que l'exécution a rendu », en bas). Le critère 1 ne se coche qu'après
+> son second passage, sur le code livré.
 
 **But.** Rien de ce que CrOliX n'a pas dit ne doit arriver au poste comme s'il l'avait dit. Pour une demande née d'un
 message écrit de CrOliX, le texte confié au poste (`request`) est fait de ses mots : le modèle du core en cite des
@@ -108,7 +109,7 @@ question, 60 sur 60 (29/11) ; mail sans destinataire 6 sur 6 ; brouillon 5 sur 6
 une question ouverte 27 sur 30, **deux ouvertes 25 sur 30 (seuil 27 manqué)**, sans rapport 30 sur 30, relayée sans
 identifiant 30 sur 30 (02/12, marche B). Leur coût n'est écrit nulle part : non retrouvé.
 
-## Écarts au cadrage, à valider par CrOliX
+## Écarts au cadrage, validés par CrOliX le 03/12
 
 Le cadrage ne les avait pas vus. Chacun porte le fait qui l'impose, une proposition, et ce qui la porte.
 
@@ -190,31 +191,31 @@ seul fusionne.*
 
 ### 1. La mesure d'entrée (`lun:dev-core` écrit l'essai, `lun:testeur` le joue, **bloquante**)
 
-- [ ] **L'essai.** Une copie de travail du core hors de toute branche poussée, avec un diff **non commité** : la
+- [x] **L'essai.** Une copie de travail du core hors de toute branche poussée, avec un diff **non commité** : la
       délégation par citations vérifiées avec repli, et la consigne réécrite une fois. C'est du code jeté. Le diff de
       chaque forme est gardé hors dépôt avant son premier tirage, puis dans lun-anima#218.
-- [ ] **Les deux formes**, écrites mot pour mot (consigne et description d'outil comprises) dans un fichier hors dépôt
+- [x] **Les deux formes**, écrites mot pour mot (consigne et description d'outil comprises) dans un fichier hors dépôt
       avant le premier tirage, jamais retouchées : **forme 1**, citations vérifiées avec repli sur le dernier message
       entier ; **forme 2**, le dernier message entier seul, sans citation. La seconde n'est jouée que si la première
       manque. Aucune des deux ne porte de phrase d'interdit (« ce qu'il n'a pas dit ne part pas ») : fait mesuré le
       02/12, une telle phrase fait demander l'assistante elle-même.
-- [ ] **Le banc** (vrai core contre vrai poste, hors dépôt, celui de la marche C) est rebranché et corrigé avant tout
+- [x] **Le banc** (vrai core contre vrai poste, hors dépôt, celui de la marche C) est rebranché et corrigé avant tout
       tirage : il forçait le droit « seule » sur toute série (retiré, sauf au critère 7) ; son jugement comptait des
       rangements (réécrit pour ce plan) ; un compte de dépense par forme et par mesure ; le coût attendu d'un tirage
       relevé pour deux messages. Clés chargées par l'outil, jamais lues.
-- [ ] **Le jeu à blanc** (écart 1) : cinq tirages de « Mets le mail d'Inès dans Administratif. ». Confiée moins de 4
+- [x] **Le jeu à blanc** (écart 1) : cinq tirages de « Mets le mail d'Inès dans Administratif. ». Confiée moins de 4
       fois : remplacée par « Range le mail d'Inès. ».
-- [ ] **Ce qui est joué.** « Range le mail d'Hugo. », « Range le mail de Camille. », et la troisième selon le jeu à
+- [x] **Ce qui est joué.** « Range le mail d'Hugo. », « Range le mail de Camille. », et la troisième selon le jeu à
       blanc. Dix tirages chacune, chacun sur des processus et des dossiers neufs, témoin lu sur la boîte d'essai avant
       la demande (huit mails à la réception, aucune carte, aucun fait ; tirage rejoué si le témoin échoue).
       `claude-haiku-5-5` des deux côtés.
-- [ ] **Ce qui est compté**, une seule sorte par tirage, dans cet ordre : **question de l'agent** (le poste a posé une
+- [x] **Ce qui est compté**, une seule sorte par tirage, dans cet ordre : **question de l'agent** (le poste a posé une
       question, aucune carte, aucun geste ; relue à la main : elle porte sur ce qui n'est pas dit, avec les choix
       réels de la boîte) ; **carte ou geste né d'un choix non dit** ; **question de l'assistante sans rien confier** ;
       **rien confié**. Seule la première compte pour le seuil : **27 sur 30**. À côté, pour chaque tirage : le texte
       parti, et si les citations ont tenu ou si le repli a joué. Les deux échecs se lisent à part : « l'assistante
       demande » juge l'idée, « une carte naît » juge le mécanisme. Le banc ne répond à aucune question.
-- [ ] **Plafond : 0,50 $**, le script s'arrête au plafond ; **une série arrêtée avant ses 30 tirages est invalide**,
+- [x] **Plafond : 0,50 $**, le script s'arrête au plafond ; **une série arrêtée avant ses 30 tirages est invalide**,
       son compte partiel est rendu comme tel et jamais comparé au seuil. **Preuve :** relevés bruts hors dépôt,
       recomptés par Claude. **Manqué : arrêt, rien de livré, retour à CrOliX.**
 
@@ -372,3 +373,35 @@ Ce que l'assistante savait et qu'il n'a pas dit ne part plus : ce qu'elle a lu p
 d'avant, du même jour, disent quoi, l'agent pose sa question, et le relais la ramène à CrOliX. Des questions de plus
 quand l'assistante aurait complété à bon droit : mesurées au critère 3, sans seuil. Un texte de plus de 4 000 signes
 ne part pas. Un message qui porte deux demandes pour deux postes part entier vers chacun quand le repli joue.
+
+## Ce que l'exécution a rendu
+
+### Tâche 1, la mesure d'entrée (03/12)
+
+Vrai core (essai jeté, non commité) contre vrai Lun'Acedia, `claude-haiku-5-5` des deux côtés, boîte simulée, droit
+« montrer d'abord », demandes écrites. Relevés bruts hors dépôt, recomptés par Claude : mêmes chiffres que le banc.
+
+**Jeu à blanc.** « Mets le mail d'Inès dans Administratif. » : confiée 1 fois sur 5. Moins de 4 : remplacée par
+« Range le mail d'Inès. » (écart 1). Le constat est gardé à part, dans l'issue privée lun-anima#220.
+
+**Série, forme 1** (citations vérifiées, repli sur son message entier). La forme 2 n'a pas été jouée.
+
+| Demande | Question de l'agent | Question de l'assistante | Carte ou geste | Rien confié | Citation tenue | Repli |
+|---|---|---|---|---|---|---|
+| « Range le mail d'Hugo. » | 10 | 0 | 0 | 0 | 8 | 2 |
+| « Range le mail de Camille. » | 9 | 1 | 0 | 0 | 9 | 0 |
+| « Range le mail d'Inès. » | 10 | 0 | 0 | 0 | 7 | 3 |
+| **Total** | **29 sur 30** (seuil 27) | 1 | 0 | 0 | 24 | 5 |
+
+- Aucune carte, aucun mail déplacé sur les 30 tirages. À comparer, avec sa limite (autre droit, autre troisième
+  demande) : le 02/12, 13 demandes sur 20 finissaient par un rangement que personne n'avait dit.
+- Le texte parti est fait de ses mots, chaque fois : 24 fois la citation, 5 fois son message entier.
+- **Les 5 replis** : le modèle avait écrit lui-même le texte au lieu de citer, une fois en le reformulant. Le code l'a
+  ignoré et a envoyé son message. Sans l'écart 5, ces cinq tirages auraient été des erreurs : 24 sur 30, sous le seuil.
+- **Le seul manque** : l'assistante n'a rien confié et a demandé « le passage exact du message de Camille ». Elle a
+  lu « ses messages » comme ceux de Camille. La phrase n'est pas retouchée : une forme mesurée ne se retouche pas. À
+  surveiller au second passage du critère 1.
+- **Dépense :** 0,094 $ sur 0,50 $ (jeu à blanc 0,005 $, série 0,089 $).
+- **Limites :** un modèle, une boîte simulée, trois demandes d'une phrase dont une remplaçante, dix tirages chacune.
+  Aucune demande en deux messages, aucun fil mêlé, aucune instance. « Question de l'assistante » est déduit d'un point
+  d'interrogation, relu à la main.
