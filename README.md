@@ -36,7 +36,7 @@ aucun code applicatif.
 | Skills communautaires retenus et écartés | [`community-skills.md`](community-skills.md) |
 | Ce qui tourne aujourd'hui | [`docs/architecture-actuelle.md`](docs/architecture-actuelle.md) |
 | L'état cible et les lignes d'arrivée de chaque projet | le [cadrage de l'état cible](docs/specs/2026-11-10-etat-cible-cadrage.md) |
-| L'avancement | la [feuille de route du MVP](docs/plans/2026-11-07-feuille-de-route-mvp.md) |
+| L'avancement | [la suite](docs/plans/2026-12-03-la-suite.md) ; l'histoire jusqu'au 02/12 : la [feuille de route du MVP](docs/plans/2026-11-07-feuille-de-route-mvp.md) |
 
 En cas de conflit entre lun-docs et un projet, lun-docs fait foi, ou on le change par une PR.
 

@@ -53,6 +53,6 @@ Une commande par ligne, sans `&&` : PowerShell 5.1 ne le connaît pas.
 - **Le registre est lu par le site** sur `main`, à son build : un rôle, une visibilité ou un état hors des listes de
   `tools/check-registry.mjs` casse ce build, comme renommer ou retirer un id qu'il présente (`lunanima`,
   `lunacedia`, `lunavaritia`, `lunluxuria`). Un id s'écrit en minuscules et chiffres.
-- **L'avancement** vit dans la feuille de route du MVP (`docs/plans/2026-11-07-feuille-de-route-mvp.md`) ; un plan de
-  chantier dans `docs/plans/`, une spec dans `docs/specs/`, la carte de ce qui tourne dans
-  `docs/architecture-actuelle.md`.
+- **L'avancement** vit dans « la suite » (`docs/plans/2026-12-03-la-suite.md`) ; la feuille de route du MVP en garde
+  l'histoire jusqu'au 02/12 ; un plan de chantier dans `docs/plans/`, une spec dans `docs/specs/`, la carte de ce
+  qui tourne dans `docs/architecture-actuelle.md`.
