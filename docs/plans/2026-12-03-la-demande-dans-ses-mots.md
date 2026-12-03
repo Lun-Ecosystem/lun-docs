@@ -14,7 +14,8 @@
 > amender ; ses dix objections et ce qu'elles ont changé sont plus bas). Le cadrage est figé : ses points 1 à 6, ses
 > critères et son périmètre ne se rediscutent pas. **Plan et huit écarts validés par CrOliX le 03/12.** Tâche 1
 > à 6 jouées le 03/12 (« Ce que l'exécution a rendu », en bas) : critères 1, 2, 5, 6 passés, 3 et 7 rendus, **critère 4
-> manqué à l'écrit sur les créneaux complets**. Les PR sont en brouillon ; la suite est une décision de CrOliX.
+> manqué à l'écrit sur les créneaux complets**. Une forme de plus, demandée par CrOliX, a manqué son seuil et a été
+> retirée le 03/12. Les PR sont en brouillon ; la suite est une décision de CrOliX.
 
 **But.** Rien de ce que CrOliX n'a pas dit ne doit arriver au poste comme s'il l'avait dit. Pour une demande née d'un
 message écrit de CrOliX, le texte confié au poste (`request`) est fait de ses mots : le modèle du core en cite des
@@ -318,8 +319,8 @@ seul fusionne.*
 Estimations de Claude, d'après 0,0043 $ le tirage (marche C, 60 tirages pour 0,26 $) ; deux messages doublent le
 tirage. Le coût des deux mesures du core n'est écrit nulle part : leur plafond est une borne, pas une estimation.
 
-**Dépensé au 03/12 : 0,64 $** (tâche 1 : 0,094 $ ; tâche 4 : 0,40 $ ; tâche 5 : 0,126 $, plus 0,021 $ pour son
-témoin). Aucun plafond atteint.
+**Dépensé au 03/12 : 0,72 $** (tâche 1 : 0,094 $ ; tâche 4 : 0,40 $ ; tâche 5 : 0,126 $, plus 0,021 $ pour son
+témoin ; forme de plus : 0,082 $). Aucun plafond atteint.
 
 ## Ordre de fusion
 
@@ -523,3 +524,29 @@ Le reste, contre les derniers relevés écrits plus haut :
 Deux coûts mesurés de la forme livrée : la demande tenue en deux messages (critère 3) et le créneau complet à l'écrit
 (critère 4). Livrer ainsi, jouer une forme de plus ou ne pas livrer : la décision est à CrOliX. Les deux PR restent
 en brouillon.
+
+### Une forme de plus, manquée et retirée (03/12)
+
+CrOliX a choisi de jouer une forme de plus, une seule. Écrite mot pour mot avant tout code et tout tirage, avec sa
+règle d'arrêt : le critère 1 d'abord ; sous 27, rien d'autre n'est joué et le code revient à la forme livrée.
+
+**Ce qu'elle changeait :** la citation devenait obligatoire dans l'appel de l'outil, et la consigne d'un message écrit
+retrouvait une phrase sur les dates (ne rien calculer, ne rien faire confirmer, ses mots partent tels quels).
+
+| Demande | Question de l'agent | Question de l'assistante | Carte ou geste |
+|---|---|---|---|
+| « Range le mail d'Hugo. » | 9 | 1 | 0 |
+| « Range le mail de Camille. » | 8 | 2 | 0 |
+| « Range le mail d'Inès. » | 9 | 1 | 0 |
+| **Total** | **26 sur 30** (seuil 27 : manqué) | 4 | 0 |
+
+- **Les quatre manques :** l'assistante ne confie pas et demande elle-même. Deux fois elle dit qu'il lui faut des mots
+  à citer, deux fois elle demande ce que « range » veut dire. Lecture de Claude, non prouvée : la citation rendue
+  obligatoire la fait hésiter devant une demande courte.
+- **Ce qui n'a pas été joué**, par la règle : la demande en deux messages et les deux mesures du core. On ne sait donc
+  pas si cette forme aurait réparé l'un des deux coûts.
+- **Retour :** le code du core est de nouveau, à la ligne près, celui de la forme livrée. Aucune autre forme n'est
+  jouée. **Dépense : 0,082 $.**
+- **Limite :** un tirage sous le seuil ; l'écart avec la forme livrée (29 sur 30, deux fois) tient à trois tirages.
+
+Il reste à CrOliX deux choix : livrer la forme mesurée, avec ses deux coûts, ou ne pas livrer.
