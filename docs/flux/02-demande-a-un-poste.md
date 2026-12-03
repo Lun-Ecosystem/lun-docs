@@ -130,7 +130,9 @@ sequenceDiagram
   tirages par demande) : sur trois demandes d'une phrase où le mail ou la boîte manque, l'agent pose sa question 29
   fois sur 30 et aucune carte ne naît d'un choix non dit ; sur trois demandes complètes, la bonne carte 29 fois sur
   30 ; sur trois demandes tenues en deux messages, la bonne carte 13 fois sur 30 : le modèle du core recompose
-  souvent au lieu de citer, seul le second message part et l'agent redemande. Détail et limites :
+  souvent au lieu de citer, seul le second message part et l'agent redemande. Sur un créneau complet écrit, la
+  mesure du core seul : confié sans question 9 fois sur 20, contre 14 le même jour avec le code d'avant (l'assistante
+  calcule la date et demande de la confirmer). Deux coûts acceptés par CrOliX le 03/12. Détail et limites :
   `docs/plans/2026-12-03-la-demande-dans-ses-mots.md`. Au Journal, la ligne de la demande porte ses mots, à la
   première personne quand il a écrit ainsi.
 - **Qui décide** : confier ou non, à quel poste, et quels passages citer : le modèle du core. Les mots qui partent, pour un

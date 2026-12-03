@@ -15,7 +15,8 @@
 > critères et son périmètre ne se rediscutent pas. **Plan et huit écarts validés par CrOliX le 03/12.** Tâche 1
 > à 6 jouées le 03/12 (« Ce que l'exécution a rendu », en bas) : critères 1, 2, 5, 6 passés, 3 et 7 rendus, **critère 4
 > manqué à l'écrit sur les créneaux complets**. Une forme de plus, demandée par CrOliX, a manqué son seuil et a été
-> retirée le 03/12. Les PR sont en brouillon ; la suite est une décision de CrOliX.
+> retirée le 03/12. **CrOliX a décidé le 03/12 de livrer la forme mesurée, avec ses deux coûts** (bilan en bas) ; ils
+> sont gardés dans l'issue privée lun-anima#222.
 
 **But.** Rien de ce que CrOliX n'a pas dit ne doit arriver au poste comme s'il l'avait dit. Pour une demande née d'un
 message écrit de CrOliX, le texte confié au poste (`request`) est fait de ses mots : le modèle du core en cite des
@@ -549,4 +550,13 @@ retrouvait une phrase sur les dates (ne rien calculer, ne rien faire confirmer, 
   jouée. **Dépense : 0,082 $.**
 - **Limite :** un tirage sous le seuil ; l'écart avec la forme livrée (29 sur 30, deux fois) tient à trois tirages.
 
-Il reste à CrOliX deux choix : livrer la forme mesurée, avec ses deux coûts, ou ne pas livrer.
+Il restait à CrOliX deux choix : livrer la forme mesurée, avec ses deux coûts, ou ne pas livrer.
+
+### La décision (03/12)
+
+**CrOliX livre la forme mesurée.** Ce qui est gagné : sous « seule », aucun rangement non dit sur 30, et rien de ce
+qu'il n'a pas écrit ne part au poste. Ce qui est payé, en connaissance de cause : une question de plus de l'agent
+environ une fois sur deux quand la demande tient en deux messages (critère 3), et plus de demandes de confirmation sur
+un créneau complet écrit (critère 4, manqué : 9 sur 20 contre 14). Ce sont des questions de trop, pas des actions
+fausses : aucune carte fausse sur les 130 tirages de chaîne. Les deux coûts sont gardés dans l'issue privée
+lun-anima#222. Rien n'est déployé ; « seule » ne s'allume que par CrOliX.
