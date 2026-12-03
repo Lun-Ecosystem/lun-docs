@@ -18,8 +18,8 @@
 
 ## Ce qui n'a pas sa place dans un dépôt
 
-- Un fichier d'avancement, une roadmap, des « paliers » : l'avancement vit dans la feuille de route du MVP, dans
-  lun-docs.
+- Un fichier d'avancement, une roadmap, des « paliers » : l'avancement vit dans « la suite »
+  (`docs/plans/2026-12-03-la-suite.md`), dans lun-docs.
 - Un journal des observations : ce sont les issues `inbox`.
 - Un plan de chantier : il vit dans `lun-docs/docs/plans/`. À la clôture, ses cases sont cochées et sa tête donne le
   lien de la PR qui livre. Une tâche non faite reste vide, et la PR dit pourquoi.

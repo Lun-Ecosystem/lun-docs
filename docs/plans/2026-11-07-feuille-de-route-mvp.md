@@ -8,8 +8,8 @@
 ## 1. Où on en est
 
 **Au 03/12.** Les marches B et C du core centre de commande et « la demande dans ses mots » sont fusionnées, pas
-déployées ; le rodage n'a pas de date. La suite est proposée dans [une page à part](2026-12-03-la-suite.md)
-(Lun-Ecosystem/lun-docs#275), à valider par CrOliX : tant qu'elle ne l'est pas, ce qui suit fait foi.
+déployées ; le rodage n'a pas de date. **L'avancement vit désormais dans [la suite](2026-12-03-la-suite.md)**
+(Lun-Ecosystem/lun-docs#275, validée par CrOliX le 03/12). Ce document reste comme histoire et ne grandit plus.
 
 **Au 29/11 au soir.** Le core 0.6.0 et Lun'Acedia 0.6.0 sont en service sur le NAS : les champs à demander avant une
 action, le garde-fou de la voix et la liste des mails qui garde ses pages s'y ajoutent. Lun'Avaritia 0.4.1 (l'import par

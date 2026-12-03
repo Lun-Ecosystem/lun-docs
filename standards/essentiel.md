@@ -15,7 +15,7 @@ Le nord est [`vision.md`](../vision.md).
 | Décision structurante, coûteuse à défaire | ADR d'une page (`adr/` ou `docs/decisions/` du projet), jamais modifié : remplacé |
 | Observation, retour, idée | Issue GitHub étiquetée `inbox` |
 | Plan d'un chantier | `lun-docs/docs/plans/`, lié depuis l'issue et la PR du chantier |
-| Avancement | La feuille de route du MVP (`lun-docs/docs/plans/2026-11-07-feuille-de-route-mvp.md`) ; les issues gardent étiquettes et niveaux |
+| Avancement | La suite (`lun-docs/docs/plans/2026-12-03-la-suite.md`) ; les issues gardent étiquettes et niveaux |
 | Doc produit | `docs/` du projet : ce qui **est**, jamais l'historique |
 | Ce qui tourne (dépôts, postes, ports, liaisons) | `lun-docs/docs/architecture-actuelle.md`, mise à jour par la PR qui le change |
 
