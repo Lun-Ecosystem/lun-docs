@@ -364,7 +364,7 @@ test('the values of the instance are in the door: the environment changes none, 
 });
 test('the journal cannot be written: nothing runs, 67', () => {
   const s = sandbox({ logDir: path.join(os.tmpdir(), 'gate-no-such-dir', 'sub') });
-  for (const req of ['ps', 'start app-a', 'deploy app-a 1.2.3']) {
+  for (const req of ['ps', 'start app-a', 'deploy app-a 1.2.3', 'logout']) {
     const r = play(s, req);
     assert.equal(r.status, 67, req);
     assert.equal(r.out, '');
@@ -686,10 +686,10 @@ test('an error of the stack tool or of the deploy script stays on the host: one 
 
 test('the deploy folder cannot be entered: nothing runs, 68, and the journal says refused', () => {
   const s = sandbox({ header: { LUN_DEPLOY_DIR: '/no/such/folder' } });
-  for (const req of ['ps', 'start app-a', 'deploy app-a 1.2.3']) assert.equal(play(s, req).status, 68, req);
+  for (const req of ['ps', 'start app-a', 'deploy app-a 1.2.3', 'logout']) assert.equal(play(s, req).status, 68, req);
   assert.deepEqual(shape(s), []);
   const lines = logLines(s);
-  assert.equal(lines.length, 3);
+  assert.equal(lines.length, 4);
   for (const l of lines) assert.match(l, / refused$/);
 });
 test('env-length: the first line of that name, the value as written, quotes counted', () => {
@@ -770,7 +770,7 @@ test('a trial file with a name of its own passes, in a folder or not', () => {
 test('the errors file cannot be written: nothing runs, the journal says refused, 67', () => {
   const s = sandbox();
   fs.mkdirSync(`${s.logFile}.errors`); // a folder where the file should be
-  for (const req of ['up', 'deploy app-a 1.2.3', 'ps', 'gestes']) {
+  for (const req of ['up', 'deploy app-a 1.2.3', 'ps', 'gestes', 'logout']) {
     const r = play(s, req);
     assert.equal(r.status, 67, req);
     assert.equal(r.out, '');
@@ -778,7 +778,7 @@ test('the errors file cannot be written: nothing runs, the journal says refused,
   }
   assert.deepEqual(shape(s), [], 'nothing ran');
   const lines = logLines(s);
-  assert.equal(lines.length, 4);
+  assert.equal(lines.length, 5);
   for (const l of lines) assert.match(l, / refused$/);
 });
 

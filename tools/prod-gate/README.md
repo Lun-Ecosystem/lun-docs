@@ -53,8 +53,10 @@ Une demande tient en 200 caractères et quatre mots, séparés par une seule esp
   session (« Le registre », plus bas). Le geste `logout` le quitte ; ce que le moteur en dit reste sur
   l'hôte.
 - **Ce que cela laisse sur l'hôte** : le jeton du registre, lisible dans le dossier de configuration du
-  moteur de ce compte, jusqu'au geste `logout` ou à sa date de fin. Qui prend ce compte lit les images
-  privées, donc le code construit des apps ; rien de plus si le jeton ne donne que la lecture des paquets.
+  moteur de ce compte, jusqu'au geste `logout` ou à sa date de fin. Qui prend ce compte pilote le
+  moteur de conteneurs de l'hôte, jeton ou non ; le jeton y ajoute la lecture des paquets privés que son propriétaire
+  peut lire, ceux de la pile et les autres, donc le code construit des apps. Rien de plus s'il ne donne
+  que la lecture des paquets.
 
 ## La poser
 
@@ -208,9 +210,9 @@ CrOliX, jamais de la session ni de la porte.
    **À vérifier sur l'hôte** : que le moteur a écrit dans le dossier personnel que la porte fixe (`LUN_HOME`).
    La preuve est un `pull` joué par la porte, qui réussit.
 3. **La durée** : la connexion tient jusqu'au geste `logout` ou à la fin du jeton. À la fin du jeton, un
-   tirage échoue : refaire les étapes 1 et 2.
+   tirage échoue (un `deploy` dont l'image est déjà sur l'hôte passe encore) : refaire les étapes 1 et 2.
 4. **Pour la couper** : le geste `logout`, par la session ou par CrOliX ; ou révoquer le jeton chez
-   l'hébergeur, ce qui vaut partout.
+   l'hébergeur, ce qui vaut partout. Un `logout` refusé (67 ou 68) n'a rien quitté : révoquer le jeton.
 
 ## Ajouter un geste
 
