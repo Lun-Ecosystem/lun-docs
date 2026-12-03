@@ -283,7 +283,7 @@ OpenAmika, la référence de la présence, n'a pas été relue sur ce point.
 
 | Trou | Ce qu'il dit | Où il tombe |
 |---|---|---|
-| T7 | le poste ne reçoit qu'une phrase réécrite | lot 1 : la phrase de CrOliX et ce qu'il a précisé partent avec la demande |
+| T7 | le poste ne reçoit qu'une phrase réécrite | lot 1 : la phrase de CrOliX et ce qu'il a précisé partent avec la demande ; fermé à l'écrit le 03/12/2026 (lun-docs#266, « La demande dans ses mots ») : `request` est fait de ses mots |
 | T8 | le modèle du core ne sait rien des agendas ni des adresses | lot 1, voie B de Q2 |
 | T9 | l'agent de Lun'Acedia ne choisit ni l'expéditeur ni l'agenda | lot 1, Q3 (Lun-Ecosystem/lun-acedia#122) |
 | T10 | la date et l'agenda se décident par deux modèles | lot 1 (Lun-Ecosystem/lun-anima#165) |
