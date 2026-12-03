@@ -739,6 +739,50 @@ test('the text of the door: a command in a container, or another entry point, on
 // 9. A header badly filled in must not turn a trial gesture against the real stack; an errors file that
 //    cannot be written must not be journaled as accepted.
 // ---------------------------------------------------------------------------------------------------
+const TRIAL_REQUESTS = ['trial-load app-a 2026-11-20', 'trial-up app-a', 'trial-health app-a'];
+for (const [why, header] of [
+  ['an empty trial prefix', { LUN_TRIAL_PREFIX: '' }],
+  ['an empty trial file', { LUN_TRIAL_FILE: '' }],
+  ...['compose.yaml', 'compose.yml', 'docker-compose.yaml', 'docker-compose.yml', './compose.yaml', '/srv/example/deploy/docker-compose.yml']
+    .map((f) => [`a default stack file as the trial file (${f})`, { LUN_TRIAL_FILE: f }]),
+]) {
+  test(`the header of the trial is checked before any trial gesture: ${why} runs nothing, 69`, () => {
+    const s = sandbox({ header });
+    for (const req of TRIAL_REQUESTS) {
+      const r = play(s, req);
+      assert.equal(r.status, 69, req);
+      assert.equal(r.out, '');
+    }
+    assert.deepEqual(shape(s), [], 'nothing ran');
+    for (const l of logLines(s)) assert.match(l, / refused$/);
+    assert.equal(logLines(s).length, TRIAL_REQUESTS.length);
+    // The other gestures do not depend on the trial header.
+    assert.equal(play(s, 'ps').status, 0);
+  });
+}
+test('a trial file with a name of its own passes, in a folder or not', () => {
+  for (const f of ['trial.yaml', 'compose.trial.yaml', 'trial/compose-trial.yml']) {
+    const s = sandbox({ header: { LUN_TRIAL_FILE: f } });
+    assert.equal(play(s, 'trial-up app-a').status, 0, f);
+    assert.deepEqual(shape(s), [['docker', 'compose', '-f', f, 'up', '-d', 'trial-app-a']]);
+  }
+});
+test('the errors file cannot be written: nothing runs, the journal says refused, 67', () => {
+  const s = sandbox();
+  fs.mkdirSync(`${s.logFile}.errors`); // a folder where the file should be
+  for (const req of ['up', 'deploy app-a 1.2.3', 'ps', 'gestes']) {
+    const r = play(s, req);
+    assert.equal(r.status, 67, req);
+    assert.equal(r.out, '');
+    assert.doesNotMatch(r.err, /see the errors file/);
+  }
+  assert.deepEqual(shape(s), [], 'nothing ran');
+  const lines = logLines(s);
+  assert.equal(lines.length, 4);
+  for (const l of lines) assert.match(l, / refused$/);
+});
+
+// ---------------------------------------------------------------------------------------------------
 // 10. The door keeps the registry: pull and deploy never leave it, even when they fail or the connection is cut;
 //     the gesture logout leaves it, and nothing else (lun-docs#230).
 // ---------------------------------------------------------------------------------------------------
@@ -790,6 +834,14 @@ test('gesture logout: the code of docker logout is returned, and its failure sho
   assert.doesNotMatch(r.out + r.err, /registry\.example/);
   assert.equal(logLines(s).length, 1);
   assert.match(logLines(s)[0], / logout accepted$/);
+});
+test('gesture logout: what the engine says of the registry stays on the host', () => {
+  const s = sandbox();
+  fakeIn(s, 'bin', 'docker', "echo 'Removing login credentials for registry.example.test'\necho 'no credentials for registry.example.test' >&2\nexit 4\n");
+  const r = play(s, 'logout');
+  assert.equal(r.status, 4);
+  assert.doesNotMatch(r.out + r.err, /registry\.example/);
+  assert.match(r.err, /the gesture failed \(4\)/);
 });
 test('gesture logout: an argument too many is refused, 66, and nothing runs', () => {
   const s = sandbox();
