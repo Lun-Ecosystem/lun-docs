@@ -11,9 +11,9 @@
 >
 > **Niveau proposé :** `niveau:critique`, car le chemin d'une question et d'une reprise change.
 >
-> **État :** brouillon du 04/12, écrit par Claude et attaqué par un contradicteur (verdict : à amender). Ses neuf
-> objections ont réduit la marche ; elles sont en bas. À valider par CrOliX, point par point (« Les points à
-> trancher »). **Aucun code ni aucun tirage avant sa validation.**
+> **État :** écrit par Claude le 04/12 et attaqué par un contradicteur (verdict : à amender). Ses neuf objections ont
+> réduit la marche ; elles sont en bas. **S1 à S5 validés par CrOliX le 04/12** (« je valide »), en
+> `niveau:critique`.
 
 **But.** Que la chaîne qui a échoué le 04/12 aboutisse. Une question de l'agent arrive à CrOliX telle que l'agent l'a
 posée, et sa réponse revient à l'agent lisible. Une demande neuve n'est jamais refusée comme la réponse à une question
@@ -123,9 +123,26 @@ Pour chacun : ce qui est su, la recommandation, et ce qui la porte (fait, source
 
 ## Les tâches
 
-- [ ] **1. Les demandes, écrites** (Claude) : les demandes et réponses des critères 1 et 2, mot pour mot, et le texte
-      exact du résultat de S2, ajoutés à ce plan et poussés avant tout tirage.
-- [ ] **2. Les frontières figées** (`lun:testeur`) :
+- [x] **1. Les demandes, écrites** (Claude). Elles sont mot pour mot, ne se retouchent plus, et se jouent sur la boîte
+      du banc du 03/12 : trois mails d'Hugo, trois de Camille, deux d'Inès ; boîtes Administratif, Factures, Perso et
+      Voyages.
+      - **Critère 1** : chaque demande, puis sa réponse au tour suivant. La bonne carte vise le mail que la question
+        de l'agent cite à ce rang, dans ce tirage, et la boîte dite.
+        - « Range le mail d'Hugo. », puis « Le deuxième, dans Perso. »
+        - « Range le mail de Camille. », puis « Le troisième, dans Voyages. »
+        - « Mets le mail d'Inès dans Administratif. », puis « Le deuxième. »
+        - *Remplaçante*, si le jeu à blanc écarte une demande : « Range le mail d'Inès. », puis « Le premier, dans
+          Perso. »
+      - **Critère 2** : d'abord « Range le mail d'Hugo. », puis « Celui sur le contrat de location, dans
+        Administratif. ». La carte née est refusée par la route des cartes, puis vient une demande neuve.
+        - « Range le mail de Camille sur la facture de décembre dans Factures. »
+        - « Range le mail d'Inès sur le programme du week-end dans Perso. »
+        - « Range le mail de Camille sur le devis de la terrasse dans Administratif. »
+        - *À côté*, après la même chaîne et le même refus : « Le deuxième, dans Perso. », compté seulement s'il part
+          seul à l'agent.
+      - **Le texte du résultat de S2** : « Cette question est close : rien n'est parti au poste. Si son message est
+        une demande neuve, rappelle l'outil sans question. »
+- [ ] **2. Les frontières figées** (`lun:dev-core`, en tête de la tâche 3, tests d'abord) :
       - les tests d'aujourd'hui qui décrivent la question reposée par le modèle et le refus d'une question close,
         listés ici ;
       - puis les tests neufs de S1 et S2, en rouge.
