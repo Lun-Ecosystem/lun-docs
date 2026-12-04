@@ -168,6 +168,9 @@ Pour chacun : ce qui est su, la recommandation, et ce qui la porte (fait, source
 | Critère 6, sous « seule » | 0,15 $ |
 | **Total** | **0,80 $** |
 
+Rejeu des séries arrêtées, validé par CrOliX le 04/12 (0,95 $) : critère 1, 0,20 $ ; critère 2, 0,30 $ ; critère 3,
+demande complète, 0,25 $ ; critère 6, série 1, 0,20 $.
+
 Estimations de Claude, d'après 0,0043 $ le tirage le 03/12. Une série arrêtée à son plafond est invalide ; elle n'est
 rejouée qu'avec l'accord de CrOliX.
 
