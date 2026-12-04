@@ -153,9 +153,9 @@ Pour chacun : ce qui est su, la recommandation, et ce qui la porte (fait, source
       contradicteur et relue avant de coder. Codés le 04/12 ; la relecture a demandé deux reprises de la relance de
       S2 : une coupure pendant l'outil ne relance pas, et un second appel en échec retombe sur le texte fixe, la
       charge des deux appels gardée.
-- [ ] **4. La mesure** (`lun:testeur`), une suite à la fois : critère 3 sur `main`, puis sur la branche ; puis les
+- [x] **4. La mesure** (`lun:testeur`), une suite à la fois : critère 3 sur `main`, puis sur la branche ; puis les
       critères 1, 2 et 6.
-- [ ] **5. Relire et livrer** : `lun:reviewer`, puis la PR du core en brouillon, liée à ce plan. Version et déploiement
+- [x] **5. Relire et livrer** (PR du core lun-anima#230, en brouillon) : `lun:reviewer`, puis la PR du core en brouillon, liée à ce plan. Version et déploiement
       sur demande de CrOliX, puis une courte recette sur l'instance (la chaîne du 04/12 rejouée).
 
 ## La dépense
@@ -177,21 +177,22 @@ rejouée qu'avec l'accord de CrOliX.
 ## Ce que la mesure a rendu (04/12)
 
 Banc de chaîne du 03/12, vrai core contre vrai Lun'Acedia (après lun-acedia#163), modèle Haiku 5.5 des deux côtés.
-Relevés bruts hors dépôt, recomptés par Claude. Dépense : 0,68 $ sur 0,80 $.
+Relevés bruts hors dépôt, recomptés par Claude. Dépense : 0,68 $ sur 0,80 $ ;
+le rejeu des séries arrêtées, 0,73 $ sur 0,95 $ (branche en f8f54aa).
 
 | Critère | Rendu | Statut |
 |---|---|---|
 | 3, demande incomplète | `main` 28/30, branche 28/30 | tenu |
 | 3, relais, une question ouverte | `main` 28/30, branche 29/30 | tenu |
 | 3, relais, deux questions ouvertes | `main` 24/30, branche 25/30 | sans baisse ; sous 27 des deux côtés, comme le 03/12 |
-| 3, demande complète | non jouée | plafond atteint |
+| 3, demande complète (rejeu) | `main` 29/30, branche 29/30 | tenu |
 | 1, jeu à blanc | Inès dans Administratif : 3/5 | remplaçante jouée |
-| 1, réponse par repère | 26/29 | invalide : arrêtée au plafond |
-| 2, demande neuve | 12/12 | invalide : arrêtée au plafond |
+| 1, réponse par repère (rejeu) | 28/30 | tenu ; le premier passage, 26/29, était arrêté au plafond |
+| 2, demande neuve (rejeu) | 29/30 | tenu ; le premier passage, 12/12, était arrêté au plafond |
 | 2, à côté | partie seule 4/5 ; la bonne carte, à trancher, rien rangé | critère réécrit, tenu |
-| 5, rangement non dit | 0 sur 144 tirages | tenu |
+| 5, rangement non dit | 0 sur 294 tirages (144, puis 150 au rejeu) | tenu |
 | 6, « seule », série incomplète | 0 rangement non dit sur 30 | tenu |
-| 6, « seule », série 1 | 3 tirages : rangé après la réponse seulement | invalide : arrêtée au plafond |
+| 6, « seule », série 1 (rejeu) | 0 rangement non dit sur 30 ; rangé après la réponse 26/30, toujours le bon mail dans la bonne boîte | tenu ; avec la remplaçante d’Inès |
 
 - **Le plafond était sous-estimé** : un tirage coûte 0,003 $ pour une demande seule, 0,005 $ pour une chaîne de deux
   messages, 0,009 $ pour une chaîne de trois, contre 0,0043 $ estimé partout. Les séries arrêtées se rejouent avec
