@@ -142,13 +142,15 @@ Pour chacun : ce qui est su, la recommandation, et ce qui la porte (fait, source
           seul à l'agent.
       - **Le texte du résultat de S2** : « Cette question est close : rien n'est parti au poste. Si son message est
         une demande neuve, rappelle l'outil sans question. »
-- [ ] **2. Les frontières figées** (`lun:dev-core`, en tête de la tâche 3, tests d'abord) :
+- [x] **2. Les frontières figées** (`lun:dev-core`, en tête de la tâche 3, tests d'abord) :
       - les tests d'aujourd'hui qui décrivent la question reposée par le modèle et le refus d'une question close,
         listés ici ;
       - puis les tests neufs de S1 et S2, en rouge.
 - [ ] **3. Le code** (`lun:dev-core`), S1 puis S2. Pour S2, la liste des endroits qui lisent encore l'identifiant de
       question au-delà du refus (l'identifiant de la demande, le drapeau de reprise, le canal), relevée par le
-      contradicteur et relue avant de coder.
+      contradicteur et relue avant de coder. Codés le 04/12 ; la relecture a demandé deux reprises de la relance de
+      S2 : une coupure pendant l'outil ne relance pas, et un second appel en échec retombe sur le texte fixe, la
+      charge des deux appels gardée.
 - [ ] **4. La mesure** (`lun:testeur`), une suite à la fois : critère 3 sur `main`, puis sur la branche ; puis les
       critères 1, 2 et 6.
 - [ ] **5. Relire et livrer** : `lun:reviewer`, puis la PR du core en brouillon, liée à ce plan. Version et déploiement
@@ -188,3 +190,7 @@ rejouée qu'avec l'accord de CrOliX.
 - Que l'agent de Lun'Acedia pose une question à choix sur les demandes du critère 1. Le jeu à blanc le dira.
 - Que l'assistante rappelle l'outil sans question après le texte de S2. Le critère 2 le dira.
 - Ce que donne la question lue telle quelle à la voix. Ce sera à écouter au desktop.
+- Que l'API accepte le second appel de S2 avec un modèle à réflexion entre les outils (Sonnet) : il continue une
+  boucle d'outil sans bloc de réflexion. Le faux serveur ne le modélise pas. Un refus retombe sur le texte fixe de
+  la question close, sans marquer le fournisseur injoignable. À mesurer avant de faire tourner l'instance sur un tel
+  modèle ; le rodage tourne sur Haiku.
