@@ -84,18 +84,31 @@ Une branche et une PR par dépôt (Lun'Acedia, puis le core). Chaque tâche comm
         avec le fuseau de Paris explicite tient quel que soit le conteneur, et ne convertit jamais deux fois.
       - Le contrat dit qu'un tour de reprise sans résultat (pause, modèle absent, plafond) laisse la question ouverte.
         Le poste en pause garde donc ce silence pour une reprise, et ne rend « échoué » qu'à une demande neuve.
-      - Le core écrit son Journal en « fait » sans regarder le résultat rendu. C'est ce point que la tâche 3 change.
-- [ ] **2. La pause dite** (Lun'Acedia) : en pause, le poste rend le résultat « échoué » que le contrat porte déjà,
+      - **Contredit le plan (tâche 3).** Le core lit déjà un « échoué » déclaré par le poste : la ligne du Journal se
+        calcule depuis les faits de la demande, et un test le prouve (`chat/delegation-trace.test.ts`, « failed as the
+        agent declares it »). Le « Fait » du 04/12 venait d'une réponse sans résultat, lue « faite par le texte », comme
+        pour un poste d'avant. La tâche 2 suffit ; la tâche 3 n'a pas de code.
+      - **Contredit le plan (tâche 5).** L'identifiant du poste n'arrive pas au modèle par une donnée : c'est la valeur
+        de l'outil, que le modèle doit connaître, et la consigne dit déjà de nommer le poste par son nom. L'écart E est
+        un choix du modèle : il part dans la seconde marche.
+- [x] **2. La pause dite** (Lun'Acedia) : en pause, le poste rend le résultat « échoué » que le contrat porte déjà,
       avec la raison « en pause », sans consommer la question d'une reprise. Critères 1 et 2, côté poste.
-- [ ] **3. Le core lit ce résultat** (core) : « échoué, en pause » au Journal. Un ancien poste, sans résultat, garde le
+- [ ] ~~**3. Le core lit ce résultat**~~ (retirée, CrOliX le 04/12 : le core le fait déjà, voir la tâche 1) (core) : « échoué, en pause » au Journal. Un ancien poste, sans résultat, garde le
       comportement d'aujourd'hui. Critères 1 et 2. Ordre de fusion : Lun'Acedia d'abord, puisque le core sait déjà
       lire ce résultat.
-- [ ] **4. Les heures de Paris** (Lun'Acedia, outil de lecture et cartes). Critère 3.
-- [ ] **5. Le nom du poste** (core, données rendues au modèle). Critère 4.
-- [ ] **6. L'écran des modèles** (Lun'Acedia, Réglages). Critère 5.
+- [x] **4. Les heures de Paris** (Lun'Acedia, outil de lecture et cartes). Critère 3.
+- [ ] ~~**5. Le nom du poste**~~ (retirée, CrOliX le 04/12 : un choix du modèle, dans la seconde marche) (core, données rendues au modèle). Critère 4.
+- [x] **6. L'écran des modèles** (Lun'Acedia, Réglages). Critère 5.
 - [ ] **7. Relire et livrer** : un relecteur par dépôt, puis les PR en brouillon. Version et déploiement sur demande de
       CrOliX. Ensuite, une courte recette sur l'instance : une demande pendant la pause du tri, et « J'ai des mails ? »
       avec ses heures.
+
+**Ce que l'exécution a rendu (04/12).** Lun'Acedia seule, PR lun-acedia#163.
+- Relu par un relecteur (Opus). Son point bloquant : les dates servies hors UTC sortaient du contrat. Corrigé : le
+  contrat, les écrans et le core gardent l'UTC, et seul ce que lit le modèle de l'agent passe en heure de Paris.
+- Critères 1, 2, 3, 5 et 6 prouvés par des tests rouges avant le correctif ; suite complète verte (1617).
+- Critère 4 retiré avec la tâche 5.
+- Restes hors de la marche : lun-acedia#162 (le modèle du tri lit encore l'UTC, le fuseau écrit en dur).
 
 ## Le coût
 
