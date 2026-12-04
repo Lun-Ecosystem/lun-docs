@@ -10,8 +10,8 @@
 > La seconde, qui touche la consigne de l'assistante, aura son propre plan, en `niveau:critique`.
 >
 > **État :** brouillon du 04/12, écrit par Claude depuis la recette du jour et le code relu, puis attaqué par un
-> contradicteur (verdict : à amender ; ses douze objections et ce qu'elles ont changé sont en bas). **Aucun code avant
-> la validation de CrOliX.**
+> contradicteur (verdict : à amender ; ses douze objections et ce qu'elles ont changé sont en bas). **Validé par CrOliX
+> le 04/12** (« je valide »), en `niveau:standard`.
 
 **But.** Une demande ordinaire, écrite sur un vrai mail, aboutit sous « montrer d'abord ». Le Journal dit ce qui s'est
 vraiment passé, et les heures dites sont justes. C'est la condition posée par CrOliX le 04/12 pour rallumer la décision
@@ -71,13 +71,20 @@ de leur dépôt.
 
 Une branche et une PR par dépôt (Lun'Acedia, puis le core). Chaque tâche commence par son test rouge.
 
-- [ ] **1. Lire avant d'écrire** (Claude). Trois lectures :
+- [x] **1. Lire avant d'écrire** (Claude). Trois lectures :
       - le fuseau du conteneur de Lun'Acedia et les conversions vers Paris qui existent déjà, pour ne pas convertir
         deux fois ;
       - ce que le core fait d'un résultat « échoué » sur une reprise ;
       - les tests qui figent aujourd'hui le « fait ».
 
       Ce qui contredit le plan revient à CrOliX avant le code.
+
+      **Lu le 04/12.**
+      - L'image de Lun'Acedia ne fixe aucun fuseau. Les heures des cartes suivent celui du processus. Une heure écrite
+        avec le fuseau de Paris explicite tient quel que soit le conteneur, et ne convertit jamais deux fois.
+      - Le contrat dit qu'un tour de reprise sans résultat (pause, modèle absent, plafond) laisse la question ouverte.
+        Le poste en pause garde donc ce silence pour une reprise, et ne rend « échoué » qu'à une demande neuve.
+      - Le core écrit son Journal en « fait » sans regarder le résultat rendu. C'est ce point que la tâche 3 change.
 - [ ] **2. La pause dite** (Lun'Acedia) : en pause, le poste rend le résultat « échoué » que le contrat porte déjà,
       avec la raison « en pause », sans consommer la question d'une reprise. Critères 1 et 2, côté poste.
 - [ ] **3. Le core lit ce résultat** (core) : « échoué, en pause » au Journal. Un ancien poste, sans résultat, garde le
