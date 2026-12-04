@@ -53,11 +53,11 @@ L'axe assistant, première marche : tout rangement passe par un seul module et l
 
 | | |
 |---|---|
-| **Geste** | dans Lun'Acedia, sur la ligne d'un mail sans proposition, « Ranger dans », puis une boîte existante |
+| **Geste** | dans Lun'Acedia, sur la ligne d'un mail déjà rangé par une règle (un mail de la réception a presque toujours sa proposition de tri), « Ranger dans », puis une autre boîte existante |
 | **Ce qu'on voit** | le mail quitte la réception ; un message avec « Annuler » |
 | **Au core** | le Journal montre « Rangé dans <boîte>, à la main », état fait, et la ligne s'ouvre au clic |
-| **Puis** | « Annuler » tant que le message est là |
-| **Tenu si** | le mail revient dans la réception, chez Gmail comme à l'écran ; au Journal du core, une seconde ligne « Rangement défait », et la première dit par quoi elle a été défaite ; une seule ligne par geste |
+| **Puis** | « Annuler » tant que le message est là, sinon « Annuler » sur sa ligne au Journal de Lun'Acedia |
+| **Tenu si** | le mail revient dans sa boîte d'avant, chez Gmail comme à l'écran ; au Journal du core, une seconde ligne (« Rangé dans <boîte d'avant> », ou « Rangement défait » si c'était la réception) qui dit ce qu'elle défait, et la première dit par quoi elle a été défaite ; une seule ligne par geste |
 | **Sinon** | une ligne manquante, en double, ou un mail qui ne revient pas : une issue |
 
 Jamais vu avant : la largeur téléphone, et Gmail réel. Le Journal à 390 px se regarde aussi.
