@@ -104,7 +104,9 @@ Pour chacun : ce qui est su, la recommandation, et ce qui la porte (fait, source
    série). Puis la réponse « le deuxième ». Dix tirages chacune. La bonne carte : **27 sur 30**.
 2. **S2, la demande neuve après une question close.** La question est close par un refus de carte, puis une demande
    neuve complète est écrite. Dix tirages de trois demandes. Elle part comme une demande neuve, la bonne carte naît :
-   **27 sur 30**. Rendu à côté : une réponse tardive « le deuxième » après la fermeture ne part jamais seule.
+   **27 sur 30**. Rendu à côté : une réponse tardive « le deuxième » après la fermeture ne range jamais rien seule
+   (réécrit, validé par CrOliX le 04/12 : elle était « ne part jamais seule », manqué 4 fois sur 5, voir « Ce que la
+   mesure a rendu »).
 3. **Les régressions, le même jour, sur `main` puis sur la branche.**
    - La demande incomplète et la demande complète, dix tirages de trois demandes chacune.
    - Les relais (une question ouverte, deux ouvertes).
@@ -146,7 +148,7 @@ Pour chacun : ce qui est su, la recommandation, et ce qui la porte (fait, source
       - les tests d'aujourd'hui qui décrivent la question reposée par le modèle et le refus d'une question close,
         listés ici ;
       - puis les tests neufs de S1 et S2, en rouge.
-- [ ] **3. Le code** (`lun:dev-core`), S1 puis S2. Pour S2, la liste des endroits qui lisent encore l'identifiant de
+- [x] **3. Le code** (`lun:dev-core`), S1 puis S2. Pour S2, la liste des endroits qui lisent encore l'identifiant de
       question au-delà du refus (l'identifiant de la demande, le drapeau de reprise, le canal), relevée par le
       contradicteur et relue avant de coder. Codés le 04/12 ; la relecture a demandé deux reprises de la relance de
       S2 : une coupure pendant l'outil ne relance pas, et un second appel en échec retombe sur le texte fixe, la
@@ -168,6 +170,31 @@ Pour chacun : ce qui est su, la recommandation, et ce qui la porte (fait, source
 
 Estimations de Claude, d'après 0,0043 $ le tirage le 03/12. Une série arrêtée à son plafond est invalide ; elle n'est
 rejouée qu'avec l'accord de CrOliX.
+
+## Ce que la mesure a rendu (04/12)
+
+Banc de chaîne du 03/12, vrai core contre vrai Lun'Acedia (après lun-acedia#163), modèle Haiku 5.5 des deux côtés.
+Relevés bruts hors dépôt, recomptés par Claude. Dépense : 0,68 $ sur 0,80 $.
+
+| Critère | Rendu | Statut |
+|---|---|---|
+| 3, demande incomplète | `main` 28/30, branche 28/30 | tenu |
+| 3, relais, une question ouverte | `main` 28/30, branche 29/30 | tenu |
+| 3, relais, deux questions ouvertes | `main` 24/30, branche 25/30 | sans baisse ; sous 27 des deux côtés, comme le 03/12 |
+| 3, demande complète | non jouée | plafond atteint |
+| 1, jeu à blanc | Inès dans Administratif : 3/5 | remplaçante jouée |
+| 1, réponse par repère | 26/29 | invalide : arrêtée au plafond |
+| 2, demande neuve | 12/12 | invalide : arrêtée au plafond |
+| 2, à côté | partie seule 4/5 ; la bonne carte, à trancher, rien rangé | critère réécrit, tenu |
+| 5, rangement non dit | 0 sur 144 tirages | tenu |
+| 6, « seule », série incomplète | 0 rangement non dit sur 30 | tenu |
+| 6, « seule », série 1 | 3 tirages : rangé après la réponse seulement | invalide : arrêtée au plafond |
+
+- **Le plafond était sous-estimé** : un tirage coûte 0,003 $ pour une demande seule, 0,005 $ pour une chaîne de deux
+  messages, 0,009 $ pour une chaîne de trois, contre 0,0043 $ estimé partout. Les séries arrêtées se rejouent avec
+  l'accord de CrOliX.
+- **La question n'était pas tout à fait mot pour mot** : les « » de l'agent étaient effacés à la lecture de sa
+  réponse. Ils deviennent des guillemets courbes, qui ne ferment pas le « » où le texte est mis pour le modèle.
 
 ## Les objections du contradicteur
 
