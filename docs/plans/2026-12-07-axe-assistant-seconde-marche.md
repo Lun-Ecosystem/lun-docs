@@ -56,8 +56,8 @@ Relu le 06/12 sur `main` : Lun'Acedia 0.7.1, core 0.7.1 (le core 0.7.2 ne change
 **Le contrat.**
 - **Fait.** Le texte du contrat annonce la version 1.10. Lun'Acedia déclare 1.9 et le core n'ajoute aucun seuil au-delà
   de 1.8. Le paragraphe « 1.10 » parle de `result`, `treatment` et `group` sur l'événement, d'une « fin nette » et d'un
-  délai de 10 secondes (aux lignes 5 et 42 du texte). Le poste sert `CONTRACT = '1.9'`, et un de ses tests le garde :
-  « stays 1.9: a fact is a field, not a version ». **Le poste n'émet rien de tout cela** : son événement porte un champ `fact`, que le texte du
+  délai de 10 secondes (aux lignes 5 et 42 du texte). Le poste sert 1.9, et un de ses tests garde ce choix :
+  un fait est un champ, pas une version. **Le poste n'émet rien de tout cela** : son événement porte un champ `fact`, que le texte du
   contrat ne nomme pas. Le texte est donc celui du chantier #255 (gelé), pas celui du modèle des traitements.
 - **Fait.** Ni `fact`, ni l'action `treatment.undo`, ni l'en-tête de cause sur les actions ne sont dans le contrat. La
   première marche l'a reporté à l'étape 2 (son choix 6). L'en-tête de cause n'est décrit que pour la demande à l'agent.
@@ -131,7 +131,7 @@ Pour chacun : ce qui est su (sources), notre contexte, la recommandation, ce qui
 - *Où cela se décide aujourd'hui (fait) :* **dans l'agent du poste, au moment où il appelle un outil**, pas au
   catalogue. Une écriture part sans carte seulement si trois choses se rejoignent : la demande vient de l'assistante du
   core (cause `natsume`) avec `right: 'alone'` et un canal lu comme écrit ; l'action n'est pas une suppression ; et son
-  nom est dans la liste `RUNS_ALONE`. L'action reçoit alors `alone` dans son contexte, qui lui fait sauter l'exemple
+  nom est dans la liste explicite des gestes permis sans carte. L'action reçoit alors `alone` dans son contexte, qui lui fait sauter l'exemple
   appris. Un appel direct au catalogue exécute toujours tout de suite : le droit ne s'y joue pas.
 - *Su (fait) :* le texte du contrat dit que sous `alone` une écriture « qui se défait et rend un fait » s'exécute sans
   carte. Dès que l'archivage rend un fait et se défait, **cette phrase le lui accorderait**. Aujourd'hui seul ranger est
@@ -282,7 +282,7 @@ Chaque tâche de code commence par ses tests, rouges. Le graphe se lit avant tou
   **Changements voulus, seuls permis** : un `fact` en `log` en plus, la colonne du traitement dans la ligne d'ancien
   journal, le 409 d'un geste refusé par le verrou. Un commit seul : `test: pin what the hand gestures do today`.
 - [ ] **5. Le test du seul écrivain, étendu** (`lun:testeur`), écrit tôt, rouge. Sa liste exacte des fichiers permis
-  perd `gmail/actions.ts` pour tout verbe sauf « lu, non lu », avec la raison de l'exception (P5). Il regarde les écrits
+  retire l'ancien chemin d'écriture des étiquettes pour tout verbe sauf « lu, non lu », avec la raison de l'exception (P5). Il regarde les écrits
   réels chez Gmail et dans la copie locale, pas des noms de fonction.
 - [ ] **6. Le module, généralisé** (développeur général, lun-acedia).
   - Les sortes `mail.archive`, `mail.trash`, `mail.untrash`, `mail.spam`, `mail.tags` s'ajoutent à `mail.file` ; leur
