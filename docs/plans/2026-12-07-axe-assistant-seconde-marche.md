@@ -275,32 +275,32 @@ Chaque tâche de code commence par ses tests, rouges. Le graphe se lit avant tou
 
 ### Partie 3a. Les gestes à la main qui se défont
 
-- [ ] **4. Figer les gestes** (`lun:testeur`, lun-acedia), **sur `main`, sans toucher au code**.
+- [x] **4. Figer les gestes** (`lun:testeur`, lun-acedia), **sur `main`, sans toucher au code**.
   Étendre les tests « état d'avant » à : archiver, corbeille, sortie de corbeille, spam, étiquettes. Pour chaque chemin
   (écran seul, lot, catalogue, carte de l'agent, validation, correction, règle, tri automatique) : la réponse, les lignes
   de la table des événements (type, importance), si l'une notifie, la ligne d'ancien journal. Défaire par l'ancien
   journal : 200, déjà annulé, mail changé, inconnu, spam compris. Le verrou : un geste sur un mail occupé.
   **Changements voulus, seuls permis** : un `fact` en `log` en plus, la colonne du traitement dans la ligne d'ancien
   journal, le 409 d'un geste refusé par le verrou. Un commit seul : `test: pin what the hand gestures do today`.
-- [ ] **5. Le test du seul écrivain, étendu** (`lun:testeur`), écrit tôt, rouge. Sa liste exacte des fichiers permis
+- [x] **5. Le test du seul écrivain, étendu** (`lun:testeur`), écrit tôt, rouge. Sa liste exacte des fichiers permis
   retire l'ancien chemin d'écriture des étiquettes pour tout verbe sauf « lu, non lu », avec la raison de l'exception (P5). Il regarde les écrits
   réels chez Gmail et dans la copie locale, pas des noms de fonction.
-- [ ] **6. Le module, généralisé** (développeur général, lun-acedia).
+- [x] **6. Le module, généralisé** (développeur général, lun-acedia).
   - Les sortes `mail.archive`, `mail.trash`, `mail.untrash`, `mail.spam`, `mail.tags` s'ajoutent à `mail.file` ; leur
     inverse reste `mail.unfile`, qui remet les étiquettes d'avant (il le fait déjà, corbeille comprise). Une sorte
     nommée dans le fait, une seule fonction de geste, pas cinq.
   - Mêmes règles que la première marche : verrou par mail, empreinte relue chez Gmail, un seul inverse vivant, états
     `done` et `failed`, la phrase du fait écrite par le poste (la phrase se tire déjà des étiquettes).
   - **Exclu :** le cycle d'une proposition ; la création d'une règle ; l'exemple appris (3b). « Lu, non lu ».
-- [ ] **7. Les rebranchements** (développeur général). L'écran et le lot, le catalogue, la carte de l'agent, la
+- [x] **7. Les rebranchements** (développeur général). L'écran et le lot, le catalogue, la carte de l'agent, la
   validation et la correction, une règle, le tri automatique appellent le module. Le tri y passe pour son
   déplacement (corbeille, spam, étiquettes), avec la cause de son chemin, et confie les étiquettes finales par `seal`
   comme il le fait pour la boîte. Leurs effets de métier (exemple, proposition, règle) restent où ils sont.
   Le retour de chaque chemin garde sa forme. `journal.undo` d'une ligne qui porte un traitement appelle le module.
-- [ ] **8. Le core montre les sortes neuves** (`lun:testeur`, lun-anima). Une fixture par sorte, rejouée contre le core :
+- [x] **8. Le core montre les sortes neuves** (`lun:testeur`, lun-anima). Une fixture par sorte, rejouée contre le core :
   une ligne par traitement, un défaire relié, aucune ligne pour l'agent, une règle ou le tri. Du code seulement si
   rouge ; ce serait alors un écart à ouvrir en issue privée, pas un correctif glissé ici.
-- [ ] **9. La preuve locale, puis les écrits.** En démo, dans Chrome (1280 px et 390 px) : chaque geste à l'écran, sa
+- [x] **9. La preuve locale, puis les écrits.** En démo, dans Chrome (1280 px et 390 px) : chaque geste à l'écran, sa
   ligne au Journal du core, défaire depuis l'écran puis depuis le core, un mail qui bouge entre les deux. Le mode démo
   écrit aujourd'hui des gestes à côté : il passe par le module ou sa liste de permis le dit. Écrits : fiche de flux « mails
   entrants » (04), cocher ce plan et la suite.
