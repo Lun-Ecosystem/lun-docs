@@ -71,7 +71,8 @@ Relu le 06/12 sur `main` : Lun'Acedia 0.7.1, core 0.7.1 (le core 0.7.2 ne change
   le module**. Ils s'écrivent chez Gmail et dans la copie locale, puis une ligne de l'ancien journal. L'écran (un mail
   ou un lot), le catalogue, la carte de l'agent et le tri automatique empruntent les mêmes fonctions. Ils n'émettent ni
   traitement ni fait. Le test du seul écrivain les autorise en toutes lettres.
-- **Fait.** L'ancien journal défait ces gestes : sans délai, après relecture des étiquettes chez Gmail, avec refus si
+- **Fait.** L'ancien journal défait archiver et la corbeille, mais ni la sortie de corbeille ni les étiquettes,
+  qu'il ne garde pas (relu à la relecture de la partie 2) : sans délai, après relecture des étiquettes chez Gmail, avec refus si
   une étiquette stable a bougé. Il défait aussi le spam. Une ligne qui porte un traitement est défaite par le module.
 - **Fait.** « Lu, non lu » est écrit par la même fonction que les étiquettes et ne laisse aucune ligne au journal.
 - **Fait.** Le tri place la boîte par le module, mais place la corbeille, le spam et les étiquettes par l'ancien chemin.
@@ -261,13 +262,13 @@ Chaque tâche de code commence par ses tests, rouges. Le graphe se lit avant tou
   - **Tenir 150 lignes.** Les lignes du contrat sont longues : fondre, ne pas ajouter. Si cela ne tient pas, la table
     des sortes va dans `docs/flux/` et le contrat y renvoie. Claude le décide en écrivant.
   - **Exclu :** une sorte d'agenda, de tâche, de Lun'Avaritia ou du core (étapes 5 à 7) ; la tenue d'un envoi.
-- [ ] **2. Les tests de la partie 2** (`lun:testeur`, tâche 3).
+- [x] **2. Les tests de la partie 2** (`lun:testeur`, tâche 3).
   - **Poste :** la liste des actions porte `undo` pour chaque action de mails (une ligne par action, attendue en dur) ;
     la santé dit la version de P1 ; la liste « sans carte » est exactement `mail.file` et vaut faux pour toute autre sorte.
   - **Core :** un champ `undo` inconnu sur une action est ignoré sans erreur (et, option (b) seulement, un poste en 1.10
     est lu comme en 1.9).
   - **Exclu :** un test qui lit le texte du contrat (lun-docs est public, les dépôts privés ne le lisent pas).
-- [ ] **3. La table des sortes et `undo`** (développeur général, lun-acedia).
+- [x] **3. La table des sortes et `undo`** (développeur général, lun-acedia).
   - Une table unique des sortes écrites par le module : nom, famille de défaire, `alone` (faux sauf `mail.file`).
     La liste « sans carte » en est **tirée**, sans second endroit. Le catalogue sert `undo` sur chaque action de mails.
     La version déclarée ne change pas (option (a) de P1). **Exclu :** le moindre comportement neuf ; aucune écriture de mail ne change.
