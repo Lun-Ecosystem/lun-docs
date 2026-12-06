@@ -12,7 +12,7 @@
 > **Niveau proposé :** `niveau:standard` pour la partie 2 (un texte et un champ optionnel), `niveau:critique` pour la
 > partie 3a (des écritures de mails sur une instance en rodage).
 >
-> **État :** brouillon du 06/12, écrit par Claude, **à valider par CrOliX** (points P1 à P6). Rien n'est codé. Le plan
+> **État :** brouillon du 06/12, écrit par Claude, **à valider par CrOliX** (points P1 à P7). Rien n'est codé. Le plan
 > ne décrit que des comportements vus de l'extérieur : le détail des dépôts privés est dans leurs issues.
 >
 > **Ce que Claude a relu, et comment.** Le cadrage et les plans ont été relus en entier. Le code de Lun'Acedia (0.7.1)
@@ -42,7 +42,7 @@ pour le rodage. Claude propose de couper l'étape 3 comme la 3a et la 3b du rela
 
 | Partie | Contenu | Ce qu'elle laisse |
 |---|---|---|
-| **2. Le contrat** | La forme d'un fait, l'enveloppe de l'action, la déclaration d'une sorte, la version | rien d'ancien ne change |
+| **2. Le contrat** | La forme d'un fait, l'enveloppe de l'action, la déclaration d'une sorte, sans nouvelle version | rien d'ancien ne change |
 | **3a. Les gestes à la main qui se défont** | Archiver, corbeille, sortir de la corbeille, spam, étiquettes : écran, lot, catalogue, carte, tri | le cycle d'une proposition, les règles |
 | **3b. Le tri : propositions et règles** (marche suivante) | Proposé, validé, corrigé, refusé, retiré ; la règle créée ; l'exemple appris ; ce que l'inverse couvre | |
 
@@ -56,7 +56,8 @@ Relu le 06/12 sur `main` : Lun'Acedia 0.7.1, core 0.7.1 (le core 0.7.2 ne change
 **Le contrat.**
 - **Fait.** Le texte du contrat annonce la version 1.10. Lun'Acedia déclare 1.9 et le core n'ajoute aucun seuil au-delà
   de 1.8. Le paragraphe « 1.10 » parle de `result`, `treatment` et `group` sur l'événement, d'une « fin nette » et d'un
-  délai de 10 secondes. **Le poste n'émet rien de tout cela** : son événement porte un champ `fact`, que le texte du
+  délai de 10 secondes (aux lignes 5 et 42 du texte). Le poste sert `CONTRACT = '1.9'`, et un de ses tests le garde :
+  « stays 1.9: a fact is a field, not a version ». **Le poste n'émet rien de tout cela** : son événement porte un champ `fact`, que le texte du
   contrat ne nomme pas. Le texte est donc celui du chantier #255 (gelé), pas celui du modèle des traitements.
 - **Fait.** Ni `fact`, ni l'action `treatment.undo`, ni l'en-tête de cause sur les actions ne sont dans le contrat. La
   première marche l'a reporté à l'étape 2 (son choix 6). L'en-tête de cause n'est décrit que pour la demande à l'agent.
@@ -104,14 +105,18 @@ Relu le 06/12 sur `main` : Lun'Acedia 0.7.1, core 0.7.1 (le core 0.7.2 ne change
 Pour chacun : ce qui est su (sources), notre contexte, la recommandation, ce qui la porte.
 
 **P1. Quel numéro de contrat, et que devient le texte « 1.10 » ?**
-- *Su (fait) :* le texte annonce 1.10, le poste déclare 1.9, le texte décrit des champs que personne n'émet.
-- *Contexte :* le cadrage veut que « les champs neufs s'ajoutent au contrat, optionnels » et que la version se confirme
-  après la première marche. Elle est confirmée : c'est la marche qui en parle.
-- **Recommandation : 1.10 devient la version du modèle des traitements.** Son paragraphe est réécrit : le `fact`, la
-  cause en en-tête sur les actions, `treatment.undo`, la déclaration d'une sorte. Les `result`, `treatment`, `group` de
-  l'événement et le délai de 10 secondes en sortent, **à moins que le core les lise** (non vu : la tâche 1 le dit
-  avant de les retirer). Lun'Acedia déclare 1.10 à la fin de la partie 2. Un core qui ne lit rien au-dessus de 1.8 n'en
-  change pas. *Porte :* faits pour l'écart, jugement pour le choix.
+- *Su (fait) :* le texte annonce 1.10 (lignes 5 et 42), le poste sert 1.9 et un test de Lun'Acedia garde cette décision :
+  un fait est un champ, pas une version. Le texte décrit en plus des champs que personne n'émet.
+- *Contexte :* le cadrage veut que « les champs neufs s'ajoutent au contrat, optionnels » (§ 6). Le contrat a déjà des
+  « ajouts sans numéro de version » (01/12, 02/12) pour des champs lus par le poste en 1.9.
+- **Option (a) : un fait reste un champ.** Le texte redescend à 1.9. Le paragraphe « 1.10 » est réécrit en « ajouts du
+  07/12, sans numéro de version » : le `fact`, la cause en en-tête sur les actions, `treatment.undo`, `undo`. Le poste
+  ne change pas de version, **la tâche « le core lit 1.10 » disparaît**.
+- **Option (b) : assumer le saut à 1.10.** Le poste déclare 1.10, on renverse le test cité, et un test du core garde
+  qu'un poste en 1.10 se lit comme en 1.9. Un numéro de plus pour un champ que le core ignore déjà.
+- **Recommandation : (a).** C'est la plus simple et elle garde une décision déjà testée. *Dans les deux options*, les
+  `result`, `treatment`, `group` de l'événement et le délai de 10 secondes sortent du texte, **à moins que le core les
+  lise** (non vu : la tâche 1 le dit avant de les retirer). *Porte :* faits pour l'écart, jugement pour le choix.
 
 **P2. Que publie la déclaration d'une sorte ?**
 - *Su (source) :* le cadrage § 2.4 en liste six éléments : états, défaire, empreinte, ce que l'inverse couvre,
@@ -123,13 +128,28 @@ Pour chacun : ce qui est su (sources), notre contexte, la recommandation, ce qui
   *Porte :* jugement.
 
 **P3. Le droit « seule » ne s'élargit pas.**
+- *Où cela se décide aujourd'hui (fait) :* **dans l'agent du poste, au moment où il appelle un outil**, pas au
+  catalogue. Une écriture part sans carte seulement si trois choses se rejoignent : la demande vient de l'assistante du
+  core (cause `natsume`) avec `right: 'alone'` et un canal lu comme écrit ; l'action n'est pas une suppression ; et son
+  nom est dans la liste `RUNS_ALONE`. L'action reçoit alors `alone` dans son contexte, qui lui fait sauter l'exemple
+  appris. Un appel direct au catalogue exécute toujours tout de suite : le droit ne s'y joue pas.
 - *Su (fait) :* le texte du contrat dit que sous `alone` une écriture « qui se défait et rend un fait » s'exécute sans
   carte. Dès que l'archivage rend un fait et se défait, **cette phrase le lui accorderait**. Aujourd'hui seul ranger est
   dans la liste. « Seule » est allumée depuis le 06/12 ; le cadrage § 8 dit que les droits de Natsume ne sont pas écrits.
 - **Recommandation :** la liste de ce qui s'exécute sans carte reste explicite, **une valeur par sorte, fausse par
-  défaut**, et la partie 3a n'en passe aucune à vrai. Le texte du contrat dit « une sorte que le poste déclare ». Un test
-  garantit qu'archiver, mettre à la corbeille et signaler comme spam restent des cartes sous « seule ».
+  défaut**, et la partie 3a n'en passe aucune à vrai. Le texte du contrat dit « une sorte que le poste déclare ». Le test
+  se joue **de bout en bout** (critère 12), pas sur la table.
   Élargir ce droit est une décision de CrOliX, hors de cette marche. *Porte :* fait pour le risque, jugement pour le choix.
+
+**P7. Un lot qui rencontre un mail verrouillé.**
+- *Su (fait) :* le lot de l'écran range un mail à la fois et **s'arrête au premier échec**, en gardant les mails déjà
+  faits (réponse 409 pour un verrou). Le module prend le verrou de chaque mail : un lot de cinq sortes y passe aussi.
+- *Contexte :* un tri automatique peut tenir un mail une seconde pendant que CrOliX archive un lot de 500. Le
+  comportement de 3a devient visible : un mail occupé est neuf, côté lot.
+- **Recommandation : le lot s'arrête**, comme à son premier échec aujourd'hui, et dit lequel (le mail occupé et le
+  nombre déjà faits). Rien de neuf à apprendre à l'écran ; relancer finit le travail. *Alternative :* continuer et compter
+  les mails sautés : plus doux, mais un retour de forme neuve pour l'écran. À prendre si CrOliX trouve l'arrêt gênant.
+  *Porte :* fait pour le comportement actuel, jugement pour le choix.
 
 **P4. Où coupe-t-on ?**
 - *Recommandation :* 2 puis 3a dans cette marche, 3b ensuite. *Raison :* le tri automatique tourne en continu pendant le
@@ -163,8 +183,9 @@ Pour chacun : ce qui est su (sources), notre contexte, la recommandation, ce qui
    tâche 3 relie chaque phrase à un test.
 3. **La table des sortes est servie.** Chaque action du catalogue de mails porte `undo` (`inverse`, `hold`, `final`
    ou absent pour une lecture). Preuve : un test de la liste des actions, une ligne par action.
-4. **Le poste déclare 1.10**, le core n'en change pas. Preuve : un test de santé du poste ; un test du core qui lit un
-   poste en 1.10 comme en 1.9.
+4. **La version est celle que P1 tranche.** Option (a), recommandée : le poste sert toujours 1.9 (le test existant reste
+   vert sans retouche) et le texte du contrat dit 1.9, sans « 1.10 » nulle part. Option (b) : 1.10 des deux côtés, le
+   test renversé, un test du core qui lit 1.10 comme 1.9.
 5. **Rien d'ancien ne change.** Les tests de caractérisation de la première marche restent verts sans retouche.
 
 **Partie 3a, les gestes à la main.**
@@ -183,11 +204,16 @@ Pour chacun : ce qui est su (sources), notre contexte, la recommandation, ce qui
     `journalId`). La ligne d'ancien journal garde sa forme et reçoit la colonne du traitement.
 11. **Pas de notification de plus, pas de ligne en double.** Chaque chemin notifie ce qu'il notifiait. Les faits
     montent en `log`. Au Journal du core, un geste de CrOliX ou du core a **une** ligne ; les gestes de l'agent, d'une
-    règle et du tri n'en ajoutent pas.
-12. **« Seule » ne bouge pas (P3).** Sous le droit `alone`, archiver, mettre à la corbeille et signaler comme spam
-    restent des cartes. Ranger s'exécute comme avant.
+    règle et du tri n'en ajoutent pas. **Un test compte les lignes que le core voit** pour un geste de CrOliX qui laisse
+    à la fois un fait et une ligne de l'ancien journal (archiver à l'écran, puis le même par une proposition validée) :
+    une ligne, jamais deux.
+12. **« Seule » ne bouge pas (P3), de bout en bout.** Une demande de l'assistante du core sous `right: 'alone'`, canal
+    écrit, joue l'appel de l'outil, puis lit si une carte est créée : archiver, mettre à la corbeille, signaler comme
+    spam et **retirer une étiquette (`mail.tags`)** créent une carte ; ranger s'exécute sans carte, comme avant. Un
+    test de la liste ne suffit pas.
 13. **Le verrou couvre les cinq sortes.** Deux gestes sur le même mail : le second est refusé (409 à l'écran,
-    `{ ok: false }` par le contrat), sans écriture.
+    `{ ok: false }` par le contrat), sans écriture. **Un lot qui rencontre un mail verrouillé s'arrête** et dit lequel (P7),
+    les mails déjà faits restant faits et défaisables.
 14. **Une panne chez Gmail ne laisse pas de fait faux.** Un échec écrit un traitement `failed` avec sa raison, jamais
     « fait ». Un refus ne laisse rien.
 15. **Les barrières** : `lint`, `typecheck`, `format:check`, `npm test` dans chaque dépôt touché ; `check` et
@@ -195,9 +221,13 @@ Pour chacun : ce qui est su (sources), notre contexte, la recommandation, ce qui
 16. **La recette sur l'instance**, après déploiement demandé par CrOliX : sur de vrais mails, archiver, corbeille, spam,
     étiquette, chacun puis défaire depuis l'écran, puis depuis le core pour l'un d'eux ; un mail qui a bougé refuse. La
     marche n'est dite tenue qu'après elle (méthode de la suite).
+17. **Le retour arrière ne perd rien.** Un test joue **l'image précédente** (le tag publié) contre une base écrite par la
+    branche : elle liste le journal, défait une ligne portant un traitement de sorte neuve, sert sa santé et ses
+    cartes, sans erreur. La migration reste additive : aucune colonne ni table retirée.
 
-**Règle d'arrêt.** Les critères 7, 9, 11 ou 12 manqués : la partie 3a ne se livre pas. Le critère 16 manqué : le
-déploiement est retiré et l'image précédente rendue.
+**Règle d'arrêt.** Les critères 7, 8, 9, 11, 12 ou 17 manqués : la partie 3a ne se livre pas. Le critère 8 y entre à
+cause du tri automatique, qui tourne en continu pendant le rodage. Le critère 16 manqué : le déploiement est retiré et
+l'image précédente rendue, ce que le critère 17 rend possible sans perte de données.
 
 ## Les tâches
 
@@ -208,8 +238,7 @@ Chaque tâche de code commence par ses tests, rouges. Le graphe se lit avant tou
 |---|---|---|---|
 | 1. Écrire le contrat | Claude (`lun:redacteur-plan`) | | 2 |
 | 2. Les tests de la partie 2 | `lun:testeur` | | 1 |
-| 3. La table des sortes et `undo` | développeur général (lun-acedia) | 1, 2 | 3 bis |
-| 3 bis. Le core lit 1.10 comme 1.9 | `lun:dev-core` | 2 | 3 |
+| 3. La table des sortes et `undo` | développeur général (lun-acedia) | 1, 2 | |
 | 4. Figer les gestes | `lun:testeur` | fusion de la partie 2 | |
 | 5. Le test du seul écrivain, étendu | `lun:testeur` | 4 | 6 (rouge jusqu'à la fin de 7) |
 | 6. Le module, généralisé | développeur général | 4 | 5 |
@@ -222,7 +251,7 @@ Chaque tâche de code commence par ses tests, rouges. Le graphe se lit avant tou
 
 - [ ] **1. Écrire le contrat** (Claude, lun-docs, sans coût d'API).
   - **Fichier :** `standards/contrat-satellite.md`, puis `npm run sync` (la copie du plugin vient de ce fichier).
-  - **Contenu.** Réécrire en place le paragraphe 1.10 et la ligne `LunEvent` : le `fact` (champs et sens du cadrage,
+  - **Contenu.** Réécrire en place le paragraphe « 1.10 » (en « ajouts du 07/12, sans numéro de version », P1 option a) et la ligne `LunEvent` : le `fact` (champs et sens du cadrage,
     première marche, choix 5), l'événement `log` qui le porte, l'en-tête de cause sur `POST` d'une action
     (`crolix` ou `natsume`, posé par le relais, jamais repris d'un appelant), `treatment.undo` et ses cinq refus
     exacts, les familles de défaire, la table des sortes (sorte, état, défaire, ce que l'inverse couvre, carte).
@@ -232,17 +261,16 @@ Chaque tâche de code commence par ses tests, rouges. Le graphe se lit avant tou
   - **Tenir 150 lignes.** Les lignes du contrat sont longues : fondre, ne pas ajouter. Si cela ne tient pas, la table
     des sortes va dans `docs/flux/` et le contrat y renvoie. Claude le décide en écrivant.
   - **Exclu :** une sorte d'agenda, de tâche, de Lun'Avaritia ou du core (étapes 5 à 7) ; la tenue d'un envoi.
-- [ ] **2. Les tests de la partie 2** (`lun:testeur`, tâche 3 et 3 bis).
+- [ ] **2. Les tests de la partie 2** (`lun:testeur`, tâche 3).
   - **Poste :** la liste des actions porte `undo` pour chaque action de mails (une ligne par action, attendue en dur) ;
-    la santé dit 1.10 ; la liste « sans carte » est exactement `mail.file` et vaut faux pour toute autre sorte.
-  - **Core :** un poste qui déclare 1.10 est lu comme un poste en 1.9 ; un champ `undo` inconnu sur une action est
-    ignoré sans erreur.
+    la santé dit la version de P1 ; la liste « sans carte » est exactement `mail.file` et vaut faux pour toute autre sorte.
+  - **Core :** un champ `undo` inconnu sur une action est ignoré sans erreur (et, option (b) seulement, un poste en 1.10
+    est lu comme en 1.9).
   - **Exclu :** un test qui lit le texte du contrat (lun-docs est public, les dépôts privés ne le lisent pas).
 - [ ] **3. La table des sortes et `undo`** (développeur général, lun-acedia).
   - Une table unique des sortes écrites par le module : nom, famille de défaire, `alone` (faux sauf `mail.file`).
     La liste « sans carte » en est **tirée**, sans second endroit. Le catalogue sert `undo` sur chaque action de mails.
-    La version déclarée passe à 1.10. **Exclu :** le moindre comportement neuf ; aucune écriture de mail ne change.
-- [ ] **3 bis. Le core lit 1.10 comme 1.9** (`lun:dev-core`, lun-anima). Tests seuls, du code seulement s'ils sont rouges.
+    La version déclarée ne change pas (option (a) de P1). **Exclu :** le moindre comportement neuf ; aucune écriture de mail ne change.
 
 ### Partie 3a. Les gestes à la main qui se défont
 
@@ -286,10 +314,8 @@ Estimation de Claude, d'après les coûts du 04/12 : 0,003 $ par demande seule, 
 - **Partie 2 : 0 $.** Texte et tests déterministes, aucun modèle.
 - **Partie 3a : 0 $ au banc.** Aucune consigne ni donnée lue par le modèle ne change : seul l'endroit où le poste écrit.
   La preuve est déterministe. **Jugement :** aucune série au banc n'est nécessaire.
-- **Option, si CrOliX la veut :** trente demandes seules d'archiver ou de mettre à la corbeille par l'assistante, sous
-  « montrer d'abord », carte acceptée : 30 × 0,003 = **0,09 $ estimés, 0,12 $ de plafond**. Elle n'ajoute rien à la
-  preuve du critère 12, qui est un test. Une série arrêtée à son plafond est invalide.
 - **La recette sur l'instance** (critère 16) : quelques demandes réelles, **moins de 0,05 $**, sur le crédit courant.
+- **Total au banc : 0 $.**
 
 ## Hors de cette marche
 
@@ -311,6 +337,28 @@ Estimation de Claude, d'après les coûts du 04/12 : 0,003 $ par demande seule, 
 - Décider la copie d'une carte revenue après un défaire (cadrage § 9, point 3, validé : une proposition neuve reliée).
 - La réévaluation d'un mail qui change chez Google : une proposition « retirée » avec sa raison, sans entrer au Journal.
 
+## Les objections du contradicteur
+
+Le contradicteur a attaqué ce plan ; Claude a vérifié chaque objection sur `origin/main`. Huit objections, et ce qu'en fait le plan.
+
+1. **La version du contrat.** Le poste sert 1.9, un test le garde, le texte dit 1.10. *Acceptée.* P1 devient un choix
+   explicite entre (a) un fait reste un champ, le texte redescend à 1.9, et (b) assumer 1.10 en renversant le test.
+   Recommandation : (a). La tâche « le core lit 1.10 » disparaît dans (a).
+2. **« Seule ».** Le droit se décide déjà dans l'agent du poste, et un test de table ne le prouve pas. *Acceptée.* P3 dit
+   où cela se décide ; le critère 12 se joue de bout en bout (demande sous `right: 'alone'`, appel de l'outil, carte créée
+   ou non), avec le cas inverse : retirer une étiquette reste une carte.
+3. **Une seule ligne au Journal.** *Acceptée.* Le critère 11 compte les lignes que le core voit pour un geste qui laisse un
+   fait et une ligne de l'ancien journal.
+4. **Le retour arrière.** « Image précédente rendue » suppose qu'elle lit ce que la nouvelle a écrit. *Acceptée.* Critère 17,
+   par un test ; il entre dans la règle d'arrêt.
+5. **Le tri tourne en continu.** *Acceptée.* Le critère 8 entre dans la règle d'arrêt.
+6. **Le verrou d'un lot.** Le plan ne disait pas ce que fait un lot devant un mail verrouillé. *Acceptée.* P7, critère 13 :
+   le lot s'arrête, comme à son premier échec aujourd'hui ; l'alternative est nommée.
+7. **Lun'Acedia est un dépôt privé** (vérifié par `gh repo view`), contre le `CLAUDE.md` du poste qui dit « public ».
+   *Rejetée comme objection au plan* : le plan garde « privé » et ne décrit que des comportements. Le constat sur le
+   `CLAUDE.md` périmé est repris dans « Non vérifié », à ouvrir en issue chez Lun'Acedia.
+8. **L'option de mesure à 0,09 $.** *Acceptée.* Retirée : 0 $ au banc, recette sur l'instance à moins de 0,05 $.
+
 ## Non vérifié
 
 - **Le core 0.7.2** n'a pas été relu : le worktree de graphe est à 0.7.1. Seul ce que Natsume lit a changé, selon le plan
@@ -327,3 +375,5 @@ Estimation de Claude, d'après les coûts du 04/12 : 0,003 $ par demande seule, 
 - **La durée de chaque partie** : non estimée.
 - **La recette de la partie 3a** ne peut se jouer qu'après un déploiement demandé par CrOliX.
 - Les sources de la veille n'ont pas été rouvertes (le cadrage les citait).
+- **Le `CLAUDE.md` de Lun'Acedia dit que le dépôt est public**, alors qu'il est privé (vérifié par le contradicteur avec
+  `gh repo view`). Constat à ouvrir en issue chez Lun'Acedia ; il ne change rien à ce plan.
