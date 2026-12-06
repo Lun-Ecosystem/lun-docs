@@ -1172,8 +1172,6 @@ sequenceDiagram
     main ». Le core s'en sert pour régler une demande restée incertaine (« Constaté par <agent> : … », S2.13). Sans
     l'en-tête de Natsume, la carte garde la demande pour parent mais la cause reste celle de l'agent.
 - **Écart avec les décisions** : F5 : seul « lu, non lu » n'est plus signalé nulle part au core.
-  - La phrase du fait d'une sortie de corbeille ou d'une étiquette ajoutée se lit « Laissé en boîte de réception »
-    (vu dans la démo) : elle ne dit ni la sortie de corbeille ni l'étiquette. À rouvrir.
 - **Preuve** : le 01/12, vrai core, vrai poste, Gmail simulé (rangement). Le 06/12, démo de Lun'Acedia seule : archiver,
   corbeille et spam par les boutons de l'écran, défaire par « Annuler » et par le Journal ; sortie de corbeille,
   étiquettes et le refus d'un mail qui a bougé par les routes de l'écran et du catalogue.
