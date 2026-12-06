@@ -222,7 +222,7 @@ Une branche et une PR du core, en brouillon. Chaque tâche de code commence par 
       par le code, sans appel au modèle.
 - [x] **5. La mesure** (`lun:testeur`), une suite à la fois : jeu à blanc sur `main`, régressions sur `main` puis sur la
       branche, puis les critères 1, 2 et 6.
-- [ ] **6. Relire et livrer** (`lun:reviewer`, puis la PR du core en brouillon, liée à ce plan). Version et déploiement
+- [x] **6. Relire et livrer** (`lun:reviewer`, puis la PR du core en brouillon, liée à ce plan). Version et déploiement
       sur demande de CrOliX, puis une courte recette sur l'instance : une carte à trancher redemandée.
 
 ## La dépense
