@@ -249,7 +249,7 @@ Chaque tâche de code commence par ses tests, rouges. Le graphe se lit avant tou
 
 ### Partie 2. Le contrat
 
-- [ ] **1. Écrire le contrat** (Claude, lun-docs, sans coût d'API).
+- [x] **1. Écrire le contrat** (Claude, lun-docs, sans coût d'API).
   - **Fichier :** `standards/contrat-satellite.md`, puis `npm run sync` (la copie du plugin vient de ce fichier).
   - **Contenu.** Réécrire en place le paragraphe « 1.10 » (en « ajouts du 07/12, sans numéro de version », P1 option a) et la ligne `LunEvent` : le `fact` (champs et sens du cadrage,
     première marche, choix 5), l'événement `log` qui le porte, l'en-tête de cause sur `POST` d'une action
