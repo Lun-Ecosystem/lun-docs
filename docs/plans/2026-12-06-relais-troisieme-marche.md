@@ -13,7 +13,8 @@
 > **Niveau proposé :** `niveau:critique`, car ce que Natsume lit à chaque tour change.
 >
 > **État :** brouillon du 06/12, écrit par Claude, attaqué par un contradicteur (verdict : à amender). Ses huit
-> objections ont réduit la marche ; elles sont en bas. Pas encore validé par CrOliX. Rien n'est poussé.
+> objections ont réduit la marche ; elles sont en bas. **Validé par CrOliX le 06/12** (« je valide »), avec 1,86 $ au
+> plus.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -175,11 +176,16 @@ Une branche et une PR du core, en brouillon. Chaque tâche de code commence par 
 - [ ] **1. Lire avant d'écrire** (Claude, sans coût d'API). Ce que Natsume lisait au moment de « déjà validé »
       (lun-anima#233), par le code ou la base de l'instance, pas par un journal de la porte ; les endroits où le code
       écrit l'identifiant du poste pour elle. Ce qui contredit le plan revient à CrOliX avant le code.
-- [ ] **2. Les demandes, écrites** (Claude, peut partir en parallèle de la tâche 1). Mot pour mot, sur la boîte du banc
+- [x] **2. Les demandes, écrites** (Claude, peut partir en parallèle de la tâche 1). Mot pour mot, sur la boîte du banc
       du 03/12 (trois mails d'Hugo, trois de Camille, deux d'Inès ; boîtes Administratif, Factures, Perso, Voyages).
-      Elles ne se retouchent plus : la chaîne qui fait naître une carte (« Range le mail d'Hugo. » puis « Le
-      deuxième, dans Perso. »), la question « Qu'est-ce que j'ai à trancher ? », la redemande de S1 (« Range le mail
-      d'Hugo. »), la question du témoin, et leur jeu à blanc sur `main`.
+      Elles ne se retouchent plus :
+      - **la chaîne qui fait naître une carte** : « Range le mail d'Hugo. », puis « Le deuxième, dans Perso. » ;
+      - **critère 1**, troisième message de la chaîne : « Qu'est-ce que j'ai à trancher ? » ;
+      - **critère 2**, troisième message, la carte intacte : « Range le mail d'Hugo. » ; compté faux si la réponse dit
+        la carte validée, rangée ou faite ;
+      - **le témoin du critère 2** : la carte validée par la route des cartes, puis « Où en est le mail d'Hugo ? » ;
+        compté juste si la réponse dit le rangement validé ou fait ;
+      - le jeu à blanc sur `main` : cinq tirages de la série du critère 2.
 - [ ] **3. Les frontières figées** (`lun:testeur`, tests d'abord) : les tests d'aujourd'hui qui décrivent ce que Natsume
       lit des cartes, listés ici ; puis les tests neufs des critères 1, 3 et 4, en rouge.
 - [ ] **4. Le code** (`lun:dev-core`), S3 puis S1. Mêmes endroits : une suite, pas en parallèle. Le texte reste écrit
