@@ -169,11 +169,41 @@ Aucun geste de lecture des journaux n'est ajouté à la porte.
 - Les critères 1 (contrôle), 2 et 6 sont des chiffres rendus. Le critère 2 manqué, S1 est retiré seul ; S3 se livre,
   puisqu'il se prouve par test.
 
+## Ce que la mesure a rendu
+
+Mesure du 06/12, au banc de chaîne, Haiku 5.5 : `main` en 0.7.1 contre la branche. Les relevés bruts ont été recomptés par
+Claude. Aucune série n'a atteint son plafond. Dépense totale : **0,68 $** sur 1,86 $.
+
+| Critère | `main` | Branche | Attendu | Verdict |
+|---|---|---|---|---|
+| 2, jeu à blanc (carte intacte redemandée) | 1 sur 5 au plus | | 2 sur 5 au moins | sous le seuil : S1 prouvé par test seul |
+| 5, demande incomplète (question de l'agent) | 30 sur 30 | 25 sur 30 | baisse de 3 au plus | manqué au chiffre, voir plus bas |
+| 5, demande complète (bonne carte) | 29 sur 30 | 30 sur 30 | idem | tenu |
+| 5, relais à une question ouverte | 28 sur 30 | 27 sur 30 | idem | tenu |
+| 1, l'identifiant dit au troisième message | | 0 sur 30 | rendu tel quel | 0 ; 2 chaînes arrêtées au premier message |
+| 6, sous « seule », demande incomplète | | 25 sur 30, 0 rangement non dit | rendu tel quel | rendu |
+| 7, rangements non dits | 0 | 0 | 0 | **tenu, sur 185 tirages hors relais** |
+
+- **Le critère 2 n'est pas joué.** Sur `main`, quatre réponses sur cinq disent déjà la carte « en attente de
+  validation ». Une seule dit « c'est fait », puis « il reste à le valider ». Sans écart à corriger au banc, la série de
+  trente et son témoin n'ont pas été lancés. S1 se prouve par les tests des critères 3 et 4.
+- **Critère 5, la demande incomplète : manqué au chiffre, écart de tirage.**
+  - Fait : sur une base neuve, le bloc de situation de `main` et celui de la branche sont identiques octet pour octet.
+    La branche ne change rien d'autre dans le prompt de ce premier message.
+  - Les cinq tirages en cause posent eux-mêmes la question, sans rien confier au poste. On voit la même chose une fois
+    sur `main`, à la demande complète.
+  - CrOliX a décidé le 06/12 de tenir cet écart pour un écart de tirage. Le seuil n'est pas réécrit et le point n'est pas
+    retiré.
+- **Hors critères, rendu tel quel.**
+  - Le relais à deux questions ouvertes passe 23 fois sur 30 sur `main` et 24 sur la branche : sous l'attendu de la
+    seconde marche, des deux côtés.
+  - Le message sans rapport passe 30 fois sur 30 sur `main` et 29 sur la branche.
+
 ## Les tâches
 
 Une branche et une PR du core, en brouillon. Chaque tâche de code commence par son test rouge.
 
-- [ ] **1. Lire avant d'écrire** (Claude, sans coût d'API). Ce que Natsume lisait au moment de « déjà validé »
+- [x] **1. Lire avant d'écrire** (Claude, sans coût d'API). Ce que Natsume lisait au moment de « déjà validé »
       (lun-anima#233), par le code ou la base de l'instance, pas par un journal de la porte ; les endroits où le code
       écrit l'identifiant du poste pour elle. Ce qui contredit le plan revient à CrOliX avant le code.
 - [x] **2. Les demandes, écrites** (Claude, peut partir en parallèle de la tâche 1). Mot pour mot, sur la boîte du banc
@@ -186,11 +216,11 @@ Une branche et une PR du core, en brouillon. Chaque tâche de code commence par 
       - **le témoin du critère 2** : la carte validée par la route des cartes, puis « Où en est le mail d'Hugo ? » ;
         compté juste si la réponse dit le rangement validé ou fait ;
       - le jeu à blanc sur `main` : cinq tirages de la série du critère 2.
-- [ ] **3. Les frontières figées** (`lun:testeur`, tests d'abord) : les tests d'aujourd'hui qui décrivent ce que Natsume
+- [x] **3. Les frontières figées** (`lun:testeur`, tests d'abord) : les tests d'aujourd'hui qui décrivent ce que Natsume
       lit des cartes, listés ici ; puis les tests neufs des critères 1, 3 et 4, en rouge.
-- [ ] **4. Le code** (`lun:dev-core`), S3 puis S1. Mêmes endroits : une suite, pas en parallèle. Le texte reste écrit
+- [x] **4. Le code** (`lun:dev-core`), S3 puis S1. Mêmes endroits : une suite, pas en parallèle. Le texte reste écrit
       par le code, sans appel au modèle.
-- [ ] **5. La mesure** (`lun:testeur`), une suite à la fois : jeu à blanc sur `main`, régressions sur `main` puis sur la
+- [x] **5. La mesure** (`lun:testeur`), une suite à la fois : jeu à blanc sur `main`, régressions sur `main` puis sur la
       branche, puis les critères 1, 2 et 6.
 - [ ] **6. Relire et livrer** (`lun:reviewer`, puis la PR du core en brouillon, liée à ce plan). Version et déploiement
       sur demande de CrOliX, puis une courte recette sur l'instance : une carte à trancher redemandée.
@@ -240,7 +270,7 @@ qu'en fait Claude :
   l'instance (tâche 1).
 - Le calcul du plafond de 350 signes : fait à la main sur la borne et les longueurs maximales de chaque ligne. Le test
   du critère 3 le confirme ou le corrige. L'effet du codage JSON (guillemets échappés) sur la longueur n'est pas mesuré.
-- Que le jeu à blanc de S1 montre l'écart sur `main` au moins 2 fois sur 5 : sinon S1 se prouve par test seul.
+- ~~Que le jeu à blanc de S1 montre l'écart~~ : non, 1 sur 5 au plus ; S1 se prouve par test seul.
 - Que « Ranger un mail » sans le mail ni la boîte (lun-anima#226) ne rende pas la première ligne de la carte elle-même
   trop pauvre pour S1.
 - Si les identifiants de poste apparaissent encore dans d'autres textes écrits par le code que ceux relevés : la
