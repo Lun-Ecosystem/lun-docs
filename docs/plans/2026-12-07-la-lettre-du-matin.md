@@ -16,7 +16,8 @@
 > **État :** brouillon du 07/12, écrit par Claude, attaqué par le contradicteur le même jour et amendé (voir « Les
 > objections du contradicteur »). **Validé par CrOliX le 07/12**, L1 à L4 tranchés selon les recommandations : un seul
 > compte, titre de la notification compris ; l'état rendu à la phrase du jour, à l'essai (choix a) ; pas de contrôle
-> par mots ; une branche et une PR.
+> par mots ; une branche et une PR. **Mesuré le 07/12 : L1 tient, L2 est retiré** (voir « Ce que la mesure a
+> rendu »).
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -100,8 +101,8 @@ dans la lettre (lu : un seul nom donné aux faits).
 
 ## Ce qui part ailleurs
 
-- **Le fil de la veille et la question du 30/11** : une issue neuve dans l'inbox, avec la lecture de la base (récit,
-  souvenirs, contexte long). Elle dépend de ce que la base contient, qu'on ne sait pas.
+- **Le fil de la veille et la question du 30/11** : l'issue privée lun-anima#238, ouverte le 07/12 après la mesure
+  (récit, souvenirs, contexte long). Elle dépend de ce que la base contient, qu'on ne sait pas.
   La 3b du relais (refus de la veille, cible du message d'avant) ne la couvre pas : elle traite la conversation.
 - **Le contrôle des nombres par bloc** (lun-anima#179, la piste) : reste ouvert. Il se mesure au taux de repli, c'est
   une autre marche. Seul le « zéro en toutes lettres » est traité ici, en supprimant sa cause.
@@ -246,14 +247,16 @@ Une branche et une PR du core, en brouillon. Chaque tâche de code commence par 
       Trois remarques mineures gardées telles quelles : les questions de Lun'Avaritia restent dans le point et sont
       aussi dans le bloc d'état ; une panne du bloc ne se lit qu'au journal technique, pas au Journal ; un test de
       titre hostile réunit deux cas en un pour tenir dans les cinq titres nommés.
-- [ ] **6. La mesure** (`lun:testeur`, après 4 et 5, une série à la fois) : critères 8 et 9, jeu à blanc d'abord.
+- [x] **6. La mesure** (`lun:testeur`, après 4 et 5, une série à la fois) : critères 8 et 9, jeu à blanc d'abord.
       Relevés bruts gardés hors dépôt, recomptés par Claude.
       *Montage retenu le 07/12 :* un tirage est un passage entier de la routine sur la base figée ; il rend à la
       fois la lettre, la phrase et le contexte. Vingt passages sur `main`, vingt sur la branche : quarante en tout
       au lieu de soixante, sous le même plafond. La branche se joue dans tous les cas, le critère 8 en a besoin ;
       si le jeu à blanc ne passe pas, ses phrases sont rendues sans conclure.
-- [ ] **7. Relire et livrer** (`lun:reviewer`, puis `lun:livreur` : PR du core en brouillon liée à ce plan). Version
+- [x] **7. Relire et livrer** (`lun:reviewer`, puis `lun:livreur` : PR du core en brouillon liée à ce plan). Version
       et déploiement sur demande de CrOliX, puis la recette : la lettre du lendemain à 07:30, lue dans le panneau.
+      *Fait le 07/12 :* PR du core en brouillon, barrières vertes (4 669 tests). **Reste à CrOliX :** la fusion,
+      la version, le déploiement ; puis la recette de la lettre du lendemain.
 
 ## La base figée et les mots qui comptent
 
@@ -284,6 +287,38 @@ relevé part à l'issue neuve.
 
 Chaque texte compté faux est relu par Claude dans le relevé brut : un mot pris hors de son sens (« carré » adjectif)
 est dit, et le compte corrigé à la main se rend à côté du compte brut.
+
+## Ce que la mesure a rendu
+
+Jouée le 07/12 sur le modèle du rodage, lu dans la table de l'instance. Quarante passages entiers de la routine sur
+la base figée : vingt sur `main`, vingt sur la branche. Dépense : **0,04 $** (0,018 $ par côté, moins de 0,001 $ le
+passage), pour 0,30 $ estimés. Aucun tirage sans texte, aucune lettre du repli. Relevés bruts hors dépôt, recomptés
+par Claude.
+
+| | `main` | Branche | Seuil | Verdict |
+|---|---|---|---|---|
+| **Critère 8.** Lettres qui disent zéro carte à trancher | 19 / 20 | **0 / 20** | 0 / 20 | **Tenu** |
+| **Critère 9, compte brut.** Phrases fausses selon les mots gelés | 3 / 20 | 0 / 20 | 10 / 20 à blanc | **Jeu à blanc manqué** |
+| **Critère 9, relu à la main.** Phrases qui disent que les deux rangements attendent | 20 / 20 | 20 / 20 | 3 / 20 au plus | **Manqué** |
+| Phrases qui disent les six cartes | 0 / 20 | 12 / 20 | sans seuil | |
+| Contextes du jour qui disent que les deux rangements attendent | 20 / 20 | 20 / 20 | sans seuil | |
+| Phrases qui relancent la question vieille de sept jours | 9 / 20 | 6 / 20 | sans seuil | |
+
+**L1 est prouvé.** Sur `main`, la lettre rejoue le défaut du 07/12 dix-neuf fois sur vingt (« aucune carte à
+trancher », puis les six basses). Sur la branche, jamais. La lettre a été mesurée avec L2 encore en place ; L2 ne
+touche pas l'appel de la lettre.
+
+**L2 est retiré, comme la règle d'arrêt le prévoit.**
+- *Les mots gelés étaient mal choisis, et c'est une erreur de Claude.* Le modèle ne reprend presque jamais le nom
+  des cartes : il écrit « deux rangements t'attendent ». Les mots gelés n'en voyaient que trois sur vingt. La
+  lecture à la main, prévue par le plan à côté du compte brut, en trouve vingt sur vingt.
+- *La cause est confirmée : c'est le récit.* Sans aucune autre source, la phrase de `main` dit vingt fois sur vingt
+  que les deux cartes du récit attendent.
+- *Le remède ne tient pas.* Avec l'état des cartes en donnée, le modèle ajoute les six cartes qui attendent
+  (douze fois sur vingt) mais garde les deux du récit, vingt fois sur vingt. Donner ce qui est dans la file ne
+  dit pas ce qui en est sorti.
+- Le code de L2 et ses tests sont retirés de la branche. La phrase du jour, le contexte du jour et la question
+  vieille de sept jours partent à l'issue privée lun-anima#238, avec ces chiffres et trois pistes.
 
 ## Ce que la marche risque, et le retour en arrière
 
@@ -324,7 +359,7 @@ passages cités avant d'amender.
 | Objection | Ce que Claude en fait |
 |---|---|
 | **Sérieuse.** L1 contredit une intention du code : la séparation des deux compteurs est testée et mesurée. Et le titre est celui de la notification du matin. | **Retenue.** L1 le dit maintenant, avec la conséquence sur la notification et l'autre choix. La recommandation tient : le panneau additionne, et c'est lui que CrOliX lit. |
-| **Sérieuse.** L2 ne traite pas la cause probable (le récit) : un bloc de plus ne retire pas le récit. | **Retenue en partie.** L2 est maintenant dit comme une hypothèse, avec ses trois choix. Le jeu à blanc éprouve la cause avant toute série. |
+| **Sérieuse.** L2 ne traite pas la cause probable (le récit) : un bloc de plus ne retire pas le récit. | **Retenue en partie.** L2 est maintenant dit comme une hypothèse, avec ses trois choix. Le jeu à blanc éprouve la cause avant toute série. *La mesure a donné raison au contradicteur : L2 est retiré.* |
 | **Sérieuse.** La mesure ne peut pas trancher : « 2 sur 10 » et « moitié moins » à trente tirages ne prouvent rien ; une base inventée ne prouve pas l'instance. | **Retenue.** Seuils refaits (10 sur 20 à blanc, 3 sur 20 au plus sur la branche), 60 tirages au lieu de 110. La preuve sur l'instance est la phrase des lendemains. |
 | **Sérieuse.** Une alternative plus simple : ne plus donner de cartes à la phrase du jour. | **Écartée, et dite** (choix b de L2) : si la cause est le récit, elle laisse la phrase fausse. Elle reste le repli le plus court si CrOliX la préfère. |
 | **Mineure.** Ce que CrOliX a vu en premier part « ailleurs ». | **Retenue.** Dit en tête du plan. |
