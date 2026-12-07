@@ -191,7 +191,8 @@ Passage du 07/12. Claude a relu dans le code chaque objection retenue.
 
 ## Le point à trancher par CrOliX
 
-**Tranché le 07/12 : validé.** Le point était : **valider la mesure et sa dépense** (0,60 $ estimés, plafond 1,00 $). Sans elle, rien ne dit si le mot
+**Tranché le 07/12 : validé.** Le point était : **valider la mesure et sa dépense** (0,60 $ estimés, plafond 1,00 $).
+  Sans elle, rien ne dit si le mot
 « refusée » est en cause ou si la ligne manquait, ni si le remède tient.
 
 ## Non vérifié
