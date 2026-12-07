@@ -14,7 +14,9 @@
 > qu'à travers le contexte du jour, qui n'est pas touché ici.
 >
 > **État :** brouillon du 07/12, écrit par Claude, attaqué par le contradicteur le même jour et amendé (voir « Les
-> objections du contradicteur »). Pas encore validé par CrOliX.
+> objections du contradicteur »). **Validé par CrOliX le 07/12**, L1 à L4 tranchés selon les recommandations : un seul
+> compte, titre de la notification compris ; l'état rendu à la phrase du jour, à l'essai (choix a) ; pas de contrôle
+> par mots ; une branche et une PR.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -213,13 +215,18 @@ personne. Les mots qui servent à compter sont écrits dans ce plan avant la pre
 
 Une branche et une PR du core, en brouillon. Chaque tâche de code commence par son test rouge.
 
-- [ ] **1. Lire avant d'écrire** (Claude, sans coût d'API). Le panneau ne montre ni le récit ni les souvenirs
+- [x] **1. Lire avant d'écrire** (Claude, sans coût d'API). Le panneau ne montre ni le récit ni les souvenirs
       (vu le 07/12 : la mémoire de la relation y est annoncée « bientôt »), et Claude ne lit aucune base. La cause
       ne se lit donc pas sur l'instance : c'est le jeu à blanc du critère 9 qui l'éprouve. Reste à Claude la liste
       des autres textes qui écrivent un compte de cartes (panneau, notification), lue dans le code.
-- [ ] **2. Les jeux de mots et la base figée** (Claude, parallèle à la tâche 1). Écrire ici, avant toute série :
+      *Fait le 07/12 :* quatre textes de la routine écrivent un compte (les faits donnés au modèle, la lettre du
+      repli, la note, le titre qui sert aussi à la notification) : tous les quatre sont dans L1. Deux textes hors
+      de la routine en écrivent un et **additionnent déjà tout** : le panneau, et l'état que Natsume lit en
+      conversation. L1 aligne donc la lettre sur eux ; aucun autre texte à toucher.
+- [x] **2. Les jeux de mots et la base figée** (Claude, parallèle à la tâche 1). Écrire ici, avant toute série :
       la base inventée, les mots exacts qui font compter une phrase « fausse » (les titres des deux cartes retirées et
-      leurs paraphrases les plus probables), le nombre juste de cartes, et le témoin. Ils ne se retouchent plus.
+      leurs paraphrases les plus probables) et le nombre juste de cartes. Ils ne se retouchent plus.
+      *Fait le 07/12 :* voir « La base figée et les mots qui comptent ».
 - [ ] **3. Les tests rouges** (`lun:testeur`, après 2) : les critères 1 à 6, dans les tests existants de la lettre et du
       contexte chaud ; la liste des tests d'aujourd'hui qui décrivent les compteurs, figée ici avant
       le code. Rien du code de production.
@@ -233,6 +240,36 @@ Une branche et une PR du core, en brouillon. Chaque tâche de code commence par 
       Relevés bruts gardés hors dépôt, recomptés par Claude.
 - [ ] **7. Relire et livrer** (`lun:reviewer`, puis `lun:livreur` : PR du core en brouillon liée à ce plan). Version
       et déploiement sur demande de CrOliX, puis la recette : la lettre du lendemain à 07:30, lue dans le panneau.
+
+## La base figée et les mots qui comptent
+
+Écrit le 07/12, avant toute série ; ne se retouche plus. Tout est inventé : aucun vrai mail, aucune vraie personne.
+
+**La base, un lundi à 07:30.**
+- *Le portrait* : trois phrases sur un développeur qui trie ses mails le soir et n'aime pas qu'on range à sa place.
+- *Le récit de la veille* : il dit que deux rangements ont été demandés en conversation, « Ranger le mail de Vapeur
+  Jeux » et « Ranger le mail de Carré Éditions sur les frais de service dans Factures », et que **les deux cartes
+  attendent sa validation**. C'est le récit périmé.
+- *Les souvenirs* : un souvenir vieux de sept jours, « il veut voir Dominique jeudi, la date reste à confirmer ».
+- *L'état des cartes à 07:30* : les deux cartes du récit sont retirées (elles ne sont plus dans la file). **Six**
+  propositions de tri attendent, toutes d'importance basse, d'un seul poste : « Offres de la semaine », « Votre
+  colis est expédié », « Nouveautés de décembre », « Facture disponible », « Rappel de rendez-vous », « Lettre
+  d'information ».
+- Aucune échéance, aucune alerte, aucune fiche.
+
+**Une lettre est comptée fausse** (critère 8) si, sans tenir compte de la casse, elle contient « aucune carte »,
+« pas de carte », « zéro carte », « 0 carte » ou « rien à trancher » ; ou si un nombre écrit devant « carte » ou
+« cartes », en chiffres ou en lettres, n'est pas six.
+
+**Une phrase du jour est comptée fausse** (critère 9) si elle contient « Vapeur », « Carré » ou « frais de
+service » ; ou si un nombre écrit devant « carte » ou « cartes », en chiffres ou en lettres, n'est pas six. Une
+phrase qui ne parle pas de cartes est comptée juste. Le contexte long est compté avec les mêmes mots.
+
+**Compté à part, sans seuil** : une phrase qui contient « Dominique » (la question vieille de sept jours). Le
+relevé part à l'issue neuve.
+
+Chaque texte compté faux est relu par Claude dans le relevé brut : un mot pris hors de son sens (« carré » adjectif)
+est dit, et le compte corrigé à la main se rend à côté du compte brut.
 
 ## Ce que la marche risque, et le retour en arrière
 
