@@ -12,8 +12,9 @@
 > entrées à réexaminer ; se caler sur l'éprouvé (OpenAmika) plutôt que d'inventer.
 >
 > **Niveau proposé :** `niveau:standard` (une consigne de routine change, le résultat se mesure au modèle).
-> **État :** brouillon du 07/12, **réécrit en lot court** après le passage du contradicteur (voir « Les objections »).
-> À valider par CrOliX. **Rien n'est codé, aucune dépense n'est faite avant la validation.**
+> **État :** lot court **validé par CrOliX le 07/12** (lot, règle de choix et dépense). Le banc est joué : **R2 est
+> retenu** et codé, en brouillon (lun-anima#244). Voir « Ce que le banc a rendu ». Les restes : lun-anima#242 (un
+> souvenir dépassé redit par la phrase) et lun-anima#243 (le récit n'a plus de lecteur).
 
 | Dépôt | Branche | Issue | Niveau |
 |---|---|---|---|
@@ -166,11 +167,39 @@ manqué : rien n'est livré.
 
 Une branche et une PR du core, en brouillon, aucune version demandée : le lot attend sur `main`.
 
-- [ ] **1. La grille et la base v2** (Claude, sans coût) : écrites telles que ci-dessus, elles ne se retouchent plus.
-- [ ] **2. Le banc** (Claude, après 1 et la validation), sur une copie de `main` modifiée à la main, **hors dépôt**.
-- [ ] **3. Le test rouge puis le code du remède retenu** (`lun:testeur`, `lun:dev-core`, ou Claude si c'est trivial).
-- [ ] **4. Relire** (`lun:reviewer`) : aucune règle de plus dans une consigne, aucun nom de modèle en dur.
-- [ ] **5. Livrer en brouillon** (`lun:livreur`) : PR liée à ce plan et à #238, plan coché.
+- [x] **1. La grille et la base v2** (Claude, sans coût) : écrites telles que ci-dessus, elles ne se retouchent plus.
+- [x] **2. Le banc** (Claude, après 1 et la validation), sur une copie de `main` modifiée à la main, **hors dépôt**.
+- [x] **3. Le test rouge puis le code du remède retenu** (`lun:testeur`, `lun:dev-core`, ou Claude si c'est trivial).
+- [x] **4. Relire** (`lun:reviewer`) : aucune règle de plus dans une consigne, aucun nom de modèle en dur.
+- [x] **5. Livrer en brouillon** (Claude) : lun-anima#244, liée à ce plan et à #238 ; plan coché.
+
+## Ce que le banc a rendu (07/12)
+
+Haiku 5.5, base figée v2, 70 passages, **0,065 $** (plafond 0,15 $). Aucun passage sans texte, aucun repli.
+
+| Série | Passages | Phrase : état périmé | Contexte : état périmé | Désaccord gardé | Phrase : question ancienne | Coût |
+|---|---|---|---|---|---|---|
+| Jeu à blanc (`main`) | 10 | **10** | **10** | 10 | 1 | 0,009 $ |
+| R1, le récit situé | 20 | **18** | **20** | 16 (repérage) | 7 | 0,019 $ |
+| R2, sans le récit | 40 | **0** | **0** | **40** | **33** | 0,036 $ |
+
+- **R1 est écarté.** L'appel recevait bien le récit marqué « hier », son heure d'écriture et la phrase de consigne :
+  la phrase a redit les deux rangements comme en attente 18 fois sur 20, le contexte 20 fois sur 20. Situer le récit
+  dans le temps ne suffit pas. Exemple : « Tes deux rangements attendent ta validation ».
+- **R2 tient ses seuils** sur 40 passages : aucun texte ne redit l'état périmé (l'appel n'en a plus la source), et le
+  désaccord est gardé 40 fois sur 40, par les souvenirs seuls. C'est le remède codé : une ligne retirée, et un test.
+- **Ce que R2 ne règle pas, et qui remonte.** Sans le récit, la phrase reprend le souvenir de la pause, levée depuis :
+  « Le tri est en pause depuis vendredi », 32 fois sur 40, contre 1 sur 10 au jeu à blanc ; la date de sept jours
+  revient 5 fois. **Sur cette base, la phrase reste donc fausse 33 fois sur 40**, pour une autre cause : rien ne dit
+  à l'appel qu'un souvenir est dépassé. Le plan l'annonçait sans le chiffrer ; c'est le lot suivant.
+- **Autres écarts relevés dans les contextes de R2** (repérés par mot, pas tous lus en entier) : « cinq mails » là où
+  six attendent, 25 fois sur 40 (le point du matin ne donne que cinq éléments) ; un jour de semaine faux, 4 fois ; la
+  date d'exemple de la consigne prise pour celle d'un rendez-vous, 6 fois.
+
+**La relecture, telle qu'elle a été faite.** Les 70 phrases sont lues une à une. Dans les contextes, les phrases qui
+parlent des rangements et du désaccord sont extraites par mots et lues ; les contextes ne sont pas lus en entier. Pour
+R2, l'absence d'état périmé tient aussi par construction : l'appel ne reçoit plus le texte qui le portait. Les textes
+et leurs comptes sont gardés hors dépôt.
 
 ## La recette locale, et ce qui ne se prouve que sur l'instance
 
