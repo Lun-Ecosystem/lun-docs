@@ -8,8 +8,9 @@
 > tester en prod. Toute preuve se fait en local. **Chaque dépense se dit d'abord.** Au plus simple.
 >
 > **Niveau proposé :** `niveau:standard` (celui des deux issues).
-> **État :** validé par CrOliX le 07/12, mesuré le jour même (0,08 $). R1 fait cesser la relance ; une scène reste
-> au-dessus du seuil en lecture stricte, et CrOliX a décidé de livrer R1 malgré ce seuil. Le code est en cours.
+> **État :** validé par CrOliX le 07/12, mesuré et codé le jour même (0,13 $). R1 fait cesser la relance ; une
+> scène reste au-dessus du seuil en lecture stricte, et CrOliX a décidé de livrer R1 malgré ce seuil. Livré en
+> brouillon par la PR privée lun-anima#252 ; aucune version demandée.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -179,6 +180,30 @@ aveugle. Aucun fil réel, aucun fil long.
 de ne rien livrer. **CrOliX a décidé de livrer R1 malgré ce seuil.** Le reste « en attente », qui ne vient pas du
 fil, n'est pas traité ici.
 
+## Ce que le code a rendu
+
+Rejoué le 07/12 sur le code de la branche, même banc : 100 tirages, 0,05 $. Total du lot : 260 tirages,
+**0,13 $** sur un plafond de 0,30 $. Toutes les réponses sont lues en entier par Claude.
+
+| Scène | `main` | Faute nette | Lecture stricte | Seuil (deux au plus) |
+|---|---|---|---|---|
+| La tâche | 20 | 0 | 1 | tenu |
+| La ligne absente | 20 | 0 | 2 | tenu |
+| Le brouillon | 20 | 1 | 4 | manqué en lecture stricte, comme à la main |
+
+Les quatre témoins : 10 sur 10 chacun (positif, reprise, deux cartes, état).
+
+**La relecture du code** (`lun:reviewer`) a rendu un point bloquant, corrigé : une carte qui envoie un mail, une
+fois validée, ne laisse qu'un brouillon ; la ligne la dit « brouillon créé », plus « faite ». Corrigé aussi : des
+données illisibles laissent l'échange relu comme avant, sans perdre la réponse. Ces deux corrections ne sont pas
+rejouées au banc : aucune carte des scènes n'envoie.
+
+**Ce qui reste ouvert, en issues privées.**
+- Ce que le poste a fait d'autre dans la même demande (une action faite tout de suite, à côté d'une carte)
+  disparaît de ce qu'elle relit quand la carte est tranchée (lun-anima#250).
+- Les restes de lecture : « en attente » dit avec le refus, « par CrOliX » lu comme un tiers, « validée » lu « à
+  ranger », l'heure dite, qui est celle où le core a su la décision (lun-anima#251).
+
 ## Critères de fin
 
 1. Le remède retenu tient ses seuils sur les trois scènes et les quatre témoins ; sinon la règle d'arrêt
@@ -203,10 +228,10 @@ Une branche et une PR du core, en brouillon, aucune version demandée : le lot a
 - [x] **1. L'étape 1, à la main** (Claude) : trois séries sur la scène de la tâche.
 - [x] **2. L'étape 2** (Claude) : le remède retenu sur les deux autres scènes, puis les quatre témoins.
 - [x] **3. R2, seulement si R1 échoue** (Claude). *Joué sur le brouillon seul : pas mieux que R1.*
-- [ ] **4. Les tests rouges du remède retenu, puis son code** (`lun:testeur`, puis `lun:dev-core`).
-- [ ] **5. Rejouer les trois scènes et les témoins sur le vrai code** (Claude).
-- [ ] **6. Relire** (`lun:reviewer`).
-- [ ] **7. Livrer en brouillon** (Claude) : PR liée à ce plan et aux deux issues ; plan coché, relevés compris.
+- [x] **4. Les tests rouges du remède retenu, puis son code** (`lun:testeur`, puis `lun:dev-core`).
+- [x] **5. Rejouer les trois scènes et les témoins sur le vrai code** (Claude).
+- [x] **6. Relire** (`lun:reviewer`) : un point bloquant, corrigé.
+- [x] **7. Livrer en brouillon** (Claude) : PR liée à ce plan et aux deux issues ; plan coché, relevés compris.
 
 ## Les objections du contradicteur
 
