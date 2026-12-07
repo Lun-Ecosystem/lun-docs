@@ -8,7 +8,8 @@
 >
 > **Niveau :** `niveau:standard` (déjà posé sur l'issue).
 > **État :** réduit après le passage du contradicteur (voir « Les objections »), puis **validé par CrOliX le 07/12 :
-> il choisit B, la veille comprise**. En cours de code. Aucun appel au modèle, aucune dépense.
+> il choisit B, la veille comprise**. Codé et prouvé en local le 07/12 : la PR privée lun-anima#249 attend en
+> brouillon, sans version. Aucun appel au modèle, aucune dépense.
 
 | Dépôt | Branche | Issue | Niveau |
 |---|---|---|---|
@@ -89,11 +90,28 @@ nuit où une urgence est arrivée.
 
 Une branche et une PR du core, en brouillon, aucune version demandée : le lot attend sur `main`.
 
-- [ ] **1. Les tests rouges** (`lun:testeur`) : les critères 1 à 5.
-- [ ] **2. Le code** (Claude : la fenêtre d'une liste).
-- [ ] **3. Relire** (`lun:reviewer`).
-- [ ] **4. La recette locale et ses captures** (Claude).
-- [ ] **5. Livrer en brouillon** (Claude) : PR liée à ce plan et à #154 ; plan coché.
+- [x] **1. Les tests rouges** (`lun:testeur`) : les critères 1 à 5.
+- [x] **2. Le code** (Claude : la fenêtre d'une liste).
+- [x] **3. Relire** (`lun:reviewer`).
+- [x] **4. La recette locale** (Claude) : voir « Ce que la recette a montré ».
+- [x] **5. Livrer en brouillon** (Claude) : PR liée à ce plan et à #154 ; plan coché.
+
+## Ce que la recette a montré
+
+Le 07/12 vers 15 h 45, sur une instance locale et une base jetable, avec quatre urgences inventées.
+
+- La liste rend l'urgence d'hier 10:00, celle de cette nuit 02:00 et celle de ce matin 09:30. Celle d'avant-hier
+  n'y est pas.
+- La pastille du Bureau compte 3, à 1440 px comme à 390 px.
+- Le geste « vu » sur l'urgence de 02:00 est accepté ; la liste n'en rend plus que 2, la pastille compte 2.
+- Barrières du core vertes. Deux tests qui fixaient l'ancienne fenêtre sont adaptés à la décision.
+
+**Ajouté à la relecture.** La conversation reçoit maintenant le jour d'une urgence qui n'est pas d'aujourd'hui
+(« hier 10:00 ») : une heure seule se lisait comme celle du jour.
+
+**Ce qui n'est pas fait.** L'écran du Bureau lui-même n'est pas capturé : une base vide reste sur la mise en route,
+qui demande une clé de modèle. La preuve passe par ce que le Bureau lit et par sa pastille. Une seconde liste
+d'urgences, que rien ne lit, garde l'ancienne fenêtre : l'issue privée lun-anima#248.
 
 ## Les objections du contradicteur
 
