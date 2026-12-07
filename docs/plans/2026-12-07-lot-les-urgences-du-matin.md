@@ -8,8 +8,8 @@
 >
 > **Niveau :** `niveau:standard` (déjà posé sur l'issue).
 > **État :** réduit après le passage du contradicteur (voir « Les objections »), puis **validé par CrOliX le 07/12 :
-> il choisit B, la veille comprise**. Codé et prouvé en local le 07/12 : la PR privée lun-anima#249 attend en
-> brouillon, sans version. Aucun appel au modèle, aucune dépense.
+> il choisit B, la veille comprise**. Codé et prouvé en local, fusionné le 07/12 par la PR privée
+> lun-anima#249, sans version. Aucun appel au modèle, aucune dépense.
 
 | Dépôt | Branche | Issue | Niveau |
 |---|---|---|---|
