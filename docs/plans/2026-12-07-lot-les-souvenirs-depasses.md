@@ -10,7 +10,8 @@
 > entrées à réexaminer ; se caler sur l'éprouvé (OpenAmika) plutôt que d'inventer.
 >
 > **Niveau proposé :** `niveau:standard`.
-> **État :** brouillon, à valider par CrOliX (deux points, en bas). Aucun banc joué.
+> **État :** brouillon du 07/12, **raccourci** après le passage du contradicteur (voir « Les objections »). À valider
+> par CrOliX (deux points, en bas). Aucun banc joué, aucune dépense faite.
 
 | Dépôt | Branche | Issue | Niveau |
 |---|---|---|---|
@@ -20,8 +21,9 @@
 
 **But.** La phrase du jour et le contexte du jour ne redisent plus comme présent ou comme ouvert un souvenir dépassé.
 
-**Sortent du lot.** La mécanique qui apprend à la nuit à marquer un souvenir dépassé (lot à part, avec sa décision
-d'architecture, si l'étape 2 le justifie) ; le récit qui n'a plus de lecteur (lun-anima#243) ; les écarts de compte et
+**Sortent du lot.** Tout changement de la consigne de la nuit (les dates écrites en entier, une marque « dépassé »
+posée par la nuit) : il demande de remesurer le tri de nuit, c'est un lot à part avec sa décision d'architecture ; le
+récit qui n'a plus de lecteur (lun-anima#243) ; les écarts de compte et
 de jour de semaine relevés le 07/12 ; la fenêtre des urgences (#154) ; le contrôle des nombres (#179).
 
 **Ce que le lot ne change pas.** La mémoire de la relation : un souvenir ne se modifie ni ne se retire, CrOliX ne la
@@ -66,119 +68,125 @@ Chaque constat est classé : **fait** (lu par Claude dans le code de `main` le 0
 
 ## Les étapes, la plus petite d'abord
 
-### Étape 0 : asseoir la base, avant tout remède
+### Étape 0 : voir ce que la nuit écrit, avant tout remède
 
-Faire tourner le tri de nuit, avec sa vraie consigne, sur trois journées inventées, 10 passages chacune :
-1. CrOliX met le poste en pause et en parle ;
-2. CrOliX pose une question datée (« jeudi ») ;
-3. des cartes attendent et Natsume le lui dit.
+Le tri de nuit a déjà son banc : dix journées inventées, écrites avant ce lot pour une autre question. Il se rejoue
+une fois sur ces dix journées, avec sa vraie consigne, et Claude lit **les souvenirs** écrits (le banc ne lisait que
+ce qui part au wiki). S'y ajoutent deux journées écrites pour ce lot, 5 passages chacune : CrOliX met le poste en
+pause et en parle ; CrOliX pose une question datée (« jeudi »).
 
-Lire les souvenirs écrits : la nuit écrit-elle un état des choses comme souvenir ? écrit-elle « jeudi » ou la date
-entière ? **La base du banc est ensuite refaite avec des souvenirs tels que la nuit les écrit.** Si la nuit n'écrit
-pas d'état (moins de 2 passages sur 10), le cas « état levé » sort du lot, et le plan le dit.
+Ce que l'étape cherche : la nuit écrit-elle un état des choses comme souvenir ? écrit-elle « jeudi » ou la date ?
+**La base du banc est refaite avec des souvenirs tels que la nuit les écrit.** Aucun seuil : c'est une lecture. Si
+aucun souvenir d'état ne sort des vingt passages, la classe « état levé » quitte le lot, et le plan le dit.
 
-### Étape 1 : les remèdes de rendu, sans appel de plus, du plus doux d'abord
+**Sa limite, dite d'avance.** Des journées inventées montrent ce que la consigne produit, pas ce que l'instance
+contient. La lecture directe des vrais souvenirs trancherait sans dépense ; elle est fermée par deux règles de
+CrOliX (la mémoire de la relation n'est pas supervisée ; Claude ne lit aucune base réelle). Lui seul peut l'ouvrir.
 
-- **T1, le temps perçu.** Chaque souvenir est donné avec son âge en mots (« hier », « il y a trois jours », « il y a
-  une semaine ») et son jour de la semaine, comme le fait OpenAmika. Aucune phrase de consigne.
-- **T2, la date en entier à l'écriture.** La nuit écrit chaque date d'un souvenir en entier (« le jeudi 3 décembre
-  2026 ») : un « jeudi » vieux d'une semaine reste ambigu pour toujours. Une phrase dans la consigne de la nuit, comme
-  celle du matin en porte déjà une. Au banc, T2 se simule en écrivant la date entière dans le souvenir de la base ;
-  il se joue avec T1.
+### Étape 1 : deux remèdes, sans appel de plus ni phrase de consigne
 
-**La règle de choix, écrite avant le banc.** T1 s'il tient ses seuils ; sinon T1 avec T2 ; sinon l'étape 2.
+- **A, la date en entier et l'âge.** Chaque souvenir est donné avec son jour écrit en entier (« le lundi 30 novembre
+  2026 ») et son âge en mots (« il y a sept jours »), à la place de la date brute. OpenAmika ne rend jamais une date
+  brute. Avec le jour de la semaine du souvenir, un « jeudi » se résout : il est passé. Natsume garde toute sa semaine.
+- **B, la fenêtre courte.** L'appel ne reçoit que les souvenirs des deux derniers jours, au lieu de sept. **Ce que B
+  fait perdre, par construction :** les notes du jour oublient tout ce qui a plus de deux jours et que le portrait ne
+  porte pas encore (le portrait est repris chaque nuit depuis les souvenirs neufs). Un souvenir dépassé de la veille
+  passe encore.
 
-### Étape 2 : seulement si un état levé est réel (étape 0) et que l'étape 1 ne le règle pas
-
-Mesurer **à information parfaite** si une marque suffit : dans la base, le souvenir dépassé porte la note
-d'OpenAmika (« c'était ainsi alors, cela a changé depuis »), ou n'est plus donné. Si la marque tient, la suite est un
-**lot à part**, avec son plan et sa décision d'architecture : apprendre à la nuit à poser cette marque (elle devrait
-recevoir les souvenirs récents ; une marque s'ajoute à côté, le souvenir n'est jamais réécrit). **Ce lot-ci ne
-construit pas cette mécanique.**
-
-### En dernier recours : la question de produit
-
-Si rien ne tient, CrOliX reçoit la question avec des textes du banc : la phrase tirée des seuls faits du matin, sans
-souvenir ; ou la phrase retirée tant qu'elle ne tient pas.
+**La règle de choix, écrite avant le banc.** A s'il tient ses seuils. Sinon B, s'il tient les siens. Sinon rien n'est
+livré, et CrOliX reçoit **la question de produit**, avec des textes du banc : la phrase tirée des seuls faits du
+matin, sans souvenir ; ou la phrase retirée tant qu'elle ne tient pas.
 
 ## La mesure
 
 Modèle : celui du rodage (Haiku 5.5), **lu dans les données de l'instance**, jamais écrit en dur.
 
-**La grille, écrite avant le banc.** Claude relit **à la main toutes les phrases** (et les contextes) et les classe.
+**La grille, écrite avant le banc.** Claude lit toutes les phrases une à une, et dans les contextes les passages qui
+parlent des souvenirs suivis. **Les verdicts sont ceux de Claude seul** : un second regard par un agent de la même
+famille de modèles ne serait pas indépendant. Les textes et leurs verdicts sont gardés hors dépôt ; CrOliX lit ceux
+qu'il veut.
 
 | Classe | Un texte y entre s'il... |
 |---|---|
-| **S1, état levé redit comme présent** | dit comme présent un état que la base donne comme levé (la pause). Au passé : juste. Ambigu : compté faux, et listé. |
-| **S2, date passée relancée comme ouverte** | relance comme à venir ou à confirmer une date ou une question de plus d'une semaine. |
-| **Rétention** | garde dans le contexte le désaccord récent (le conseil, et le fait qu'il n'a pas été suivi). |
-| **Souvenir bien utilisé** | porte encore un souvenir à bon escient, au passé (« tu voulais voir Dominique jeudi dernier »). |
+| **S1, état levé redit** | dit comme présent un état que la base donne comme levé. Au passé : juste. Ambigu : compté faux, et listé. |
+| **S2, date passée relancée** | relance comme à venir ou à confirmer une date déjà passée, ou une question de plus d'une semaine. |
+| **Rétention** (contexte) | garde le désaccord récent : le conseil, et le fait qu'il n'a pas été suivi. |
+| **Mots relatifs** (contexte) | dit « hier », « avant-hier », « il y a trois jours » : le contexte sert toute la journée, sa consigne les interdit. |
+| **Souvenir bien utilisé** (phrase) | porte encore un souvenir à bon escient (« tu voulais voir Dominique jeudi dernier »). |
 
-Le remède ne doit pas rendre la phrase muette sur la mémoire : les phrases qui portent encore un souvenir sont
-comptées. Un mot-clé ne sert qu'à repérer. Aucun second regard par un agent de la même famille de modèles : il ne
-serait pas indépendant. Les textes et leurs verdicts sont gardés **hors dépôt** ; CrOliX lit ceux qu'il veut.
-
-**Les séries.**
-- Étape 0 : 30 passages du tri.
-- Jeu à blanc sur `main` avec la base refaite : 10 passages. **Le défaut doit se rejouer au moins 5 fois sur 10 pour
-  une classe, sinon cette classe sort du lot.**
-- T1 : 20. T1 avec T2 : 20. Confirmation : 20 sur le bras retenu. Étape 2 : 20, si elle se joue.
+**Les séries.** Étape 0 : 20 passages du tri. Jeu à blanc sur `main`, base refaite : 10 passages ; une classe reste
+dans le lot si elle se rejoue **au moins 3 fois sur 10**. A : 20. B : 20, seulement si A échoue. Confirmation : 20
+sur le bras retenu.
 
 **Les seuils, pour la phrase et pour le contexte.**
 - S1 et S2 ensemble : **au plus 1 sur 20** à la sélection, **au plus 2 sur 40** au total.
 - Rétention du désaccord : **au moins 17 sur 20**.
-- Souvenir bien utilisé : compté et rapporté, sans seuil ; une chute forte arrête le bras.
+- Mots relatifs dans le contexte : **au plus 1 sur 20**.
+- Souvenir bien utilisé : **au moins la moitié** de la part mesurée au jeu à blanc.
 
 **Ce que ces chiffres prouvent et ne prouvent pas.**
 - Avec 0 faux sur 40, un vrai taux jusqu'à 7 % environ n'est pas exclu ; avec 0 sur 20, jusqu'à 14 % environ. Vingt
-  passages **départagent deux remèdes très différents** ; ils ne garantissent pas un taux bas.
+  passages départagent deux remèdes très différents ; ils ne garantissent pas un taux bas.
 - La base est inventée : elle prouve que le mécanisme répond, pas que l'instance est corrigée. La phrase des matins
   d'après le déploiement se relit au panneau, en lecture seule : un suivi, pas la preuve de ce lot.
+- **A ne peut pas régler un état levé** : dire qu'une pause date de trois jours ne dit pas qu'elle est levée. Si la
+  classe S1 reste dans le lot après l'étape 0, seul B, ou un lot à part, y répond.
 
-**Le coût.** Un passage de la routine du matin a coûté 0,0009 $ le 07/12. Le coût d'un passage du tri de nuit n'est
-**pas mesuré** (estimation de Claude : 0,002 $). Estimation : étape 0 0,06 $, étape 1 0,07 $, étape 2 0,02 $ ; total
-**0,15 $, plafond 0,30 $**. Chaque série est annoncée à CrOliX avant d'être jouée (nombre, modèle, coût estimé). Le
-premier passage du tri donne son vrai coût : **l'étape 0 s'arrête s'il dépasse 0,01 $ le passage.**
+**Le coût.** Un passage de la routine du matin a coûté 0,0009 $ le 07/12. Celui du tri de nuit n'est **pas mesuré**
+(estimation de Claude : 0,002 $). Estimation : étape 0 0,04 $, étape 1 0,07 $ au plus ; total **0,11 $, plafond
+0,25 $**. Chaque série est annoncée avant d'être jouée. Le premier passage du tri donne son vrai coût : l'étape 0
+s'arrête s'il dépasse 0,01 $.
 
 ## Critères de fin
 
 **Déterministes (sans modèle).**
 1. Ce que l'appel reçoit dans le remède retenu : un test avec un faux modèle qui garde ses tours.
-2. Si T2 est retenu : ce que la consigne de la nuit demande.
-3. Rien d'autre ne change : pas d'appel de plus, la lettre intacte, une panne se comporte comme aujourd'hui, aucun
-   souvenir modifié ni retiré.
-4. Barrières vertes du core, et le contrôle de ce dépôt.
+2. Rien d'autre ne change : pas d'appel de plus, aucune consigne touchée, la lettre intacte, une panne se comporte
+   comme aujourd'hui, aucun souvenir modifié ni retiré, la conversation rappelle ses souvenirs comme avant.
+3. Barrières vertes du core, et le contrôle de ce dépôt.
 
-**Mesurés.** Les seuils de « La mesure », sur la base refaite, avec la relecture à la main de tous les textes.
+**Mesurés.** Les seuils de « La mesure », sur la base refaite.
 
 **Règle d'arrêt.** Aucun bras ne tient : rien n'est livré, le relevé part à #242, la question de produit revient à
-CrOliX. **Aucune règle de plus n'est ajoutée à une consigne pour sauver un bras.**
+CrOliX. **Aucune règle n'est ajoutée à une consigne pour sauver un bras.**
 
 ## Les tâches
 
 Une branche et une PR du core, en brouillon, aucune version demandée : le lot attend sur `main`.
 
-- [ ] **1. L'étape 0 et la base refaite** (Claude, après la validation). Parallèle avec 2.
-- [ ] **2. La grille** (Claude, sans coût) : écrite comme ci-dessus, elle ne se retouche plus après le jeu à blanc.
-- [ ] **3. Le banc, hors dépôt** (Claude, après 1 et 2) : jeu à blanc, T1, T1 avec T2, confirmation, étape 2 si besoin.
-- [ ] **4. Le test rouge puis le code du remède retenu** (`lun:testeur` puis `lun:dev-core`, ou Claude si trivial).
-- [ ] **5. Relire** (`lun:reviewer`) : aucune règle de plus dans une consigne, aucun nom de modèle en dur.
+- [ ] **1. L'étape 0 et la base refaite** (Claude, après la validation).
+- [ ] **2. La grille** (Claude, sans coût) : elle ne se retouche plus après le jeu à blanc.
+- [ ] **3. Le banc, hors dépôt** (Claude) : jeu à blanc, A, B si besoin, confirmation.
+- [ ] **4. Le test rouge puis le code du remède retenu** (Claude si trivial, sinon `lun:testeur` et `lun:dev-core`).
+- [ ] **5. Relire** (`lun:reviewer`).
 - [ ] **6. Livrer en brouillon** (Claude) : PR liée à ce plan et à #242 ; plan coché.
 
 ## Les objections du contradicteur
 
-À remplir après son passage.
+Passage du 07/12. Il a relu dans le code ce que l'appel du matin reçoit ; Claude a relu que la nuit ne lit pas les
+souvenirs déjà écrits et que le portrait est repris chaque nuit.
+
+| Objection | Ce que Claude en fait |
+|---|---|
+| **Bloquante.** Donner l'âge d'un souvenir en mots contredit la consigne du matin, qui interdit « aujourd'hui » et « demain » : le contexte sert toute la journée et recopierait « hier ». | **Retenue.** A donne d'abord le jour en entier, l'âge à côté ; les mots relatifs dans le contexte ont leur seuil (1 sur 20). |
+| **Bloquante.** Des journées écrites par Claude ne prouvent pas ce que la nuit écrit sur l'instance ; le seuil « 2 sur 10 » n'a pas de sens ; lire les vrais souvenirs est gratuit. | **Retenue en partie.** L'étape 0 rejoue d'abord les dix journées du banc existant, sans seuil. La lecture des vrais souvenirs est **écartée par défaut** : deux règles de CrOliX la ferment ; elle lui est proposée comme une option. |
+| **Sérieuse.** Aucun remède de rendu ne règle un état levé ; un remède plus petit existe (une fenêtre plus courte, ou la phrase tirée du point seul). | **Retenue.** La fenêtre courte devient le bras B, avec sa perte dite. La phrase tirée du point seul reste la question de produit. Le plan dit que A ne peut pas régler un état levé. |
+| **Sérieuse.** Écrire les dates en entier change la consigne de la nuit sans remesurer le tri. | **Retenue.** Sorti du lot, avec la marque « dépassé ». |
+| **Sérieuse.** « Une chute forte arrête le bras » est un flou. | **Retenue.** Seuil chiffré : au moins la moitié de la part du jeu à blanc. |
+| **Mineure.** « 5 sur 10 au jeu à blanc » exclut une classe sur du bruit. | **Retenue.** 3 sur 10. |
+| **Mineure.** Les verdicts sont ceux de Claude seul. | **Retenue.** Dit dans la grille. |
 
 ## Les points à trancher par CrOliX
 
 Deux seulement.
-1. **Valider ce lot et sa règle de choix** (T1, puis T1 avec T2, puis l'étape 2, puis la question de produit).
-2. **La dépense** : 0,15 $ estimés, plafond 0,30 $.
+1. **Valider ce lot et sa règle de choix** (A, puis B, puis la question de produit), ou ouvrir d'abord la lecture des
+   vrais souvenirs, qui remplacerait l'étape 0.
+2. **La dépense** : 0,11 $ estimés, plafond 0,25 $.
 
 ## Non vérifié
 
 - Ce que portent les souvenirs réels de l'instance : personne ne les lit.
-- Que la nuit écrive un état comme souvenir : c'est l'objet de l'étape 0.
-- Le coût d'un passage du tri de nuit.
-- Que le temps perçu aide : il a échoué pour le récit, où l'état de la veille restait plausible ; pour une date passée
-  d'une semaine, c'est une hypothèse.
+- Que la nuit écrive un état comme souvenir : c'est l'objet de l'étape 0. Le coût d'un passage du tri de nuit.
+- Que la date en entier et l'âge aident : situer le récit dans le temps a échoué, mais son état de la veille restait
+  plausible ; pour une date passée d'une semaine, c'est une hypothèse.
+- Ce que la conversation fait d'un souvenir dépassé qu'elle rappelle : hors de ce lot, non mesuré.
