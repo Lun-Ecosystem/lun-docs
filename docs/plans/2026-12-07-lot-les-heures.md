@@ -244,7 +244,8 @@ et Chrome. Les entrées sont exactes et rejouables. Les jours sont ceux du calen
    dans l'ordre du jour ; en `+02:00` l'été, de même. Une date illisible reste remplacée par l'heure du core, comme
    aujourd'hui.
 8. **La date stockée est en `Z`.** Après lecture d'une carte datée avec décalage, la date de la ligne et celle de son
-   étape sont l'instant en `Z`. Une date déjà en `Z` ne change pas d'un caractère.
+   étape sont l'instant en `Z`, millisecondes comprises. Une date déjà écrite ainsi ne change pas d'un caractère ;
+   une date en `Z` sans millisecondes les reçoit, pour que deux dates se comparent juste même lues comme du texte.
 9. **Les événements (T2).** Un événement envoyé à `2026-12-07T04:30:00+01:00` (`2026-12-07T03:30Z`) est compté dans la
    fenêtre de la journée du dimanche, qui finit à `2026-12-07T04:00Z`. Comparée comme un texte, cette date passe
    après la borne : le test échoue aujourd'hui. L'événement se range dans l'ordre des instants avec ceux en `Z`,
