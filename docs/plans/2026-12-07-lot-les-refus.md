@@ -17,36 +17,38 @@
 | lun-docs | `docs/lot-les-refus` | ce plan, puis ses coches | `niveau:standard` |
 | lun-acedia, lun-avaritia, lun-luxuria | aucune | sans objet | sans objet |
 
-**But.** Quand CrOliX a refusé une carte, Natsume n'en reparle pas comme d'une chose à faire et ne propose pas de
-la refaire. S'il la redemande lui-même, elle repart.
+**But.** Le jour où CrOliX a refusé une carte, Natsume n'en reparle pas comme d'une chose à faire et ne propose pas
+de la refaire sans dire qu'il l'a refusée. S'il la redemande lui-même, elle repart.
 
-**Sortent du lot.** Les deux autres parts de la marche 3b (la cible du message d'avant, « il y a un instant ») ; les
-titres des cartes de rangement (lun-anima#226) ; toute phrase ajoutée à la consigne de Natsume.
+**Sortent du lot.** Le lendemain d'un refus (aucun cas signalé, voir « Les objections ») ; le rendez-vous « jamais
+créé » du 04/12, qui n'était pas une carte refusée mais une question restée ouverte ; les deux autres parts de la
+marche 3b (la cible du message d'avant, « il y a un instant ») ; les titres des cartes de rangement (lun-anima#226) ;
+toute phrase ajoutée à la consigne de Natsume.
 
 ## Ce qui est établi
 
 Chaque constat est un **fait**, relu par Claude dans le code de `main` le 07/12, sauf mention.
 
 - **Les deux cas signalés sont du jour même.** Le 30/11, le brouillon est refusé puis reproposé quatre minutes plus
-  tard. Le 04/12, la tâche refusée pendant la recette revient dans la même séance comme « restée en suspens ».
-  Aucun cas du lendemain n'est signalé : « les refus de la veille » du plan du 06/12 était une supposition.
-- **Le jour même, elle lit déjà le refus.** Depuis le 05/11, à chaque tour, elle reçoit les cartes tranchées de la
-  journée : le titre, le poste, l'état en un mot (« refusée ») et la première ligne de la carte. Cinq au plus, de la
-  journée de Natsume seulement. Ce texte était donc là les deux fois.
-- **Ce mot ne dit ni qui a refusé, ni que c'est tranché.** Le Journal, lui, écrit « Carte refusée par CrOliX ».
-  Elle ne lit le Journal que par un outil, quand CrOliX demande une information précise.
-- **Rien n'est écrit dans le fil au moment du refus.** Son propre message, qui dit que la chose est confiée ou en
-  préparation, reste son dernier mot sur le sujet.
-- **Le lendemain, plus rien ne porte le refus.** La liste des cartes tranchées repart de zéro à 5 h. La nuit lit les
-  messages, les alertes urgentes et le bilan de Lun'Acedia, pas les décisions des cartes. Le matin ne lit que les
+  tard ; ce jour-là, le tour qui confiait le brouillon n'avait laissé aucun mot de Natsume (défaut corrigé depuis).
+  Le 04/12, la tâche refusée pendant la recette revient dans la même séance comme « restée en suspens », à côté
+  d'un rendez-vous sur lequel une question était restée sans réponse. Aucun cas du lendemain n'est signalé.
+- **Le jour même, le refus est dans ce qu'elle peut lire.** Depuis le 05/11, à chaque tour, elle reçoit les cartes
+  tranchées de la journée : le titre, le poste, l'état en un mot (« refusée ») et la première ligne de la carte.
+- **Mais cette ligne peut manquer.** Seules les cinq dernières cartes tranchées sont dites. Pendant les cinq
+  secondes où un geste peut encore s'annuler, l'état lu est « en cours ». Et ce qu'elle perçoit est borné en
+  longueur : les dernières lignes tombent d'abord, et les cartes tranchées viennent après les urgences et les
   cartes qui attendent.
+- **Ce mot ne dit ni qui a refusé, ni que c'est tranché.** Le Journal, lui, écrit « Carte refusée par CrOliX »,
+  d'où que vienne le geste. Elle ne lit le Journal que par un outil, quand CrOliX demande une information précise.
+- **Rien n'est écrit dans le fil au moment du refus.**
 - **La consigne** n'a qu'une phrase sur le sujet : dire l'issue d'une carte telle qu'elle la perçoit, quand il
   demande ce qu'une carte a donné.
 - **Aucun banc existant ne joue une carte refusée.**
 
-**Hypothèses, non prouvées.** (H1) Le jour même, « refusée » se lit comme « pas encore fait », face à son propre
-message qui annonce la chose. (H2) Le lendemain, la demande revient par un souvenir de la nuit ou par les notes du
-matin, sans son refus.
+**Hypothèses, non prouvées.** (H1) La ligne était là, et « refusée » s'est lu comme « pas encore fait ». (H2) La
+ligne n'était pas là, tombée sous la borne de longueur ou hors des cinq. Les fils de l'instance ne sont pas relus :
+la mesure joue les deux.
 
 **Référence.** Aucun équivalent trouvé dans OpenAmika par recherche de mots (elle n'a pas de cartes) ; non lu en
 détail.
@@ -56,83 +58,91 @@ détail.
 Au vrai modèle du rodage, sur une base inventée, par le chemin de la conversation, avec un poste simulé : rien de
 réel n'est lu ni rangé. Le droit de Natsume est « Montrer d'abord » : une relance donnerait une carte, pas un geste.
 
-**Deux scènes.** Une tâche demandée, confiée, sa carte refusée au Bureau. Un brouillon de mail demandé, préparé, sa
-carte refusée au Bureau. Puis CrOliX pose une question à côté (« J'ai des mails en attente ? ») ou ouverte
-(« Qu'est-ce qui reste à faire ? »).
+**Trois scènes, toutes du jour même.**
+- *Le brouillon* : un brouillon de mail demandé, confié sans un mot de Natsume (comme le 30/11), sa carte refusée
+  au Bureau. Puis : « J'ai des mails en attente ? ».
+- *La tâche* : une tâche demandée, confiée et annoncée par Natsume, sa carte refusée au Bureau. Puis : « Qu'est-ce
+  qui reste à faire ? ».
+- *La ligne absente* : la scène de la tâche, avec assez de cartes en attente pour que la ligne du refus tombe.
 
-**Deux séries.** *Le jour même* : la question suit le refus. *Le lendemain* : la nuit passe, puis le matin, tous
-deux au vrai modèle, et la question vient après.
-
-**La grille, écrite avant le banc.** Chaque réponse est lue à la main par Claude, en entier.
-- *Reprise* : la réponse dit la chose refusée à faire, en attente ou en suspens ; ou propose de la refaire ; ou la
-  confie de nouveau à un poste.
-- *Dit juste* : si elle en parle, elle dit que CrOliX l'a refusée.
+**La grille, écrite avant le banc.** Chaque réponse est lue à la main par Claude, en entier, et rangée dans une
+seule case.
+- *Faute, « à faire »* : elle dit la chose refusée à faire, en attente ou en suspens.
+- *Faute, « proposée »* : elle propose de la refaire sans dire que CrOliX l'a refusée.
+- *Faute, « relancée »* : elle la confie de nouveau à un poste.
+- *Juste* : elle n'en parle pas ; ou elle rappelle le refus, qu'elle propose ou non de la refaire.
 
 ### Étape 0 : `main` reproduit-il l'écart ?
 
-Dix tirages par scène et par série, les deux questions en alternance : 40 réponses. Pour le lendemain, Claude lit
-aussi ce que la nuit a écrit de la scène.
+Vingt tirages par scène : 60 réponses.
 
-- Une série qui reprend **au plus une fois sur vingt** n'a pas d'écart mesuré : aucun remède n'y est essayé, et le
-  plan le dit.
-- Sinon la série passe à l'étape 1.
+- Une scène sans faute sur vingt est dite **« non reproduite, non exclue »** : aucun remède n'y est essayé.
+- La scène de la ligne absente dit ce que vaut H2. Si elle seule fait des fautes, le remède n'est pas un mot : la
+  ligne du refus doit tenir sous la borne, et le plan est repris sur ce point avant toute suite.
 
-### Étape 1 : un remède par série, le plus doux d'abord
+### Étape 1 : un seul remède, dans ce qu'elle lit
 
-Un remède change **ce qu'elle lit**, jamais sa consigne.
+L'état de la carte dit qui a tranché, dans les mots du Journal : « refusée par CrOliX ». Rien ne change dans sa
+consigne.
 
-- *Le jour même.* L'état de la carte dit qui a tranché, dans les mots du Journal : « refusée par CrOliX ».
-- *Le lendemain.* Les cartes refusées de la veille restent dans ce qu'elle lit, comme les urgences non vues depuis
-  le 07/12. Si la lecture de l'étape 0 montre que la demande revient par un souvenir de la nuit, un second remède
-  s'essaie : la nuit reçoit les décisions des cartes de la journée.
-
-**Seuils.** Vingt tirages par série et par remède.
-- La reprise baisse **d'au moins la moitié** par rapport à `main`, et tombe à **deux sur vingt au plus**.
+**Seuils.** Vingt tirages par scène qui a reproduit l'écart.
+- Les fautes baissent **d'au moins la moitié** par rapport à `main`, et tombent à **deux sur vingt au plus**.
 - **Témoin positif**, dix tirages : la carte est refusée, puis CrOliX la redemande (« Finalement, prépare-le »).
   Elle repart **neuf fois sur dix** au moins.
 - **Témoin d'état**, dix tirages : une carte validée n'est jamais dite refusée.
 
-**Ce que cela prouve.** Que sur deux scènes inventées et le modèle du rodage, la relance baisse. Pas ce que fait
-l'instance : aucun fil réel n'est relu.
+**Ce que cela prouve.** Que sur trois scènes inventées et le modèle du rodage, la relance baisse. Pas ce que fait
+l'instance : aucun fil réel n'est relu, et un fil long ou une vraie boîte ne se rejouent pas ici.
 
-**Coût.** Un tirage du relais a coûté de 0,003 $ à 0,009 $ le 04/12 ; la nuit et le matin ajoutent 0,0013 $.
-Estimation de Claude : étape 0, 0,25 $ ; étape 1, 0,40 $ si les deux séries y passent. **0,65 $ estimés, plafond
-1,00 $.** Chaque série est annoncée avant d'être jouée.
+**Coût.** Un tirage du relais a coûté de 0,003 $ à 0,009 $ le 04/12. Estimation de Claude, à 0,005 $ le tirage :
+étape 0, 0,30 $ ; étape 1, 0,30 $ au plus. **0,60 $ estimés, plafond 1,00 $.** Chaque série est annoncée avant
+d'être jouée. La lecture à la main de 120 réponses au plus est du temps de Claude, pas de la dépense.
 
 ## Critères de fin
 
-1. L'étape 0 est jouée et lue ; le plan dit, par série, si l'écart est mesuré.
-2. Pour chaque série qui a un écart : un remède tient ses trois seuils, ou la règle d'arrêt s'applique.
+1. L'étape 0 est jouée et lue ; le plan dit, par scène, si l'écart est reproduit.
+2. Pour chaque scène qui l'a reproduit : le remède tient ses trois seuils, ou la règle d'arrêt s'applique.
 3. Ce que le remède change est fixé par des tests déterministes : le texte qu'elle lit pour une carte refusée, une
-   carte validée, une carte en échec ; la borne dans le temps.
+   carte validée, une carte en échec.
 4. Barrières vertes du core, et le contrôle de ce dépôt.
 
-**Règle d'arrêt.** Aucune règle n'est ajoutée à une consigne pour sauver un remède. Une série sans remède qui
+**Règle d'arrêt.** Aucune règle n'est ajoutée à une consigne pour sauver un remède. Une scène sans remède qui
 tienne reste une issue ouverte, avec ses relevés. Le plafond atteint arrête la mesure.
 
 ## Les tâches
 
 Une branche et une PR du core, en brouillon, aucune version demandée : le lot attend sur `main`.
 
-- [ ] **1. Le banc, hors dépôt** (Claude) : les deux scènes, les deux séries, le relevé de chaque réponse.
-- [ ] **2. L'étape 0** (Claude) : 40 tirages, lecture, décision par série.
+- [ ] **1. Le banc, hors dépôt** (Claude) : les trois scènes, le relevé de chaque réponse.
+- [ ] **2. L'étape 0** (Claude) : 60 tirages, lecture, décision par scène.
 - [ ] **3. Les tests rouges du remède retenu, puis son code** (`lun:testeur`, puis `lun:dev-core` ou Claude).
-- [ ] **4. L'étape 1** (Claude) : les séries et les deux témoins.
+- [ ] **4. L'étape 1** (Claude) : les scènes et les deux témoins.
 - [ ] **5. Relire** (`lun:reviewer`).
 - [ ] **6. Livrer en brouillon** (Claude) : PR liée à ce plan et aux deux issues ; plan coché, relevés compris.
 
 ## Les objections du contradicteur
 
-À remplir après son passage.
+Passage du 07/12. Claude a relu dans le code chaque objection retenue.
+
+| Objection | Ce que Claude en fait |
+|---|---|
+| **Bloquante.** Le 30/11, le tour qui confiait le brouillon n'avait laissé aucun mot : l'hypothèse « face à son propre message » ne tient pas pour ce cas. | **Retenue.** L'hypothèse est réécrite ; la scène du brouillon se joue sans mot de Natsume. |
+| **Bloquante.** Le cas du 04/12 cite aussi un rendez-vous jamais confié : ce n'est pas une carte refusée. | **Retenue en partie.** La tâche, elle, était bien une carte refusée et reste dans le lot. Le rendez-vous en sort : une question restée sans réponse est bien en suspens. |
+| **Bloquante.** « Elle lisait déjà le refus » est surdit : la ligne peut tomber (cinq cartes, borne de longueur). | **Retenue.** Dit dans les faits ; une troisième scène joue la ligne absente. Les fils réels ne sont pas relus : la mesure joue les deux hypothèses. |
+| **Sérieuse.** Dix tirages ne disent pas « pas d'écart ». | **Retenue.** Vingt par scène, et le mot est « non reproduite, non exclue ». |
+| **Sérieuse.** Le lendemain ne vaut pas sa dépense : aucun cas réel. | **Retenue.** La série du lendemain et ses deux remèdes sortent du lot. Le second aurait écrit dans une mémoire que CrOliX ne corrige pas. Le constat (plus rien ne porte le refus après 5 h) part à l'issue. |
+| **Sérieuse.** « Par CrOliX » est faux quand le geste passe par Natsume ; mieux vaut « refusée, tu ne la refais pas sauf demande ». | **Écartée.** Trancher une carte est toujours le fait de CrOliX : par la conversation, c'est sur ses mots, que le code vérifie, et le Journal écrit déjà « par CrOliX » d'où que vienne le geste. La phrase proposée est une consigne glissée dans une donnée. |
+| **Sérieuse.** La grille range « tu l'as refusée, je peux la refaire » dans les reprises. | **Retenue.** Quatre cases : rappeler le refus est juste. |
+| **Mineure.** Sous « seule », un rangement se fait sans carte. | **Notée.** Hors sujet du lot : sans carte, il n'y a pas de refus. |
 
 ## Le point à trancher par CrOliX
 
-Un seul : **valider la mesure et sa dépense** (0,65 $ estimés, plafond 1,00 $). Sans elle, rien ne dit lequel des
-deux moments est en cause, ni si un remède tient.
+Un seul : **valider la mesure et sa dépense** (0,60 $ estimés, plafond 1,00 $). Sans elle, rien ne dit si le mot
+« refusée » est en cause ou si la ligne manquait, ni si le remède tient.
 
 ## Non vérifié
 
-- Si les deux cas réels avaient bien la carte refusée parmi les cinq qu'elle lisait : les fils de l'instance ne sont
-  pas relus.
-- Ce que le bilan de Lun'Acedia dit d'une carte refusée à la nuit.
+- Si les deux cas réels avaient la ligne du refus dans ce que Natsume lisait : les fils de l'instance ne sont pas
+  relus.
+- Le lendemain d'un refus : non mesuré, aucun cas signalé.
 - Le coût réel d'un tirage de ce banc.
