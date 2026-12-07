@@ -97,8 +97,8 @@ rendu de Claude, pas ici.
 - **Fait.** Un souvenir porte son jour (une date complète), sa provenance et, parfois, la réaction de Natsume. Rien
   ne dit au modèle que « la date reste à confirmer » a été réglée depuis. Dans la phrase du jour, une question vieille
   de sept jours est revenue 9 fois sur 20 sur `main` et 6 sur 20 avec le bloc d'état.
-- **Fait.** Les souvenirs sont aussi relus à chaque échange (les cinq qui partagent le plus de mots avec le message), avec
-  leur jour mais sans « il y a N jours ».
+- **Fait.** Les souvenirs sont aussi relus à chaque échange (les cinq qui partagent le plus de mots avec son
+  message), avec leur jour mais sans « il y a N jours ».
 - **Jugement.** Le 06/12 (« si Lun'Acedia est encore en pause », alors que la pause datait du 04/12 et était levée) peut
   venir d'un souvenir ou d'un récit du 04/12 : les deux sont dans les fenêtres ce matin-là. **Non lu.** Le 04/12 (un
   rendez-vous introuvable partout) n'a **aucune source retrouvée** : aucun contrôle de cartes ne l'aurait arrêté.
@@ -210,7 +210,8 @@ Pour chacun : ce qui est su, les choix, la recommandation, ce qui la porte.
   code de `main` modifié à la main. Quatre phrases fausses en huit jours disent que le défaut revient.
 - *Choix :* (1) hors dépôt pour cette série, la base décrite dans ce plan ; (2) dans le dépôt, à côté de
   l'essai de la lettre, comme une garde que le prochain changement de modèle rejoue.
-- **Recommandation : (1) pour la série, (2) après le lot** si CrOliX veut la garde (une issue, une tâche de ~150 lignes :
+- **Recommandation : (1) pour la série, (2) après le lot** si CrOliX veut la garde (une issue, une tâche de
+  150 lignes environ :
   la base inventée, le passage de la routine, le compte à la grille). Les **tests déterministes** de ce lot, eux,
   vont dans le dépôt : ce que chaque appel reçoit, et lui seul, se prouve sans modèle.
 - *Ce qui la porte :* jugement.
@@ -220,8 +221,9 @@ Pour chacun : ce qui est su, les choix, la recommandation, ce qui la porte.
   tranchée. Le Journal range par jour du calendrier depuis le 07/12 ; le Bureau reste sur 5 h à 5 h.
 - *Choix A, garder la journée de Natsume.* Une urgence non vue de 02:00 n'est plus à 08:00 ni dans l'accueil, ni dans
   la pastille, ni dans le rituel (Natsume n'en parle pas à son arrivée), ni dans ce qu'elle perçoit ; elle est dans le
-  Journal, dans la lettre (« depuis 22 h ») et au téléphone. **La lettre reste contradictoire** (une urgence depuis 22 h,
-  « aucune en attente d'être vue »), sauf à corriger ce fait à part.
+  Journal, dans la lettre (« depuis 22 h ») et au téléphone.
+  **La lettre reste contradictoire** (une urgence depuis 22 h,
+  puis « aucune en attente d'être vue »), sauf à corriger ce fait à part.
 - *Choix B, lire toute urgence non vue depuis le début de la plage de nuit.* La borne basse de ces cinq lieux devient
   la plus ancienne entre le début de la journée de Natsume et le début de la dernière plage de nuit. À 08:00, l'urgence
   de 02:00 est dans l'accueil, la pastille, le rituel et la perception de Natsume, jusqu'à ce qu'elle soit vue ou que
@@ -259,7 +261,8 @@ qui demande une mesure :** le choix e ou d2, la garde de rétention du contexte,
 **Déterministes (tests, sans appel au modèle).**
 
 1. **Ce que chaque appel reçoit.** Avec un faux modèle qui garde ses tours : l'appel de la phrase reçoit la ligne de
-   la date et **exactement** les faits de la lettre ; **ni récit, ni souvenir, ni portrait, ni point, ni fiche**. L'appel
+   la date et **exactement** les faits de la lettre ; **ni récit, ni souvenir, ni portrait, ni point, ni fiche**.
+   L'appel
    du contexte ne reçoit plus la phrase à écrire. La liste est celle que le banc a retenue (M1, M2) ; si d2 est retenue
    pour la phrase, la liste figée à la tâche 3 la remplace, et un test la fixe.
 2. **Les nombres de la phrase.** Une phrase dont un nombre en chiffres ne figure pas dans les faits n'est pas écrite ;
@@ -292,7 +295,7 @@ seuils sont écrits ici **avant** le banc et ne se retouchent plus.
 10. **Le contexte, bras d2.** Les mêmes vingt passages donnent leurs contextes : **au plus 3 sur 20** F1, **au moins 17
     sur 20** qui gardent le désaccord de la base (garde de rétention). Si la garde échoue, b se joue : vingt récits
     écrits par le tri sur un jour inventé, puis vingt contextes, mêmes seuils.
-11. **#179.** `npm run letter-eval`, trois fois avant, trois fois après : taux de repli sur 30 lettres **au plus 3 sur 30**
+11. **#179.** `npm run letter-eval`, trois fois avant, trois fois après : repli sur 30 lettres **au plus 3 sur 30**
     avant comme après, et **pas plus de 2 refus de plus** après qu'avant. Les motifs de refus sont lus : un refus à
     cause d'un nombre d'un autre champ est compté comme tel.
 12. **La relecture à la main** couvre **tous** les textes comptés (voir la mesure) ; les comptes bruts par mots ne sont
@@ -312,8 +315,9 @@ seuils sont écrits ici **avant** le banc et ne se retouchent plus.
 Une branche et une PR du core, en brouillon, pour le lot court ; #154 à part. Chaque tâche de code commence par son test
 rouge. Les agents : `lun:testeur`, `lun:dev-core`, `lun:reviewer`.
 
-- [ ] **1. La grille et la base figée v2** (Claude, sans coût d'API, **parallèle à 2**). Écrire dans ce plan, avant toute
-      série, la grille ci-dessous et la base (voir « La mesure »). Ils ne se retouchent plus après la première série.
+- [ ] **1. La grille et la base figée v2** (Claude, sans coût d'API, **parallèle à 2**). Écrire dans ce plan, avant
+      toute série, la grille ci-dessous et la base (voir « La mesure »).
+      Ils ne se retouchent plus après la première série.
 - [ ] **2. Les tests rouges** (`lun:testeur`, **parallèle à 1**) : les critères 1 à 5, dans les tests existants de la
       composition du contexte, de la lettre et de la routine du matin. La liste des tests qui décrivent aujourd'hui
       l'appel unique est figée dans ce plan avant le code. Rien du code de production.
@@ -330,12 +334,12 @@ rouge. Les agents : `lun:testeur`, `lun:dev-core`, `lun:reviewer`.
 - [ ] **6. La mesure de #179** (`lun:testeur`, après 5) : critère 11.
 - [ ] **7. Relire** (`lun:reviewer`) : le diff contre ce plan, les critères, l'absence de règle ajoutée à une consigne,
       aucun nom de modèle ou de fournisseur écrit en dur, aucun souvenir touché.
-- [ ] **8. #154** (`lun:dev-core`, **seulement après F**, parallèle à tout le reste, branche à part) : test rouge d'abord
+- [ ] **8. #154** (`lun:dev-core`, **seulement après F**, parallèle au reste, branche à part) : test rouge d'abord
       (critère 6), puis la borne. Relecture par `lun:reviewer`.
 - [ ] **9. Recette locale puis livrer** (Claude puis `lun:livreur`) : voir « La recette locale ». PR en brouillon, plan
       coché, aucune version demandée : le lot attend sur `main` que CrOliX le déploie.
 
-**Ce qui part en parallèle.** 1 et 2 ; 5 et 4 (si un seul agent tient les fichiers du contrôle, 5 après 4) ; 8 avec tout.
+**Ce qui part en parallèle.** 1 et 2 ; 5 et 4 (un seul agent tient les fichiers du contrôle : 5 après 4) ; 8 avec tout.
 Ce qui ne part pas : 3 attend 1 ; 4 attend 3 ; 9 attend tout.
 
 ## La mesure
@@ -378,7 +382,8 @@ le passage. Les chiffres suivants en sont dérivés : **estimations de Claude, a
 
 - Le tri de nuit pèse plus qu'un appel de la routine : le chiffre du bras b est une **hypothèse**. Si le premier
   tri coûte plus de 0,01 $, la série s'arrête et revient à CrOliX.
-- Aucune dépense avant la validation. Chaque série est annoncée à CrOliX (nombre, modèle, coût estimé) avant d'être jouée,
+- Aucune dépense avant la validation. Chaque série est annoncée à CrOliX (nombre, modèle, coût estimé) avant
+  d'être jouée,
   et le coût réel est rapporté avec le relevé.
 - **Pour refaire le banc :** une base en mémoire, la base figée v2, le fournisseur et le modèle lus dans la table de
   l'instance, la routine jouée en entier (lettre, phrase, contexte) ; ce que le banc du 07/12 faisait, hors dépôt. Le
@@ -398,8 +403,8 @@ Tout se joue sans le NAS.
 ## Ce qui ne se prouve que sur l'instance
 
 À jouer au premier matin après le déploiement, par CrOliX ou Claude, en lecture seule, sans rien relancer :
-- la phrase du jour du lendemain, puis celles de la semaine, lues au panneau : **le seul juge qui vaille**, mais il n'est
-  pas une condition de livraison ; le banc inventé prouve que le mécanisme répond, pas que l'instance est corrigée ;
+- la phrase du jour du lendemain, puis celles de la semaine, lues au panneau : **le seul juge qui vaille**, sans être
+  une condition de livraison ; le banc inventé prouve que le mécanisme répond, pas que l'instance est corrigée ;
 - la lettre : un seul compte de cartes ; sur l'instance, l'écart 2 de #191 se voit dans la lettre du premier matin ;
 - que le récit et les souvenirs réels contiennent bien ce que le banc suppose (la base n'est pas lue) ;
 - le premier coût de la routine, au Journal : un appel de plus.
