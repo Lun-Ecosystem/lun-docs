@@ -11,12 +11,13 @@
 >
 > **Niveau proposé :** `niveau:standard`.
 > **État :** validé par CrOliX le 07/12 (lot, règle de choix, dépense). Le banc est joué : **aucun bras ne tient tous
-> ses seuils**. A échoue ; B règle la phrase mais manque la garde des mots relatifs. La règle d'arrêt s'applique :
-> rien n'est codé, la décision revient à CrOliX. Voir « Ce que le banc a rendu ».
+> ses seuils**. A échoue ; B règle la phrase mais manque la garde des mots relatifs. La règle d'arrêt s'est
+> appliquée, et **CrOliX a tranché le 07/12 : livrer B**, en le sachant. B est codé, en brouillon (lun-anima#247).
+> Les restes : lun-anima#245 (les mots relatifs du contexte) et lun-anima#246 (ce que la nuit écrit).
 
 | Dépôt | Branche | Issue | Niveau |
 |---|---|---|---|
-| lun-anima (le core) | à nommer au lancement | #242 | `niveau:standard` |
+| lun-anima (le core) | `fix/morning-stale-memories` | #242 | `niveau:standard` |
 | lun-docs | `docs/lot-souvenirs` | ce plan, puis ses coches | `niveau:standard` |
 | lun-acedia, lun-avaritia, lun-luxuria | aucune | sans objet | sans objet |
 
@@ -177,9 +178,10 @@ de trois jours, le désaccord de la veille) :
 sur la pause et le rendez-vous sont lus pour le jeu à blanc ; pour B, leur absence tient par construction ; le
 désaccord et les mots relatifs y sont repérés par mots. Les textes sont gardés hors dépôt.
 
-**Où en est le lot.** Aucun bras ne tient tous ses seuils : par la règle d'arrêt, rien n'est codé. Deux faits pèsent
-dans la décision de CrOliX : B règle ce qu'il lit le matin ; et la conversation rappelle toujours un souvenir de
-n'importe quel âge quand on en parle, ce que B ne change pas.
+**Où en est le lot.** Aucun bras ne tenait tous ses seuils : par la règle d'arrêt, la décision est revenue à CrOliX.
+Deux faits pesaient : B règle ce qu'il lit le matin ; et la conversation rappelle toujours un souvenir de n'importe
+quel âge quand on en parle, ce que B ne change pas. **Il a choisi de livrer B.** La relecture a trouvé un cas de
+bord, corrigé : au passage à l'heure d'été, la fenêtre s'ouvrait sur trois jours ; elle se compte sur le calendrier.
 
 ## Critères de fin
 
@@ -201,9 +203,9 @@ Une branche et une PR du core, en brouillon, aucune version demandée : le lot a
 - [x] **1. L'étape 0 et la base refaite** (Claude, après la validation).
 - [x] **2. La grille** (Claude, sans coût) : elle ne se retouche plus après le jeu à blanc.
 - [x] **3. Le banc, hors dépôt** (Claude) : jeu à blanc, A, B si besoin, confirmation.
-- [ ] **4. Le test rouge puis le code du remède retenu** (Claude si trivial, sinon `lun:testeur` et `lun:dev-core`).
-- [ ] **5. Relire** (`lun:reviewer`).
-- [ ] **6. Livrer en brouillon** (Claude) : PR liée à ce plan et à #242 ; plan coché.
+- [x] **4. Le test rouge puis le code du remède retenu** (Claude si trivial, sinon `lun:testeur` et `lun:dev-core`).
+- [x] **5. Relire** (`lun:reviewer`).
+- [x] **6. Livrer en brouillon** (Claude) : PR liée à ce plan et à #242 ; plan coché.
 
 ## Les objections du contradicteur
 
