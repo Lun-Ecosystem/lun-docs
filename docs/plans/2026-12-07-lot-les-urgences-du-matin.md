@@ -7,8 +7,8 @@
 > local. Rien ne dépend du NAS. Un chantier cadré s'exécute au plus simple.
 >
 > **Niveau :** `niveau:standard` (déjà posé sur l'issue).
-> **État :** brouillon du 07/12, **réduit** après le passage du contradicteur (voir « Les objections »). À valider par
-> CrOliX (une décision, en bas). Rien n'est codé. **Aucun appel au modèle, aucune dépense.**
+> **État :** réduit après le passage du contradicteur (voir « Les objections »), puis **validé par CrOliX le 07/12 :
+> il choisit B, la veille comprise**. En cours de code. Aucun appel au modèle, aucune dépense.
 
 | Dépôt | Branche | Issue | Niveau |
 |---|---|---|---|
@@ -113,6 +113,7 @@ Passage du 07/12. Claude a relu dans le code chaque objection retenue.
 ## Le point à trancher par CrOliX
 
 Un seul : **la fenêtre des urgences non vues** (A, B ou C). Choisir B vaut validation du lot.
+**Tranché le 07/12 : B, la veille comprise.**
 
 ## Non vérifié
 
