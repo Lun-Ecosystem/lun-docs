@@ -228,7 +228,8 @@ et Chrome. Les entrées sont exactes et rejouables. Les jours sont ceux du calen
    `2026-10-25T03:30:00Z` (04:30 à Paris) donne le 24 octobre ; `2026-03-29T02:30:00Z` (04:30) donne le 28 mars.
 6. **Les changements d'heure, côté Journal.** Le dimanche 29 mars 2026, une ligne à 01:59 (`2026-03-29T00:59:00Z`) et
    une à 03:00 (`2026-03-29T01:00:00Z`) sont sous le 29, dans l'ordre des instants ;
-   23:59 le 28 (`2026-03-28T22:59:00Z`) est sous le 28, 00:00 le 29 (`2026-03-28T23:00:00Z`) sous le 29, 23:59 le 29 (`2026-03-29T21:59:00Z`) sous le 29.
+   23:59 le 28 (`2026-03-28T22:59:00Z`) est sous le 28, 00:00 le 29 (`2026-03-28T23:00:00Z`) sous le 29,
+   23:59 le 29 (`2026-03-29T21:59:00Z`) sous le 29.
    Le dimanche 25 octobre 2026, une ligne à 02:59 heure d'été (`2026-10-25T00:59:00Z`) et une à 02:00 heure d'hiver
    (`2026-10-25T01:00:00Z`) sont sous le 25, dans l'ordre des instants ; 00:00 le 25 (`2026-10-24T22:00:00Z`) est sous
    le 25, 23:59 le 24 (`2026-10-24T21:59:00Z`) sous le 24, 23:59 le 25 (`2026-10-25T22:59:00Z`) sous le 25.
