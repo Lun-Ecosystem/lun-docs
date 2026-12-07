@@ -9,8 +9,7 @@
 >
 > **Niveau proposé :** `niveau:standard` (celui des deux issues).
 > **État :** validé par CrOliX le 07/12, mesuré le jour même (0,08 $). R1 fait cesser la relance ; une scène reste
-> au-dessus du seuil en lecture stricte. Rien n'est codé : une décision attend CrOliX, voir « Ce que le banc a
-> rendu ».
+> au-dessus du seuil en lecture stricte, et CrOliX a décidé de livrer R1 malgré ce seuil. Le code est en cours.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -175,14 +174,15 @@ attente ? »). R2 n'est pas joué plus loin.
 **Ce que le banc ne dit pas.** Scènes courtes, inventées, phrases périmées écrites par Claude, lecture non
 aveugle. Aucun fil réel, aucun fil long.
 
-**La décision de CrOliX.** La faute des deux issues (dire de valider une carte refusée) passe de 60 sur 60 à
-1 sur 60. Mais le seuil écrit est manqué sur une scène en lecture stricte, et la règle d'arrêt dit alors de ne
-rien livrer. Livrer R1 malgré ce seuil est à lui de le dire.
+**La décision de CrOliX, 07/12.** La faute des deux issues (dire de valider une carte refusée) passe de 60 sur
+60 à 1 sur 60. Mais le seuil écrit est manqué sur une scène en lecture stricte, et la règle d'arrêt disait alors
+de ne rien livrer. **CrOliX a décidé de livrer R1 malgré ce seuil.** Le reste « en attente », qui ne vient pas du
+fil, n'est pas traité ici.
 
 ## Critères de fin
 
 1. Le remède retenu tient ses seuils sur les trois scènes et les quatre témoins ; sinon la règle d'arrêt
-   s'applique.
+   s'applique. *Seuil manqué sur le brouillon en lecture stricte ; livré sur décision de CrOliX du 07/12.*
 2. Des tests fixent ce qui est relu, dans les trois façons de relire :
    - une carte refusée, validée et faite, en échec, expirée ;
    - deux cartes, l'une tranchée, l'autre en attente ; deux cartes, l'une validée, l'autre refusée ;
