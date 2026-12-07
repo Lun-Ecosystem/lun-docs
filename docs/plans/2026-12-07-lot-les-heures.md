@@ -15,11 +15,12 @@
 > n'en dépend. Le lot est sans appel au modèle : tout point qui demande une mesure au modèle en sort.
 >
 > **Niveau proposé :** `niveau:standard`. Chaque issue a été triée `niveau:trivial` seule, mais le lot touche deux
-> dépôts, un écran (le Journal) et une décision visible (T1). Le niveau ne descend à `trivial` que pour la part
+> dépôts, une migration du Journal et une décision visible (T1). Le niveau ne descend à `trivial` que pour la part
 > Lun'Acedia, si CrOliX la sépare.
 >
-> **État :** brouillon du 07/12, écrit par Claude, attaqué par le contradicteur le même jour et amendé (voir « Les
-> objections du contradicteur »). À valider par CrOliX, T1 d'abord. Rien n'est codé.
+> **État :** **validé par CrOliX le 07/12, T1 = jour civil, T2 à T4 selon les recommandations.** Écrit par Claude,
+> attaqué par le contradicteur le même jour et amendé, puis réécrit pour T1 (voir « Les objections du
+> contradicteur »). La migration du Journal attend un second passage du contradicteur. Rien n'est codé.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -38,7 +39,10 @@ Journal y sont lues chaque matin sous le mauvais jour.
 - Les consignes écrites au modèle : aucune phrase ajoutée ni retirée. Ce qui change est la forme d'une date donnée.
 - Aucun réglage de fuseau, aucune abstraction neuve : lun-anima#125 reste après le rodage (voir « Ce que le lot
   frôle »).
-- La base : aucune migration, aucun champ ajouté.
+- La base, sauf **une** migration du Journal : un jour civil de Paris gardé à côté de la journée de Natsume (T1).
+  Aucune autre table, aucun autre champ.
+- Tous les lecteurs de la journée de Natsume sauf la vue du Journal : le Bureau, la relecture de la nuit, le mot du
+  Journal, la lettre, le bilan, les plafonds.
 
 ## Ce que le code fait aujourd'hui
 
@@ -60,14 +64,27 @@ court jusqu'à 5 h. L'hypothèse de lun-anima#232 (un regroupement en UTC) est *
 **Source.** Le découpage est voulu : le plan du Journal du 02/11 le décrit (« le Journal par journée de Natsume,
 coupe à 05:00 »), et les flux disent que les messages, la nuit, la lettre, les plafonds et les urgences suivent la
 même journée. **Aucune source ne dit que le titre « Hier » suit le jour civil** : c'est l'écran qui compare à l'autre
-jour. Le critère de fin de lun-anima#232 (« une entrée de 00:09 tombe sous son jour de Paris ») contredit le
-découpage voulu : voir T1.
+jour. Le critère de fin de lun-anima#232 (« une entrée de 00:09 tombe sous son jour de Paris ») contredisait le
+découpage voulu : CrOliX a tranché le 07/12 (T1) pour le jour civil, dans le Journal seulement.
+
+**Fait, qui lit le jour stocké du Journal** (le jour que la ligne reçoit à son écriture : celui de Natsume).
+- *La vue du Journal* (groupes, pages, filtres « Aujourd'hui » et « 7 jours », nombre de lignes, ligne la plus
+  ancienne) le lit à une dizaine d'endroits, pour la table, et ajoute des lignes calculées (celles des demandes en
+  cours) qui ont leur propre jour de Natsume, calculé en mémoire. C'est le seul lecteur qui change.
+- *La relecture de la nuit* (Natsume relit une journée) lit le jour stocké, avec les messages de la même journée : elle
+  **garde la journée de Natsume**.
+- *Le mot du Journal* (les décomptes « aujourd'hui » et « hier » du Bureau) et *les trois dernières lignes faites du
+  Bureau* le lisent : ils **gardent la journée de Natsume**.
+- *L'accueil* et les *lignes des traitements* ne le lisent pas : l'accueil borne des événements par instant, les
+  traitements calculent leur jour en mémoire. Rien à changer pour eux.
+- Les autres écritures (une seule : l'ajout d'une ligne) fixent le jour ; l'index de la table suit le jour de Natsume.
 
 **Fait, les autres écrans qui datent.**
 - Le Bureau (les trois dernières lignes faites, « Depuis ce matin »), la lettre, le bilan et les filtres du Journal
   utilisent la journée de Natsume, à 5 h. Ils sont cohérents entre eux.
 - Le filtre « Aujourd'hui » du Journal montre donc la journée de Natsume ; entre minuit et 5 h, il montre la journée
-  d'hier, que le titre de groupe appelle « Hier ». Fait, par lecture : à rejouer en test.
+  d'hier, que le titre de groupe appelle « Hier ». Fait, par lecture : à rejouer en test. Avec T1, le filtre suit le
+  jour civil et le titre, qui le suivait déjà, redit vrai.
 - Le Journal de Lun'Acedia ne fait pas pareil : il groupe par jour civil **du navigateur** et écrit les heures dans le
   fuseau du navigateur. Cohérent avec lui-même, hors lot (voir « Ce que le lot frôle »).
 
@@ -141,34 +158,27 @@ voisin à trois endroits, et ne s'y étend pas :
 
 Pour chacun : ce qui est su, la recommandation, ce qui la porte.
 
-**T1. Le Journal du core : quel jour porte une ligne de 00:09 ?**
-- *Su :* le découpage à 5 h est voulu (source, 02/11) ; le titre « Hier » le contredit ; le critère de lun-anima#232
-  suppose l'autre découpage.
-- *a. Garder la journée de Natsume, dire vrai.* Les titres « Aujourd'hui » et « Hier » suivent la journée de
-  Natsume (comme le filtre et le Bureau), et une ligne dont le jour civil n'est pas celui de son groupe porte le
-  jour de la semaine abrégé devant son heure (« lun. 00:09 »). Aucune migration ; rien de changé pour le Bureau,
-  la lettre, le bilan. Coût : un écran, une marque.
-- *b. Grouper par jour civil de Paris.* Une ligne de 00:09 tombe sous le lundi, comme le demande #232. Coût : le jour
-  stocké sert aussi à la journée de Natsume (Bureau, relecture de la veille, bilan) : il faut un second jour stocké
-  et une migration des lignes existantes ; le filtre « Aujourd'hui » et le Bureau diraient deux choses.
-- *Ce que chacun change à 9 h le lundi.* Avec a, les lignes de 00:00 et de 01:33 restent sous « Hier dimanche 6 »,
-  marquées « lun. ». Avec b, elles montent sous « Aujourd'hui lundi 7 ». Ne changer que le titre du groupe, sans
-  marque, ne change rien à ce que CrOliX a vu à 9 h : cette lecture plus courte ne répond pas à l'issue.
-- *Ce qui pèse pour a :* aucune migration, le serveur intact, le Journal cohérent avec le Bureau et la lettre. Mais
-  la marque est un changement d'écran qui demande l'avis de CrOliX sur sa forme, et le critère qu'il a écrit dans
-  #232 dit l'inverse.
-- *Ce qui pèse pour b :* c'est ce que l'issue demande et ce qu'un journal fait d'ordinaire ; l'écran titre déjà par
-  jour civil et n'a rien à changer. Le coût est côté serveur : un jour civil gardé à côté de la journée de Natsume,
-  rempli pour les lignes existantes, et le Journal groupe, pagine et filtre dessus. Les autres lecteurs gardent la
-  journée de Natsume. Entre minuit et 5 h, le filtre « Aujourd'hui » du Journal et le Bureau ne montrent pas la
-  même journée : c'est voulu, et dit.
-- **La décision est à CrOliX.** Le rédacteur du plan recommandait a (le moins de code). Après le contradicteur,
-  **Claude recommande b** : la décision du 02/11 date d'avant le 30/11, donc à éprouver, et le critère de l'issue
-  est le dernier mot de CrOliX. *Ce qui la porte :* source (#232), fait (l'écran titre déjà par jour civil),
-  jugement pour le coût de la migration.
-- *Selon le choix :* avec a, les tâches 4 et 5 se jouent et le critère de #232 est amendé dans l'issue. Avec b, les
-  tâches 4 et 5 sautent, les critères 1 à 4 et 6 se réécrivent pour le jour civil, une tâche « le jour civil du
-  Journal » s'ajoute au core, et la ligne « aucune migration » de ce plan tombe.
+**T1. Le Journal du core : quel jour porte une ligne de 00:09 ? Tranché par CrOliX le 07/12 : b, le jour civil de
+Paris.** Mémoire de la pesée, en trois lignes :
+- *a.* Garder la journée de Natsume et dire vrai (titres suivant la journée de Natsume, jour de la semaine devant
+  l'heure d'une ligne d'après minuit) : aucune migration, mais un changement d'écran, et le critère de #232 amendé.
+- *b.* Grouper par jour civil de Paris, comme #232 le demande : un jour de plus stocké, une migration, un écran qui
+  n'a rien à changer.
+- *Pourquoi b :* c'est ce que l'issue demande et ce qu'un journal fait d'ordinaire ; la décision du 02/11 date
+  d'avant le 30/11 et se réexamine. Le coût (la migration) est assumé, sans le NAS.
+
+**Ce que la décision change, en comportement.**
+- La vue du Journal groupe, pagine et filtre par jour civil de Paris. Une ligne de 00:09 le lundi est sous le lundi.
+  Le jour stocké de Natsume reste, pour tous les autres lecteurs.
+- « Aujourd'hui » est le jour civil en cours, de minuit à minuit ; « 7 jours » est les sept jours civils qui finissent
+  aujourd'hui. Entre minuit et 5 h, « Aujourd'hui » montre donc les lignes depuis minuit (avant : la journée
+  d'hier), et le plus ancien jour de « 7 jours » commence cinq heures plus tôt.
+- **L'écart assumé avec le Bureau :** entre minuit et 5 h, le Bureau, son mot du Journal et la relecture de la nuit
+  parlent encore de la journée d'hier ; le Journal parle du jour qui a commencé. Une ligne de 01:33 est sous le
+  lundi au Journal, et « d'hier » au mot du Journal. C'est voulu, et dit au Journal par rien de plus que le titre.
+- **L'écran n'a rien à changer pour le titre :** il compare déjà le jour du groupe au jour civil de Paris. Les
+  anciennes tâches d'écran (titres, marque) sont retirées. Seule reste la correction du jour de Natsume de l'écran,
+  qui sert au Bureau et aux dépenses, pas au Journal.
 
 **T2. Les dates d'événements de poste : dans le lot ?**
 - *Su :* même défaut que #174, mêmes dégâts (une fenêtre de lecture mal bornée), même correction (lire la date comme
@@ -194,28 +204,34 @@ Pour chacun : ce qui est su, la recommandation, ce qui la porte.
 ## Critères de fin
 
 Tous se jouent en local : tests déterministes sans appel au modèle, puis l'instance locale sur la base de recette
-et Chrome. Les entrées sont exactes et rejouables. Les critères 1 et 2 supposent la recommandation a de T1.
+et Chrome. Les entrées sont exactes et rejouables. Les jours sont ceux du calendrier de Paris (T1 = b).
 
-**Le Journal du core (écran et serveur).**
+**Le Journal du core (le serveur ; l'écran n'a rien à changer pour ces critères, un test le garde).**
 
-1. **Une ligne d'après minuit, l'hiver.** Une ligne datée du lundi 7 décembre 2026 à 00:09 heure de Paris
-   (`2026-12-06T23:09:00Z`) et une à 01:33 (`2026-12-07T00:33:00Z`), un jour où « maintenant » est le lundi 08:00
-   heure de Paris : elles sont dans le groupe du dimanche 6, titré « Hier », avec le jour de la semaine « lun. »
-   devant leur heure ; une ligne de 21:44 le dimanche n'a pas de marque. Triées par instant.
-2. **La même, l'été.** Lundi 6 juillet 2026, 00:09 heure de Paris (`2026-07-05T22:09:00Z`) : même résultat.
-3. **La coupe à 5 h.** Une ligne à 04:59 heure de Paris (`2026-12-07T03:59:00Z`) est dans le groupe du dimanche, une
-   ligne à 05:00 (`04:00:00Z`) dans celui du lundi. Pareil l'été.
-4. **Le titre entre minuit et 5 h.** Avec « maintenant » à 03:00 heure de Paris le lundi 7 décembre : le groupe du
-   dimanche est titré « Aujourd'hui » et le filtre « Aujourd'hui » le montre ; à 08:00, il est titré « Hier ». Un
-   test de l'écran et un test du serveur disent le même jour.
-5. **Les changements d'heure.** Le jour de Natsume de l'écran est celui du serveur pour chaque demi-heure du
-   27 au 31 mars 2026 et du 23 au 27 octobre 2026, dont : `2026-03-29T03:30:00Z` (05:30 à Paris) donne le 29 mars ;
+1. **Une ligne d'après minuit, l'hiver.** Une ligne du lundi 7 décembre 2026 à 00:09 heure de Paris
+   (`2026-12-06T23:09:00Z`), une à 01:33 (`2026-12-07T00:33:00Z`) et une du dimanche à 21:44
+   (`2026-12-06T20:44:00Z`), avec « maintenant » le lundi à 08:00 heure de Paris (`2026-12-07T07:00:00Z`) : les deux
+   premières sont dans le groupe du **lundi 7**, titré « Aujourd'hui », la troisième dans celui du dimanche 6, titré
+   « Hier ». Dans le groupe du lundi, 01:33 est au-dessus de 00:09 (instant décroissant).
+2. **La même, l'été.** Lundi 6 juillet 2026, 00:09 heure de Paris (`2026-07-05T22:09:00Z`) : sous le lundi 6.
+3. **La coupe est à minuit, plus à 5 h.** 23:59 le dimanche 6 décembre (`2026-12-06T22:59:00Z`) est sous le 6 ;
+   00:00 le lundi (`2026-12-06T23:00:00Z`) sous le 7. L'été : 23:59 le 5 juillet (`2026-07-05T21:59:00Z`) sous le 5,
+   00:00 le 6 (`2026-07-05T22:00:00Z`) sous le 6. À 04:59 (`2026-12-07T03:59:00Z`) et à 05:00 (`04:00:00Z`), les deux
+   lignes sont sous le même jour, le 7.
+4. **Les filtres entre minuit et 5 h.** Avec « maintenant » le lundi 7 décembre à 03:00 heure de Paris
+   (`2026-12-07T02:00:00Z`) : « Aujourd'hui » montre les lignes de 00:09 et de 01:33 et pas celle du dimanche à 21:44 ;
+   « 7 jours » va du 1er décembre à aujourd'hui, avec une ligne du 1er à 00:00 (`2026-11-30T23:00:00Z`) et sans
+   celle du 30 novembre à 23:59 (`2026-11-30T22:59:00Z`). Le nombre de lignes et la ligne la plus ancienne
+   suivent. Une demande en cours du lundi à 01:33, ajoutée par la vue, est rangée comme les lignes de la table.
+5. **Les changements d'heure, côté écran.** Le jour de Natsume de l'écran est celui du serveur pour chaque demi-heure
+   du 27 au 31 mars 2026 et du 23 au 27 octobre 2026, dont : `2026-03-29T03:30:00Z` (05:30 à Paris) donne le 29 mars ;
    `2026-10-25T03:30:00Z` (04:30 à Paris) donne le 24 octobre ; `2026-03-29T02:30:00Z` (04:30) donne le 28 mars.
-6. **Le jour de changement d'heure dans le Journal.** Le dimanche 29 mars 2026, une ligne à 01:59 (`00:59Z`) et une à
-   03:00 (`01:00Z`) sont dans le même groupe, dans l'ordre des instants : celui du samedi 28 avec a (elles sont
-   avant 5 h, marquées « dim. »), celui du dimanche 29 avec b. Le dimanche 25 octobre 2026, une ligne à 02:59 heure
-   d'été (`00:59Z`) et une à 02:00 heure d'hiver (`01:00Z`) de même : groupe du samedi 24 avec a, du dimanche 25
-   avec b.
+6. **Les changements d'heure, côté Journal.** Le dimanche 29 mars 2026, une ligne à 01:59 (`2026-03-29T00:59:00Z`) et
+   une à 03:00 (`2026-03-29T01:00:00Z`) sont sous le 29, dans l'ordre des instants ;
+   23:59 le 28 (`2026-03-28T22:59:00Z`) est sous le 28, 00:00 le 29 (`2026-03-28T23:00:00Z`) sous le 29, 23:59 le 29 (`2026-03-29T21:59:00Z`) sous le 29.
+   Le dimanche 25 octobre 2026, une ligne à 02:59 heure d'été (`2026-10-25T00:59:00Z`) et une à 02:00 heure d'hiver
+   (`2026-10-25T01:00:00Z`) sont sous le 25, dans l'ordre des instants ; 00:00 le 25 (`2026-10-24T22:00:00Z`) est sous
+   le 25, 23:59 le 24 (`2026-10-24T21:59:00Z`) sous le 24, 23:59 le 25 (`2026-10-25T22:59:00Z`) sous le 25.
 
 **Le tri par instant (lun-anima#174).**
 
@@ -246,72 +262,106 @@ et Chrome. Les entrées sont exactes et rejouables. Les critères 1 et 2 suppose
 **Pour les deux dépôts.**
 
 14. **Barrières vertes** (`lint`, `typecheck`, `format:check`, `npm test` de chaque dépôt), et `check` ici.
-15. **Capture de l'instance locale (base de recette du core).** Le Journal affiche, avec des lignes semées à 00:09 et
-    01:33 du jour civil courant : le titre de groupe, la marque « lun. » (ou le jour réel), l'ordre. Une seconde
-    capture pour l'écran étroit (390 px). La capture n'est pas un critère de logique : elle montre la marque posée et
-    lisible. Elle ne prouve ni le titre entre minuit et 5 h ni la coupe à 5 h, sauf jouée à ces heures : ceux-là
-    restent prouvés par les tests.
+15. **Capture de l'instance locale (base de recette du core, voir « La recette locale »).** Le Journal affiche les
+    lignes d'après minuit **sous le bon jour** après la migration d'une base écrite avant elle. Une seconde capture
+    pour l'écran étroit (390 px). La capture montre la migration à l'œuvre ; elle ne prouve ni le titre entre minuit
+    et 5 h ni la coupe à minuit, sauf jouée à ces heures : ceux-là restent prouvés par les tests.
+
+**La migration et les lecteurs qui gardent la journée de Natsume (T1 = b).**
+
+16. **Une base d'avant.** Une base construite avec le code d'avant la migration, avec une ligne à 00:09 le lundi 7
+    décembre 2026 (`2026-12-06T23:09:00Z`), une à 21:44 le dimanche, une carte de poste datée
+    `2026-12-07T00:33:00+01:00` (décalage), est ouverte par le code de la branche : les trois lignes ont leur jour
+    civil (le 7, le 6, le 7) ; leur jour de Natsume n'a pas bougé (le 6, le 6, le 6) ; leurs identifiants, leurs
+    étapes et leurs index sont intacts. Une ligne dont la date est illisible (construite à la main) garde le jour de
+    Natsume qu'elle avait, et l'ouverture ne s'arrête pas. Rouvrir la base ne change plus rien.
+17. **Le retour en arrière.** La base migrée, ouverte par l'image précédente (le code d'avant : le test le simule en
+    écrivant comme elle, avec les colonnes d'avant), s'ouvre sans erreur et accepte l'écriture d'une ligne. Rouverte
+    ensuite par la branche, cette ligne reçoit son jour civil (remplissage des lignes qui n'en ont pas, au
+    démarrage).
+18. **Les lecteurs de la journée de Natsume ne bougent pas.** Avec une ligne à 01:33 le lundi 7 décembre
+    (`2026-12-07T00:33:00Z`) : la relecture de la nuit du dimanche 6 la contient, celle du lundi ne la contient pas ;
+    avec « maintenant » le lundi à 08:00 (`2026-12-07T07:00:00Z`), le mot du Journal la compte dans « hier » et pas
+    dans « aujourd'hui », et les trois dernières lignes faites du Bureau ne la contiennent pas. Un test chacun.
 
 **Règle d'arrêt.**
-- Un critère 1 à 14 manqué : rien n'est livré.
-- Si T1 reste sans réponse, les critères 1 à 6 et les tâches 4 et 5 attendent ; les autres partent.
+- Un critère 1 à 14, 16, 17 ou 18 manqué : rien n'est livré.
+- La migration ne s'écrit qu'après le second passage du contradicteur sur elle. Si elle devait toucher une autre
+  table que le Journal, ou une ligne autrement qu'en lui ajoutant son jour civil, le plan se réécrit et repasse chez
+  lui.
 - Si une tâche demande une mesure au modèle pour être jugée, elle sort du lot et part dans une issue.
-- Pas de migration : si elle devient nécessaire (T1, b), le plan se réécrit et repasse chez le contradicteur.
 
 ## Les tâches
 
 Une branche et une PR par dépôt de code, en brouillon, une seule version par dépôt à la fin. Chaque tâche de code
 commence par son test rouge.
 
-- [ ] **1. Les tests rouges** (`lun:testeur`, d'abord, après la réponse à T1) : les critères 1 à 13, dans les tests
-      existants du Journal, de l'écran, des événements et de Lun'Acedia. Les entrées sont celles écrites ci-dessus,
-      sans variante. Deux listes sont figées ici avant le code : les tests existants qui décrivent le titre
-      « Hier » ou le jour de Natsume de l'écran, et ceux qui comparent une date de poste au caractère près. Le
-      testeur relève aussi chaque endroit du core où une date de poste est comparée comme un texte : la tâche 2 ne
-      se dit faite que si tous lisent une date déjà écrite en `Z`. Rien du code de production.
-- [ ] **2. Les dates des postes en `Z`** (`lun:dev-core`, **en parallèle des tâches 3 à 5 et 6**, fichiers distincts).
-      Une date de carte ou d'événement lisible est écrite en instant `Z` à l'endroit où elle entre dans le core ;
-      une date illisible garde son comportement actuel. Aucune abstraction : la conversion d'une date en instant
-      existe déjà dans le langage. Critères 7 à 10. Exclu : la liste des événements du Journal et l'écran.
-- [ ] **3. Le jour de Natsume de l'écran, juste** (`lun:dev-front`, **en parallèle de 2 et 6**). L'écran calcule la
-      journée de Natsume comme le serveur : heure de Paris avant 5 h, jour d'avant ; l'aide d'heure de Paris de
-      l'écran existe. Critère 5. Exclu : tout autre usage du jour civil de l'écran (il est juste).
-- [ ] **4. Les titres du Journal** (`lun:dev-front`, après 3). Le titre « Aujourd'hui » / « Hier » compare le jour du
-      groupe à la journée de Natsume. Critères 3 et 4. Le serveur n'est pas touché.
-- [ ] **5. La marque « lun. »** (`lun:dev-front`, après 4, **seulement si T1 = a**). Une ligne dont le jour civil de
-      Paris n'est pas celui de son groupe porte le jour de la semaine abrégé devant l'heure, dans l'écran large et
-      l'écran étroit, au gabarit existant, sans nouvelle couleur ni composant. Critères 1, 2, 6 et la capture 15.
-      L'accessibilité : la marque est lue par un lecteur d'écran (« lundi 00:09 »). Exclu : l'écran de détail d'une
-      ligne.
-- [ ] **6. Lun'Acedia** (un agent général, sous Sonnet : aucun agent n'est dédié à ce dépôt ; **en parallèle de 2
-      et 3**).
-      La ligne « Date : » du texte donné au modèle passe par l'aide d'heure de Paris déjà utilisée pour
-      l'agent (tri et digest : un seul endroit). L'heure limite du code d'appairage passe par l'aide d'heure de
+- [ ] **1. Les tests rouges** (`lun:testeur`, d'abord) : les critères 1 à 6 et 7 à 13, 16 à 18, dans les tests
+      existants du Journal, de l'écran, des événements, de la base et de Lun'Acedia. Les entrées sont celles écrites
+      ci-dessus, sans variante. Trois listes sont figées ici avant le code : les tests existants qui décrivent le
+      jour du Journal (groupes, filtres, pages), ceux qui comparent une date de poste au caractère près, et ceux de
+      la base qui comptent les migrations pour construire une base d'avant (une migration de plus décale ce
+      compte). Le testeur relève aussi chaque
+      endroit du core où une date de poste est comparée comme un texte : la tâche 2 ne se dit faite que si tous lisent
+      une date déjà écrite en `Z`. Rien du code de production.
+- [ ] **2. Les dates des postes en `Z`** (`lun:dev-core`, après 1, **en parallèle de 3, 4 et 5**). Une date de carte ou
+      d'événement lisible est écrite en instant `Z` à l'endroit où elle entre dans le core ; une date illisible
+      garde son comportement actuel. Aucune abstraction : la conversion d'une date en instant existe déjà dans le
+      langage. Critères 7 à 10. Exclu : la vue du Journal et l'écran. **Ordre avec 4 :** les deux touchent
+      l'écriture d'une ligne ; la tâche 4 prend la date de la tâche 2 pour calculer son jour, donc 2 se fusionne
+      d'abord dans la branche.
+- [ ] **3. Le jour de Natsume de l'écran, juste** (`lun:dev-front`, après 1, **en parallèle de 2, 4 et 5**). L'écran
+      calcule la journée de Natsume comme le serveur : heure de Paris avant 5 h, jour d'avant ; l'aide d'heure de
+      Paris de l'écran existe. Critère 5. Exclu : le Journal (son titre compare déjà au jour civil, rien à y
+      changer) et tout autre usage du jour civil de l'écran.
+- [ ] **4. Le jour civil du Journal** (`lun:dev-core`, après 1 et 2). Une migration, la dernière de la liste ordonnée,
+      sans toucher les précédentes : un jour de plus par ligne, **sans condition** (vide permis, pour qu'une écriture
+      de l'image précédente reste valide), rempli pour les lignes existantes depuis leur instant, en lisant la date
+      avec son décalage ; un index sur ce jour. Une date illisible garde le jour de Natsume de la ligne, sans arrêter
+      l'ouverture. L'ajout d'une ligne écrit les deux jours. Au démarrage, les lignes sans jour civil (écrites par
+      l'image précédente après un retour en arrière) sont remplies, par la même requête. La vue du Journal (groupes,
+      pages, filtres, nombre de lignes, ligne la plus ancienne, lignes calculées) passe au jour civil ; « aujourd'hui »
+      et « sept jours » se calculent avec l'aide de jour civil du core, qui existe. **Aucun autre lecteur ne change.**
+      Critères 1 à 4, 6, 16, 17, 18. Exclu : la table des messages, les index existants, tout réglage de fuseau.
+- [ ] **5. Lun'Acedia** (un agent général, sous Sonnet : aucun agent n'est dédié à ce dépôt ; après 1, **en parallèle
+      de 2, 3 et 4**). La ligne « Date : » du texte donné au modèle passe par l'aide d'heure de Paris déjà utilisée
+      pour l'agent (tri et digest : un seul endroit). L'heure limite du code d'appairage passe par l'aide d'heure de
       Paris existante (T3). Critères 11 à 13. Exclu : le fuseau en dur, l'agenda, le Journal de Lun'Acedia.
-- [ ] **7. Relire** (`lun:reviewer`, pour chaque branche) : le diff contre ce plan, les critères, et l'absence de
-      fuseau écrit en dur de plus. Un défaut de plus de jour ou d'heure vu dans le diff est noté, pas corrigé.
-- [ ] **8. Recette locale** (`lun:dev-front` ou Claude, après 5 et 6) : lancer l'instance locale du core sur la base de
-      recette, semer les lignes de la capture, ouvrir le Journal dans Chrome à deux largeurs, lire le titre, la
-      marque et l'ordre. Une capture par largeur.
-- [ ] **9. Livrer** (`lun:livreur`) : une PR par dépôt de code en brouillon, liée à ce plan et aux issues ; lun-docs
+- [ ] **6. Relire** (`lun:reviewer`, pour chaque branche) : le diff contre ce plan, les critères, l'absence de
+      fuseau écrit en dur de plus, et que la migration n'altère aucune ligne sauf pour y ajouter son jour. Un défaut de
+      plus de jour ou d'heure vu dans le diff est noté, pas corrigé.
+- [ ] **7. Recette locale** (`lun:dev-front` ou Claude, après 4 et 5) : voir « La recette locale ». Une capture par
+      largeur.
+- [ ] **8. Livrer** (`lun:livreur`) : une PR par dépôt de code en brouillon, liée à ce plan et aux issues ; lun-docs
       coche. Fusion, version et déploiement sur demande de CrOliX, le soir, une version pour les deux dépôts.
+
+**Ce qui part en parallèle sans toucher les mêmes fichiers.** Après les tests rouges : la tâche 3 (écran), la
+tâche 5 (Lun'Acedia) et la tâche 2 (dates des postes, core) ne partagent aucun fichier. La tâche 4 attend la 2 : elles
+touchent toutes deux l'écriture d'une ligne du Journal. Les tâches 2 et 4 sont dans la même branche du core et se
+commitent l'une après l'autre.
 
 ## La recette locale
 
 Tout se joue avant la fusion, sans le NAS :
-1. Les tests des critères 1 à 13, verts.
-2. L'instance locale du core, base de recette : le Journal à deux largeurs, avec les lignes de 00:09 et de 01:33
-   du jour civil courant et un « maintenant » réel. L'écran ne montre « Aujourd'hui » à 03:00 que si l'horloge
-   de l'instance locale se règle : sinon ce critère reste un test d'écran, et la capture ne le prouve pas.
-3. Une carte de poste envoyée avec une date en `+01:00` à l'instance locale (un poste simulé) : sa ligne se range
+1. Les tests des critères 1 à 13 et 16 à 18, verts.
+2. **La preuve de la migration.** Une base de recette est écrite **avant** la migration, par le code de `main` (le
+   jeu de recette du core, qui sème des lignes), avec des lignes à 00:09 et à 01:33 du jour civil courant, et une
+   carte de poste datée avec décalage. Elle est copiée. L'instance locale du core, sur la branche, l'ouvre : le Journal,
+   dans Chrome à deux largeurs, montre ces lignes **sous le jour civil**, la ligne la plus récente du jour en haut.
+   La copie, rouverte par le code de `main`, s'ouvre et se lit sans erreur : c'est le retour en arrière, joué.
+3. L'horloge de l'instance locale : si elle se règle, la capture de 03:00 le prouve ; sinon, le critère 4 reste un
+   test.
+4. Une carte de poste envoyée avec une date en `+01:00` à l'instance locale (un poste simulé) : sa ligne se range
    par instant.
-4. Lun'Acedia en local : un mail daté en UTC, tri lancé avec un modèle simulé qui rend le texte reçu ; la ligne
+5. Lun'Acedia en local : un mail daté en UTC, tri lancé avec un modèle simulé qui rend le texte reçu ; la ligne
    « Date : » est en heure de Paris.
 
 ## Ce qui ne se prouve que sur l'instance
 
 À jouer le soir où le lot est déployé, par CrOliX ou par Claude, en lecture seule :
-- le Journal après minuit sur de vraies lignes (la première nuit) : la marque et le titre ;
+- **la migration sur la vraie base** : elle tourne une fois, au démarrage du core déployé. Le Journal après minuit sur
+  de vraies lignes (celles du 06/12 et du 07/12 d'abord) : sous leur jour de Paris ; le nombre total de lignes
+  inchangé ; la porte de prod copie la base avant chaque mise à jour, c'est le filet ;
 - un vrai mail du soir : sa ligne « Date : » dans le tri (visible au journal du tri, si Lun'Acedia le garde) ;
 - l'heure limite du code d'appairage au prochain appairage, contre l'horloge ;
 - que les postes rendent des dates en `Z` en pratique : un coup d'œil à une carte réelle du Journal.
@@ -321,11 +371,22 @@ modèle). C'est l'affaire de la première synthèse du digest lue au panneau.
 
 ## Ce que le lot risque, et le retour en arrière
 
-- **Aucune migration, aucune donnée réécrite.** Les lignes déjà au Journal restent telles quelles ; une date
-  stockée avec décalage, s'il en existe, garde son ordre d'aujourd'hui. **Non vérifié :** qu'il n'y en ait aucune.
-- **Retour en arrière :** remettre l'image précédente de chaque dépôt ; rien dans la base n'en dépend.
-- **Le risque propre à l'écran :** la marque ajoute un mot devant l'heure ; sur 390 px, elle ne doit pas casser la
-  ligne : la capture le vérifie.
+- **Une migration du Journal, une seule.** Elle ajoute un jour à chaque ligne et n'en réécrit aucune autre
+  donnée. Elle tourne au démarrage du core, sur la vraie base, une fois ; elle est dans une transaction, comme les
+  précédentes : un échec défait tout et le core ne démarre pas. La porte de prod copie la base avant chaque mise à
+  jour : c'est le retour sûr, qui rend la base d'avant.
+- **Retour en arrière sans restaurer la copie.** Lu dans l'ouverture de la base : une image plus ancienne ne refuse
+  pas une base dont le numéro de version est plus grand, elle ne joue simplement pas la migration. Le nouveau jour est
+  sans condition : les écritures de l'ancienne image (qui ne le nomment pas) restent valides. **Jugement, à prouver
+  (critère 17) :** l'ancienne image relit donc la base migrée sans erreur, et le Journal y reste groupé par la
+  journée de Natsume. Remonter ensuite laisse des lignes sans jour civil : le démarrage les remplit.
+- **Une migration déjà passée n'est jamais réécrite** (règle de la liste) : si le jour civil devait changer, ce serait
+  une migration de plus.
+- **Une date de ligne illisible** ne peut pas être écrite aujourd'hui (l'ajout d'une ligne calcule déjà un jour sur
+  elle) : la migration garde malgré tout la ligne dans son jour de Natsume plutôt que d'arrêter le démarrage.
+- **Le poids :** le remplissage parcourt toutes les lignes du Journal une fois ; le Journal tient en milliers de
+  lignes. **Non vérifié :** le nombre réel sur l'instance.
+- **L'écart avec le Bureau** (voir T1) est un choix, pas un risque ; il se relit à la recette.
 
 ## Les objections du contradicteur
 
@@ -343,6 +404,11 @@ gardé par le Journal et le titre de l'écran.
 | **Sérieuse.** La capture ne prouve pas le titre de nuit. | **Retenue.** Le critère 15 dit ce qu'elle prouve. |
 | **Sérieuse.** Les dates comparées comme un texte sont plus nombreuses qu'« une ligne ». | **Retenue.** La tâche 1 en fige la liste ; la tâche 2 ne se dit faite que si toutes lisent du `Z`. |
 | **Mineure.** La tâche 6 sans agent ; le niveau de la part Lun'Acedia. | **Retenue** pour l'agent. Le niveau reste celui du lot. |
+| **Décision.** CrOliX a tranché T1 le 07/12 : **b, le jour civil.** | **Retenue.** La marque « lun. » et le titre par journée de Natsume disparaissent ; une migration du Journal, un jour de plus, entre. L'écran n'a plus rien à changer pour le Journal. |
+
+**Second passage, sur la migration (à venir).** À attaquer : la forme de la migration (jour de plus sans condition,
+remplissage des lignes sans jour au démarrage), le retour en arrière lu mais non joué, l'écart assumé entre le Journal
+et le Bureau entre minuit et 5 h, et la liste des lecteurs du jour stocké.
 
 ## Non vérifié
 
@@ -350,7 +416,13 @@ gardé par le Journal et le titre de l'écran.
   le serveur le dit. Le plan n'en dépend pas ; T3 le dit.
 - Que tous les chemins d'un poste écrivent des dates en `Z` : lu en partie pour Lun'Acedia, pas pour les autres.
 - Qu'aucune ligne du Journal de l'instance n'ait déjà une date avec décalage : la base n'est pas lue.
-- Si l'horloge de l'instance locale peut se régler : sinon la coupe à 5 h ne se prouve que par les tests.
+- Si l'horloge de l'instance locale peut se régler : sinon le filtre entre minuit et 5 h ne se prouve que par les tests.
+- Que l'image précédente relise sans erreur la base migrée : **lu** (elle ne joue pas la migration et n'en refuse
+  pas la base), **non joué** : c'est le critère 17.
+- Que la liste des lecteurs du jour stocké soit complète : lue dans le code de `main` à l'aide du graphe et d'une
+  recherche du nom de la colonne ; les tests et les jeux de recette qui écrivent une ligne à la main n'ont pas tous été
+  lus.
+- Le nombre de lignes du Journal de l'instance, donc la durée du remplissage : la base n'est pas lue.
 - La fenêtre des souvenirs récents après un changement d'heure : jugement, le point de départ n'a pas été lu.
 - Qu'un agent d'exécution existe pour Lun'Acedia : la liste ne le propose pas ; la tâche 6 s'écrit pour un
   développeur général, à confirmer.
