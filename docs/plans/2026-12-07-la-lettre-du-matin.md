@@ -227,9 +227,14 @@ Une branche et une PR du core, en brouillon. Chaque tâche de code commence par 
       la base inventée, les mots exacts qui font compter une phrase « fausse » (les titres des deux cartes retirées et
       leurs paraphrases les plus probables) et le nombre juste de cartes. Ils ne se retouchent plus.
       *Fait le 07/12 :* voir « La base figée et les mots qui comptent ».
-- [ ] **3. Les tests rouges** (`lun:testeur`, après 2) : les critères 1 à 6, dans les tests existants de la lettre et du
+- [x] **3. Les tests rouges** (`lun:testeur`, après 2) : les critères 1 à 6, dans les tests existants de la lettre et du
       contexte chaud ; la liste des tests d'aujourd'hui qui décrivent les compteurs, figée ici avant
       le code. Rien du code de production.
+      *Fait le 07/12 :* dix-neuf tests rouges sur l'assertion, quatre gardes verts voulus, barrières vertes.
+      **Lecture du critère 6 :** la file des cartes est une lecture locale, sans appel à un poste. Si elle échoue,
+      la routine échoue déjà et aucune lettre ne s'écrit ; un test d'avant le garde, et la marche n'y touche pas.
+      Le critère 6 couvre ce que la marche ajoute : une panne à l'écriture du bloc d'état laisse la lettre s'écrire
+      et l'appel partir sans le bloc.
 - [ ] **4. L1, un seul compte** (`lun:dev-core`, après 3). Le code qui écrit la lettre calcule le total une fois et
       le rend aux quatre endroits : faits, repli, titre, note. Aucun nouveau champ stocké. La consigne ne bouge pas.
 - [ ] **5. L2, l'état dans la phrase du jour** (`lun:dev-core`, après 3, **en parallèle de 4** : ils touchent des
