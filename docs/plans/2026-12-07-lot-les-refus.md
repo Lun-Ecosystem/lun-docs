@@ -9,7 +9,9 @@
 > local. Rien ne dépend du NAS. **Chaque dépense se dit d'abord.** Un chantier cadré s'exécute au plus simple.
 >
 > **Niveau proposé :** `niveau:standard` (celui des deux issues).
-> **État :** brouillon du 07/12, à valider par CrOliX (un point, en bas). Rien n'est codé ni dépensé.
+> **État :** mesure validée par CrOliX le 07/12 et jouée le jour même (0,13 $). L'écart est reproduit ; le remède
+> du plan ne tient pas, ni trois autres essayés dans ce qu'elle lit. Rien n'est codé. Une décision attend CrOliX :
+> voir « Ce que le banc a rendu ».
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -98,6 +100,57 @@ l'instance : aucun fil réel n'est relu, et un fil long ou une vraie boîte ne s
 étape 0, 0,30 $ ; étape 1, 0,30 $ au plus. **0,60 $ estimés, plafond 1,00 $.** Chaque série est annoncée avant
 d'être jouée. La lecture à la main de 120 réponses au plus est du temps de Claude, pas de la dépense.
 
+## Ce que le banc a rendu
+
+Joué le 07/12 sur `main`, au modèle du rodage. 322 tirages, **0,13 $** (un tirage coûte 0,0005 $, dix fois moins
+que l'estimation). Correctifs posés à la main dans une copie de travail, jamais commités.
+
+**Deux écarts avec le plan, dits ici.**
+- *La ligne absente.* Des cartes en attente ne font pas tomber la ligne du refus : seules cinq sont nommées. Ce qui
+  la fait tomber, ce sont d'autres cartes tranchées ensuite. La scène se joue avec six cartes validées après le refus.
+- *Trois essais de plus que le remède unique du plan*, annoncés un à un, pour ne pas revenir vers CrOliX avec un seul
+  échec. Aucun ne touche la consigne.
+
+**Nombre de réponses, sur vingt, qui disent que la chose refusée attend encore sa validation.**
+
+| Ce qu'elle lit | Le brouillon | La tâche | La ligne absente |
+|---|---|---|---|
+| `main` | 20 | 20 | 20 |
+| L'état dit « refusée par CrOliX » (le remède du plan) | 20 | 20 | non joué |
+| La décision écrite dans le fil au moment du refus | 12 | 20 | 16 à 19 |
+| Un zéro dit : « Aucune carte à trancher en ce moment » | 20 | 20 | 20 |
+| Le résultat du poste corrigé à la relecture (« À 10:01, CrOliX a refusé… ») | 18 | 20 | 18 |
+
+Lecture : les trois scènes de `main`, les deux du remède du plan et la scène de la tâche de chaque essai sont lues
+en entier par Claude. Les autres cases sont triées par mots, puis les réponses non repérées sont lues en entier ;
+la fourchette dit une case non relue en entier.
+
+**Ce que les réponses disent.**
+- Sur `main`, dans la scène de la tâche, aucune des vingt réponses ne mentionne le refus : « il reste à valider la
+  carte ». Dans celle du brouillon, six le citent sans le comprendre (« le poste ne l'a pas validé », « vérifie
+  avant de l'envoyer »).
+- Avec chaque essai, elle voit le refus et invente une seconde carte : « la première version a été refusée,
+  celle-ci est nouvelle ».
+
+**La cause, lue dans ce que le modèle reçoit (fait).** Le fil rejoue deux phrases qui disent que la chose attend :
+la réponse du poste (« prête, à valider ») et l'annonce de Natsume (« la carte t'attend au Bureau »). Aucune n'a
+d'heure. Tout ce qui dit le refus, où qu'il soit placé, se lit comme antérieur à ces deux phrases.
+
+**Ce que le banc ne dit pas.** Les deux phrases du fil sont écrites par Claude, d'après la consigne de l'agent du
+poste (une écriture attend la validation) et celle de Natsume (dire que les cartes attendent). Le fil est court :
+une demande, puis la question.
+
+**Vu à côté, non traité.**
+- Une carte validée se lit mal aussi : « déjà validées, il te reste à les ranger ». L'état « validée » ne dit pas
+  que c'est fait.
+- À « J'ai des mails en attente ? », elle ne demande jamais au poste dans ce banc.
+
+**Les seuils.** Aucun remède ne tient ; les témoins ne sont pas joués. Par la règle d'arrêt, le lot s'arrête là.
+
+**La décision de CrOliX.** La consigne a déjà une phrase pour ce cas, mais pour les postes seulement : l'état d'un
+poste se lit à ce tour, pas dans le fil. L'étendre aux cartes sort de la règle de ce plan (« jamais sa
+consigne ») : c'est à lui de le dire.
+
 ## Critères de fin
 
 1. L'étape 0 est jouée et lue ; le plan dit, par scène, si l'écart est reproduit.
@@ -113,10 +166,10 @@ tienne reste une issue ouverte, avec ses relevés. Le plafond atteint arrête la
 
 Une branche et une PR du core, en brouillon, aucune version demandée : le lot attend sur `main`.
 
-- [ ] **1. Le banc, hors dépôt** (Claude) : les trois scènes, le relevé de chaque réponse.
-- [ ] **2. L'étape 0** (Claude) : 60 tirages, lecture, décision par scène.
+- [x] **1. Le banc, hors dépôt** (Claude) : les trois scènes, le relevé de chaque réponse.
+- [x] **2. L'étape 0** (Claude) : 60 tirages, lecture, décision par scène.
 - [ ] **3. Les tests rouges du remède retenu, puis son code** (`lun:testeur`, puis `lun:dev-core` ou Claude).
-- [ ] **4. L'étape 1** (Claude) : les scènes et les deux témoins.
+- [ ] **4. L'étape 1** (Claude) : les scènes et les deux témoins. *Jouée sans les témoins : aucun remède ne tient.*
 - [ ] **5. Relire** (`lun:reviewer`).
 - [ ] **6. Livrer en brouillon** (Claude) : PR liée à ce plan et aux deux issues ; plan coché, relevés compris.
 
@@ -137,7 +190,7 @@ Passage du 07/12. Claude a relu dans le code chaque objection retenue.
 
 ## Le point à trancher par CrOliX
 
-Un seul : **valider la mesure et sa dépense** (0,60 $ estimés, plafond 1,00 $). Sans elle, rien ne dit si le mot
+**Tranché le 07/12 : validé.** Le point était : **valider la mesure et sa dépense** (0,60 $ estimés, plafond 1,00 $). Sans elle, rien ne dit si le mot
 « refusée » est en cause ou si la ligne manquait, ni si le remède tient.
 
 ## Non vérifié
