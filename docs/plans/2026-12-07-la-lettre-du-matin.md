@@ -235,14 +235,23 @@ Une branche et une PR du core, en brouillon. Chaque tâche de code commence par 
       la routine échoue déjà et aucune lettre ne s'écrit ; un test d'avant le garde, et la marche n'y touche pas.
       Le critère 6 couvre ce que la marche ajoute : une panne à l'écriture du bloc d'état laisse la lettre s'écrire
       et l'appel partir sans le bloc.
-- [ ] **4. L1, un seul compte** (`lun:dev-core`, après 3). Le code qui écrit la lettre calcule le total une fois et
+- [x] **4. L1, un seul compte** (`lun:dev-core`, après 3). Le code qui écrit la lettre calcule le total une fois et
       le rend aux quatre endroits : faits, repli, titre, note. Aucun nouveau champ stocké. La consigne ne bouge pas.
-- [ ] **5. L2, l'état dans la phrase du jour** (`lun:dev-core`, après 3, **en parallèle de 4** : ils touchent des
+- [x] **5. L2, l'état dans la phrase du jour** (`lun:dev-core`, après 3, **en parallèle de 4** : ils touchent des
       fonctions différentes ; seul l'appel du contexte chaud depuis la routine est commun, le faire dans 4). Le
       bloc est écrit par le code, tiré de la même lecture que la lettre, nommé dans la liste des balises de données
       de la consigne du contexte chaud (c'est la seule ligne de consigne touchée : un nom de balise, aucune règle).
+      *Fait le 07/12 (tâches 4 et 5), par un seul agent, l'une après l'autre :* deux commits, rien de stocké en plus,
+      la consigne de la lettre intacte. Relecture : « prêt », rien de bloquant ; barrières vertes, 4 677 tests.
+      Trois remarques mineures gardées telles quelles : les questions de Lun'Avaritia restent dans le point et sont
+      aussi dans le bloc d'état ; une panne du bloc ne se lit qu'au journal technique, pas au Journal ; un test de
+      titre hostile réunit deux cas en un pour tenir dans les cinq titres nommés.
 - [ ] **6. La mesure** (`lun:testeur`, après 4 et 5, une série à la fois) : critères 8 et 9, jeu à blanc d'abord.
       Relevés bruts gardés hors dépôt, recomptés par Claude.
+      *Montage retenu le 07/12 :* un tirage est un passage entier de la routine sur la base figée ; il rend à la
+      fois la lettre, la phrase et le contexte. Vingt passages sur `main`, vingt sur la branche : quarante en tout
+      au lieu de soixante, sous le même plafond. La branche se joue dans tous les cas, le critère 8 en a besoin ;
+      si le jeu à blanc ne passe pas, ses phrases sont rendues sans conclure.
 - [ ] **7. Relire et livrer** (`lun:reviewer`, puis `lun:livreur` : PR du core en brouillon liée à ce plan). Version
       et déploiement sur demande de CrOliX, puis la recette : la lettre du lendemain à 07:30, lue dans le panneau.
 
