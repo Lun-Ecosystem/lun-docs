@@ -18,8 +18,8 @@
 > dépôts, un écran (le Journal) et une décision visible (T1). Le niveau ne descend à `trivial` que pour la part
 > Lun'Acedia, si CrOliX la sépare.
 >
-> **État :** brouillon du 07/12, écrit par Claude. À attaquer par le contradicteur, puis à valider par CrOliX.
-> Rien n'est codé.
+> **État :** brouillon du 07/12, écrit par Claude, attaqué par le contradicteur le même jour et amendé (voir « Les
+> objections du contradicteur »). À valider par CrOliX, T1 d'abord. Rien n'est codé.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -151,10 +151,24 @@ Pour chacun : ce qui est su, la recommandation, ce qui la porte.
 - *b. Grouper par jour civil de Paris.* Une ligne de 00:09 tombe sous le lundi, comme le demande #232. Coût : le jour
   stocké sert aussi à la journée de Natsume (Bureau, relecture de la veille, bilan) : il faut un second jour stocké
   et une migration des lignes existantes ; le filtre « Aujourd'hui » et le Bureau diraient deux choses.
-- **Recommandation : a.** Le Journal raconte la journée de Natsume comme tout le reste du core ; ce qui ment est le
-  titre, et une marque suffit. *Ce qui la porte :* fait (le jour stocké a quatre autres lecteurs), source (02/11).
-  *Si b est choisi,* le lot s'allonge d'une migration : le plan de ce chantier se réécrit, la tâche 4 saute.
-  Dans les deux cas, la phrase de critère de #232 est amendée dans l'issue.
+- *Ce que chacun change à 9 h le lundi.* Avec a, les lignes de 00:00 et de 01:33 restent sous « Hier dimanche 6 »,
+  marquées « lun. ». Avec b, elles montent sous « Aujourd'hui lundi 7 ». Ne changer que le titre du groupe, sans
+  marque, ne change rien à ce que CrOliX a vu à 9 h : cette lecture plus courte ne répond pas à l'issue.
+- *Ce qui pèse pour a :* aucune migration, le serveur intact, le Journal cohérent avec le Bureau et la lettre. Mais
+  la marque est un changement d'écran qui demande l'avis de CrOliX sur sa forme, et le critère qu'il a écrit dans
+  #232 dit l'inverse.
+- *Ce qui pèse pour b :* c'est ce que l'issue demande et ce qu'un journal fait d'ordinaire ; l'écran titre déjà par
+  jour civil et n'a rien à changer. Le coût est côté serveur : un jour civil gardé à côté de la journée de Natsume,
+  rempli pour les lignes existantes, et le Journal groupe, pagine et filtre dessus. Les autres lecteurs gardent la
+  journée de Natsume. Entre minuit et 5 h, le filtre « Aujourd'hui » du Journal et le Bureau ne montrent pas la
+  même journée : c'est voulu, et dit.
+- **La décision est à CrOliX.** Le rédacteur du plan recommandait a (le moins de code). Après le contradicteur,
+  **Claude recommande b** : la décision du 02/11 date d'avant le 30/11, donc à éprouver, et le critère de l'issue
+  est le dernier mot de CrOliX. *Ce qui la porte :* source (#232), fait (l'écran titre déjà par jour civil),
+  jugement pour le coût de la migration.
+- *Selon le choix :* avec a, les tâches 4 et 5 se jouent et le critère de #232 est amendé dans l'issue. Avec b, les
+  tâches 4 et 5 sautent, les critères 1 à 4 et 6 se réécrivent pour le jour civil, une tâche « le jour civil du
+  Journal » s'ajoute au core, et la ligne « aucune migration » de ce plan tombe.
 
 **T2. Les dates d'événements de poste : dans le lot ?**
 - *Su :* même défaut que #174, mêmes dégâts (une fenêtre de lecture mal bornée), même correction (lire la date comme
@@ -170,11 +184,12 @@ Pour chacun : ce qui est su, la recommandation, ce qui la porte.
   fuseau de plus.
 
 **T4. La seconde moitié de lun-acedia#162 (le fuseau écrit à plusieurs endroits, en une constante) ?**
-- *Su :* CrOliX l'avait validée le 04/12 (« fuseau en une constante d'instance »). Le 07/12, il écarte tout réglage de
-  fuseau et laisse #125 à l'après-rodage.
+- *Su :* CrOliX l'avait validée le 04/12 (« fuseau en une constante d'instance »), et le même jour il a laissé
+  lun-anima#125 (le fuseau en donnée d'instance) à l'après-rodage. Écarter cette moitié du lot est une proposition
+  de Claude, pas une décision de CrOliX.
 - **Recommandation : la laisser à #125.** Une constante partagée sans réglage déplace six littéraux sans rien
-  changer pour l'utilisateur, et #125 la refera avec le réglage. *Ce qui la porte :* source (la décision du
-  07/12) ; jugement pour le coût.
+  changer pour l'utilisateur, et #125 la refera avec le réglage. *Ce qui la porte :* source (le tri du 04/12 pour
+  #125) ; jugement pour le coût.
 
 ## Critères de fin
 
@@ -197,8 +212,10 @@ et Chrome. Les entrées sont exactes et rejouables. Les critères 1 et 2 suppose
    27 au 31 mars 2026 et du 23 au 27 octobre 2026, dont : `2026-03-29T03:30:00Z` (05:30 à Paris) donne le 29 mars ;
    `2026-10-25T03:30:00Z` (04:30 à Paris) donne le 24 octobre ; `2026-03-29T02:30:00Z` (04:30) donne le 28 mars.
 6. **Le jour de changement d'heure dans le Journal.** Le dimanche 29 mars 2026, une ligne à 01:59 (`00:59Z`) et une à
-   03:00 (`01:00Z`) sont dans la même journée, dans l'ordre ; le dimanche 25 octobre 2026, une ligne à 02:59
-   heure d'été (`00:59Z`) et une à 02:00 heure d'hiver (`01:00Z`) aussi, dans l'ordre des instants.
+   03:00 (`01:00Z`) sont dans le même groupe, dans l'ordre des instants : celui du samedi 28 avec a (elles sont
+   avant 5 h, marquées « dim. »), celui du dimanche 29 avec b. Le dimanche 25 octobre 2026, une ligne à 02:59 heure
+   d'été (`00:59Z`) et une à 02:00 heure d'hiver (`01:00Z`) de même : groupe du samedi 24 avec a, du dimanche 25
+   avec b.
 
 **Le tri par instant (lun-anima#174).**
 
@@ -208,9 +225,10 @@ et Chrome. Les entrées sont exactes et rejouables. Les critères 1 et 2 suppose
    aujourd'hui.
 8. **La date stockée est en `Z`.** Après lecture d'une carte datée avec décalage, la date de la ligne et celle de son
    étape sont l'instant en `Z`. Une date déjà en `Z` ne change pas d'un caractère.
-9. **Les événements (T2).** Un événement envoyé à `2026-12-07T00:30:00+01:00` (`2026-12-06T23:30Z`) est compté dans la
-   fenêtre de la journée du dimanche (jusqu'à `2026-12-07T04:00Z`) et pas dans celle de la veille ; il se range
-   dans l'ordre des instants avec les événements en `Z`. L'événement est dédoublonné comme avant (même identifiant).
+9. **Les événements (T2).** Un événement envoyé à `2026-12-07T04:30:00+01:00` (`2026-12-07T03:30Z`) est compté dans la
+   fenêtre de la journée du dimanche, qui finit à `2026-12-07T04:00Z`. Comparée comme un texte, cette date passe
+   après la borne : le test échoue aujourd'hui. L'événement se range dans l'ordre des instants avec ceux en `Z`,
+   et il est dédoublonné comme avant (même identifiant).
 10. **La file et le point du matin** rangent deux cartes, l'une en `+01:00`, l'autre en `Z`, par instant.
 
 **Lun'Acedia (lun-acedia#162, T3).**
@@ -231,7 +249,8 @@ et Chrome. Les entrées sont exactes et rejouables. Les critères 1 et 2 suppose
 15. **Capture de l'instance locale (base de recette du core).** Le Journal affiche, avec des lignes semées à 00:09 et
     01:33 du jour civil courant : le titre de groupe, la marque « lun. » (ou le jour réel), l'ordre. Une seconde
     capture pour l'écran étroit (390 px). La capture n'est pas un critère de logique : elle montre la marque posée et
-    lisible.
+    lisible. Elle ne prouve ni le titre entre minuit et 5 h ni la coupe à 5 h, sauf jouée à ces heures : ceux-là
+    restent prouvés par les tests.
 
 **Règle d'arrêt.**
 - Un critère 1 à 14 manqué : rien n'est livré.
@@ -246,8 +265,10 @@ commence par son test rouge.
 
 - [ ] **1. Les tests rouges** (`lun:testeur`, d'abord, après la réponse à T1) : les critères 1 à 13, dans les tests
       existants du Journal, de l'écran, des événements et de Lun'Acedia. Les entrées sont celles écrites ci-dessus,
-      sans variante. La liste des tests existants qui décrivent le titre « Hier » ou le jour de Natsume de
-      l'écran est figée ici avant le code. Rien du code de production.
+      sans variante. Deux listes sont figées ici avant le code : les tests existants qui décrivent le titre
+      « Hier » ou le jour de Natsume de l'écran, et ceux qui comparent une date de poste au caractère près. Le
+      testeur relève aussi chaque endroit du core où une date de poste est comparée comme un texte : la tâche 2 ne
+      se dit faite que si tous lisent une date déjà écrite en `Z`. Rien du code de production.
 - [ ] **2. Les dates des postes en `Z`** (`lun:dev-core`, **en parallèle des tâches 3 à 5 et 6**, fichiers distincts).
       Une date de carte ou d'événement lisible est écrite en instant `Z` à l'endroit où elle entre dans le core ;
       une date illisible garde son comportement actuel. Aucune abstraction : la conversion d'une date en instant
@@ -262,7 +283,8 @@ commence par son test rouge.
       l'écran étroit, au gabarit existant, sans nouvelle couleur ni composant. Critères 1, 2, 6 et la capture 15.
       L'accessibilité : la marque est lue par un lecteur d'écran (« lundi 00:09 »). Exclu : l'écran de détail d'une
       ligne.
-- [ ] **6. Lun'Acedia** (développeur général, aucun agent dédié : voir « Non vérifié » ; **en parallèle de 2 et 3**).
+- [ ] **6. Lun'Acedia** (un agent général, sous Sonnet : aucun agent n'est dédié à ce dépôt ; **en parallèle de 2
+      et 3**).
       La ligne « Date : » du texte donné au modèle passe par l'aide d'heure de Paris déjà utilisée pour
       l'agent (tri et digest : un seul endroit). L'heure limite du code d'appairage passe par l'aide d'heure de
       Paris existante (T3). Critères 11 à 13. Exclu : le fuseau en dur, l'agenda, le Journal de Lun'Acedia.
@@ -307,7 +329,20 @@ modèle). C'est l'affaire de la première synthèse du digest lue au panneau.
 
 ## Les objections du contradicteur
 
-À remplir au passage du contradicteur.
+Passage du 07/12. Le contradicteur a relu neuf faits du plan dans le code : six confirmés, trois non lus (les
+événements de poste, les dates en `Z` des postes, le point réglé de lun-anima#227). Claude a relu lui-même le jour
+gardé par le Journal et le titre de l'écran.
+
+| Objection | Ce que Claude en fait |
+|---|---|
+| **Bloquante.** Le critère 6 annonçait le dimanche pour des lignes d'avant 5 h, qui sont de la journée du samedi. | **Retenue.** Critère 6 réécrit, pour a et pour b. |
+| **Bloquante.** Le critère 9 passait sans correctif : son entrée se range bien même comparée comme un texte. | **Retenue.** Entrée remplacée par une date que le texte range mal. |
+| **Sérieuse.** T1 amende le critère écrit par CrOliX sans qu'il ait tranché. | **Retenue.** T1 est réécrit : la décision est à CrOliX, les deux choix sont pesés, et Claude recommande maintenant b. |
+| **Sérieuse.** Une lecture plus courte : ne changer que le titre. | **Écartée, et dite** dans T1 : à 9 h, elle ne change rien à ce que CrOliX a vu. |
+| **Sérieuse.** La marque « lun. » est un changement d'écran sans avis de design. | **Retenue.** Elle n'existe que dans le choix a, que CrOliX tranche sur maquette. |
+| **Sérieuse.** La capture ne prouve pas le titre de nuit. | **Retenue.** Le critère 15 dit ce qu'elle prouve. |
+| **Sérieuse.** Les dates comparées comme un texte sont plus nombreuses qu'« une ligne ». | **Retenue.** La tâche 1 en fige la liste ; la tâche 2 ne se dit faite que si toutes lisent du `Z`. |
+| **Mineure.** La tâche 6 sans agent ; le niveau de la part Lun'Acedia. | **Retenue** pour l'agent. Le niveau reste celui du lot. |
 
 ## Non vérifié
 
