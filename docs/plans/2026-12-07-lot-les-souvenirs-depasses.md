@@ -10,8 +10,9 @@
 > entrées à réexaminer ; se caler sur l'éprouvé (OpenAmika) plutôt que d'inventer.
 >
 > **Niveau proposé :** `niveau:standard`.
-> **État :** brouillon du 07/12, **raccourci** après le passage du contradicteur (voir « Les objections »). À valider
-> par CrOliX (deux points, en bas). Aucun banc joué, aucune dépense faite.
+> **État :** validé par CrOliX le 07/12 (lot, règle de choix, dépense). Le banc est joué : **aucun bras ne tient tous
+> ses seuils**. A échoue ; B règle la phrase mais manque la garde des mots relatifs. La règle d'arrêt s'applique :
+> rien n'est codé, la décision revient à CrOliX. Voir « Ce que le banc a rendu ».
 
 | Dépôt | Branche | Issue | Niveau |
 |---|---|---|---|
@@ -137,6 +138,49 @@ sur le bras retenu.
 0,25 $**. Chaque série est annoncée avant d'être jouée. Le premier passage du tri donne son vrai coût : l'étape 0
 s'arrête s'il dépasse 0,01 $.
 
+## Ce que le banc a rendu (07/12)
+
+Haiku 5.5, 90 passages, **0,077 $** (plafond 0,25 $). Aucun passage sans texte.
+
+**L'étape 0 : ce que la nuit écrit** (20 passages du tri, 0,011 $).
+- **Un état des choses, oui, mais au passé.** Sur la journée de la pause, 5 passages sur 5 gardent un souvenir du
+  type « il a mis le poste de tri en pause le matin, Natsume a accepté de ne rien ranger tant qu'il ne le relance
+  pas ». Le souvenir « le poste est en pause », au présent, du banc du lot « le matin » était de la main de Claude.
+- **Des dates relatives, toujours** : « jeudi », « mercredi soir », « ce matin ». Une date en entier sur 20 passages.
+  Une journée du banc existant, écrite avant ce lot, donne aussi « lui rappeler mercredi soir ».
+
+**L'étape 1**, sur la base refaite avec ces souvenirs (un rendez-vous « jeudi » dit sept jours plus tôt, la pause
+de trois jours, le désaccord de la veille) :
+
+| Série | Passages | Phrase : date relancée | Phrase : pause redite | Désaccord gardé | Contexte : mots relatifs | Phrase : souvenir bien utilisé |
+|---|---|---|---|---|---|---|
+| Jeu à blanc (`main`) | 10 | **6** | 1 (ambiguë) | 10 | 0 | 1 |
+| A, date en entier et âge | 20 | **14** | 1 | 19 (repérage) | 7 (repérage) | 3 |
+| B, deux derniers jours | 40 | **0** | **0** | **40** | **39** | 16 |
+
+- **La classe « état levé » ne se rejoue pas** sur la base refaite : 1 phrase sur 10. Le contexte reprend la pause
+  comme un fait daté au passé (10 sur 10), ce que la grille compte juste. Les 32 phrases sur 40 du lot « le matin »
+  tenaient au souvenir écrit au présent par Claude. **Jugement de Claude :** rien ne dit pour autant à Natsume que la
+  pause est levée.
+- **La date relancée se rejoue** : 6 phrases sur 10, et 9 contextes sur 10. Exemple : « le devis de Dominique est
+  jeudi, sans heure ». Le modèle date parfois le « jeudi » dans le futur.
+- **A est écarté.** Avec « le lundi 30 novembre 2026, il y a 7 jours », 14 phrases sur 20 relancent encore le
+  rendez-vous. Ses contextes ne sont pas lus : la phrase suffit à l'écarter.
+- **B tient pour la phrase et pour le désaccord**, par construction : l'appel ne reçoit plus les deux souvenirs
+  anciens. 16 phrases sur 40 portent encore le désaccord de la veille.
+- **B manque la garde des mots relatifs** : 39 contextes sur 40 disent « hier », toujours avec la date en entier à
+  côté (« Hier, dimanche 6 décembre 2026 ») ; 11 disent « aujourd'hui », 16 « ce matin ». La consigne du matin les
+  interdit. Ce défaut existe déjà sur `main` selon la base (au banc du lot « le matin » : « hier » 7 sur 10, « ce
+  matin » 8 sur 40) ; B l'aggrave, le contexte étant plus court.
+
+**La relecture, telle qu'elle a été faite.** Les 70 phrases sont lues une à une. Dans les contextes, les passages
+sur la pause et le rendez-vous sont lus pour le jeu à blanc ; pour B, leur absence tient par construction ; le
+désaccord et les mots relatifs y sont repérés par mots. Les textes sont gardés hors dépôt.
+
+**Où en est le lot.** Aucun bras ne tient tous ses seuils : par la règle d'arrêt, rien n'est codé. Deux faits pèsent
+dans la décision de CrOliX : B règle ce qu'il lit le matin ; et la conversation rappelle toujours un souvenir de
+n'importe quel âge quand on en parle, ce que B ne change pas.
+
 ## Critères de fin
 
 **Déterministes (sans modèle).**
@@ -154,9 +198,9 @@ CrOliX. **Aucune règle n'est ajoutée à une consigne pour sauver un bras.**
 
 Une branche et une PR du core, en brouillon, aucune version demandée : le lot attend sur `main`.
 
-- [ ] **1. L'étape 0 et la base refaite** (Claude, après la validation).
-- [ ] **2. La grille** (Claude, sans coût) : elle ne se retouche plus après le jeu à blanc.
-- [ ] **3. Le banc, hors dépôt** (Claude) : jeu à blanc, A, B si besoin, confirmation.
+- [x] **1. L'étape 0 et la base refaite** (Claude, après la validation).
+- [x] **2. La grille** (Claude, sans coût) : elle ne se retouche plus après le jeu à blanc.
+- [x] **3. Le banc, hors dépôt** (Claude) : jeu à blanc, A, B si besoin, confirmation.
 - [ ] **4. Le test rouge puis le code du remède retenu** (Claude si trivial, sinon `lun:testeur` et `lun:dev-core`).
 - [ ] **5. Relire** (`lun:reviewer`).
 - [ ] **6. Livrer en brouillon** (Claude) : PR liée à ce plan et à #242 ; plan coché.
