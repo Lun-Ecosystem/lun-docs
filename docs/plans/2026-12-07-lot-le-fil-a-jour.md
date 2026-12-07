@@ -232,7 +232,8 @@ Passage du 07/12 (`lun:plan-challenger`). Claude a relu dans le code chaque fait
 
 ## Le point à trancher par CrOliX
 
-**Tranché le 07/12 : validé.** Le point était : **valider le remède R1, sa mesure et sa dépense** (0,12 $ à 0,17 $ estimés, plafond 0,30 $), R2
+**Tranché le 07/12 : validé.** Le point était : **valider le remède R1, sa mesure et sa dépense** (0,12 $ à 0,17 $
+estimés, plafond 0,30 $), R2
 n'étant essayé que si R1 échoue.
 
 ## Non vérifié
