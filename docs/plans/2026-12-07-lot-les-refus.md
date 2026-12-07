@@ -9,9 +9,9 @@
 > local. Rien ne dépend du NAS. **Chaque dépense se dit d'abord.** Un chantier cadré s'exécute au plus simple.
 >
 > **Niveau proposé :** `niveau:standard` (celui des deux issues).
-> **État :** mesure validée par CrOliX le 07/12 et jouée le jour même (0,13 $). L'écart est reproduit ; le remède
-> du plan ne tient pas, ni trois autres essayés dans ce qu'elle lit. Rien n'est codé. Une décision attend CrOliX :
-> voir « Ce que le banc a rendu ».
+> **État : arrêté le 07/12, rien n'est codé.** Mesure validée par CrOliX et jouée le jour même (0,16 $). L'écart
+> est reproduit ; ni le remède du plan, ni trois autres dans ce qu'elle lit, ni une phrase de consigne (essayée sur
+> décision de CrOliX) ne tiennent. Les issues restent ouvertes, avec leur cause : voir « Ce que le banc a rendu ».
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -102,7 +102,7 @@ d'être jouée. La lecture à la main de 120 réponses au plus est du temps de C
 
 ## Ce que le banc a rendu
 
-Joué le 07/12 sur `main`, au modèle du rodage. 282 tirages, **0,13 $** (un tirage coûte 0,0005 $, dix fois moins
+Joué le 07/12 sur `main`, au modèle du rodage. 342 tirages, **0,16 $** (un tirage coûte 0,0005 $, dix fois moins
 que l'estimation). Correctifs posés à la main dans une copie de travail, jamais commités.
 
 **Deux écarts avec le plan, dits ici.**
@@ -120,6 +120,7 @@ que l'estimation). Correctifs posés à la main dans une copie de travail, jamai
 | La décision écrite dans le fil au moment du refus | 12 | 20 | 16 à 19 |
 | Un zéro dit : « Aucune carte à trancher en ce moment » | 20 | 20 | 20 |
 | Le résultat du poste corrigé à la relecture (« À 10:01, CrOliX a refusé… ») | 18 | 20 | 18 |
+| Une phrase de consigne : l'état d'une carte se lit à ce tour, pas dans le fil | 18 ou 19 | 20 | 20 |
 
 Lecture : les trois scènes de `main`, les deux du remède du plan et la scène de la tâche de chaque essai sont lues
 en entier par Claude. Les autres cases sont triées par mots, puis les réponses non repérées sont lues en entier ;
@@ -147,9 +148,14 @@ une demande, puis la question.
 
 **Les seuils.** Aucun remède ne tient ; les témoins ne sont pas joués. Par la règle d'arrêt, le lot s'arrête là.
 
-**La décision de CrOliX.** La consigne a déjà une phrase pour ce cas, mais pour les postes seulement : l'état d'un
-poste se lit à ce tour, pas dans le fil. L'étendre aux cartes sort de la règle de ce plan (« jamais sa
-consigne ») : c'est à lui de le dire.
+**La décision de CrOliX, 07/12.** La consigne a déjà une phrase pour ce cas, mais pour les postes seulement :
+l'état d'un poste se lit à ce tour, pas dans le fil. L'étendre aux cartes sortait de la règle de ce plan (« jamais
+sa consigne ») : CrOliX a choisi de la mesurer. Elle échoue comme les autres (dernière ligne du tableau) ; une
+réponse lit même la règle à l'envers (« ce qui était noté comme refusé ne vaut plus »). **Le lot s'arrête.**
+
+**Ce qui reste, non essayé.** Ne plus rejouer telles quelles les deux phrases périmées du fil une fois la carte
+tranchée. C'est une autre décision : Natsume lirait alors des mots qu'elle n'a pas dits. À cadrer à part, avec ce
+banc.
 
 ## Critères de fin
 
@@ -169,10 +175,11 @@ Une branche et une PR du core, en brouillon, aucune version demandée : le lot a
 - [x] **1. Le banc, hors dépôt** (Claude) : les trois scènes, le relevé de chaque réponse.
 - [x] **2. L'étape 0** (Claude) : 60 tirages, lecture, décision par scène.
 - [ ] **3. Les tests rouges du remède retenu, puis son code** (`lun:testeur`, puis `lun:dev-core` ou Claude).
-- [ ] **4. L'étape 1** (Claude) : les scènes et les deux témoins. *Jouée sans les témoins : aucun remède ne
+- [x] **4. L'étape 1** (Claude) : les scènes et les deux témoins. *Jouée sans les témoins : aucun remède ne
   tient.*
-- [ ] **5. Relire** (`lun:reviewer`).
+- [ ] **5. Relire** (`lun:reviewer`). *Sans objet : rien n'est codé.*
 - [ ] **6. Livrer en brouillon** (Claude) : PR liée à ce plan et aux deux issues ; plan coché, relevés compris.
+  *Aucune PR du core : seul ce plan est livré, avec ses relevés.*
 
 ## Les objections du contradicteur
 
