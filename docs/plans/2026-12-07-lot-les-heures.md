@@ -1,5 +1,7 @@
 # Le lot « les heures » : les jours et les heures dits au bon fuseau. Plan
 
+> **PR qui livrent :** lun-anima#241 (le core et son écran) et lun-acedia#169, en brouillon ; ce plan dans lun-docs#289.
+>
 > **Pour l'exécution :** superpowers:executing-plans, tâche par tâche. Cases à cocher (`- [ ]`) pour le suivi.
 >
 > **Issues :** les issues privées lun-anima#232 (le Journal range sous la veille les lignes d'après minuit),
@@ -20,7 +22,8 @@
 >
 > **État :** **validé par CrOliX le 07/12, T1 = jour civil, T2 à T4 selon les recommandations.** Écrit par Claude,
 > attaqué par le contradicteur le même jour et amendé, puis réécrit pour T1 (voir « Les objections du
-> contradicteur »). La migration du Journal attend un second passage du contradicteur. Rien n'est codé.
+> contradicteur »). Codé et prouvé en local le 07/12 (voir « Ce que la recette locale a rendu ») ; les PR sont en
+> brouillon. Aucune version n'est demandée : le lot attend sur `main`.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -308,7 +311,7 @@ et Chrome. Les entrées sont exactes et rejouables. Les jours sont ceux du calen
 Une branche et une PR par dépôt de code, en brouillon, une seule version par dépôt à la fin. Chaque tâche de code
 commence par son test rouge.
 
-- [ ] **1. Les tests rouges** (`lun:testeur`, d'abord) : les critères 1 à 13, 16 à 18 et 20, dans les tests
+- [x] **1. Les tests rouges** (`lun:testeur`, d'abord) : les critères 1 à 13, 16 à 18 et 20, dans les tests
       existants du Journal, de l'écran, des événements, de la base et de Lun'Acedia. Les entrées sont celles écrites
       ci-dessus, sans variante. Trois listes sont figées ici avant le code : les tests existants qui décrivent le
       jour du Journal (groupes, filtres, pages), ceux qui comparent une date de poste au caractère près, et ceux de
@@ -316,17 +319,17 @@ commence par son test rouge.
       compte). Le testeur relève aussi chaque
       endroit du core où une date de poste est comparée comme un texte : la tâche 2 ne se dit faite que si tous lisent
       une date déjà écrite en `Z`. Rien du code de production.
-- [ ] **2. Les dates des postes en `Z`** (`lun:dev-core`, après 1, **en parallèle de 3, 4 et 5**). Une date de carte ou
+- [x] **2. Les dates des postes en `Z`** (`lun:dev-core`, après 1, **en parallèle de 3, 4 et 5**). Une date de carte ou
       d'événement lisible est écrite en instant `Z` à l'endroit où elle entre dans le core ; une date illisible
       garde son comportement actuel. Aucune abstraction : la conversion d'une date en instant existe déjà dans le
       langage. Critères 7 à 10. Exclu : la vue du Journal et l'écran. **Ordre avec 4 :** les deux touchent
       l'écriture d'une ligne ; la tâche 4 prend la date de la tâche 2 pour calculer son jour, donc 2 se fusionne
       d'abord dans la branche.
-- [ ] **3. Le jour de Natsume de l'écran, juste** (`lun:dev-front`, après 1, **en parallèle de 2, 4 et 5**). L'écran
+- [x] **3. Le jour de Natsume de l'écran, juste** (`lun:dev-front`, après 1, **en parallèle de 2, 4 et 5**). L'écran
       calcule la journée de Natsume comme le serveur : heure de Paris avant 5 h, jour d'avant ; l'aide d'heure de
       Paris de l'écran existe. Critère 5. Exclu : le Journal (son titre compare déjà au jour civil, rien à y
       changer) et tout autre usage du jour civil de l'écran.
-- [ ] **4. Le jour civil du Journal** (`lun:dev-core`, après 1 et 2). Une migration, la dernière de la liste ordonnée,
+- [x] **4. Le jour civil du Journal** (`lun:dev-core`, après 1 et 2). Une migration, la dernière de la liste ordonnée,
       sans toucher les précédentes : elle **ajoute** un jour à la table (vide permis) et son index, et ne remplit
       rien : elle ne peut pas échouer sur une ligne. L'écriture d'une ligne ne change pas. Le jour civil est une
       valeur dérivée : chacun de ses deux lecteurs (la vue du Journal, le mot que Natsume en lit) remplit d'abord les
@@ -336,16 +339,16 @@ commence par son test rouge.
       calculent avec l'aide de jour civil du core, qui existe. Les lignes calculées hors table portent deux jours :
       celui de Natsume, inchangé, et le civil, que seule la vue du Journal lit. **Aucun autre lecteur ne change.**
       Critères 1 à 4, 6, 16 à 18, 20. Exclu : la table des messages, les index existants, tout réglage de fuseau.
-- [ ] **5. Lun'Acedia** (un agent général, sous Sonnet : aucun agent n'est dédié à ce dépôt ; après 1, **en parallèle
+- [x] **5. Lun'Acedia** (un agent général, sous Sonnet : aucun agent n'est dédié à ce dépôt ; après 1, **en parallèle
       de 2, 3 et 4**). La ligne « Date : » du texte donné au modèle passe par l'aide d'heure de Paris déjà utilisée
       pour l'agent (tri et digest : un seul endroit). L'heure limite du code d'appairage passe par l'aide d'heure de
       Paris existante (T3). Critères 11 à 13. Exclu : le fuseau en dur, l'agenda, le Journal de Lun'Acedia.
-- [ ] **6. Relire** (`lun:reviewer`, pour chaque branche) : le diff contre ce plan, les critères, l'absence de
+- [x] **6. Relire** (`lun:reviewer`, pour chaque branche) : le diff contre ce plan, les critères, l'absence de
       fuseau écrit en dur de plus, et que la migration n'altère aucune ligne sauf pour y ajouter son jour. Un défaut de
       plus de jour ou d'heure vu dans le diff est noté, pas corrigé.
-- [ ] **7. Recette locale** (`lun:dev-front` ou Claude, après 4 et 5) : voir « La recette locale ». Une capture par
+- [x] **7. Recette locale** (`lun:dev-front` ou Claude, après 4 et 5) : voir « La recette locale ». Une capture par
       largeur.
-- [ ] **8. Livrer** (`lun:livreur`) : une PR par dépôt de code en brouillon, liée à ce plan et aux issues ; lun-docs
+- [x] **8. Livrer** (`lun:livreur`) : une PR par dépôt de code en brouillon, liée à ce plan et aux issues ; lun-docs
       coche. Fusion, version et déploiement sur demande de CrOliX, le soir, une version pour les deux dépôts.
 
 **Ce qui part en parallèle sans toucher les mêmes fichiers.** Après les tests rouges : la tâche 3 (écran), la
@@ -368,6 +371,46 @@ Tout se joue avant la fusion, sans le NAS :
    par instant.
 5. Lun'Acedia en local : un mail daté en UTC, tri lancé avec un modèle simulé qui rend le texte reçu ; la ligne
    « Date : » est en heure de Paris.
+
+## Ce que la recette locale a rendu
+
+Jouée le 07/12, sans le NAS, sur des bases jetables aux données inventées.
+
+**Les barrières.** Le core : 274 fichiers de tests, 4 699 tests passés, 2 ignorés ; lint, typage et format verts.
+Lun'Acedia : 111 fichiers, 1 821 tests passés ; lint, typage, format et contrôle de dépôt public verts. Les tests
+d'abord : 22 tests neufs rouges dans le core et 15 dans Lun'Acedia avant le code, verts après.
+
+**La migration, sur une base écrite par le code de `main`** (lignes à 21:44 le dimanche 6 décembre, puis à 00:09,
+00:40, 01:33 et 09:00 le lundi 7) :
+- lue par `main` : quatre lignes sous le dimanche, une sous le lundi. C'est le défaut de lun-anima#232, rejoué ;
+- ouverte par la branche : quatre lignes sous le lundi 7, une sous le dimanche 6. Cinq lignes remplies à la première
+  lecture du Journal, aucune à la seconde ; cinq lignes et cinq étapes avant comme après.
+
+**Le retour en arrière, joué (critère 19).** Le serveur de `main` démarre sur la base migrée et y écrit lui-même une
+ligne ; son code en écrit une autre ; le Journal se lit, groupé par journée de Natsume comme avant ; une commande
+d'administration lit la base ; rien au journal d'erreurs. La branche rouvre ensuite la base : les deux lignes écrites
+par `main` reçoivent leur jour civil et se rangent sous le lundi.
+
+**L'écran (critère 15).** L'instance locale de la branche, dans Chrome à 1440 px et à 390 px : « Aujourd'hui lundi 7
+décembre » porte les lignes de 00:09 et de 01:33, « Hier dimanche 6 décembre » celle de 21:44.
+
+**Ce que la recette a montré en plus.**
+- Une ligne **déjà écrite** avec un décalage avant le lot garde sa date brute : elle est sous le bon jour, mais mal
+  rangée dans ce jour (00:40 au-dessus de 01:33). Le lot ne réécrit pas les lignes existantes, c'était écrit ; aucune
+  ligne de ce genre n'est connue sur l'instance. Suivi : lun-anima#240.
+- En relisant le diff, Claude a corrigé un effet de bord : la boucle de lecture comparait la réponse brute d'un
+  poste aux cartes sauvées, désormais normalisées ; un poste qui daterait avec un décalage aurait fait republier la
+  file à chaque lecture. Un test le garde.
+
+**Ce qui s'est fait autrement que prévu.** Les tâches 3 et 5 étaient triviales (une ligne à l'écran, trois dans
+Lun'Acedia) : Claude les a codées lui-même, sans agent ; chacune a été relue. La recette n'a pas simulé de poste
+envoyant une date avec décalage à l'instance locale (point 4 de la recette) : les tests le prouvent seuls. Le titre
+du Journal entre minuit et 5 h n'est prouvé que par les tests, l'horloge de l'instance locale ne se réglant pas.
+
+**La relecture** n'a rien de bloquant. Elle a vérifié que les deux seuls lecteurs du jour civil remplissent d'abord,
+et relevé des restes, hors lot, dans lun-anima#240 et lun-acedia#168 : un événement à date non canonique rejoué
+après la mise à jour serait gardé deux fois ; l'outil par lequel Natsume relit une journée reste sur la journée de
+5 h à 5 h alors que l'écran range par jour civil.
 
 ## Ce qui ne se prouve que sur l'instance
 
@@ -437,9 +480,10 @@ gardé par le Journal et le titre de l'écran.
 
 ## Non vérifié
 
-- Le fuseau du processus de l'image de Lun'Acedia (le texte de #125 et un commentaire du code se contredisent) : seul
-  le serveur le dit. Le plan n'en dépend pas ; T3 le dit.
-- Que tous les chemins d'un poste écrivent des dates en `Z` : lu en partie pour Lun'Acedia, pas pour les autres.
+- Le fuseau du processus de l'image de Lun'Acedia : son image n'en fixe aucun (lu) ; ce que le lancement fixe sur le
+  serveur n'est pas lu. Le plan n'en dépend pas ; T3 le dit.
+- Que tous les chemins d'un poste écrivent des dates en `Z` : lu pour les événements de Lun'Acedia et de
+  Lun'Avaritia, qui écrivent la forme canonique ; pas relu pour chaque carte.
 - Qu'aucune ligne du Journal de l'instance n'ait déjà une date avec décalage : la base n'est pas lue.
 - Si l'horloge de l'instance locale peut se régler : sinon le filtre entre minuit et 5 h ne se prouve que par les tests.
 - Que l'image précédente relise sans erreur la base migrée : **lu** (elle ne joue pas la migration et n'en refuse
