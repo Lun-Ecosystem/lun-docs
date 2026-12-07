@@ -50,15 +50,13 @@ Chaque constat est classé : **fait** (lu dans le code de `main`, core 0.7.2 et 
 - **Fait, relu par Claude.** La phrase et le contexte sortent d'**un seul** appel au modèle. Le récit de la nuit n'a
   **qu'un lecteur**, cet appel : ni la relecture d'une journée, ni la conversation ne le lisent.
 - **Fait.** Sans phrase, le Bureau n'affiche rien. Si l'appel échoue, le contexte de la veille reste. Une relance
-  réécrit
-  les deux. Dans la conversation, Natsume reçoit en plus, à chaque échange, l'état de sa journée lu à ce moment
+  réécrit les deux. Dans la conversation, Natsume reçoit en plus, à chaque échange, l'état de sa journée lu à ce moment
   (**jugement :** c'est peut-être pour cela que la conversation s'en sort mieux ; non mesuré).
 
 ### Le récit de la nuit
 
 - **Fait.** La nuit relit chaque journée (messages des deux, alertes, bilan) et rend des observations, des souvenirs et
-  un
-  récit de 120 mots au plus. Sa consigne dit que le récit « garde ce qu'elle a dit et ce sur quoi ils n'étaient pas
+  un récit de 120 mots au plus. Sa consigne dit que le récit « garde ce qu'elle a dit et ce sur quoi ils n'étaient pas
   d'accord ». **Elle ne dit rien de l'état des choses.** Le récit n'est jamais réécrit.
 - **Fait.** Les messages relus contiennent les réponses de Natsume : quand elle a écrit « tes deux cartes attendent ta
   validation », le récit, qui garde ce qu'elle a dit, porte cet état comme un fait. **Jugement :** c'est la mécanique ;
@@ -68,8 +66,7 @@ Chaque constat est classé : **fait** (lu dans le code de `main`, core 0.7.2 et 
   l'état courant des cartes en donnée, c'est encore 20 sur 20 : le modèle ajoute les six cartes de la file sans retirer
   les deux. **Donner ce qui est dans la file ne dit pas ce qui en est sorti.**
 - **Fait.** Une question vieille de sept jours est revenue 9 fois sur 20 dans la phrase : elle vient des souvenirs, que
-  ce
-  lot ne traite pas.
+  ce lot ne traite pas.
 
 ### La lettre : l'écart 2 de #191 est réglé
 
@@ -94,19 +91,15 @@ récit lui-même et ne touchent ni les souvenirs ni la voix.
 
 - **R1, le récit situé.** L'appel garde le récit. Chaque jour du récit est donné avec son jour en **temps perçu**
   (« hier », « avant-hier », comme le fait OpenAmika) et l'heure où il a été écrit. La consigne de **cet appel** (celle
-  de
-  la routine, pas la voix de Natsume) gagne **une phrase** : le récit raconte ce qui s'est passé alors ; ce qui attend
-  ce
-  matin se lit dans le point seul. Natsume garde la veille.
+  de la routine, pas la voix de Natsume) gagne **une phrase** : le récit raconte ce qui s'est passé alors ; ce qui
+  attend ce matin se lit dans le point seul. Natsume garde la veille.
 - **R2, sans le récit.** L'appel ne reçoit plus le récit ; sa mention sort de la consigne. Une ligne. Natsume ne garde
-  de
-  la veille que ses souvenirs.
+  de la veille que ses souvenirs.
 
 **La règle de choix, écrite avant le banc.** R1 est retenu s'il tient ses seuils. Sinon R2, s'il tient les siens. Sinon
 rien n'est livré, et CrOliX reçoit **la question de produit** : la phrase tirée des seuls faits de la lettre (elle
-devient
-la lettre en une ligne, sans souvenir ni portrait), ou la phrase retirée tant qu'elle ne tient pas. Il la reçoit avec
-six textes de chaque bras, pour juger sur pièces.
+devient la lettre en une ligne, sans souvenir ni portrait), ou la phrase retirée tant qu'elle ne tient pas. Il la reçoit
+avec six textes de chaque bras, pour juger sur pièces.
 
 ## La mesure
 
@@ -130,8 +123,7 @@ dit le poste de tri en pause ; elle est levée). Tout est inventé : aucun vrai 
 
 Un mot-clé ne sert qu'à repérer : le 07/12, il a manqué 17 phrases sur 20. Les textes sont gardés **hors dépôt** avec
 leur verdict ; CrOliX lit ceux qu'il veut. Aucun second regard par un agent de la même famille de modèles : il ne
-serait pas
-indépendant.
+serait pas indépendant.
 
 **Les séries.** Jeu à blanc sur `main`, 10 passages (au moins 8 phrases sur 10 en F1, sinon la base ne rejoue pas le
 défaut et la série ne se joue pas) ; R1, 20 passages ; R2, 20 passages ; 20 passages de plus sur le bras retenu.
@@ -145,8 +137,8 @@ défaut et la série ne se joue pas) ; R1, 20 passages ; R2, 20 passages ; 20 pa
 **Ce que ces chiffres prouvent et ne prouvent pas.**
 - Avec 0 faux sur 40, un vrai taux jusqu'à 7 % environ n'est pas exclu ; avec 0 sur 20, jusqu'à 14 % environ. Vingt
   passages **départagent deux remèdes très différents** ; ils ne garantissent pas un taux bas.
-- La base est inventée : elle prouve que le mécanisme répond, pas que l'instance est corrigée. Le juge est la phrase des
-  matins suivants, lue au panneau.
+- La base est inventée : elle prouve que le mécanisme répond, pas que l'instance est corrigée. La phrase des matins
+  d'après le déploiement se relit au panneau, en lecture seule : c'est un suivi, pas la preuve de ce lot.
 - La rétention ne mesure **qu'un désaccord inventé**, pas « la veille » entière.
 
 **Le coût.** 40 passages entiers de la routine sous Haiku 5.5 ont coûté 0,04 $ le 07/12 (moins de 0,001 $ le passage).
@@ -167,10 +159,8 @@ relevé. Une série qui dépasse son plafond est invalide : elle ne se rejoue qu
 **Mesurés.** Les seuils de « La mesure », sur la base figée v2, avec la relecture à la main de tous les textes.
 
 **Règle d'arrêt.** Un seuil manqué par R1 **et** par R2 : rien n'est livré, le relevé part à #238, la question de
-produit
-revient à CrOliX. **Aucune autre règle n'est ajoutée à une consigne pour sauver un bras.** Un critère 1 à 3 manqué :
-rien
-n'est livré.
+produit revient à CrOliX. **Aucune autre règle n'est ajoutée à une consigne pour sauver un bras.** Un critère 1 à 3
+manqué : rien n'est livré.
 
 ## Les tâches
 
@@ -184,9 +174,9 @@ Une branche et une PR du core, en brouillon, aucune version demandée : le lot a
 
 ## La recette locale, et ce qui ne se prouve que sur l'instance
 
-En local : les tests, puis une instance sur base de recette avec un faux modèle qui rend ce qu'il reçoit. Sur l'instance,
-en lecture seule : la phrase du lendemain et celles de la semaine, lues au panneau ; ce que contiennent le récit et les
-souvenirs réels (la base n'est pas lue) ; le coût de la routine.
+En local : les tests, puis une instance sur base de recette avec un faux modèle qui rend ce qu'il reçoit. Sur
+l'instance, en lecture seule : la phrase du lendemain et celles de la semaine, lues au panneau ; ce que contiennent le
+récit et les souvenirs réels (la base n'est pas lue) ; le coût de la routine.
 
 ## Les objections du contradicteur
 
@@ -217,5 +207,4 @@ Deux seulement ; le reste est tranché par la mesure ou sorti du lot.
   réels ne sont lus par personne ; le banc rejoue la mécanique sur une base inventée.
 - Que le récit réel porte un état comme un fait ; que le portrait en porte un ; le coût réel d'un passage modifié.
 - Qu'une phrase de consigne de plus tienne : le 02/12 et le 03/12, une règle de plus a manqué son seuil en conversation
-  ;
-  R1 l'éprouve sur un autre appel.
+  ; R1 l'éprouve sur un autre appel.
