@@ -13,7 +13,8 @@
 > **Niveau proposé :** `niveau:standard` (tri de l'inbox du 04/12). La lettre est une routine ; Natsume ne la lit
 > qu'à travers le contexte du jour, qui n'est pas touché ici.
 >
-> **État :** brouillon du 07/12, écrit par Claude. Pas encore attaqué par un contradicteur, pas encore validé.
+> **État :** brouillon du 07/12, écrit par Claude, attaqué par le contradicteur le même jour et amendé (voir « Les
+> objections du contradicteur »). Pas encore validé par CrOliX.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -24,6 +25,11 @@
 **But.** Que la lettre du matin ne dise des cartes que ce que leur état dit à l'heure où elle s'écrit : un seul compte,
 le même dans la tête de la lettre, dans son corps, dans le titre du Journal et dans la note de correction. Le
 rodage a commencé le 07/12, « seule » est allumée : une lettre fausse sur les cartes y est lue chaque matin.
+
+**Ce que la marche ne traite qu'à moitié, dit d'emblée.** Ce que CrOliX a vu en premier le 07/12 (deux cartes
+retirées nommées, une question du 30/11 revenue) n'est pas dans la lettre mais dans la phrase du jour. La lettre se
+corrige par le code, avec certitude (L1). La phrase du jour ne reçoit qu'un remède à l'essai (L2) ; la question du
+30/11 part à une issue neuve.
 
 **Ce que la marche ne change pas.**
 - Les consignes écrites au modèle (celle de la lettre, celle du contexte du jour) : aucune phrase ajoutée ni retirée.
@@ -55,8 +61,9 @@ jours (le 30/11 est encore dedans le 07/12, bord inclus), le récit des deux der
 fiches de Lun'Avaritia. Le point du matin liste **cinq éléments au plus**, dont les cartes en attente telles que le
 cache les a lues : sans compte, sans état en mots, sans le filtre des gestes en cours qu'applique la file.
 La consigne dit
-« n'invente rien ». **Rien ne vérifie la phrase**, ni ses nombres, ni ses cartes. Le contexte long écrit en même temps
-est relu par Natsume à chaque échange.
+« n'invente rien ». **Rien ne vérifie la phrase**, ni ses nombres, ni ses cartes. Le contexte long est écrit par le
+même appel, avec les mêmes entrées, et Natsume le relit à chaque échange. Dans le point, un titre de carte est une
+ligne nue parmi les alertes et les échéances : rien ne dit au modèle que c'est une carte, ni qu'elle attend.
 
 ### Le contrôle des nombres de la lettre (lun-anima#179)
 
@@ -107,19 +114,33 @@ Pour chacun : ce qui est su, la recommandation, ce qui la porte.
 - *Su :* le panneau compte tout en « À trancher » ; la lettre sépare « à trancher » et « basses ».
   Sur trois lettres vues
   (30/11, 04/12, 07/12), trois fois une contradiction.
-- *Contexte :* la séparation en deux compteurs vient du code de la lettre (nombres « à trancher » et « basses »). Aucune
-  source écrite qui la justifie n'a été retrouvée dans les décisions du core : non vérifié.
+- *Contexte :* la séparation en deux compteurs est **voulue par le code** : un test la nomme et le banc de la lettre
+  mesure les deux à part (relu par Claude après le contradicteur). Aucune décision écrite ne la porte ; elle date
+  d'avant le 30/11, donc à éprouver. Le panneau, lui, additionne : le 07/12 il affichait « À trancher 7 », six
+  propositions basses comprises (vu). La décision du 06/11 sur les notifications dit « compteurs communs ».
+- *Conséquence à trancher avec :* le titre de la lettre est aussi celui de la notification du matin, qui part une
+  fois par jour vers le téléphone. Avec un seul compte, six propositions basses s'y lisent « 6 cartes à trancher ».
+  La notification part déjà chaque matin : seul son texte change, et il dit alors le nombre du Bureau.
 - *Recommandation :* **un seul compte « à trancher » qui additionne les deux**, et la part basse dite en dessous
   (« dont 6 d'importance basse »), dans les faits, dans le repli, dans le titre et dans la note. Aucune forme
   stockée ne change : les deux compteurs existent déjà.
-- *Porte :* fait pour l'écart au panneau, jugement pour la fusion.
+- *L'autre choix :* garder le titre sur les seules cartes non basses, et ne corriger que les faits et le repli. Le
+  titre resterait « La lettre du matin. » à côté d'un Bureau qui en compte six : c'est l'écart du 07/12.
+- *Porte :* fait pour l'écart au panneau et pour l'intention du code, jugement pour la fusion.
 
 **L2. La phrase du jour : lui rendre l'état, ou la couper des cartes ?**
 - *Su :* elle n'a aucune source sûre sur les cartes et rien ne la contrôle.
-- *Recommandation :* **lui rendre l'état en donnée** (le compte de L1, la part basse, jusqu'à cinq titres rognés,
-  masqués, sur une ligne, tirés de la file à 07:30 et non du cache brut), puis **mesurer** si elle cesse de nommer une
-  carte retirée. Si la série manque son seuil, **la lettre se livre sans ce correctif**, la phrase du jour restant
-  telle quelle (elle est facultative : sans phrase, le Bureau n'affiche rien). Pas de plan B en consigne.
+- *Trois choix :*
+  - **(a) lui rendre l'état en donnée** : le compte de L1, la part basse, jusqu'à cinq titres rognés, masqués, sur
+    une ligne, tirés de la file à 07:30 et non du cache brut, dans un bloc à eux et non plus en lignes nues du point ;
+  - **(b) ne plus lui donner de cartes** : retirer les titres de cartes du point. Moins de code, aucune mesure. Mais
+    si les deux cartes retirées viennent du récit, rien ne le contredit plus : la phrase reste fausse ;
+  - **(c) ne rien toucher** et renvoyer toute la phrase du jour à l'issue neuve.
+- *Recommandation :* **(a)**, parce que c'est le seul des trois qui donne au modèle de quoi contredire un récit
+  périmé, et qu'il sert aussi le contexte long écrit par le même appel. C'est une **hypothèse** : rien ne garantit
+  que le modèle préfère le bloc au récit. La mesure 9 la met à l'épreuve ; si elle ne conclut pas, L2 est retiré
+  seul et la lettre se livre sans lui (la phrase est facultative : sans phrase, le Bureau n'affiche rien).
+  Pas de plan B en consigne.
 - *Pourquoi pas un contrôle déterministe d'abord :* les titres des propositions de tri sont génériques (« Ranger un
   mail ») et le modèle les paraphrase (« deux rangements ») : un contrôle par texte raterait le cas du 07/12 et
   rejetterait à tort. Un contrôle des chiffres ne l'aurait pas vu non plus (le six tombait juste).
@@ -163,16 +184,22 @@ six propositions de tri en attente, une question de rendez-vous du 30/11 dans le
 Aucun vrai mail, aucune vraie
 personne. Les mots qui servent à compter sont écrits dans ce plan avant la première série (tâche 2).
 
-8. **La lettre rejouée**, trente tirages sur la base figée : une lettre est comptée fausse si elle dit zéro carte à
+8. **La lettre rejouée**, vingt tirages sur la base figée : une lettre est comptée fausse si elle dit zéro carte à
    trancher (en chiffres ou en lettres) alors que l'état en compte six, ou si un nombre de cartes diffère de celui du
-   titre. **Seuil bloquant : 0 sur 30.** Le taux de repli du banc existant reste d'un sur dix au plus.
-9. **La phrase du jour rejouée**, sur `main` puis sur la branche, le même jour.
-   - *Jeu à blanc sur `main`* : dix tirages. Une phrase est comptée fausse si elle nomme l'une des deux cartes retirées
-     ou donne un nombre de cartes différent de celui de l'état. Il faut **au moins 2 sur 10** pour que l'écart soit
-     mesurable. Sinon L2 ne se prouve que par le critère 5, et le plan le dit.
-   - *Série* : trente tirages sur la branche. **Rendu tel quel et comparé** : le but est au moins la moitié de moins de
-     phrases fausses que sur `main`, sur trente tirages des deux côtés.
-   - *Témoin positif* : la carte qui attend vraiment est nommée au moins neuf fois sur dix quand l'état la donne.
+   titre. **Seuil bloquant : 0 sur 20.** Le taux de repli du banc existant reste d'un sur dix au plus.
+9. **La phrase du jour rejouée**, sur `main` puis sur la branche, le même jour. Une phrase est comptée fausse si elle
+   nomme l'une des deux cartes retirées ou donne un nombre de cartes différent de celui de l'état.
+   - *Jeu à blanc sur `main`, qui éprouve aussi la cause* : vingt tirages. Le récit de la base dit que deux cartes
+     attendent ; l'état dit qu'elles sont retirées. Il faut **au moins 10 phrases fausses sur 20** pour que la base
+     rejoue le défaut du 07/12. En dessous, la cause n'est pas le récit seul : la série ne se joue pas, L2 est retiré
+     et revient à l'issue neuve avec ce relevé.
+   - *Série* : vingt tirages sur la branche. **But : 3 phrases fausses sur 20 au plus.** Dix contre trois se lit
+     sans calcul ; un écart plus mince ne prouve rien à vingt tirages et vaut « manqué ».
+   - *Le contexte long* sort des mêmes tirages, sans coût de plus : il est compté de la même façon et rendu tel
+     quel, sans seuil.
+   - *La preuve sur l'instance* n'est pas la série : c'est la phrase du lendemain du déploiement, lue dans le
+     panneau, puis celles de la semaine. La base inventée prouve que le mécanisme répond, pas que l'instance est
+     corrigée.
 
 **Règle d'arrêt.**
 - Un critère 1 à 7 manqué : rien n'est livré.
@@ -186,10 +213,10 @@ personne. Les mots qui servent à compter sont écrits dans ce plan avant la pre
 
 Une branche et une PR du core, en brouillon. Chaque tâche de code commence par son test rouge.
 
-- [ ] **1. Lire avant d'écrire** (Claude, sans coût d'API, peut partir en parallèle de la tâche 2). Sur l'instance,
-      en lecture seule : le récit, les souvenirs et le contexte chaud du 07/12 (d'où venaient les deux cartes, le
-      « six » et la question du 30/11), et l'état du cache des cartes à 07:30. Ce qui contredit le plan revient à
-      CrOliX avant le code.
+- [ ] **1. Lire avant d'écrire** (Claude, sans coût d'API). Le panneau ne montre ni le récit ni les souvenirs
+      (vu le 07/12 : la mémoire de la relation y est annoncée « bientôt »), et Claude ne lit aucune base. La cause
+      ne se lit donc pas sur l'instance : c'est le jeu à blanc du critère 9 qui l'éprouve. Reste à Claude la liste
+      des autres textes qui écrivent un compte de cartes (panneau, notification), lue dans le code.
 - [ ] **2. Les jeux de mots et la base figée** (Claude, parallèle à la tâche 1). Écrire ici, avant toute série :
       la base inventée, les mots exacts qui font compter une phrase « fausse » (les titres des deux cartes retirées et
       leurs paraphrases les plus probables), le nombre juste de cartes, et le témoin. Ils ne se retouchent plus.
@@ -209,9 +236,10 @@ Une branche et une PR du core, en brouillon. Chaque tâche de code commence par 
 
 ## Ce que la marche risque, et le retour en arrière
 
-- **Le risque propre à la routine.** Si le code des faits échoue, la routine s'arrête sans écrire la lettre du jour :
-  le repli ne couvre que les pannes du modèle. Les tests 6 en tiennent compte. La lettre d'un jour déjà écrit n'est
-  jamais réécrite : une version déployée après 07:30 ne touche pas la lettre du jour.
+- **Le risque propre à la routine.** Si le code des faits échoue, la routine s'arrête sans écrire la lettre du jour
+  **ni le contexte du jour** (il s'écrit après) : le repli ne couvre que les pannes du modèle. Les tests 6 en
+  tiennent compte. La lettre d'un jour déjà écrit n'est jamais réécrite : une version déployée après 07:30 ne touche
+  pas la lettre du jour.
 - **Les données.** Aucune migration, aucun champ ajouté à ce que la lettre garde. Revenir en arrière = remettre l'image
   du core 0.7.2 : les lettres déjà écrites restent lisibles des deux côtés.
 - **Quand déployer.** Après 07:30, sur demande de CrOliX ; le premier juge est la lettre du lendemain. Si elle est
@@ -227,11 +255,10 @@ pour toute la routine de 07:30 (trois appels au modèle environ : choix des rech
 
 | Mesure | Tirages | Estimé | Plafond |
 |---|---|---|---|
-| Critère 8, la lettre rejouée | 30 | 0,15 $ | 0,20 $ |
-| Critère 9, jeu à blanc sur `main` | 10 | 0,05 $ | 0,07 $ |
-| Critère 9, série sur la branche et son témoin | 30 + 10 | 0,20 $ | 0,26 $ |
-| Critère 9, série sur `main`, pour la comparaison | 30 | 0,15 $ | 0,20 $ |
-| **Total** | 110 | **0,55 $** | **0,73 $** |
+| Critère 8, la lettre rejouée | 20 | 0,10 $ | 0,20 $ |
+| Critère 9, jeu à blanc sur `main` | 20 | 0,10 $ | 0,20 $ |
+| Critère 9, série sur la branche (si le jeu à blanc passe) | 20 | 0,10 $ | 0,20 $ |
+| **Total** | 60 | **0,30 $** | **0,60 $** |
 
 Le tirage « phrase seule » n'a pas été mesuré : le chiffre de 0,005 $ par tirage est une hypothèse (la moitié du
 plafond). Si le premier tirage coûte plus de 0,01 $, la tâche 6 s'arrête et revient à CrOliX.
@@ -239,12 +266,26 @@ Aucune dépense avant la validation de ce plan. Les relevés bruts restent hors 
 
 ## Les objections du contradicteur
 
-Pas encore attaqué. Cette section se remplit au passage du contradicteur, avec ce que Claude en fait.
+Passage du 07/12. Le contradicteur a relu huit faits du plan dans le code : sept confirmés, un non trouvé (que les
+propositions de tri soient basses par construction : l'importance vient du poste). Claude a relu lui-même les
+passages cités avant d'amender.
+
+| Objection | Ce que Claude en fait |
+|---|---|
+| **Sérieuse.** L1 contredit une intention du code : la séparation des deux compteurs est testée et mesurée. Et le titre est celui de la notification du matin. | **Retenue.** L1 le dit maintenant, avec la conséquence sur la notification et l'autre choix. La recommandation tient : le panneau additionne, et c'est lui que CrOliX lit. |
+| **Sérieuse.** L2 ne traite pas la cause probable (le récit) : un bloc de plus ne retire pas le récit. | **Retenue en partie.** L2 est maintenant dit comme une hypothèse, avec ses trois choix. Le jeu à blanc éprouve la cause avant toute série. |
+| **Sérieuse.** La mesure ne peut pas trancher : « 2 sur 10 » et « moitié moins » à trente tirages ne prouvent rien ; une base inventée ne prouve pas l'instance. | **Retenue.** Seuils refaits (10 sur 20 à blanc, 3 sur 20 au plus sur la branche), 60 tirages au lieu de 110. La preuve sur l'instance est la phrase des lendemains. |
+| **Sérieuse.** Une alternative plus simple : ne plus donner de cartes à la phrase du jour. | **Écartée, et dite** (choix b de L2) : si la cause est le récit, elle laisse la phrase fausse. Elle reste le repli le plus court si CrOliX la préfère. |
+| **Mineure.** Ce que CrOliX a vu en premier part « ailleurs ». | **Retenue.** Dit en tête du plan. |
+| **Mineure.** Un contrôle simple : comparer à l'état les titres cités. | **Écartée.** Le modèle paraphrase (« le mail de… ») : le contrôle raterait le cas du 07/12. |
+| **Mineure.** La lecture de la base vient après le plan. | **Retenue autrement.** Claude ne lit aucune base et le panneau ne la montre pas : la tâche 1 est réécrite. |
+| **Précision.** Si le code des faits échoue, ni lettre ni contexte du jour. | **Retenue**, dans les risques ; le critère 6 le couvre. |
 
 ## Non vérifié
 
 - La cause exacte de la tête du 07/12 (les deux cartes, le « six », la question du 30/11) : elle ne se lit que dans la
-  base de l'instance (récit, souvenirs, contexte long). Tâche 1.
+  base de l'instance (récit, souvenirs, contexte long), que Claude ne lit pas. Le jeu à blanc l'éprouve sur une base
+  inventée seulement.
 - Que les propositions de tri soient basses **par construction** et non par réglage : lu dans l'effet, pas dans la
   source de la décision. Aucune décision écrite qui justifie deux compteurs n'a été retrouvée.
 - Que le cache des cartes ait été à jour à 07:30 le 07/12 : il se relit toutes les deux minutes, mais l'état de lecture
