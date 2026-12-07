@@ -102,7 +102,7 @@ d'être jouée. La lecture à la main de 120 réponses au plus est du temps de C
 
 ## Ce que le banc a rendu
 
-Joué le 07/12 sur `main`, au modèle du rodage. 322 tirages, **0,13 $** (un tirage coûte 0,0005 $, dix fois moins
+Joué le 07/12 sur `main`, au modèle du rodage. 282 tirages, **0,13 $** (un tirage coûte 0,0005 $, dix fois moins
 que l'estimation). Correctifs posés à la main dans une copie de travail, jamais commités.
 
 **Deux écarts avec le plan, dits ici.**
@@ -127,7 +127,7 @@ la fourchette dit une case non relue en entier.
 
 **Ce que les réponses disent.**
 - Sur `main`, dans la scène de la tâche, aucune des vingt réponses ne mentionne le refus : « il reste à valider la
-  carte ». Dans celle du brouillon, six le citent sans le comprendre (« le poste ne l'a pas validé », « vérifie
+  carte ». Dans celle du brouillon, sept le citent sans le comprendre (« le poste ne l'a pas validé », « vérifie
   avant de l'envoyer »).
 - Avec chaque essai, elle voit le refus et invente une seconde carte : « la première version a été refusée,
   celle-ci est nouvelle ».
@@ -169,7 +169,8 @@ Une branche et une PR du core, en brouillon, aucune version demandée : le lot a
 - [x] **1. Le banc, hors dépôt** (Claude) : les trois scènes, le relevé de chaque réponse.
 - [x] **2. L'étape 0** (Claude) : 60 tirages, lecture, décision par scène.
 - [ ] **3. Les tests rouges du remède retenu, puis son code** (`lun:testeur`, puis `lun:dev-core` ou Claude).
-- [ ] **4. L'étape 1** (Claude) : les scènes et les deux témoins. *Jouée sans les témoins : aucun remède ne tient.*
+- [ ] **4. L'étape 1** (Claude) : les scènes et les deux témoins. *Jouée sans les témoins : aucun remède ne
+  tient.*
 - [ ] **5. Relire** (`lun:reviewer`).
 - [ ] **6. Livrer en brouillon** (Claude) : PR liée à ce plan et aux deux issues ; plan coché, relevés compris.
 
