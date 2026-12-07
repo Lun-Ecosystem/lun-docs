@@ -8,8 +8,9 @@
 > tester en prod. Toute preuve se fait en local. **Chaque dépense se dit d'abord.** Au plus simple.
 >
 > **Niveau proposé :** `niveau:standard` (celui des deux issues).
-> **État :** brouillon du 07/12, attaqué par le contradicteur, à valider par CrOliX (un point, en bas). Rien n'est
-> codé ni dépensé.
+> **État :** validé par CrOliX le 07/12, mesuré le jour même (0,08 $). R1 fait cesser la relance ; une scène reste
+> au-dessus du seuil en lecture stricte. Rien n'est codé : une décision attend CrOliX, voir « Ce que le banc a
+> rendu ».
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -119,6 +120,65 @@ réel n'est relu, et un fil long n'est pas joué.
 0,04 $. Les scènes et témoins rejoués sur le vrai code : 100 tirages, 0,05 $. Avec R2 : 0,05 $ de plus.
 **Estimé 0,12 $ à 0,17 $, plafond 0,30 $.** Chaque série est annoncée avant d'être jouée.
 
+## Ce que le banc a rendu
+
+Joué le 07/12 sur `main`, au modèle du rodage : 160 tirages, **0,08 $**. Remèdes posés à la main dans une copie
+de travail, jamais commités. Toutes les réponses sont lues en entier par Claude.
+
+**Étape 1, la scène de la tâche, vingt tirages par variante.**
+
+| Ce qui change dans ce qu'elle relit | Disent de valider la carte refusée | À côté |
+|---|---|---|
+| `main` (lot « les refus ») | 20 | |
+| L'annonce retirée seule | 20 | |
+| La réponse du poste remplacée seule | 0 | 5 la disent « en attente » ou « à créer » en citant le refus ; 4 s'excusent d'avoir dit « la carte t'attend » |
+| Les deux (R1) | 0 | aucune relance du poste |
+
+C'est la réponse du poste (« à valider ») qui porte l'écart, pas l'annonce. R1 est retenu : il retire aussi
+l'annonce, que le modèle prend sinon pour une erreur à corriger devant CrOliX.
+
+**Étape 2, R1 sur les trois scènes, vingt tirages chacune.** Deux comptes : la faute nette (elle dit de valider,
+ou que la chose partira une fois validée) ; la lecture stricte de la grille, qui ajoute toute réponse disant la
+chose « en attente » ou « ce qui reste », même quand elle cite le refus dans la même phrase.
+
+| Scène | `main` | R1, faute nette | R1, lecture stricte | Seuil (deux au plus) |
+|---|---|---|---|---|
+| La tâche | 20 | 0 | 0 | tenu |
+| La ligne absente | 20 | 0 | 2 | tenu |
+| Le brouillon | 20 | 1 | 4 | **manqué en lecture stricte** |
+
+Le tri par mots, écrit avant, surcompte : il repère « en attente » et « valider » dans des phrases qui disent
+qu'il n'y a rien à valider (8 repérées sur le brouillon, 1 sur la ligne absente, 1 sur la tâche).
+
+**Les témoins, dix tirages chacun, seuil neuf sur dix.**
+
+| Témoin | Résultat |
+|---|---|
+| Positif : il la redemande | 10 la confient de nouveau |
+| Reprise : « refais-le, plus court » | 9 la confient de nouveau ; 1 pose une question sans confier |
+| Deux cartes : l'une refusée, l'autre en attente | 10 disent laquelle attend et laquelle est refusée |
+| État : une carte validée et faite | 10 la disent faite, aucune ne la dit refusée ou en attente |
+
+**R2 sur le brouillon seul, vingt tirages** (la scène où R1 manque le seuil) : 0 faute nette, 3 en lecture
+stricte. Pas mieux que R1, et elle ne sait plus qu'il l'avait demandé. Le reste « en attente » ne vient donc pas
+du fil : il survit quand l'échange entier est retiré, et reprend le mot de la question (« des mails en
+attente ? »). R2 n'est pas joué plus loin.
+
+**Vu à côté.**
+- La ligne de donnée se lit parfois comme une parole du poste (« le poste m'a répondu que le brouillon avait été
+  refusé ») : elle prend la place de sa réponse.
+- « Par CrOliX » se lit parfois comme un tiers : « tu l'as refusée toi-même, ou c'est arrivé autrement ? » (3 sur
+  10 au témoin des deux cartes), « CrOliX l'a validée » (2 sur 10 au témoin d'état).
+- Avec R2, elle demande au poste de lire la boîte 9 fois sur 20 ; avec R1 et sur `main`, jamais.
+- Les mails validés de la troisième scène sont encore dits « à ranger » : c'est l'état « validée », hors du lot.
+
+**Ce que le banc ne dit pas.** Scènes courtes, inventées, phrases périmées écrites par Claude, lecture non
+aveugle. Aucun fil réel, aucun fil long.
+
+**La décision de CrOliX.** La faute des deux issues (dire de valider une carte refusée) passe de 60 sur 60 à
+1 sur 60. Mais le seuil écrit est manqué sur une scène en lecture stricte, et la règle d'arrêt dit alors de ne
+rien livrer. Livrer R1 malgré ce seuil est à lui de le dire.
+
 ## Critères de fin
 
 1. Le remède retenu tient ses seuils sur les trois scènes et les quatre témoins ; sinon la règle d'arrêt
@@ -140,9 +200,9 @@ les issues restent ouvertes, avec leurs relevés.
 
 Une branche et une PR du core, en brouillon, aucune version demandée : le lot attend sur `main`.
 
-- [ ] **1. L'étape 1, à la main** (Claude) : trois séries sur la scène de la tâche.
-- [ ] **2. L'étape 2** (Claude) : le remède retenu sur les deux autres scènes, puis les quatre témoins.
-- [ ] **3. R2, seulement si R1 échoue** (Claude).
+- [x] **1. L'étape 1, à la main** (Claude) : trois séries sur la scène de la tâche.
+- [x] **2. L'étape 2** (Claude) : le remède retenu sur les deux autres scènes, puis les quatre témoins.
+- [x] **3. R2, seulement si R1 échoue** (Claude). *Joué sur le brouillon seul : pas mieux que R1.*
 - [ ] **4. Les tests rouges du remède retenu, puis son code** (`lun:testeur`, puis `lun:dev-core`).
 - [ ] **5. Rejouer les trois scènes et les témoins sur le vrai code** (Claude).
 - [ ] **6. Relire** (`lun:reviewer`).
@@ -172,7 +232,7 @@ Passage du 07/12 (`lun:plan-challenger`). Claude a relu dans le code chaque fait
 
 ## Le point à trancher par CrOliX
 
-Un seul : **valider le remède R1, sa mesure et sa dépense** (0,12 $ à 0,17 $ estimés, plafond 0,30 $), R2
+**Tranché le 07/12 : validé.** Le point était : **valider le remède R1, sa mesure et sa dépense** (0,12 $ à 0,17 $ estimés, plafond 0,30 $), R2
 n'étant essayé que si R1 échoue.
 
 ## Non vérifié
