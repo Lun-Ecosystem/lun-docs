@@ -40,9 +40,9 @@ Journal y sont lues chaque matin sous le mauvais jour.
 - Aucun réglage de fuseau, aucune abstraction neuve : lun-anima#125 reste après le rodage (voir « Ce que le lot
   frôle »).
 - La base, sauf **une** migration du Journal : un jour civil de Paris gardé à côté de la journée de Natsume (T1).
-  Aucune autre table, aucun autre champ.
-- Tous les lecteurs de la journée de Natsume sauf la vue du Journal : le Bureau, la relecture de la nuit, le mot du
-  Journal, la lettre, le bilan, les plafonds.
+  Aucune autre table, aucun autre champ. L'écriture d'une ligne du Journal ne change pas.
+- Tous les lecteurs de la journée de Natsume, sauf la vue du Journal et le mot que Natsume en lit : le Bureau, la
+  relecture de la nuit, la lettre, le bilan, les plafonds.
 
 ## Ce que le code fait aujourd'hui
 
@@ -173,9 +173,12 @@ Paris.** Mémoire de la pesée, en trois lignes :
 - « Aujourd'hui » est le jour civil en cours, de minuit à minuit ; « 7 jours » est les sept jours civils qui finissent
   aujourd'hui. Entre minuit et 5 h, « Aujourd'hui » montre donc les lignes depuis minuit (avant : la journée
   d'hier), et le plus ancien jour de « 7 jours » commence cinq heures plus tôt.
-- **L'écart assumé avec le Bureau :** entre minuit et 5 h, le Bureau, son mot du Journal et la relecture de la nuit
-  parlent encore de la journée d'hier ; le Journal parle du jour qui a commencé. Une ligne de 01:33 est sous le
-  lundi au Journal, et « d'hier » au mot du Journal. C'est voulu, et dit au Journal par rien de plus que le titre.
+- **L'écart assumé avec le Bureau :** entre minuit et 5 h, le Bureau et la relecture de la nuit parlent encore de
+  la journée d'hier ; le Journal parle du jour qui a commencé. Une ligne de 01:33 le lundi est sous le lundi au
+  Journal, et dans la journée du dimanche pour le Bureau et pour la nuit. Aucun écran ne montre les deux côte à côte.
+- **Le mot que Natsume lit du Journal suit le Journal**, donc le jour civil : elle compte « aujourd'hui » et
+  « hier » comme l'écran les titre. **Jugement de Claude**, tiré du principe que le panneau montre ce que Natsume
+  voit ; CrOliX peut le renverser, c'est un lecteur de moins à changer.
 - **L'écran n'a rien à changer pour le titre :** il compare déjà le jour du groupe au jour civil de Paris. Les
   anciennes tâches d'écran (titres, marque) sont retirées. Seule reste la correction du jour de Natsume de l'écran,
   qui sert au Bureau et aux dépenses, pas au Journal.
@@ -272,24 +275,31 @@ et Chrome. Les entrées sont exactes et rejouables. Les jours sont ceux du calen
 
 16. **Une base d'avant.** Une base construite avec le code d'avant la migration, avec une ligne à 00:09 le lundi 7
     décembre 2026 (`2026-12-06T23:09:00Z`), une à 21:44 le dimanche, une carte de poste datée
-    `2026-12-07T00:33:00+01:00` (décalage), est ouverte par le code de la branche : les trois lignes ont leur jour
-    civil (le 7, le 6, le 7) ; leur jour de Natsume n'a pas bougé (le 6, le 6, le 6) ; leurs identifiants, leurs
-    étapes et leurs index sont intacts. Une ligne dont la date est illisible (construite à la main) garde le jour de
-    Natsume qu'elle avait, et l'ouverture ne s'arrête pas. Rouvrir la base ne change plus rien.
-17. **Le retour en arrière.** La base migrée, ouverte par l'image précédente (le code d'avant : le test le simule en
-    écrivant comme elle, avec les colonnes d'avant), s'ouvre sans erreur et accepte l'écriture d'une ligne. Rouverte
-    ensuite par la branche, cette ligne reçoit son jour civil (remplissage des lignes qui n'en ont pas, au
-    démarrage).
-18. **Les lecteurs de la journée de Natsume ne bougent pas.** Avec une ligne à 01:33 le lundi 7 décembre
-    (`2026-12-07T00:33:00Z`) : la relecture de la nuit du dimanche 6 la contient, celle du lundi ne la contient pas ;
-    avec « maintenant » le lundi à 08:00 (`2026-12-07T07:00:00Z`), le mot du Journal la compte dans « hier » et pas
-    dans « aujourd'hui », et les trois dernières lignes faites du Bureau ne la contiennent pas. Un test chacun.
+    `2026-12-07T00:33:00+01:00` (décalage), est ouverte par le code de la branche, puis le Journal est lu : les trois
+    lignes sont sous leur jour civil (le 7, le 6, le 7) ; leur jour de Natsume n'a pas bougé (le 6, le 6, le 6) ;
+    leurs identifiants et leurs étapes sont intacts. Une ligne dont la date est illisible (construite à la main) se
+    lit sous le jour de Natsume qu'elle avait, et ni l'ouverture ni la lecture ne s'arrêtent. Une seconde lecture
+    n'écrit plus rien.
+17. **Le retour en arrière, simulé.** Sur la base migrée, une ligne écrite comme l'image précédente l'écrit (avec les
+    colonnes d'avant, sans jour civil) est acceptée ; à la lecture suivante du Journal par la branche, elle est sous
+    son jour civil.
+18. **Les lecteurs.** Avec une ligne à 01:33 le lundi 7 décembre (`2026-12-07T00:33:00Z`) : la relecture de la nuit
+    du dimanche 6 la contient, celle du lundi ne la contient pas ; avec « maintenant » le lundi à 08:00
+    (`2026-12-07T07:00:00Z`), les trois dernières lignes faites du Bureau ne la contiennent pas, et le mot du
+    Journal la compte dans « aujourd'hui », pas dans « hier ». Une demande en cours du lundi à 01:33, avec
+    « maintenant » le lundi à 03:00 (`2026-12-07T02:00:00Z`) : sous le lundi au Journal, et encore dans la journée
+    du Bureau. Un test chacun.
+19. **Le retour en arrière, joué.** Le code de `main`, dans une copie de travail à part, ouvre une copie de la base
+    de recette migrée : il démarre, écrit une ligne, rend le Journal, et une commande d'administration lit la base,
+    sans erreur. La branche rouvre ensuite cette base : la ligne écrite par `main` est sous son jour civil.
+20. **L'histoire rejouée.** Une base arrêtée avant l'import de l'ancien historique, avec de l'historique à rejouer,
+    puis ouverte en entier par la branche, s'ouvre sans erreur : l'écriture d'une ligne, que cette migration passée
+    appelle, ne nomme pas le jour neuf.
 
 **Règle d'arrêt.**
-- Un critère 1 à 14, 16, 17 ou 18 manqué : rien n'est livré.
-- La migration ne s'écrit qu'après le second passage du contradicteur sur elle. Si elle devait toucher une autre
-  table que le Journal, ou une ligne autrement qu'en lui ajoutant son jour civil, le plan se réécrit et repasse chez
-  lui.
+- Un critère 1 à 14 ou 16 à 20 manqué : rien n'est livré.
+- Le second passage du contradicteur sur la migration est fait (07/12). Si elle devait toucher une autre table que
+  le Journal, ou une ligne autrement qu'en lui ajoutant son jour civil, le plan se réécrit et repasse chez lui.
 - Si une tâche demande une mesure au modèle pour être jugée, elle sort du lot et part dans une issue.
 
 ## Les tâches
@@ -297,7 +307,7 @@ et Chrome. Les entrées sont exactes et rejouables. Les jours sont ceux du calen
 Une branche et une PR par dépôt de code, en brouillon, une seule version par dépôt à la fin. Chaque tâche de code
 commence par son test rouge.
 
-- [ ] **1. Les tests rouges** (`lun:testeur`, d'abord) : les critères 1 à 6 et 7 à 13, 16 à 18, dans les tests
+- [ ] **1. Les tests rouges** (`lun:testeur`, d'abord) : les critères 1 à 13, 16 à 18 et 20, dans les tests
       existants du Journal, de l'écran, des événements, de la base et de Lun'Acedia. Les entrées sont celles écrites
       ci-dessus, sans variante. Trois listes sont figées ici avant le code : les tests existants qui décrivent le
       jour du Journal (groupes, filtres, pages), ceux qui comparent une date de poste au caractère près, et ceux de
@@ -316,14 +326,15 @@ commence par son test rouge.
       Paris de l'écran existe. Critère 5. Exclu : le Journal (son titre compare déjà au jour civil, rien à y
       changer) et tout autre usage du jour civil de l'écran.
 - [ ] **4. Le jour civil du Journal** (`lun:dev-core`, après 1 et 2). Une migration, la dernière de la liste ordonnée,
-      sans toucher les précédentes : un jour de plus par ligne, **sans condition** (vide permis, pour qu'une écriture
-      de l'image précédente reste valide), rempli pour les lignes existantes depuis leur instant, en lisant la date
-      avec son décalage ; un index sur ce jour. Une date illisible garde le jour de Natsume de la ligne, sans arrêter
-      l'ouverture. L'ajout d'une ligne écrit les deux jours. Au démarrage, les lignes sans jour civil (écrites par
-      l'image précédente après un retour en arrière) sont remplies, par la même requête. La vue du Journal (groupes,
-      pages, filtres, nombre de lignes, ligne la plus ancienne, lignes calculées) passe au jour civil ; « aujourd'hui »
-      et « sept jours » se calculent avec l'aide de jour civil du core, qui existe. **Aucun autre lecteur ne change.**
-      Critères 1 à 4, 6, 16, 17, 18. Exclu : la table des messages, les index existants, tout réglage de fuseau.
+      sans toucher les précédentes : elle **ajoute** un jour à la table (vide permis) et son index, et ne remplit
+      rien : elle ne peut pas échouer sur une ligne. L'écriture d'une ligne ne change pas. Le jour civil est une
+      valeur dérivée : chacun de ses deux lecteurs (la vue du Journal, le mot que Natsume en lit) remplit d'abord les
+      lignes qui n'en ont pas, depuis leur instant, date avec décalage comprise, en une transaction ; une date
+      illisible reçoit le jour de Natsume de la ligne. La vue du Journal (groupes, pages, filtres, nombre de lignes,
+      ligne la plus ancienne) et le mot du Journal passent au jour civil ; « aujourd'hui » et « sept jours » se
+      calculent avec l'aide de jour civil du core, qui existe. Les lignes calculées hors table portent deux jours :
+      celui de Natsume, inchangé, et le civil, que seule la vue du Journal lit. **Aucun autre lecteur ne change.**
+      Critères 1 à 4, 6, 16 à 18, 20. Exclu : la table des messages, les index existants, tout réglage de fuseau.
 - [ ] **5. Lun'Acedia** (un agent général, sous Sonnet : aucun agent n'est dédié à ce dépôt ; après 1, **en parallèle
       de 2, 3 et 4**). La ligne « Date : » du texte donné au modèle passe par l'aide d'heure de Paris déjà utilisée
       pour l'agent (tri et digest : un seul endroit). L'heure limite du code d'appairage passe par l'aide d'heure de
@@ -344,12 +355,12 @@ commitent l'une après l'autre.
 ## La recette locale
 
 Tout se joue avant la fusion, sans le NAS :
-1. Les tests des critères 1 à 13 et 16 à 18, verts.
+1. Les tests des critères 1 à 13, 16 à 18 et 20, verts.
 2. **La preuve de la migration.** Une base de recette est écrite **avant** la migration, par le code de `main` (le
    jeu de recette du core, qui sème des lignes), avec des lignes à 00:09 et à 01:33 du jour civil courant, et une
    carte de poste datée avec décalage. Elle est copiée. L'instance locale du core, sur la branche, l'ouvre : le Journal,
    dans Chrome à deux largeurs, montre ces lignes **sous le jour civil**, la ligne la plus récente du jour en haut.
-   La copie, rouverte par le code de `main`, s'ouvre et se lit sans erreur : c'est le retour en arrière, joué.
+   La copie, rouverte par le code de `main`, puis par la branche : c'est le critère 19, le retour en arrière joué.
 3. L'horloge de l'instance locale : si elle se règle, la capture de 03:00 le prouve ; sinon, le critère 4 reste un
    test.
 4. Une carte de poste envoyée avec une date en `+01:00` à l'instance locale (un poste simulé) : sa ligne se range
@@ -360,9 +371,10 @@ Tout se joue avant la fusion, sans le NAS :
 ## Ce qui ne se prouve que sur l'instance
 
 À jouer le soir où le lot est déployé, par CrOliX ou par Claude, en lecture seule :
-- **la migration sur la vraie base** : elle tourne une fois, au démarrage du core déployé. Le Journal après minuit sur
-  de vraies lignes (celles du 06/12 et du 07/12 d'abord) : sous leur jour de Paris ; le nombre total de lignes
-  inchangé ; la porte de prod copie la base avant chaque mise à jour, c'est le filet ;
+- **la migration sur la vraie base** : elle ajoute le jour au démarrage du core déployé, et la première lecture du
+  Journal le remplit. Le Journal après minuit sur de vraies lignes (celles du 06/12 et du 07/12 d'abord) : sous
+  leur jour de Paris ; le nombre total de lignes inchangé ; la porte de prod copie la base avant chaque mise à
+  jour, c'est le filet ;
 - un vrai mail du soir : sa ligne « Date : » dans le tri (visible au journal du tri, si Lun'Acedia le garde) ;
 - l'heure limite du code d'appairage au prochain appairage, contre l'horloge ;
 - que les postes rendent des dates en `Z` en pratique : un coup d'œil à une carte réelle du Journal.
@@ -372,21 +384,23 @@ modèle). C'est l'affaire de la première synthèse du digest lue au panneau.
 
 ## Ce que le lot risque, et le retour en arrière
 
-- **Une migration du Journal, une seule.** Elle ajoute un jour à chaque ligne et n'en réécrit aucune autre
-  donnée. Elle tourne au démarrage du core, sur la vraie base, une fois ; elle est dans une transaction, comme les
-  précédentes : un échec défait tout et le core ne démarre pas. La porte de prod copie la base avant chaque mise à
-  jour : c'est le retour sûr, qui rend la base d'avant.
+- **Une migration du Journal, une seule.** Elle ajoute un jour vide à la table et un index, sans lire ni réécrire
+  aucune ligne : elle ne dépend pas des données, donc elle ne peut pas arrêter le démarrage sur une ligne. La porte
+  de prod copie la base avant chaque mise à jour : c'est le retour sûr, qui rend la base d'avant.
+- **Le remplissage se fait à la lecture.** La première lecture du Journal après la mise à jour parcourt toutes les
+  lignes une fois, en une transaction ; les suivantes ne remplissent que les lignes neuves. Une lecture écrit donc
+  dans la base : c'est le prix d'une écriture de ligne laissée intacte et d'une migration qui ne peut pas échouer.
+  Le Journal tient en milliers de lignes. **Non vérifié :** le nombre réel sur l'instance.
 - **Retour en arrière sans restaurer la copie.** Lu dans l'ouverture de la base : une image plus ancienne ne refuse
-  pas une base dont le numéro de version est plus grand, elle ne joue simplement pas la migration. Le nouveau jour est
-  sans condition : les écritures de l'ancienne image (qui ne le nomment pas) restent valides. **Jugement, à prouver
-  (critère 17) :** l'ancienne image relit donc la base migrée sans erreur, et le Journal y reste groupé par la
-  journée de Natsume. Remonter ensuite laisse des lignes sans jour civil : le démarrage les remplit.
-- **Une migration déjà passée n'est jamais réécrite** (règle de la liste) : si le jour civil devait changer, ce serait
-  une migration de plus.
+  pas une base dont le numéro de version est plus grand, elle ne joue simplement pas la migration ; ses écritures
+  ne nomment pas le jour neuf et restent valides. Elle range le Journal par journée de Natsume, comme avant.
+  Remonter ensuite ne laisse rien de travers : les lignes écrites entre-temps reçoivent leur jour civil à la
+  lecture. **À prouver :** critères 17 (simulé) et 19 (joué avec le code de `main`).
+- **Une migration déjà passée n'est jamais réécrite** (règle de la liste), et le code qu'elle appelle non plus :
+  l'import de l'ancien historique écrit des lignes par l'écriture commune, qui ne nomme donc pas le jour neuf
+  (critère 20).
 - **Une date de ligne illisible** ne peut pas être écrite aujourd'hui (l'ajout d'une ligne calcule déjà un jour sur
-  elle) : la migration garde malgré tout la ligne dans son jour de Natsume plutôt que d'arrêter le démarrage.
-- **Le poids :** le remplissage parcourt toutes les lignes du Journal une fois ; le Journal tient en milliers de
-  lignes. **Non vérifié :** le nombre réel sur l'instance.
+  elle) : si une telle ligne existait, elle se lirait sous son jour de Natsume.
 - **L'écart avec le Bureau** (voir T1) est un choix, pas un risque ; il se relit à la recette.
 
 ## Les objections du contradicteur
@@ -407,9 +421,18 @@ gardé par le Journal et le titre de l'écran.
 | **Mineure.** La tâche 6 sans agent ; le niveau de la part Lun'Acedia. | **Retenue** pour l'agent. Le niveau reste celui du lot. |
 | **Décision.** CrOliX a tranché T1 le 07/12 : **b, le jour civil.** | **Retenue.** La marque « lun. » et le titre par journée de Natsume disparaissent ; une migration du Journal, un jour de plus, entre. L'écran n'a plus rien à changer pour le Journal. |
 
-**Second passage, sur la migration (à venir).** À attaquer : la forme de la migration (jour de plus sans condition,
-remplissage des lignes sans jour au démarrage), le retour en arrière lu mais non joué, l'écart assumé entre le Journal
-et le Bureau entre minuit et 5 h, et la liste des lecteurs du jour stocké.
+**Second passage, sur la migration (07/12).** Claude a relu chaque objection dans le code : toutes tiennent.
+
+| Objection | Ce que Claude en fait |
+|---|---|
+| **Bloquante.** Une migration passée rejoue l'ancien historique par l'écriture commune d'une ligne : si cette écriture nomme le jour neuf, une base ancienne ne s'ouvre plus. | **Retenue.** L'écriture d'une ligne ne change pas ; le jour civil est rempli à la lecture. Critère 20. |
+| **Bloquante.** Une ligne sans jour civil (date illisible, ligne de l'image précédente) disparaît de la vue. | **Retenue.** Aucune ligne n'est lue sans jour civil : le lecteur remplit d'abord. |
+| **Sérieuse.** Remplir à chaque démarrage est inutile. | **Retenue.** Plus de remplissage au démarrage, ni dans la migration. Le repli à la lecture proposé est remplacé par le remplissage à la lecture, qui ne laisse aucune ligne sous le mauvais jour. |
+| **Sérieuse.** Les lignes calculées hors table n'ont qu'un jour, lu par le Journal et par le Bureau. | **Retenue.** Elles en portent deux ; critère 18. |
+| **Sérieuse.** Les critères 16 et 17 ne font que simuler le retour en arrière. | **Retenue.** Critère 19 : le code de `main` ouvre la base migrée. |
+| **Sérieuse.** Un échec de la migration sur une ligne bloque le démarrage. | **Retenue.** La migration ne lit plus aucune ligne. |
+| **Mineure.** L'écart avec le Bureau est dit trop doucement ; le mot du Journal dirait « hier » pour une ligne titrée « Aujourd'hui ». | **Retenue.** Le mot du Journal suit le Journal (jugement de Claude, dit dans T1). |
+| **Une voie sans jour stocké** (calculer à la lecture) existe, au prix d'un balayage par page et de bornes comparées comme du texte. | **Écartée**, comme le contradicteur : le jour stocké évite ces comparaisons. |
 
 ## Non vérifié
 
