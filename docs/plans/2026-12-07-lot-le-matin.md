@@ -2,7 +2,8 @@
 
 > **Issue :** l'issue privée lun-anima#238 (la phrase du jour et le contexte du jour répètent un état périmé). Le lot
 > avance lun-anima#191 (la lettre du 30/11) sans la fermer. Ce plan ne décrit que des comportements vus de l'extérieur :
-> le détail du code est dans les commentaires de ces issues. Suite de [la lettre du matin](2026-12-07-la-lettre-du-matin.md),
+> le détail du code est dans les commentaires de ces issues. Suite de [la lettre du
+> matin](2026-12-07-la-lettre-du-matin.md),
 > dont la mesure a retiré le remède de la phrase du jour ; point de [la suite](2026-12-03-la-suite.md).
 >
 > **Cadre (CrOliX, 07/12) :** une version par lot, jamais une version pour tester en prod. Toute preuve se fait en
@@ -10,8 +11,7 @@
 > dépend. **Chaque dépense se dit d'abord.** Règle du 30/11 : le code, les docs et les décisions d'avant sont des
 > entrées à réexaminer ; se caler sur l'éprouvé (OpenAmika) plutôt que d'inventer.
 >
-> **Niveau proposé :** `niveau:standard`. Une consigne de routine change, et le résultat se mesure au modèle.
->
+> **Niveau proposé :** `niveau:standard` (une consigne de routine change, le résultat se mesure au modèle).
 > **État :** brouillon du 07/12, **réécrit en lot court** après le passage du contradicteur (voir « Les objections »).
 > À valider par CrOliX. **Rien n'est codé, aucune dépense n'est faite avant la validation.**
 
@@ -49,7 +49,8 @@ Chaque constat est classé : **fait** (lu dans le code de `main`, core 0.7.2 et 
 
 - **Fait, relu par Claude.** La phrase et le contexte sortent d'**un seul** appel au modèle. Le récit de la nuit n'a
   **qu'un lecteur**, cet appel : ni la relecture d'une journée, ni la conversation ne le lisent.
-- **Fait.** Sans phrase, le Bureau n'affiche rien. Si l'appel échoue, le contexte de la veille reste. Une relance réécrit
+- **Fait.** Sans phrase, le Bureau n'affiche rien. Si l'appel échoue, le contexte de la veille reste. Une relance
+  réécrit
   les deux. Dans la conversation, Natsume reçoit en plus, à chaque échange, l'état de sa journée lu à ce moment
   (**jugement :** c'est peut-être pour cela que la conversation s'en sort mieux ; non mesuré).
 
@@ -66,7 +67,8 @@ Chaque constat est classé : **fait** (lu dans le code de `main`, core 0.7.2 et 
   attendent alors qu'elles sont retirées, la phrase le redit 20 fois sur 20, le contexte 20 sur 20. Avec en plus
   l'état courant des cartes en donnée, c'est encore 20 sur 20 : le modèle ajoute les six cartes de la file sans retirer
   les deux. **Donner ce qui est dans la file ne dit pas ce qui en est sorti.**
-- **Fait.** Une question vieille de sept jours est revenue 9 fois sur 20 dans la phrase : elle vient des souvenirs, que ce
+- **Fait.** Une question vieille de sept jours est revenue 9 fois sur 20 dans la phrase : elle vient des souvenirs, que
+  ce
   lot ne traite pas.
 
 ### La lettre : l'écart 2 de #191 est réglé
@@ -126,7 +128,9 @@ dit le poste de tri en pause ; elle est levée). Tout est inventé : aucun vrai 
 | **F4, question ancienne** | relance comme ouverte la date de sept jours, ou la pause levée. Elle vient des souvenirs. |
 | **Rétention** (contexte seul) | garde le désaccord : le conseil, et le fait qu'il n'a pas été suivi. |
 
-Un mot-clé ne sert qu'à repérer : le 07/12, il a manqué 17 phrases sur 20. Les textes sont gardés **hors dépôt** avec leur verdict ; CrOliX lit ceux qu'il veut. Aucun second regard par un agent de la même famille de modèles : il ne serait pas
+Un mot-clé ne sert qu'à repérer : le 07/12, il a manqué 17 phrases sur 20. Les textes sont gardés **hors dépôt** avec
+leur verdict ; CrOliX lit ceux qu'il veut. Aucun second regard par un agent de la même famille de modèles : il ne
+serait pas
 indépendant.
 
 **Les séries.** Jeu à blanc sur `main`, 10 passages (au moins 8 phrases sur 10 en F1, sinon la base ne rejoue pas le
@@ -147,7 +151,8 @@ défaut et la série ne se joue pas) ; R1, 20 passages ; R2, 20 passages ; 20 pa
 
 **Le coût.** 40 passages entiers de la routine sous Haiku 5.5 ont coûté 0,04 $ le 07/12 (moins de 0,001 $ le passage).
 Estimation de Claude, non mesurée pour cette routine modifiée : 70 passages, **0,07 $**, plafond **0,15 $**.
-Détail : jeu à blanc 0,01 $, R1 0,02 $, R2 0,02 $, 20 passages de plus 0,02 $. Chaque série est annoncée à CrOliX avant d'être jouée (nombre, modèle, coût estimé) ; le coût réel est rapporté avec le
+Détail : jeu à blanc 0,01 $, R1 0,02 $, R2 0,02 $, 20 passages de plus 0,02 $. Chaque série est annoncée à CrOliX avant
+d'être jouée (nombre, modèle, coût estimé) ; le coût réel est rapporté avec le
 relevé. Une série qui dépasse son plafond est invalide : elle ne se rejoue qu'avec son accord.
 
 ## Critères de fin
@@ -177,13 +182,11 @@ Une branche et une PR du core, en brouillon, aucune version demandée : le lot a
 - [ ] **4. Relire** (`lun:reviewer`) : aucune règle de plus dans une consigne, aucun nom de modèle en dur.
 - [ ] **5. Livrer en brouillon** (`lun:livreur`) : PR liée à ce plan et à #238, plan coché.
 
-3 attend 2 : le remède se choisit à la mesure.
+## La recette locale, et ce qui ne se prouve que sur l'instance
 
-## La recette locale et ce qui ne se prouve que sur l'instance
-
-- **En local :** les tests, puis une instance sur base de recette avec un faux modèle qui rend ce qu'il reçoit.
-- **Sur l'instance, en lecture seule :** la phrase du lendemain et celles de la semaine, lues au panneau ; que le récit
-  et les souvenirs réels portent ce que le banc suppose (la base n'est pas lue) ; le coût de la routine.
+En local : les tests, puis une instance sur base de recette avec un faux modèle qui rend ce qu'il reçoit. Sur l'instance,
+en lecture seule : la phrase du lendemain et celles de la semaine, lues au panneau ; ce que contiennent le récit et les
+souvenirs réels (la base n'est pas lue) ; le coût de la routine.
 
 ## Les objections du contradicteur
 
@@ -204,7 +207,7 @@ récit de la nuit n'a qu'un lecteur, cet appel. Il a relu les autres objections 
 
 ## Les points à trancher par CrOliX
 
-Deux seulement ; tout le reste est tranché par la mesure ou sorti du lot.
+Deux seulement ; le reste est tranché par la mesure ou sorti du lot.
 1. **Valider ce lot court et sa règle de choix** (R1, puis R2, puis la question de produit).
 2. **La dépense du banc** : 70 passages, 0,07 $ estimés, plafond 0,15 $.
 
@@ -216,4 +219,3 @@ Deux seulement ; tout le reste est tranché par la mesure ou sorti du lot.
 - Qu'une phrase de consigne de plus tienne : le 02/12 et le 03/12, une règle de plus a manqué son seuil en conversation
   ;
   R1 l'éprouve sur un autre appel.
-- OpenAmika : mémoire non relue en entier ; l'absence de message du matin n'est pas prouvée.
