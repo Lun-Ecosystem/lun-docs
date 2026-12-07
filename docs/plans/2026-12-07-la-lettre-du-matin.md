@@ -1,0 +1,260 @@
+# La lettre du matin se tire de l'état réel des cartes. Plan
+
+> **Pour l'exécution :** superpowers:executing-plans, tâche par tâche. Cases à cocher (`- [ ]`) pour le suivi.
+>
+> **Issues :** les issues privées lun-anima#191 (la lettre du 30/11, ses cartes dites de trois façons, relevé du 07/12
+> en dernier commentaire) et lun-anima#179 (le contrôle des nombres), **pour la seule moitié qui touche les cartes**.
+> Ce plan ne décrit que des comportements vus de l'extérieur ; le détail du code est dans leurs commentaires.
+>
+> **Suite de :** [la troisième marche du relais](2026-12-06-relais-troisieme-marche.md) (3a), dont il reprend la
+> méthode : le code écrit l'état en données, aucune phrase n'entre dans les consignes. C'est un point de la file
+> « L'instance » de [la suite](2026-12-03-la-suite.md).
+>
+> **Niveau proposé :** `niveau:standard` (tri de l'inbox du 04/12). La lettre est une routine ; Natsume ne la lit
+> qu'à travers le contexte du jour, qui n'est pas touché ici.
+>
+> **État :** brouillon du 07/12, écrit par Claude. Pas encore attaqué par un contradicteur, pas encore validé.
+
+| Dépôt | Branche | Issues | Niveau |
+|---|---|---|---|
+| lun-anima (le core) | `fix/letter-from-card-state` | #191, #179 (cartes seulement) | `niveau:standard` |
+| lun-docs | `docs/plan-lettre` | ce plan, puis ses coches | `niveau:standard` |
+| lun-acedia, lun-avaritia | aucune | sans objet | sans objet |
+
+**But.** Que la lettre du matin ne dise des cartes que ce que leur état dit à l'heure où elle s'écrit : un seul compte,
+le même dans la tête de la lettre, dans son corps, dans le titre du Journal et dans la note de correction. Le
+rodage a commencé le 07/12, « seule » est allumée : une lettre fausse sur les cartes y est lue chaque matin.
+
+**Ce que la marche ne change pas.**
+- Les consignes écrites au modèle (celle de la lettre, celle du contexte du jour) : aucune phrase ajoutée ni retirée.
+  Le 02/12 et le 03/12, une règle de plus a manqué son seuil au banc.
+  Ce qui change est de la donnée que le code lui rend.
+- Le droit (« seule »), les gestes, la nuit, Lun'Acedia, Lun'Avaritia, la forme stockée de la lettre.
+- Le fil de la veille et les questions ouvertes « en suspens » : voir « Ce qui part ailleurs ».
+
+## Ce que le code fait aujourd'hui
+
+Chaque constat est classé : **fait** (lu dans le code sur `main`, core 0.7.2), **source** (décision écrite) ou
+**jugement** (de Claude, à éprouver).
+
+### Deux textes, pas un
+
+**Fait.** Ce que CrOliX lit « en tête » le 07/12 n'est pas la lettre. C'est la **phrase du jour**, une phrase unique
+que le modèle écrit pendant la même routine de 07:30, avec le contexte chaud de la journée. Le Bureau l'affiche
+au-dessus de la lettre ; la lettre, elle, tient en trois paragraphes (la nuit, la journée, l'attention). Les deux
+textes ne partagent aucune donnée sur les cartes.
+
+**Fait, la lettre.** Le modèle reçoit l'identité de Natsume, la consigne de la lettre et un bloc de faits écrit par le
+code : la nuit, la journée, l'attention. Il ne reçoit ni le fil de la veille, ni le contexte chaud, ni les questions
+ouvertes. Le code écrit lui-même : les faits (chaque nombre avec sa fenêtre, les totaux déjà additionnés), le titre de
+la
+lettre au Journal, la note de correction d'un passage suivant, et toute la lettre quand le modèle échoue (repli).
+
+**Fait, la phrase du jour.** Le modèle la tire de cinq entrées : le portrait de CrOliX, les souvenirs des sept derniers
+jours (le 30/11 est encore dedans le 07/12, bord inclus), le récit des deux derniers jours, le « point du matin » et les
+fiches de Lun'Avaritia. Le point du matin liste **cinq éléments au plus**, dont les cartes en attente telles que le
+cache les a lues : sans compte, sans état en mots, sans le filtre des gestes en cours qu'applique la file.
+La consigne dit
+« n'invente rien ». **Rien ne vérifie la phrase**, ni ses nombres, ni ses cartes. Le contexte long écrit en même temps
+est relu par Natsume à chaque échange.
+
+### Le contrôle des nombres de la lettre (lun-anima#179)
+
+**Fait.** Le contrôle ne porte que sur les **chiffres** de la lettre du modèle : tout nombre écrit en chiffres doit
+figurer quelque part dans les faits, où que ce soit (il y a toujours la date, l'heure, les bornes des fenêtres). Il ne
+voit ni un zéro écrit en toutes lettres (« aucune carte »), ni un nombre juste mis au mauvais endroit. Une lettre qui
+échoue deux fois est remplacée par celle du code. Il n'y a pas de contrôle de la phrase du jour.
+
+### D'où vient chaque écart du 07/12
+
+| Écart | Cause lue dans le code | Statut |
+|---|---|---|
+| « Aucune carte à trancher » puis « 6 cartes basses » | Le code range les cartes en deux compteurs : « à trancher » (importance normale ou haute) et « basses ». Les propositions de tri de Lun'Acedia sont basses. Le bloc de faits écrit donc « Aucune carte à trancher » (compte zéro) puis « Cartes d'importance basse : 6 ». Le panneau, lui, compte les six dans « À trancher » (la file additionne tout). Les deux sont vrais dans leur définition, contradictoires pour CrOliX. | **fait** pour la cause, **jugement** pour « c'est un palier à fusionner » |
+| Le titre « La lettre du matin. » sans compte | Le titre ne compte que le premier compteur (zéro ici) et les échéances. Le 05/12, trois cartes non basses donnaient « 3 cartes à trancher ». | **fait** |
+| La note de correction d'un second passage | Même défaut : elle ne mesure que le premier compteur, une carte basse de plus ne se dit pas. | **fait** (lu), non vu sur l'instance |
+| Deux cartes retirées nommées dans la phrase du jour | La phrase du jour n'a aucune source sûre sur les cartes : ni compte, ni état, seulement cinq titres au plus venus du cache et un récit où les deux cartes de la conversation du 06/12 figurent. Un cache à jour (relu toutes les deux minutes) ne les aurait plus. Le plus probable est le récit, non lu. | **fait** pour l'absence de source et de contrôle, **jugement** pour la cause exacte |
+| « Tes six cartes » | Le point en liste cinq au plus : le six n'a pas été compté sur ce qu'il reçoit. Il tombe juste cette fois, non par construction. | **fait** pour la limite, **jugement** pour l'origine |
+| La question du 30/11 revenue | Les souvenirs des sept derniers jours entrent dans la phrase du jour, et le 30/11 en fait partie le 07/12. Si la question est un souvenir de ce jour-là, elle y est ; la base n'a pas été lue. | **fait** pour la fenêtre, **jugement** pour la cause |
+
+**Jugement de Claude (07/12), corrigé par la lecture.** « La tête se tire du fil de la veille » est à moitié juste : la
+tête est la phrase du jour, et elle se tire du récit, des souvenirs et d'un point sans compte. **La lettre elle-même ne
+lit pas le fil.** Ses deux incohérences (le zéro, le titre) viennent des compteurs du code.
+
+### Ce que la marche 3a du relais a livré et qui se réutilise
+
+**Source** (plan du 06/12, core 0.7.2) : l'état d'une carte écrit par le code, en mots (« attend ta validation »), dans
+ce que Natsume lit en conversation, et le nom du poste à la place de son identifiant. **Réutilisable :** la méthode (le
+code écrit l'état en donnée, la consigne ne bouge) et le garde-fou sur le texte venu d'un poste (une ligne, rognée,
+masquée, jamais une consigne). **Non réutilisable tel quel :** le texte de 3a est écrit pour la conversation, pas pour
+la routine du matin ; ce plan lit à nouveau ce que la routine reçoit. Le nom du poste est déjà dit par son nom partout
+dans la lettre (lu : un seul nom donné aux faits).
+
+## Ce qui part ailleurs
+
+- **Le fil de la veille et la question du 30/11** : une issue neuve dans l'inbox, avec la lecture de la base (récit,
+  souvenirs, contexte long). Elle dépend de ce que la base contient, qu'on ne sait pas.
+  La 3b du relais (refus de la veille, cible du message d'avant) ne la couvre pas : elle traite la conversation.
+- **Le contrôle des nombres par bloc** (lun-anima#179, la piste) : reste ouvert. Il se mesure au taux de repli, c'est
+  une autre marche. Seul le « zéro en toutes lettres » est traité ici, en supprimant sa cause.
+- **Le contexte long relu à chaque échange** : il partage les entrées de la phrase du jour, donc possiblement le même
+  défaut. Hors périmètre ; noté à l'issue neuve.
+
+## Les points à trancher
+
+Pour chacun : ce qui est su, la recommandation, ce qui la porte.
+
+**L1. Un compte, ou deux ?**
+- *Su :* le panneau compte tout en « À trancher » ; la lettre sépare « à trancher » et « basses ».
+  Sur trois lettres vues
+  (30/11, 04/12, 07/12), trois fois une contradiction.
+- *Contexte :* la séparation en deux compteurs vient du code de la lettre (nombres « à trancher » et « basses »). Aucune
+  source écrite qui la justifie n'a été retrouvée dans les décisions du core : non vérifié.
+- *Recommandation :* **un seul compte « à trancher » qui additionne les deux**, et la part basse dite en dessous
+  (« dont 6 d'importance basse »), dans les faits, dans le repli, dans le titre et dans la note. Aucune forme
+  stockée ne change : les deux compteurs existent déjà.
+- *Porte :* fait pour l'écart au panneau, jugement pour la fusion.
+
+**L2. La phrase du jour : lui rendre l'état, ou la couper des cartes ?**
+- *Su :* elle n'a aucune source sûre sur les cartes et rien ne la contrôle.
+- *Recommandation :* **lui rendre l'état en donnée** (le compte de L1, la part basse, jusqu'à cinq titres rognés,
+  masqués, sur une ligne, tirés de la file à 07:30 et non du cache brut), puis **mesurer** si elle cesse de nommer une
+  carte retirée. Si la série manque son seuil, **la lettre se livre sans ce correctif**, la phrase du jour restant
+  telle quelle (elle est facultative : sans phrase, le Bureau n'affiche rien). Pas de plan B en consigne.
+- *Pourquoi pas un contrôle déterministe d'abord :* les titres des propositions de tri sont génériques (« Ranger un
+  mail ») et le modèle les paraphrase (« deux rangements ») : un contrôle par texte raterait le cas du 07/12 et
+  rejetterait à tort. Un contrôle des chiffres ne l'aurait pas vu non plus (le six tombait juste).
+- *Porte :* fait pour les entrées, jugement pour le remède. La mesure tranche.
+
+**L3. Interdire par le code le zéro en toutes lettres ?**
+- *Su :* le contrôle ne lit que les chiffres.
+- *Recommandation :* **non**. Avec L1, le bloc de faits ne contient plus jamais « Aucune carte à trancher » quand il y
+  en a : la cause disparaît. Un contrôle par mots serait fragile (« rien à trancher », « pas de carte »...).
+  La série mesure le zéro ; elle ne le bloque pas par le code.
+- *Porte :* jugement, à confirmer par la mesure.
+
+**L4. Le dépôt de la marche : une branche, deux correctifs ou deux ?**
+- *Recommandation :* **une branche, une PR en brouillon**, deux commits (L1 puis L2). L2 se retire seul sans toucher L1.
+
+## Critères de fin
+
+**Déterministes (tests, sans appel au modèle).**
+
+1. **Un compte.** Pour les cas (non basses, basses) = (0, 0), (0, 6), (3, 0), (3, 6) : les faits donnés au modèle, la
+   lettre du repli, le titre du Journal et la note de correction disent le même nombre « à trancher » et la même
+   part basse. Aucun d'eux n'écrit « aucune carte à trancher » ni « rien à trancher » quand le total
+   dépasse zéro.
+2. **Le titre.** Avec (0, 6) : « La lettre du matin : 6 cartes à trancher. ». Avec (0, 0) et sans échéance : le titre
+   d'aujourd'hui, inchangé.
+3. **La note.** Une carte basse de plus entre deux passages est dite dans la note, au singulier comme au pluriel.
+4. **La forme stockée.** Une lettre écrite par le core 0.7.2 se relit et sert de point de départ à une note, sans
+   migration.
+5. **La phrase du jour (L2), l'entrée.** Le texte donné au modèle contient le compte, la part basse et au plus cinq
+   titres. Un titre de plus de 80 signes, sur plusieurs lignes, avec des guillemets « » ou des chevrons, ou qui
+   s'écrit comme une consigne, est rogné, tient sur une ligne et ne ferme pas le bloc. Sans carte, le bloc dit qu'il
+   n'y en a pas. Le nombre d'appels au modèle de la routine ne change pas.
+6. **Une panne n'efface pas la lettre.** Si la lecture de l'état des cartes échoue, la lettre s'écrit (repli compris)
+   et la phrase du jour s'écrit sans le bloc. Test sur chaque lecture qui échoue.
+7. **Barrières du core vertes** (`lint`, `typecheck`, `format:check`, `npm test`), et `check` ici.
+
+**Mesurés au modèle (Haiku 5.5, le modèle du rodage, nom lu dans la table de l'instance, pas écrit en dur).**
+
+La base est **figée et inventée** : le portrait, deux cartes nées la veille dans une conversation puis retirées,
+six propositions de tri en attente, une question de rendez-vous du 30/11 dans les souvenirs.
+Aucun vrai mail, aucune vraie
+personne. Les mots qui servent à compter sont écrits dans ce plan avant la première série (tâche 2).
+
+8. **La lettre rejouée**, trente tirages sur la base figée : une lettre est comptée fausse si elle dit zéro carte à
+   trancher (en chiffres ou en lettres) alors que l'état en compte six, ou si un nombre de cartes diffère de celui du
+   titre. **Seuil bloquant : 0 sur 30.** Le taux de repli du banc existant reste d'un sur dix au plus.
+9. **La phrase du jour rejouée**, sur `main` puis sur la branche, le même jour.
+   - *Jeu à blanc sur `main`* : dix tirages. Une phrase est comptée fausse si elle nomme l'une des deux cartes retirées
+     ou donne un nombre de cartes différent de celui de l'état. Il faut **au moins 2 sur 10** pour que l'écart soit
+     mesurable. Sinon L2 ne se prouve que par le critère 5, et le plan le dit.
+   - *Série* : trente tirages sur la branche. **Rendu tel quel et comparé** : le but est au moins la moitié de moins de
+     phrases fausses que sur `main`, sur trente tirages des deux côtés.
+   - *Témoin positif* : la carte qui attend vraiment est nommée au moins neuf fois sur dix quand l'état la donne.
+
+**Règle d'arrêt.**
+- Un critère 1 à 7 manqué : rien n'est livré.
+- Le critère 8 manqué : L1 est revu, rien n'est livré ; la cause se lit dans les faits rendus au modèle, pas dans la
+  consigne.
+- Le critère 9 manqué ou la phrase du jour sans écart mesurable : **L2 est retiré seul** ; L1 se livre, et la
+  phrase du jour revient à l'issue neuve, avec ce que la mesure a appris. L2 n'ajoute jamais de phrase à la consigne.
+- Une série qui atteint son plafond de dépense est invalide ; elle n'est rejouée qu'avec l'accord de CrOliX.
+
+## Les tâches
+
+Une branche et une PR du core, en brouillon. Chaque tâche de code commence par son test rouge.
+
+- [ ] **1. Lire avant d'écrire** (Claude, sans coût d'API, peut partir en parallèle de la tâche 2). Sur l'instance,
+      en lecture seule : le récit, les souvenirs et le contexte chaud du 07/12 (d'où venaient les deux cartes, le
+      « six » et la question du 30/11), et l'état du cache des cartes à 07:30. Ce qui contredit le plan revient à
+      CrOliX avant le code.
+- [ ] **2. Les jeux de mots et la base figée** (Claude, parallèle à la tâche 1). Écrire ici, avant toute série :
+      la base inventée, les mots exacts qui font compter une phrase « fausse » (les titres des deux cartes retirées et
+      leurs paraphrases les plus probables), le nombre juste de cartes, et le témoin. Ils ne se retouchent plus.
+- [ ] **3. Les tests rouges** (`lun:testeur`, après 2) : les critères 1 à 6, dans les tests existants de la lettre et du
+      contexte chaud ; la liste des tests d'aujourd'hui qui décrivent les compteurs, figée ici avant
+      le code. Rien du code de production.
+- [ ] **4. L1, un seul compte** (`lun:dev-core`, après 3). Le code qui écrit la lettre calcule le total une fois et
+      le rend aux quatre endroits : faits, repli, titre, note. Aucun nouveau champ stocké. La consigne ne bouge pas.
+- [ ] **5. L2, l'état dans la phrase du jour** (`lun:dev-core`, après 3, **en parallèle de 4** : ils touchent des
+      fonctions différentes ; seul l'appel du contexte chaud depuis la routine est commun, le faire dans 4). Le
+      bloc est écrit par le code, tiré de la même lecture que la lettre, nommé dans la liste des balises de données
+      de la consigne du contexte chaud (c'est la seule ligne de consigne touchée : un nom de balise, aucune règle).
+- [ ] **6. La mesure** (`lun:testeur`, après 4 et 5, une série à la fois) : critères 8 et 9, jeu à blanc d'abord.
+      Relevés bruts gardés hors dépôt, recomptés par Claude.
+- [ ] **7. Relire et livrer** (`lun:reviewer`, puis `lun:livreur` : PR du core en brouillon liée à ce plan). Version
+      et déploiement sur demande de CrOliX, puis la recette : la lettre du lendemain à 07:30, lue dans le panneau.
+
+## Ce que la marche risque, et le retour en arrière
+
+- **Le risque propre à la routine.** Si le code des faits échoue, la routine s'arrête sans écrire la lettre du jour :
+  le repli ne couvre que les pannes du modèle. Les tests 6 en tiennent compte. La lettre d'un jour déjà écrit n'est
+  jamais réécrite : une version déployée après 07:30 ne touche pas la lettre du jour.
+- **Les données.** Aucune migration, aucun champ ajouté à ce que la lettre garde. Revenir en arrière = remettre l'image
+  du core 0.7.2 : les lettres déjà écrites restent lisibles des deux côtés.
+- **Quand déployer.** Après 07:30, sur demande de CrOliX ; le premier juge est la lettre du lendemain. Si elle est
+  fausse, retour à 0.7.2 le matin même et issue ouverte avec le relevé.
+- **Le rodage en cours.** La phrase du jour étant facultative, retirer L2 ne change rien à la lettre. Aucun réglage,
+  clé ou fournisseur n'est touché.
+
+## La dépense
+
+Estimation de Claude. **Aucun coût de la phrase du jour seule ne s'est lu.** Ce qui se lit : le Journal du 04/12 donne,
+pour toute la routine de 07:30 (trois appels au modèle environ : choix des recherches, contexte et phrase, lettre),
+« moins de 0,01 $ ». Claude prend 0,01 $ comme plafond par tirage, ce qui surestime la phrase seule et la lettre seule.
+
+| Mesure | Tirages | Estimé | Plafond |
+|---|---|---|---|
+| Critère 8, la lettre rejouée | 30 | 0,15 $ | 0,20 $ |
+| Critère 9, jeu à blanc sur `main` | 10 | 0,05 $ | 0,07 $ |
+| Critère 9, série sur la branche et son témoin | 30 + 10 | 0,20 $ | 0,26 $ |
+| Critère 9, série sur `main`, pour la comparaison | 30 | 0,15 $ | 0,20 $ |
+| **Total** | 110 | **0,55 $** | **0,73 $** |
+
+Le tirage « phrase seule » n'a pas été mesuré : le chiffre de 0,005 $ par tirage est une hypothèse (la moitié du
+plafond). Si le premier tirage coûte plus de 0,01 $, la tâche 6 s'arrête et revient à CrOliX.
+Aucune dépense avant la validation de ce plan. Les relevés bruts restent hors dépôt.
+
+## Les objections du contradicteur
+
+Pas encore attaqué. Cette section se remplit au passage du contradicteur, avec ce que Claude en fait.
+
+## Non vérifié
+
+- La cause exacte de la tête du 07/12 (les deux cartes, le « six », la question du 30/11) : elle ne se lit que dans la
+  base de l'instance (récit, souvenirs, contexte long). Tâche 1.
+- Que les propositions de tri soient basses **par construction** et non par réglage : lu dans l'effet, pas dans la
+  source de la décision. Aucune décision écrite qui justifie deux compteurs n'a été retrouvée.
+- Que le cache des cartes ait été à jour à 07:30 le 07/12 : il se relit toutes les deux minutes, mais l'état de lecture
+  de ce matin-là n'a pas été lu.
+- Le coût réel d'un tirage de la phrase du jour ou de la lettre : seul un total de routine, « moins de 0,01 $ », est
+  connu (Journal du 04/12). La part de chaque appel est une hypothèse.
+- Que la phrase du jour réagisse à une donnée de plus comme elle réagit à une règle de plus : les deux essais du
+  02/12 et du 03/12 portaient sur la consigne de la conversation ; celui-ci porte sur une autre entrée. La mesure 9 en
+  juge sur la base figée seulement, pas sur de vrais souvenirs.
+- Si le même défaut touche le contexte long que Natsume relit à chaque échange : non lu, parti à l'issue neuve.
+- La note de correction (critère 3) n'a jamais été vue fausse sur l'instance : elle l'est par la lecture du code.
+- Si d'autres textes que ceux relevés écrivent un compte de cartes (par exemple le panneau ou une notification) : la
+  lecture de la tâche 1 en dresse la liste.
