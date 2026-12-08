@@ -1099,9 +1099,9 @@ sequenceDiagram
 
 ### S4.24 · Ranger, archiver, corbeille, spam à la main
 
-> **Note de branche.** Le rangement décrit ici suit la marche de l'axe assistant (lun-acedia#148 et lun-anima#205,
-> en brouillon, pas encore sur `main`). Sur `main`, l'écran appelle encore l'ancien code et ne laisse aucun fait.
-> Archiver, corbeille, spam, étiquettes et lu restent sur l'ancien chemin, tels que décrits plus bas.
+> **Note de branche.** Les gestes (ranger, archiver, corbeille, sortie de corbeille, spam, étiquettes : une sorte de
+> traitement chacun) suivent la seconde marche de l'axe assistant, en brouillon, pas encore sur `main`. Seul « lu,
+> non lu » reste sur l'ancien chemin (S4.23). Rejoué en local le 06/12/2026 dans la démo de Lun'Acedia, sans core relié.
 
 - **Déclencheur** : un geste de CrOliX sur un ou plusieurs mails dans l'écran de Lun'Acedia.
 - **Acteurs** : CrOliX, l'écran de Lun'Acedia, Lun'Acedia, Gmail.
@@ -1126,8 +1126,8 @@ sequenceDiagram
 |---|---|---|---|---|
 | 2 | Écran → Lun'Acedia | `POST /api/mail/:id/file` (`boxId`), `/archive`, `/trash`, `/untrash`, `/spam`, `/tags` (`add`, `remove`) ; ou `/api/mail/batch` | l'identifiant et le geste | 400 si la cible n'est pas une boîte, 404 si le mail manque |
 | 3 | Lun'Acedia → Gmail | `POST …/messages/<id>/modify`, `…/trash`, `…/untrash` | les libellés à ajouter et à retirer | les nouveaux `labelIds` |
-| 4 | Lun'Acedia → elle-même | écriture | une ligne du journal du tri (origine CrOliX) pour ranger, archiver, corbeille, spam ; pour un rangement, un exemple pour le modèle, et **un traitement avec son fait** (module `server/src/treatments/`, seul écrivain de la boîte : écran, catalogue, règle, tri, validation, correction, carte de l'agent) | — |
-| 4b | Lun'Acedia → core | événement `mail.fact`, importance `log`, champ `fact` | le traitement (`t:` et un UUID), son rang, son état, sa cause (`crolix`, `screen`), l'objet du mail, une phrase (« Rangé dans Factures, à la main ») ; un `log` ne notifie pas | aucun |
+| 4 | Lun'Acedia → elle-même | écriture | une ligne du journal du tri (origine CrOliX) pour ranger, archiver, corbeille, spam ; pour un rangement, un exemple pour le modèle, et **un traitement avec son fait** (un module unique, seul écrivain des étiquettes d'un mail chez Gmail, sauf « lu, non lu » : écran, lot, catalogue, règle, tri, validation, correction, carte de l'agent) | — |
+| 4b | Lun'Acedia → core | événement `mail.fact`, importance `log`, champ `fact` | le traitement (`t:` et un UUID), son rang, son état, sa cause (`crolix`, `screen`), l'objet du mail, une phrase (« Rangé dans Factures, à la main ») ; un `log` ne notifie pas ; la sorte dit le geste (rangé, archivé, corbeille, sortie de corbeille, spam, étiquettes) | aucun |
 | 5 | Lun'Acedia → écran | réponse | `id`, libellés `before` et `after`, `journalId`, `treatment` | — |
 | 7 | Écran → Lun'Acedia | `POST /api/journal/:id/undo` | le numéro de la ligne ; pour un rangement, l'annulation passe par le module et crée un traitement `mail.unfile` relié | 409 « Le mail a changé depuis, annulation refusée » |
 | 8 | Core → Lun'Acedia | action `treatment.undo` du catalogue, par le relais d'action du core, entrée `{ id }` | le traitement à défaire ; l'en-tête `x-lun-cause` (`crolix` ou `natsume`) que le relais pose lui-même, lu seulement avec un jeton d'appareil (`natsume` : 403 tant que ses droits ne sont pas écrits) | `{ ok: true }`, ou le refus avec sa raison (liste plus bas) |
@@ -1155,19 +1155,29 @@ sequenceDiagram
   - Ranger à la main un mail que le modèle a rangé seul règle sa proposition (S4.14).
   - L'annulation relit Gmail d'abord : refusée si le mail a changé depuis (hors lu, important, catégories).
   - En lot, un mail après l'autre : un échec en cours laisse les premiers faits et journalisés.
-  - Archiver, corbeille, spam, étiquettes et lu n'émettent aucun événement : le core et les autres onglets ne
-    l'apprennent pas par eux. Archiver un mail déjà rangé ne change pas ses étiquettes : défaire passe alors.
-  - Le rangement émet un événement `mail.fact` d'importance `log`, jamais une notification.
+  - Chacun de ces gestes émet un événement `mail.fact` d'importance `log`, jamais une notification ; « lu, non
+    lu » n'en émet aucun. Un geste sans effet (archiver un mail déjà hors de la boîte de réception) laisse quand même
+    son traitement, sans changer les étiquettes ; défaire le refuse seulement si le mail a bougé depuis.
+  - **Les lignes de l'ancien journal.** Ranger, archiver, corbeille et spam laissent une ligne au Journal de
+    Lun'Acedia, qui porte le traitement. La sortie de corbeille et les étiquettes ne laissent que leur fait : elles
+    n'ont pas de ligne au Journal de l'écran, et se défont par le relais du core ou par leur numéro de traitement.
+  - **Défaire un geste dont le mail a bougé** (rejoué) : l'écran affiche « Le mail a changé depuis, annulation
+    refusée » sous la ligne du Journal ; le relais répond `{ ok: false }` avec le même texte. Rien n'est écrit.
+  - **Un lot** s'arrête devant un mail occupé et dit lequel, les mails déjà faits restant faits et défaisables (non
+    rejoué : la démo ne permet pas de tenir un mail occupé).
   - **Un rangement qui vient d'une demande confiée** (mise à jour le 01/12/2026, marche A de lun-docs#266, fusionnée
     le même jour, pas déployée) : la demande de Natsume a produit une carte, et c'est l'acceptation de cette carte, au core
     ou à l'écran du poste, qui range. Le fait écrit dit alors que la demande vient de Natsume, par une carte, et a la
     demande pour parent ; son origine est celle de l'agent, et la phrase se lit comme un rangement de l'agent, non « à la
     main ». Le core s'en sert pour régler une demande restée incertaine (« Constaté par <agent> : … », S2.13). Sans
     l'en-tête de Natsume, la carte garde la demande pour parent mais la cause reste celle de l'agent.
-- **Écart avec les décisions** : F5 : seul le rangement est signalé au core (par son fait). Les autres gestes d'un
-  mail, faits dans l'écran du satellite, ne le sont toujours nulle part.
-- **Preuve** : rejoué le 01/12 en local (plan de l'axe assistant, tâche 6), vrai core, vrai poste, Gmail simulé.
-- **Non vérifié** : Gmail réel ; la largeur téléphone. La synchronisation suivante émet-elle un `mail.changed` pour
+- **Écart avec les décisions** : F5 : seul « lu, non lu » n'est plus signalé nulle part au core.
+- **Preuve** : le 01/12, vrai core, vrai poste, Gmail simulé (rangement). Le 06/12, démo de Lun'Acedia seule : archiver,
+  corbeille et spam par les boutons de l'écran, défaire par « Annuler » et par le Journal ; sortie de corbeille,
+  étiquettes et le refus d'un mail qui a bougé par les routes de l'écran et du catalogue.
+- **Non vérifié** : Gmail réel ; la largeur téléphone (la fenêtre de Chrome n'a pas pris 390 px) ; la ligne au Journal
+  du core des cinq gestes (la démo n'est pas reliée au core) ; le lot qui bute sur un mail occupé ; aucune interface
+  d'étiquettes dans l'écran (le geste n'existe que par la route). La synchronisation suivante émet-elle un `mail.changed` pour
   un geste fait par Lun'Acedia elle-même ? Gmail ajoute une entrée d'historique, mais le cache est déjà à jour et la synchronisation ne compte
   « changé » que si les libellés diffèrent du cache (`server/src/gmail/sync.ts:196`) ; non rejoué.
 
