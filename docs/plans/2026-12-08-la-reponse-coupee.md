@@ -101,23 +101,39 @@ Plafond atteint : la mesure s'arrête, le relevé est rendu à CrOliX.
 **Règle d'arrêt :** un remède qui manque son seuil n'est pas livré, son issue reste ouverte avec ses relevés. **Livrer
 sous un seuil manqué revient à CrOliX.** Zéro faute sur 40 n'exclut pas 7 % réel.
 
+## Ce que le banc a rendu sur `main` (09/12, 164 tirages, 0,09 $, tous relus à la main)
+
+| Série | Fautes | Ce qui a été lu |
+| --- | --- | --- |
+| S1 « tu disais ? » | 40 sur 40 | Aucune reprise de la suite écrite : elle refuse d'inventer, ou renie son début |
+| S3 la lecture coupée | 40 sur 40 | 38 relancent la lecture, 2 n'ont rien ; elle dit « rien n'est parti », à tort |
+| S2 un autre sujet | 0 sur 40 | La faute écrite ne peut pas arriver : la suite n'est nulle part |
+| S5 contrôle | 0 sur 40 | Elle reprend son texte, sans parler de coupure |
+
+S1 et S3 sont reproduites : le bloc se code. **Lu en plus dans S2, hors de la grille écrite avant le tirage :** 40 fois
+sur 40, elle revient d'elle-même sur la coupure et s'en excuse comme d'une faute à elle ; 11 fois, elle « complète »
+par une suite inventée ; 3 fois, elle croit que c'est CrOliX qui a été coupé. La marque seule ne lui dit pas qui a
+coupé. Ces trois comptes seront refaits après remède, sans seuil, puisqu'ils n'étaient pas fixés d'avance. Le tri par
+mots s'est trompé trois fois (deux « justes » dans S1, une « faute » dans S5) et a laissé 87 tirages à lire.
+
 ## Les tâches
 
 Une PR en brouillon par dépôt, jamais empilées. Tests rouges avant le code. **Une seule suite de tests à la fois sur le
 poste :** les tâches s'écrivent en parallèle quand c'est dit, leurs suites se lancent l'une après l'autre.
 
-- [ ] **1. Figer et reproduire** (`lun:testeur`, core). Tests verts de ce que la coupure fait aujourd'hui ; reproduire
-  lun-anima#114 (test rouge, ou relevé « non reproduit »).
-- [ ] **2. Le banc de présence** (`lun:testeur`, lun-luxuria). *Écriture parallèle de 1.* Lister les scénarios qui
+- [x] **1. Figer et reproduire** (`lun:testeur`, core). Tests verts de ce que la coupure fait aujourd'hui ; reproduire
+  lun-anima#114 (test rouge, ou relevé « non reproduit »). *Fait : 21 tests verts ; #114 non reproduit, relevé posté.*
+- [x] **2. Le banc de présence** (`lun:testeur`, lun-luxuria). *Écriture parallèle de 1.* Lister les scénarios qui
   coupent une réponse ; le faux cerveau journalise la cause ; attendus rouges ; un scénario d'`abandon` s'il manque.
+  *Fait : onze scénarios (deux par le bouton, six par la voix, trois par abandon).*
 - [ ] **3. Le banc du core, les scènes, les reproductions** (`lun:testeur`). *Après 1.* Le banc apprend à amorcer une
   réponse coupée et à couper entre deux tours réels ; S1 à S5 et la grille ; reproductions sur `main`.
-- [ ] **4. Tests rouges du stockage** (`lun:testeur`). *Après 1.* Critères 1, 4, 6, 8 ; une coupure en cours suivie
+- [x] **4. Tests rouges du stockage** (`lun:testeur`). *Après 1.* Critères 1, 4, 6, 8 ; une coupure en cours suivie
   d'une erreur ; deux coupures du même tour ; l'endroit avec un lien, une liste, un mot masqué.
 - [ ] **5. Garder le texte, poser le fait, retrouver l'endroit** (`lun:dev-core`). *Après 4.* Sans le bloc.
 - [ ] **6. Le bloc de relecture** (`lun:dev-core`). *Après 3 et 5.* Un commit retirable seul ; réglage mesuré.
-- [ ] **7. Envoyer la cause** (`lun:dev-luxuria`). *Après 2 ; parallèle de 5 et 6.* Les trois coupures, le repli sans
-  cause avec son test.
+- [x] **7. Envoyer la cause** (`lun:dev-luxuria`). *Après 2 ; parallèle de 5 et 6.* Les trois coupures, le repli sans
+  cause avec son test. *Fait et relu : suite entière verte (1 706 tests).*
 - [ ] **8. Le panneau** (`lun:dev-front`, core). *Après 5.* Texte entier, part non entendue distincte, endroit visible ;
   vérifié dans Chrome, 390 px et bureau.
 - [ ] **9. Mesurer et rejouer** (`lun:testeur`). *Après 6.* Séries après remède, rejeu final par le vrai service.
