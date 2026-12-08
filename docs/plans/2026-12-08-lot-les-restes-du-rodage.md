@@ -61,11 +61,13 @@ Chaque constat est un **fait**, lu par Claude sur l'instance ou dans le code de 
 
 ## Les remèdes
 
-**A, premier remède, non retenu : aucun nombre de cartes dans la phrase ni dans les notes.** La consigne de l'appel du matin gagne une ligne,
+**A, premier remède, non retenu : aucun nombre de cartes dans la phrase ni dans les notes.** La consigne de l'appel du
+matin gagne une ligne,
 sœur de celle des dates : le nombre de cartes change dans la journée, il ne s'écrit ni dans les notes ni dans la
 phrase. C'est le remède lui-même, mesuré, pas une règle ajoutée pour en sauver un autre.
 
-*Écarté d'abord, retenu ensuite (voir « Ce que le banc a rendu ») : donner à cet appel le compte du code.* La phrase et la lettre s'accorderaient à 07:30, mais le nombre
+*Écarté d'abord, retenu ensuite (voir « Ce que le banc a rendu ») : donner à cet appel le compte du code.* La phrase
+et la lettre s'accorderaient à 07:30, mais le nombre
 entrerait plus souvent dans les notes de la journée et y vieillirait, face au nombre vivant : deux nombres en
 conversation. C'est l'état périmé que le lot « le fil à jour » vient de retirer.
 
