@@ -8,9 +8,9 @@
 > version pour tester en prod. Toute preuve se fait en local. **Chaque dépense se dit d'abord.** Au plus simple.
 >
 > **Niveau proposé :** `niveau:standard`.
-> **État :** validé par CrOliX le 08/12, mesuré le jour même (0,15 $). Les deux écarts se reproduisent. B tient.
-> Pour A, la ligne de consigne ne tient pas ; le compte donné, mesuré ensuite sur décision de CrOliX, tient. Les
-> deux partent au code.
+> **État :** validé par CrOliX le 08/12, mesuré et codé le jour même (0,22 $). B tient. Pour A, la ligne de
+> consigne ne tient pas ; le compte donné, mesuré ensuite sur décision de CrOliX, tient. Livré en brouillon par la
+> PR privée lun-anima#256 ; aucune version demandée.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -157,6 +157,29 @@ d'importance basse, et combien le point en montre. Vingt tirages par base.
 
 **Ce qui suit.** A (le compte donné) et B sont codés. La ligne de consigne de A n'est pas livrée.
 
+## Ce que le code a rendu
+
+Rejoué le 08/12 sur le code de la branche, même banc. Total du lot : 304 tirages, **0,22 $** sur un plafond de
+0,50 $. Toutes les phrases et toutes les réponses sont lues en entier par Claude.
+
+| Point | Base ou scène | `main` | Sur le code |
+|---|---|---|---|
+| A, la phrase dit un nombre autre que celui de la lettre | sans souvenir qui parle de cartes | 7 | 0 |
+| A | avec un souvenir de la veille | 20 | 0 |
+| A | avec des piles (six au compte, cinq titres montrés) | non joué | 0 |
+| B, elle ignore la chose déjà faite | une chose faite au retour, puis la carte refusée | 20 | 0 |
+| B, non-régression | la scène de la tâche du lot « le fil à jour » | | 0 |
+
+**La relecture du code** (`lun:reviewer`) n'a rien rendu de bloquant. Corrigé à sa suite, sans rejeu au banc :
+- une relance du matin dans la journée garde le compte de la lettre (elle aurait écrit une phrase au compte du
+  moment, face à une lettre inchangée) ;
+- une carte rendue réglée sans titre lisible est écartée (elle aurait fait perdre toute la réponse du poste) ;
+- au-delà de dix cartes rendues réglées, dix sont nommées et le reste est compté.
+
+**Ce qui reste ouvert, en issue privée (lun-anima#255).** Quand le point montre plus de titres que le compte (une
+pile seule), la ligne ne dit pas pourquoi : non mesuré. La phrase reste affichée jusqu'au lendemain avec son
+nombre de 07:30. Des tests manquent sur deux cas que le code traite.
+
 ## Critères de fin
 
 1. Chaque point reproduit tient ses seuils. Un point non reproduit ou qui manque son seuil n'est pas livré ;
@@ -182,10 +205,10 @@ Une branche et une PR du core, en brouillon, aucune version demandée : le lot a
 
 - [x] **1. A, étape 0, puis étape 1 si l'écart se reproduit** (Claude). *Reproduit ; la ligne manque ses seuils.*
 - [x] **2. B, étape 0, puis étape 1 et la non-régression si l'écart se reproduit** (Claude). *Reproduit ; tient.*
-- [ ] **3. Les tests rouges des remèdes retenus, puis leur code** (`lun:testeur`, puis `lun:dev-core`).
-- [ ] **4. Rejouer sur le vrai code** (Claude).
-- [ ] **5. Relire** (`lun:reviewer`).
-- [ ] **6. Livrer en brouillon** (Claude) : PR liée à ce plan et aux deux issues ; plan coché, relevés compris.
+- [x] **3. Les tests rouges des remèdes retenus, puis leur code** (`lun:testeur`, puis `lun:dev-core`).
+- [x] **4. Rejouer sur le vrai code** (Claude).
+- [x] **5. Relire** (`lun:reviewer`) : rien de bloquant, trois corrections.
+- [x] **6. Livrer en brouillon** (Claude) : PR liée à ce plan et aux deux issues ; plan coché, relevés compris.
 
 ## Les objections du contradicteur
 
