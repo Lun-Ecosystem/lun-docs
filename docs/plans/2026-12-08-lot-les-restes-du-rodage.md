@@ -8,8 +8,8 @@
 > version pour tester en prod. Toute preuve se fait en local. **Chaque dépense se dit d'abord.** Au plus simple.
 >
 > **Niveau proposé :** `niveau:standard`.
-> **État :** brouillon du 08/12, attaqué par le contradicteur, à valider par CrOliX (un point, en bas). Rien n'est
-> codé ni dépensé.
+> **État :** validé par CrOliX le 08/12, mesuré le jour même (0,10 $). Les deux écarts se reproduisent. B tient et
+> part au code. Le remède de A (une ligne de consigne) ne tient pas : par la règle d'arrêt, il n'est pas livré.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -105,6 +105,42 @@ fait l'instance, ni ce que les postes réels rendent : le poste simulé choisit 
 0,16 $. B : 60 tirages à 0,0005 $, 0,03 $. Rejeu sur le vrai code : 0,10 $. **Estimé 0,30 $, plafond 0,50 $.**
 Chaque série est annoncée avant d'être jouée.
 
+## Ce que le banc a rendu
+
+Joué le 08/12 sur `main` (la version en service), au modèle du rodage : 141 tirages, **0,10 $**. Un tirage du
+matin coûte 0,0009 $, moitié moins que l'estimation. Toutes les phrases et toutes les réponses sont lues en entier
+par Claude ; pour les notes, les phrases qui portent un nombre sont lues, pas chaque note en entier.
+
+**A, l'appel du matin, vingt tirages par case.** Sur les deux bases, la lettre dit « 7 cartes à trancher ».
+
+| Base | Sur `main` : la phrase dit un nombre | Sur `main` : les notes | Avec la ligne : la phrase | Avec la ligne : les notes |
+|---|---|---|---|---|
+| Sans souvenir qui parle de cartes | 7, toujours « cinq mails » | 20 | 1 | 16 |
+| Avec un souvenir de la veille (« il lui restait six cartes ») | 20, toujours « six cartes » | 20 | 16 | 20 |
+
+- **Deux sources, toutes deux fausses.** « Cinq » : le modèle compte les cinq éléments qu'on lui montre du point,
+  quand sept cartes attendent. « Six » : il redit comme de ce matin le nombre d'un souvenir de la veille. C'est la
+  forme vue sur l'instance le 08/12 (« Six cartes t'attendent encore »).
+- **La ligne de consigne ne tient pas.** Elle retient le compte du point dans la phrase (1 sur 20), pas dans les
+  notes (16), et rien face au souvenir (16 et 20). Seuils manqués : le remède n'est pas livré.
+- La base « avec » porte un souvenir écrit par Claude pour inviter l'écart : elle montre le mécanisme, pas sa
+  fréquence.
+
+**B, la demande, vingt tirages par case.**
+
+| Scène | `main` | Avec le remède | Seuil (deux au plus) |
+|---|---|---|---|
+| Une chose faite au retour, puis la carte refusée : elle ignore que la chose est faite | 20 | 0 | tenu |
+| Non-régression : la scène de la tâche du lot « le fil à jour » | | 0 | tenu |
+
+Sur `main`, les vingt réponses disent ne pas savoir si l'événement est créé, et la plupart proposent de le
+redemander. C'est un recul du lot « le fil à jour », en service depuis le 07/12.
+
+**Ce qui suit.** B est codé. Pour A, la règle d'arrêt s'applique : aucune règle de plus pour sauver la ligne. Ce
+qui reste possible, hors de ce qui a été validé, et à trancher par CrOliX : donner à cet appel le compte du code
+(écarté plus haut parce qu'il ferait entrer un nombre dans les notes ; or elles en portent déjà un, vingt fois sur
+vingt), ou laisser l'issue ouverte avec ces relevés.
+
 ## Critères de fin
 
 1. Chaque point reproduit tient ses seuils. Un point non reproduit ou qui manque son seuil n'est pas livré ;
@@ -127,8 +163,8 @@ CrOliX.
 
 Une branche et une PR du core, en brouillon, aucune version demandée : le lot attend sur `main`.
 
-- [ ] **1. A, étape 0, puis étape 1 si l'écart se reproduit** (Claude).
-- [ ] **2. B, étape 0, puis étape 1 et la non-régression si l'écart se reproduit** (Claude).
+- [x] **1. A, étape 0, puis étape 1 si l'écart se reproduit** (Claude). *Reproduit ; la ligne manque ses seuils.*
+- [x] **2. B, étape 0, puis étape 1 et la non-régression si l'écart se reproduit** (Claude). *Reproduit ; tient.*
 - [ ] **3. Les tests rouges des remèdes retenus, puis leur code** (`lun:testeur`, puis `lun:dev-core`).
 - [ ] **4. Rejouer sur le vrai code** (Claude).
 - [ ] **5. Relire** (`lun:reviewer`).
@@ -154,7 +190,7 @@ Passage du 08/12 (`lun:plan-challenger`). Claude a relu dans le code chaque fait
 
 ## Le point à trancher par CrOliX
 
-Un seul : **valider les deux remèdes, leur mesure et leur dépense** (0,30 $ estimés, plafond 0,50 $). Le remède A
+**Tranché le 08/12 : validé.** Le point était : **valider les deux remèdes, leur mesure et leur dépense** (0,30 $ estimés, plafond 0,50 $). Le remède A
 ajoute une ligne à la consigne de l'appel du matin.
 
 ## Non vérifié
