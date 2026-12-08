@@ -12,8 +12,9 @@
 > **Niveau proposé :** `niveau:standard` pour la partie 2 (un texte et un champ optionnel), `niveau:critique` pour la
 > partie 3a (des écritures de mails sur une instance en rodage).
 >
-> **État :** brouillon du 06/12, écrit par Claude, **à valider par CrOliX** (points P1 à P7). Rien n'est codé. Le plan
-> ne décrit que des comportements vus de l'extérieur : le détail des dépôts privés est dans leurs issues.
+> **État :** validé et exécuté. La partie 2 est fusionnée le 06/12 ; la partie 3a est en service depuis le 06/12
+> (Lun'Acedia 0.8.0) et sa recette est jouée sur l'instance les 06 et 08/12 (voir « Ce que la recette a montré »).
+> Le plan ne décrit que des comportements vus de l'extérieur : le détail des dépôts privés est dans leurs issues.
 >
 > **Ce que Claude a relu, et comment.** Le cadrage et les plans ont été relus en entier. Le code de Lun'Acedia (0.7.1)
 > et du core (version 0.7.1 du worktree de graphe) a été relu par le graphe puis par les fichiers. **Chaque constat est
@@ -304,8 +305,34 @@ Chaque tâche de code commence par ses tests, rouges. Le graphe se lit avant tou
   ligne au Journal du core, défaire depuis l'écran puis depuis le core, un mail qui bouge entre les deux. Le mode démo
   écrit aujourd'hui des gestes à côté : il passe par le module ou sa liste de permis le dit. Écrits : fiche de flux « mails
   entrants » (04), cocher ce plan et la suite.
-- [ ] **10. Livrer** (`lun:livreur`). PR en brouillon par dépôt, liées à ce plan. **Pas de version, pas de
+- [x] **10. Livrer** (`lun:livreur`). PR en brouillon par dépôt, liées à ce plan. **Pas de version, pas de
   déploiement.** Sur demande de CrOliX : sauvegarde des bases, version, déploiement, recette (critère 16).
+  *Fait : version et déploiement le 06/12 sur sa demande, base copiée avant ; recette les 06 et 08/12.*
+
+## Ce que la recette a montré
+
+Jouée par Claude sur l'instance, à la demande de CrOliX, sur de vrais mails sans importance : le 06/12 au soir
+après le déploiement, puis le 08/12 pour le spam (Lun'Acedia 0.8.1, core 0.7.3).
+
+| Geste | Résultat |
+|---|---|
+| Archiver à l'écran, puis annuler depuis le Journal du tri | **Tenu** (06/12) : ligne barrée « annulé », mail revenu en réception |
+| Corbeille à l'écran, puis annuler depuis le Journal du tri | **Tenu** (06/12) : message « Mis à la corbeille, Annuler », ligne barrée, mail revenu |
+| Spam à l'écran, puis annuler depuis le Journal du tri | **Tenu** (08/12) : « Signalé comme spam », ligne « Envoyé en Spam, à la main », puis « annulé », mail revenu en réception avec sa proposition |
+| Le Journal du core | **Tenu** : une ligne par geste, l'annulation reliée au geste qu'elle défait (« défait par », « défait ») |
+| La carte du mail au core | La proposition de tri du mail signalé passe à « Retirée » ; après l'annulation elle revient au Bureau |
+| Poser une étiquette à la main | **Non joué** : l'écran n'a pas ce geste ; il n'existe que par l'agent et le tri |
+| Défaire depuis le core | **Non joué** : le panneau du core n'a pas de bouton pour défaire ; le cadrage le place à l'étape suivante |
+| Un mail qui a bougé refuse | **Non joué** sur l'instance : prouvé par les tests seulement |
+
+**Vu à côté, en issue privée du core.** Après l'annulation, la carte revient au Bureau mais sa ligne du Journal
+reste « Retirée ».
+
+**Deux effets du passage, dits à CrOliX.** Le mail de l'essai a été ouvert, donc lu. Signaler un vrai expéditeur
+comme spam, même annulé aussitôt, peut peser sur le filtre de la messagerie : à surveiller pour cet expéditeur.
+
+Le critère 16 est tenu pour ce que l'écran permet ; les trois lignes « non joué » restent à faire avec l'étape qui
+leur donnera un geste.
 
 ## La dépense
 
