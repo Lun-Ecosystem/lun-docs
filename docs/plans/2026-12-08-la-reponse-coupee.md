@@ -8,7 +8,7 @@
 > de plus ; Natsume relit ce qu'elle a dit comme dit, et la suite comme ce qu'elle allait dire ; la part non dite ne
 > nourrit pas la mémoire durable. Core et Lun'Luxuria. Mesure contre le vrai modèle, 0,50 $ au plus, dépenses annoncées.
 > Preuve locale : aucune version, aucun déploiement. Ce que seule l'oreille juge va dans une liste pour le desktop.
-> **Niveau :** `niveau:critique`. **État :** contesté le 08/12, objections intégrées ci-dessous ; à valider par CrOliX.
+> **Niveau :** `niveau:critique`. **État :** contesté puis validé par CrOliX le 08/12 (« je valide »).
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
@@ -141,7 +141,7 @@ cas naît d'une double réponse, exclue par le cadre, et le dire au core annuler
 **Lectures du cadre, à corriger par CrOliX si elles sont fausses.** « L'app » est le panneau du core : le fil de
 Lun'Luxuria et son mode seul ne changent pas, ils montrent ce qui a été dit, comme aujourd'hui.
 
-## Le point à trancher par CrOliX
+## Le point tranché par CrOliX (08/12 : la recommandation)
 
 **Une réponse jamais entendue se voit-elle au panneau ?** *Sources :* le code (cachée aujourd'hui) ; OpenAmika marque
 le tour coupé (`brain/PROTOCOL.md:37`) et ne le met pas dans sa mémoire durable (`brain/f_memory.py:680`). *Contexte :*
