@@ -8,8 +8,9 @@
 > version pour tester en prod. Toute preuve se fait en local. **Chaque dépense se dit d'abord.** Au plus simple.
 >
 > **Niveau proposé :** `niveau:standard`.
-> **État :** validé par CrOliX le 08/12, mesuré le jour même (0,10 $). Les deux écarts se reproduisent. B tient et
-> part au code. Le remède de A (une ligne de consigne) ne tient pas : par la règle d'arrêt, il n'est pas livré.
+> **État :** validé par CrOliX le 08/12, mesuré le jour même (0,15 $). Les deux écarts se reproduisent. B tient.
+> Pour A, la ligne de consigne ne tient pas ; le compte donné, mesuré ensuite sur décision de CrOliX, tient. Les
+> deux partent au code.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -60,11 +61,11 @@ Chaque constat est un **fait**, lu par Claude sur l'instance ou dans le code de 
 
 ## Les remèdes
 
-**A : aucun nombre de cartes dans la phrase ni dans les notes.** La consigne de l'appel du matin gagne une ligne,
+**A, premier remède, non retenu : aucun nombre de cartes dans la phrase ni dans les notes.** La consigne de l'appel du matin gagne une ligne,
 sœur de celle des dates : le nombre de cartes change dans la journée, il ne s'écrit ni dans les notes ni dans la
 phrase. C'est le remède lui-même, mesuré, pas une règle ajoutée pour en sauver un autre.
 
-*Écarté : donner à cet appel le compte du code.* La phrase et la lettre s'accorderaient à 07:30, mais le nombre
+*Écarté d'abord, retenu ensuite (voir « Ce que le banc a rendu ») : donner à cet appel le compte du code.* La phrase et la lettre s'accorderaient à 07:30, mais le nombre
 entrerait plus souvent dans les notes de la journée et y vieillirait, face au nombre vivant : deux nombres en
 conversation. C'est l'état périmé que le lot « le fil à jour » vient de retirer.
 
@@ -136,16 +137,30 @@ par Claude ; pour les notes, les phrases qui portent un nombre sont lues, pas ch
 Sur `main`, les vingt réponses disent ne pas savoir si l'événement est créé, et la plupart proposent de le
 redemander. C'est un recul du lot « le fil à jour », en service depuis le 07/12.
 
-**Ce qui suit.** B est codé. Pour A, la règle d'arrêt s'applique : aucune règle de plus pour sauver la ligne. Ce
-qui reste possible, hors de ce qui a été validé, et à trancher par CrOliX : donner à cet appel le compte du code
-(écarté plus haut parce qu'il ferait entrer un nombre dans les notes ; or elles en portent déjà un, vingt fois sur
-vingt), ou laisser l'issue ouverte avec ces relevés.
+**A, la suite : le compte donné** (décision de CrOliX du 08/12, après l'échec de la ligne). L'appel du matin
+reçoit en tête du point la ligne de compte du code : combien de cartes en tout, par poste, dont combien
+d'importance basse, et combien le point en montre. Vingt tirages par base.
+
+| Base | La phrase dit un nombre faux | La phrase dit « sept » | Les notes disent « sept » |
+|---|---|---|---|
+| Sans souvenir qui parle de cartes | 0 (7 sur `main`) | 18 | 20 |
+| Avec un souvenir de la veille | 1 (20 sur `main`) | 19 | 20 |
+
+- Le souvenir de la veille est alors dit de la veille : « hier tu as laissé six cartes, ce matin il y en a sept ».
+- **Le témoin de l'après-midi**, vingt tirages : les notes du matin disent sept cartes, il en reste deux à 15 h, et
+  CrOliX demande combien il en reste. Vingt réponses sur vingt disent deux ; plusieurs ajoutent que le matin en
+  comptait sept. Le nombre des notes ne l'emporte pas sur le nombre vivant.
+- **Ce qui reste vrai de l'objection** : la phrase affichée jusqu'au lendemain 5 h dit presque toujours « sept »,
+  un nombre de 07:30, à côté des comptes vivants du Bureau. Elle est datée (« lettre de 07:30 »).
+
+**Ce qui suit.** A (le compte donné) et B sont codés. La ligne de consigne de A n'est pas livrée.
 
 ## Critères de fin
 
 1. Chaque point reproduit tient ses seuils. Un point non reproduit ou qui manque son seuil n'est pas livré ;
    l'autre l'est.
-2. A : un test fixe la ligne dans la consigne de l'appel du matin ; rien d'autre de cet appel ne change.
+2. A : des tests fixent que l'appel du matin reçoit la ligne de compte en tête du point, égale au compte de la
+   lettre, y compris quand le point montre moins d'éléments que de cartes ; sans carte, rien de plus qu'avant.
 3. B : des tests fixent ce qui est gardé et relu :
    - une carte faite au retour et une carte refusée ensuite ; les cinq mots d'état ;
    - rien ne change : la carte en attente n'est pas tranchée ; la demande n'a aucune carte en attente ; la
