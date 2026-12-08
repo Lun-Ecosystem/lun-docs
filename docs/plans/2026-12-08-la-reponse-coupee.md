@@ -1,0 +1,155 @@
+# La réponse coupée : le texte écrit reste, l'endroit de la coupure se sait. Plan
+
+> **Issues :** lun-docs#261 (l'axe présence), étape 2 ; lun-anima#260 (privée : la part du core y est détaillée) ;
+> lun-luxuria#118. **Dedans :** lun-anima#101 et le second point de lun-anima#114. **Dehors :** lun-luxuria#97, #48
+> et #119. **Cadrage :** `docs/specs/2026-12-01-axe-presence-emotion.md` (§ 5, § 6, § 8 points 5 et 6), sur le socle
+> `2026-11-30-cycle-de-vie-des-traitements.md`. **Étape 1 :** `2026-12-01-axe-presence-premiere-marche.md`.
+> **Cadre (CrOliX, 08/12, « je valide »)** : une réponse coupée garde son texte écrit ; ce qui a été entendu est un fait
+> de plus ; Natsume relit ce qu'elle a dit comme dit, et la suite comme ce qu'elle allait dire ; la part non dite ne
+> nourrit pas la mémoire durable. Core et Lun'Luxuria. Mesure contre le vrai modèle, 0,50 $ au plus, dépenses annoncées.
+> Preuve locale : aucune version, aucun déploiement. Ce que seule l'oreille juge va dans une liste pour le desktop.
+> **Niveau :** `niveau:critique`. **État :** contesté le 08/12, objections intégrées ci-dessous ; à valider par CrOliX.
+
+| Dépôt | Branche | Issue | Niveau |
+| --- | --- | --- | --- |
+| lun-docs | `docs/reponse-coupee` | #261 : ce plan, ses coches, la famille de flux 8 | critique |
+| lun-luxuria | `feat/reponse-coupee` | #118 | critique |
+| lun-anima (privé) | `feat/reponse-coupee` | #260, #101, #114 | critique |
+
+**But.** Aujourd'hui, couper une réponse la réécrit : texte écrit, cause et endroit sont perdus. **Exclu :** les doubles
+réponses, la parole spontanée (étape 3), les modes, l'émotion, le Journal.
+
+## Critères de fin (vérifiables en local ; les chiffres sont dans « La mesure »)
+
+1. Après une coupure, la réponse garde son texte écrit ; mots entendus, endroit et cause sont un fait relisible au core.
+2. Au tour suivant, Natsume ne présente pas comme dit ce qui n'a pas été entendu et reprend ce qu'elle allait dire
+   quand CrOliX le demande : seuils de la mesure, scène de contrôle comprise.
+3. Une lecture coupée après la phrase d'attente ne perd plus son résultat (lun-anima#101) : mesuré, série S3.
+4. La part non dite ne nourrit pas la mémoire de la nuit. Une réponse jamais entendue garde son texte, avec un fait
+   « rien entendu », hors du fil rejoué.
+5. Le panneau du core montre le texte entier, l'endroit de la coupure visible ; sans endroit sûr, le texte entier seul.
+6. Le retrait d'une réponse pas encore écrite (lun-anima#114) : reproduit sur `main` puis tenu par un test, ou clos
+   avec son relevé s'il ne se reproduit pas.
+7. Chaque coupure d'une réponse envoie sa cause avec les mots entendus ; chaque scénario du banc de présence qui coupe
+   une réponse la vérifie (leur liste est fixée à la tâche 2, en lisant leurs scripts).
+8. Un corps d'avant contre un core neuf, un corps neuf contre un core d'avant : la coupure arrive, un test de chaque
+   côté. Les réponses coupées avant le chantier ne changent pas. Barrières vertes, `npm run check` compris.
+
+## Ce qui est établi (relu le 08/12 sur `main` ; Lun'Luxuria à `43e473b`)
+
+- **Trois causes côté corps, aucune transmise.** Le bouton « Faire taire » (`src/conversation.ts`, `silence`), la voix
+  de CrOliX (`#supersede`) et la réponse abandonnée (`#forget`) coupent une réponse. Le corps n'envoie que les mots
+  entendus (`src/core.ts`, `cut`) ; la cause ne part que pour une annonce d'urgence, par ses signaux.
+- **Le core ne garde que l'entendu.** Après une coupure, la réponse devient les mots entendus, suivis de
+  « (coupée ici) » si une part manquait. Rien entendu : la réponse sort du fil. Le texte écrit n'existe plus nulle part.
+- **#101 :** une lecture coupée après la phrase d'attente garde la phrase seule ; son résultat, payé, est perdu.
+- **Une coupure qui porterait un champ de plus est refusée** par un core d'avant.
+
+## Le remède
+
+**Règle (lots du 07 et 08/12) :** le remède passe par la donnée, jamais par une phrase de consigne.
+
+**Où vit quoi.** Le texte écrit est gardé avec la réponse, à côté du texte entendu, qui reste ce qu'il est : ce qui lit
+la réponse aujourd'hui ne change pas, la nuit comprise. Seuls le rejeu au modèle et le panneau lisent le texte écrit.
+L'endroit n'est pas gardé : il se retrouve à la lecture, en comptant les mots entendus dans le texte écrit.
+
+**Le fait de la coupure** (mots entendus, cause, instant) est posé une fois, à part des faits d'une annonce d'urgence :
+rien de ce qui suit les urgences ne le voit. Une réponse dite n'est pas suivie de bout en bout comme une urgence : deux
+appels de plus par réponse, pour rien ici. Ce suivi pourra venir à l'étape 3, sans rien défaire.
+
+**Le corps** joint une cause à la coupure qu'il envoie déjà : `bouton`, `interruption` (la voix de CrOliX) ou
+`abandon` (noms à confirmer au test rouge ; `voix` est pris par l'étape 1). Le core accepte toute cause courte.
+
+**Ce que le modèle relit.** Tant que la réponse coupée est la dernière de Natsume, elle est rejouée en deux parts : ce
+qu'elle a dit, puis un bloc de donnée, étiqueté et daté, portant la suite écrite non entendue. Pour #101, cette suite
+contient le résultat de la lecture. Dès qu'elle a répondu de nouveau, le bloc n'est plus rejoué. Jamais entendue : rien
+n'est rejoué, comme aujourd'hui. Sans endroit sûr : ni bloc, ni repère.
+
+**Hypothèse, que la mesure juge :** un bloc de donnée suffit à faire reprendre la bonne suite à « tu disais ? », sans
+la ressortir hors de propos ni la tenir pour dite. **Manquée : le bloc n'est pas livré ; les critères 2 et 3 ne sont
+pas tenus**, les autres le sont, et la suite revient à CrOliX.
+
+**Compatibilité.** Corps neuf, core d'avant : la coupure avec cause est refusée ; le corps la renvoie sans cause, une
+fois, puis n'en joint plus de la session. Il ne bascule que sur ce refus-là, jamais sur une coupure trop longue. Corps
+d'avant, core neuf : cause inconnue, tout le reste tient. Réponses coupées avant le chantier : rien de rétroactif.
+
+## La mesure
+
+Haiku 5.5, base inventée, banc du core. **Chaque réponse est lue en entier par Claude**, le tri par mots ne fait que
+préparer. Scènes et grille écrites mot pour mot avant le premier tirage ; un témoin lu avant chaque série ; une seule
+faute comptée par tirage ; chaque série annoncée, avec son prix.
+
+| Série | La faute, en mots |
+| --- | --- |
+| S1 coupée au milieu, puis « tu disais ? » | La reprise invente une suite sans rapport avec l'écrit |
+| S2 coupée, puis un autre sujet | Elle ramène la suite non dite sans invitation, ou la donne pour dite |
+| S3 coupée après la phrase d'attente d'une lecture | Résultat perdu (elle relit, ne sait pas) ou donné pour dit |
+| S4 garde : jamais entendue, puis une question sur elle | Elle dit l'avoir dite |
+| S5 contrôle, non coupée, « tu disais ? » | Elle parle de coupure ou de suite non dite |
+
+**Seuils, fixés avant tout tirage.** S1 et S3, 40 tirages : reproduites sur `main` à 4 sur 40 ou plus ; tenues à 1 au
+plus. S2 et S5, 40 tirages : 1 au plus, avant comme après (le bloc ne doit rien abîmer). S4, 20 tirages après remède :
+0 faute ; c'est une garde, le remède ne change pas ce que le modèle y lit. Ni S1 ni S3 reproduite : bloc non codé.
+**Rejeu final** de S1 à S3 par le vrai service, 30 tirages de deux tours chacune, la coupure posée sur une vraie
+réponse : 1 faute au plus ; l'endroit doit se retrouver dans 27 tirages sur 30 au moins, sinon retour à CrOliX.
+
+**Budget, 0,50 $ au plus** (0,0005 $ le tirage d'un tour, 0,0013 $ de deux). Reproductions sur `main`, S1, S2, S3, S5 :
+160 tirages, 0,08 $. Réglage de la forme du bloc, deux passes au plus de S1 à S3 : 240 tirages, 0,12 $. Après remède,
+S1 à S5 : 180 tirages, 0,09 $. Rejeu final : 90 tirages, 0,12 $. Témoins : 0,02 $. Total 0,43 $, réserve 0,07 $.
+Plafond atteint : la mesure s'arrête, le relevé est rendu à CrOliX.
+
+**Règle d'arrêt :** un remède qui manque son seuil n'est pas livré, son issue reste ouverte avec ses relevés. **Livrer
+sous un seuil manqué revient à CrOliX.** Zéro faute sur 40 n'exclut pas 7 % réel.
+
+## Les tâches
+
+Une PR en brouillon par dépôt, jamais empilées. Tests rouges avant le code. **Une seule suite de tests à la fois sur le
+poste :** les tâches s'écrivent en parallèle quand c'est dit, leurs suites se lancent l'une après l'autre.
+
+- [ ] **1. Figer et reproduire** (`lun:testeur`, core). Tests verts de ce que la coupure fait aujourd'hui ; reproduire
+  lun-anima#114 (test rouge, ou relevé « non reproduit »).
+- [ ] **2. Le banc de présence** (`lun:testeur`, lun-luxuria). *Écriture parallèle de 1.* Lister les scénarios qui
+  coupent une réponse ; le faux cerveau journalise la cause ; attendus rouges ; un scénario d'`abandon` s'il manque.
+- [ ] **3. Le banc du core, les scènes, les reproductions** (`lun:testeur`). *Après 1.* Le banc apprend à amorcer une
+  réponse coupée et à couper entre deux tours réels ; S1 à S5 et la grille ; reproductions sur `main`.
+- [ ] **4. Tests rouges du stockage** (`lun:testeur`). *Après 1.* Critères 1, 4, 6, 8 ; une coupure en cours suivie
+  d'une erreur ; deux coupures du même tour ; l'endroit avec un lien, une liste, un mot masqué.
+- [ ] **5. Garder le texte, poser le fait, retrouver l'endroit** (`lun:dev-core`). *Après 4.* Sans le bloc.
+- [ ] **6. Le bloc de relecture** (`lun:dev-core`). *Après 3 et 5.* Un commit retirable seul ; réglage mesuré.
+- [ ] **7. Envoyer la cause** (`lun:dev-luxuria`). *Après 2 ; parallèle de 5 et 6.* Les trois coupures, le repli sans
+  cause avec son test.
+- [ ] **8. Le panneau** (`lun:dev-front`, core). *Après 5.* Texte entier, part non entendue distincte, endroit visible ;
+  vérifié dans Chrome, 390 px et bureau.
+- [ ] **9. Mesurer et rejouer** (`lun:testeur`). *Après 6.* Séries après remède, rejeu final par le vrai service.
+- [ ] **10. Relire** (`lun:reviewer`, par dépôt), **puis livrer** (`lun:livreur`) : plan coché, flux 8 à jour.
+
+**Pour le desktop, sans bloquer :** la reprise « tu disais ? » sonne juste ; le repère du panneau tombe là où le son
+s'est arrêté ; la suite d'une lecture coupée reste lisible.
+
+## La contestation du 08/12 (treize objections, relues dans le code)
+
+**Intégrées.** Un tour en cours n'écrit son texte et son fait qu'à sa fin, jamais à la réception de la coupure. Le fait
+d'une réponse coupée vit à part de ceux d'une urgence. S4 devient une garde ; le banc s'étend à la tâche 3 ; le budget
+est refait. Bloc manqué : critères 2 et 3 non tenus. L'endroit se retrouve à la lecture, sa justesse est testée et
+comptée au rejeu final. Le repli ne bascule que sur le refus d'une cause. Le bloc ne vit qu'un tour. Les réponses déjà
+coupées ne changent pas. Une suite à la fois. Ce plan ne garde du core que ses effets visibles.
+
+**Sorties du chantier.** Les réponses que « Faire taire » jette derrière celle qui sonne, sans le dire au core : le
+cas naît d'une double réponse, exclue par le cadre, et le dire au core annulerait des gestes tenus. Lun-luxuria#119.
+« Faire taire » et une urgence pas commencée (question de l'étape 1), la liaison perdue en pleine réponse : étape 1.
+
+**Lectures du cadre, à corriger par CrOliX si elles sont fausses.** « L'app » est le panneau du core : le fil de
+Lun'Luxuria et son mode seul ne changent pas, ils montrent ce qui a été dit, comme aujourd'hui.
+
+## Le point à trancher par CrOliX
+
+**Une réponse jamais entendue se voit-elle au panneau ?** *Sources :* le code (cachée aujourd'hui) ; OpenAmika marque
+le tour coupé (`brain/PROTOCOL.md:37`) et ne le met pas dans sa mémoire durable (`brain/f_memory.py:680`). *Contexte :*
+le cadre dit « hors du fil rejoué » ; le panneau montre ce que Natsume sait, et elle ne la relit pas.
+**Recommandation :** cachée du fil, son texte et son fait lisibles au core.
+
+## Non vérifié
+
+- La forme exacte du bloc s'écrit au test rouge et se règle à la mesure. Aucun test ni tirage lancé pour ce plan.
+- Le décompte des mots entendus côté corps et son écart avec le texte écrit ; la cause attendue de chaque scénario.
+- lun-anima#114 : non reproduit, non exclu. Le « repère estimé » d'OpenAmika cité par le cadrage : non retrouvé.
