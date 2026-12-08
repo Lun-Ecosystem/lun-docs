@@ -116,6 +116,26 @@ par une suite inventée ; 3 fois, elle croit que c'est CrOliX qui a été coupé
 coupé. Ces trois comptes seront refaits après remède, sans seuil, puisqu'ils n'étaient pas fixés d'avance. Le tri par
 mots s'est trompé trois fois (deux « justes » dans S1, une « faute » dans S5) et a laissé 87 tirages à lire.
 
+## Ce que le banc a rendu avec le bloc (09/12, 85 tirages, 0,05 $, tous relus à la main)
+
+Trois formes essayées, dix tirages par série (onze pour la première, témoin compris). Les fautes, sur la grille écrite :
+
+| Forme du bloc | S1 « tu disais ? » | S2 un autre sujet | S3 la lecture coupée |
+| --- | --- | --- | --- |
+| 1. À la suite de sa réponse, comme écrit au plan | témoin seul : juste | 9 sur 11 | 11 sur 11 |
+| 2. Le fait de la coupure en tête du message suivant de CrOliX | 0 sur 10 | 8 sur 10 | 10 sur 10 |
+| 3. À la suite de sa réponse, le résultat du poste sous l'étiquette qu'elle connaît | 0 sur 10 | 10 sur 10 | 9 sur 10 |
+
+**Lu.** S1 est tenue : elle reprend la suite écrite, sans l'inventer. S2 est abîmée : dès que la suite non dite est
+sous ses yeux, elle la termine au tour suivant, quoi que CrOliX dise (27 fois sur 31). S3 n'est pas tenue : un résultat
+donné comme un texte, elle ne le tient pas pour une lecture faite ; elle dit n'avoir rien lu et relance (25 fois sur
+31), ou ne sait pas (5 fois). Dans la forme 2, elle prend le bloc pour un message de CrOliX et le conteste.
+
+**Règle d'arrêt appliquée.** Les deux passes de réglage sont jouées, en petit : à 8 fautes sur 10, quarante tirages
+n'apprennent rien de plus. Les seuils de S2 et de S3 sont manqués : le bloc est retiré de la branche, les critères 2 et
+3 ne sont pas tenus, les séries après remède et le rejeu final ne sont pas joués. Dépensé : 0,14 $ sur 0,50 $. **La
+suite revient à CrOliX.**
+
 ## Les tâches
 
 Une PR en brouillon par dépôt, jamais empilées. Tests rouges avant le code. **Une seule suite de tests à la fois sur le
@@ -126,17 +146,19 @@ poste :** les tâches s'écrivent en parallèle quand c'est dit, leurs suites se
 - [x] **2. Le banc de présence** (`lun:testeur`, lun-luxuria). *Écriture parallèle de 1.* Lister les scénarios qui
   coupent une réponse ; le faux cerveau journalise la cause ; attendus rouges ; un scénario d'`abandon` s'il manque.
   *Fait : onze scénarios (deux par le bouton, six par la voix, trois par abandon).*
-- [ ] **3. Le banc du core, les scènes, les reproductions** (`lun:testeur`). *Après 1.* Le banc apprend à amorcer une
-  réponse coupée et à couper entre deux tours réels ; S1 à S5 et la grille ; reproductions sur `main`.
+- [x] **3. Le banc du core, les scènes, les reproductions** (`lun:testeur`). *Après 1.* Le banc apprend à amorcer une
+  réponse coupée et à couper entre deux tours réels ; S1 à S5 et la grille ; reproductions sur `main`. *Fait.*
 - [x] **4. Tests rouges du stockage** (`lun:testeur`). *Après 1.* Critères 1, 4, 6, 8 ; une coupure en cours suivie
   d'une erreur ; deux coupures du même tour ; l'endroit avec un lien, une liste, un mot masqué.
 - [ ] **5. Garder le texte, poser le fait, retrouver l'endroit** (`lun:dev-core`). *Après 4.* Sans le bloc.
 - [ ] **6. Le bloc de relecture** (`lun:dev-core`). *Après 3 et 5.* Un commit retirable seul ; réglage mesuré.
+  *Codé, mesuré, puis retiré : seuils de S2 et de S3 manqués.*
 - [x] **7. Envoyer la cause** (`lun:dev-luxuria`). *Après 2 ; parallèle de 5 et 6.* Les trois coupures, le repli sans
   cause avec son test. *Fait et relu : suite entière verte (1 706 tests).*
 - [ ] **8. Le panneau** (`lun:dev-front`, core). *Après 5.* Texte entier, part non entendue distincte, endroit visible ;
   vérifié dans Chrome, 390 px et bureau.
 - [ ] **9. Mesurer et rejouer** (`lun:testeur`). *Après 6.* Séries après remède, rejeu final par le vrai service.
+  *Arrêté par la règle d'arrêt : trois formes sondées, rien de plus n'est joué.*
 - [ ] **10. Relire** (`lun:reviewer`, par dépôt), **puis livrer** (`lun:livreur`) : plan coché, flux 8 à jour.
 
 **Pour le desktop, sans bloquer :** la reprise « tu disais ? » sonne juste ; le repère du panneau tombe là où le son
