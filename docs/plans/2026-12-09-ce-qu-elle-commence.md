@@ -10,6 +10,8 @@
 > de l'annonce d'urgence ; une parole jamais entendue n'est plus relue comme dite et ne compte plus dans les prises de
 > parole sans réponse ; « Faire taire » et la sourdine disent au core ce qu'ils jettent. Core et Lun'Luxuria.
 > Preuve locale : aucune version, aucun déploiement.
+> **PR, en brouillon :** lun-anima#268 (privée), lun-luxuria#123, lun-docs#299. Le code est écrit et relu (tâches 1
+> à 6) ; restent la garde (tâche 7), qui attend l'accord de CrOliX, et la livraison (tâche 8).
 > **Niveau :** `niveau:standard`. **État :** contesté le 09/12 (quatorze objections, relues dans le code), amendé,
 > puis **validé par CrOliX le 09/12** (« je valide »), les quatre recommandations de « Tranché » comprises.
 
@@ -200,7 +202,7 @@ répondu) : elle ne joue pas ce cas. L'issue reste à part.
 Chaque tâche est un brief : un développeur qui ne sait rien d'autre doit pouvoir l'exécuter. La part du core s'écrit
 dans lun-anima#265, aux mêmes numéros.
 
-- [ ] **1. Figer l'existant, écrire le banc** (`lun:testeur`, les deux dépôts). Tests verts de ce que `main` fait,
+- [x] **1. Figer l'existant, écrire le banc** (`lun:testeur`, les deux dépôts). Tests verts de ce que `main` fait,
   commits qui précèdent ceux du code. Corps : une annonce dite, jetée, coupée ; une parole spontanée et un accueil
   jetés par le réglage ou la sourdine sans rien dire ; « Faire taire » avec une annonce derrière
   (`conversation.test.ts:2514`) ; la présence ne porte ni nouveau champ ni autre signal ; **un refus 410 d'un signal ne
@@ -212,7 +214,7 @@ dans lun-anima#265, aux mêmes numéros.
   phrase s'écrit**, liaison perdue) ; accueil (dit, réglage coupé, sourdine) ; « Faire taire » avec une parole
   spontanée en attente derrière une réponse. **Exclu :** tout code de production. **Prouve :** ce qui ne doit pas
   bouger, et chaque fin du critère 2.
-- [ ] **2. Tests rouges du core** (`lun:testeur`, core, *après 1*). Critères 1, 2, 3, 5 côté core : le champ absent
+- [x] **2. Tests rouges du core** (`lun:testeur`, core, *après 1*). Critères 1, 2, 3, 5 côté core : le champ absent
   (corps d'avant) laisse tout comme aujourd'hui, rejeu et compte compris, **y compris quand le silence du corps laisse
   la parole incertaine** ; le champ posé ou la sourdine : aucun appel au modèle ; un signal sur une parole spontanée
   ou un accueil écrit ses faits ; **deux corps, l'un la dit, l'autre non : rejouée et comptée** ; aucun corps abonné à
@@ -220,24 +222,24 @@ dans lun-anima#265, aux mêmes numéros.
   se corrige à l'arrivée du signal, **jamais sous zéro, et pas si CrOliX a reparlé** ; une coupure d'une spontanée
   garde le traitement de l'étape 2 et finit sa parole ; une annonce jamais entendue reste rejouée. **Prouve :** le
   sens corps d'avant et core neuf du critère 5.
-- [ ] **3. Le réglage et le cycle côté core** (`lun:dev-core`, *après 2*). La présence accepte le champ de la parole
+- [x] **3. Le réglage et le cycle côté core** (`lun:dev-core`, *après 2*). La présence accepte le champ de la parole
   spontanée, à l'ouverture et au battement ; la parole spontanée n'est plus tentée quand il est posé. Les deux paroles
   ouvrent un traitement comme l'annonce, suivent les signaux du corps, finissent comme elle ; leur coupure garde la
   règle de l'étape 2. Rien n'est notifié pour elles. **Exclu :** l'accueil (aucun champ), la remise en file, le
   Journal, la règle de coupure de l'annonce. **Prouve :** critères 1 et 2, et que le traitement de l'annonce ne bouge
   pas.
-- [ ] **4. Ne plus compter, ne plus rejouer** (`lun:dev-core`, *après 3*). **Deux commits retirables seuls.** (a) Le
+- [x] **4. Ne plus compter, ne plus rejouer** (`lun:dev-core`, *après 3*). **Deux commits retirables seuls.** (a) Le
   compte « sans réponse » ne compte pas une parole finie « pas dite » ou publiée sans corps. (b) Le rejeu au modèle
   retire une parole spontanée ou un accueil dans ces deux cas. Son texte et son fait restent lisibles. **Exclu :**
   l'annonce et le rappel ; toute donnée, tout bloc, toute consigne ajoutés à ce que le modèle reçoit. **Prouve :**
   critère 3.
-- [ ] **5. Le réglage et le repli côté corps** (`lun:dev-luxuria`, *après 1 ; en parallèle de 2 à 4*).
+- [x] **5. Le réglage et le repli côté corps** (`lun:dev-luxuria`, *après 1 ; en parallèle de 2 à 4*).
   `src/brain.ts:47`, `src/session.svelte.ts:402-408` : l'ouverture et le battement portent « parole spontanée coupée »,
   seulement quand c'est vrai ; un changement de ce réglage fait battre tout de suite (`:217-223`).
   `src/core.ts:79-96` : sur un refus 400, à l'ouverture comme au battement, l'envoi repart une fois sans le champ, qui
   n'est plus joint de la session (même forme que `:112-127`) ; la présence n'est pas perdue. **Exclu :** le micro
   forcé, les autres drapeaux. **Prouve :** critère 1 côté corps, et le sens corps neuf et core d'avant.
-- [ ] **6. Les signaux, « Faire taire » et la sourdine côté corps** (`lun:dev-luxuria`, *après 5*). `#announced` suit
+- [x] **6. Les signaux, « Faire taire » et la sourdine côté corps** (`lun:dev-luxuria`, *après 5*). `#announced` suit
   aussi la parole spontanée et l'accueil (`src/conversation.ts:156`, `:227`) : commencée, dite. Jetée à l'arrivée :
   `sourdine` (`:218`) ou `reglage` (`:223`). En attente et jetée par « Faire taire », par la sourdine posée ou par la
   liaison perdue : « pas dite » avec sa raison. **Ayant commencé à sonner : toujours la route de coupure, avec la
