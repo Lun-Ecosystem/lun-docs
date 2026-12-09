@@ -240,10 +240,10 @@ extraits de LiveKit et de Pipecat. Rendu par les lecteurs seulement : OpenAI, PA
 
 | Notre choix | Ce que font les autres | Confirmé ? |
 | --- | --- | --- |
-| L'historique garde l'entendu ; rien d'entendu, rien de rejoué | Tous pareil ; OpenAmika retire le tour jamais joué | Oui |
+| L'historique garde l'entendu ; rien d'entendu, rien de rejoué | Tous pareil ; OpenAmika retire le tour muet | Oui |
 | Le texte écrit gardé à part | Deepgram rend le texte restant à l'application, « pour reprendre » | Oui |
 | Le non-dit hors de la mémoire durable | OpenAmika : un tour coupé n'entre jamais dans l'archive | Oui |
-| M1 : la lecture coupée garde son résultat | LiveKit garde l'appel et le résultat d'un outil fini avant la coupure | Oui |
+| M1 : la lecture coupée garde son résultat | LiveKit garde appel et résultat d'un outil fini avant la coupure | Oui |
 | S6 : le résultat ramené | OpenAmika remet en file un résultat jamais prononcé, et le redit | Voulu ailleurs |
 | M2 : la suite rendue à la demande | Personne ; Deepgram le laisse à l'application | Sans précédent |
 | Aucune consigne ajoutée | OpenAmika et un exemple de LiveKit en ont, sans mesure | Écart mesuré |
