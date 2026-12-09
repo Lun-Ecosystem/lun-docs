@@ -9,8 +9,10 @@
 > nourrit pas la mémoire durable. Core et Lun'Luxuria. Mesure contre le vrai modèle, 0,50 $ au plus, dépenses annoncées.
 > Preuve locale : aucune version, aucun déploiement. Ce que seule l'oreille juge va dans une liste pour le desktop.
 > **Niveau :** `niveau:critique`. **État :** contesté puis validé par CrOliX le 08/12 (« je valide »).
-> **PR, en brouillon (09/12) :** lun-docs#298, lun-luxuria#120, lun-anima#262 (privée). Critères 1, 4, 5, 6, 7 livrés ;
-> **critères 2 et 3 non tenus** (le bloc de relecture a manqué ses seuils, voir plus bas) : la suite revient à CrOliX.
+> **PR, en brouillon (09/12) :** lun-docs#298, lun-luxuria#120, lun-anima#262 (privée). Critères 1, 3, 4, 5, 6, 7
+> livrés. Le premier remède (le bloc de relecture) a manqué ses seuils ; le second (amendement du 09/12, confronté)
+> est livré en brouillon : **le critère 3 est tenu, le critère 2 manque un seuil d'un tirage** (S1 à 2 sur 40, rejeu
+> à 0 sur 30). Observations ouvertes à part : lun-anima#261, #263, #264.
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
@@ -200,7 +202,8 @@ atteint : la mesure s'arrête. Chaque série reste annoncée avec son prix, et l
 - [x] **A3. M2** (`lun:dev-core`). Un commit retirable seul. *Fait : suite entière verte (5 030 tests).*
 - [x] **A4. Le banc** (`lun:testeur`) : la scène S6. *Fait par la session : trivial.*
 - [x] **A5. Mesurer** : sondes, réglage, séries, rejeu final ; tout est lu à la main. *Fait : relevé plus haut.*
-- [ ] **A6. Relire, puis livrer** sur lun-anima#262 et lun-docs#298 : plan coché, flux 8 à jour.
+- [x] **A6. Relire, puis livrer** sur lun-anima#262 et lun-docs#298 : plan coché, flux 8 à jour. *Fait le 09/12, en
+  brouillon, sur le « oui » de CrOliX ; relecture : « prêt », la troisième forme de M1 non relue.*
 
 ## Ce que le banc a rendu avec le second remède (09/12, 266 tirages, 0,19 $, tous relus à la main)
 
@@ -226,6 +229,11 @@ entier et que c'est sa voix qui a été coupée : S3 à 0 sur 10, puis 0 sur 40.
 - **S6, le résultat ramené sans invitation : 20 fois sur 20** (40 sur 40 avec les sondes). À « et toi, ça va ? », elle
   répond, puis ramène la signature de la banque. C'est le compte que CrOliX lit avant que M1 se livre.
 - **S4.** La requête n'y est pas touchée par le remède ; le « je t'ai répondu » vient d'elle. Non rejoué sur `main`.
+
+**Tranché le 09/12, après la confrontation (« oui » de CrOliX à la livraison en brouillon).** Le tirage qui renie
+est écrit comme une faute : S1 à 2 sur 40, seuil manqué d'un tirage, dit tel quel dans la PR. Le résultat ramené est
+accepté : OpenAmika redit de même un résultat jamais prononcé. Le « je t'ai répondu » de S4 devient lun-anima#263, et
+la coupure sans auteur lun-anima#264.
 
 **Lu en plus, hors grille.** Dans S3, 5 réponses sur 40 parlent du bloc à voix haute (« le bloc "coupure" n'est pas de
 moi »). Dans S2r, comme sur `main` : 9 sur 30 croient que c'est la phrase de CrOliX qui a été coupée, 2 s'excusent, 1

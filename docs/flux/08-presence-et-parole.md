@@ -629,9 +629,11 @@ sequenceDiagram
   suite. Une coupure n'émet pas de `speech-end` pour le tour arrêté. Les cartes qu'un poste a déjà préparées restent en attente dans la file.
   Depuis « la réponse coupée » (lun-docs#298) : ce que Natsume avait écrit reste gardé à côté du texte entendu, et un
   fait de la coupure garde les mots entendus, la cause et l'instant. Le panneau du core montre la part entendue, le
-  repère « Coupée ici », puis la part non entendue ; sans endroit sûr, le texte écrit seul. Le texte écrit n'est pas
-  rendu au modèle : la reprise à « tu disais ? » n'est pas tenue (mesurée, relevés au plan). Rien d'entendu : le texte
-  écrit est gardé avec un fait « rien entendu », hors du fil rejoué et du panneau.
+  repère « Coupée ici », puis la part non entendue ; sans endroit sûr, le texte écrit seul. Le texte écrit n'est
+  rendu au modèle qu'au tour où CrOliX, d'un message court, demande la suite (« tu disais ? », « continue ») : c'est
+  le code qui le reconnaît, pas le modèle (en brouillon, mesuré, relevés au plan). Une lecture confiée à un poste et
+  coupée avant qu'un mot de son résultat soit entendu garde ce résultat : au tour suivant il est rendu, sans relance.
+  Rien d'entendu : le texte écrit est gardé avec un fait « rien entendu », hors du fil rejoué et du panneau.
 - **Qui décide** : le code, sur le son et le filtre. Le modèle n'y est pour rien. Le core ne vérifie pas ce que dit
   `said`.
 - **Erreurs et cas limites** :
