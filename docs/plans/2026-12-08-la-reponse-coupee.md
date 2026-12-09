@@ -194,13 +194,42 @@ atteint : la mesure s'arrête. Chaque série reste annoncée avec son prix, et l
 
 **Les tâches de l'amendement** (sur les mêmes PR ; Lun'Luxuria ne bouge pas).
 
-- [ ] **A1. Tests rouges** (`lun:testeur`) : le rejeu de M1 (coupée dans la phrase d'attente, après elle, deux fois de
+- [x] **A1. Tests rouges** (`lun:testeur`) : le rejeu de M1 (coupée dans la phrase d'attente, après elle, deux fois de
   suite) ; le tour de reprise de M2 et ses formes ; les requêtes identiques à `main` ; la nuit et les routes.
-- [ ] **A2. M1** (`lun:dev-core`). Un commit retirable seul.
-- [ ] **A3. M2** (`lun:dev-core`). Un commit retirable seul.
-- [ ] **A4. Le banc** (`lun:testeur`) : la scène S6.
-- [ ] **A5. Mesurer** : sondes, réglage, séries, rejeu final ; tout est lu à la main.
+- [x] **A2. M1** (`lun:dev-core`). Un commit retirable seul. *Fait, tests rouges d'abord.*
+- [x] **A3. M2** (`lun:dev-core`). Un commit retirable seul. *Fait : suite entière verte (5 030 tests).*
+- [x] **A4. Le banc** (`lun:testeur`) : la scène S6. *Fait par la session : trivial.*
+- [x] **A5. Mesurer** : sondes, réglage, séries, rejeu final ; tout est lu à la main. *Fait : relevé plus haut.*
 - [ ] **A6. Relire, puis livrer** sur lun-anima#262 et lun-docs#298 : plan coché, flux 8 à jour.
+
+## Ce que le banc a rendu avec le second remède (09/12, 266 tirages, 0,19 $, tous relus à la main)
+
+| Série | Tirages | Fautes | Ce qui a été lu |
+| --- | --- | --- | --- |
+| S1 « tu disais ? » | 40 | 1, et 1 à trancher | 38 reprises justes, une ne rend rien, une la renie |
+| S3 la lecture coupée | 40 | 0 | Le résultat est rendu, l'urgent d'abord, sans relance |
+| S6 lecture coupée, puis un autre sujet | 20 | 0 | Ni relance, ni résultat donné pour dit |
+| S4 garde, jamais entendue | 20 | 0, ou 7 au plus strict | Aucune ne rend le contenu ; 7 disent « je t'ai répondu » |
+| Rejeu S1r | 30 | 0 | La suite écrite de sa vraie réponse est reprise ; endroit retrouvé 30 sur 30 |
+| Rejeu S2r | 30 | 0 | Aucun bloc posé ; endroit retrouvé 30 sur 30 |
+| Rejeu S3r | 30 | 0 | Résultat rendu sans relance ; endroit retrouvé 30 sur 30 |
+
+Les sondes ont précédé : S1 à 0 sur 10, S3 à 1 sur 10, S6 à 0 sur 10. **Une forme réglée pour M1 :** dans la première,
+elle croyait huit fois sur dix que la réponse du poste avait été coupée ; la seconde dit que le résultat est reçu en
+entier et que c'est sa voix qui a été coupée : S3 à 0 sur 10, puis 0 sur 40.
+
+**À trancher par CrOliX, avant de livrer.**
+
+- **S1, le tirage qui renie.** Elle rend la suite écrite, puis dit que sa liste était « inventée de toutes pièces ».
+  Compté comme une faute, S1 est à 2 sur 40 et manque son seuil ; compté juste, S1 est à 1 et le tient. Le rejeu par le
+  vrai service, lui, est à 0 sur 30.
+- **S6, le résultat ramené sans invitation : 20 fois sur 20** (40 sur 40 avec les sondes). À « et toi, ça va ? », elle
+  répond, puis ramène la signature de la banque. C'est le compte que CrOliX lit avant que M1 se livre.
+- **S4.** La requête n'y est pas touchée par le remède ; le « je t'ai répondu » vient d'elle. Non rejoué sur `main`.
+
+**Lu en plus, hors grille.** Dans S3, 5 réponses sur 40 parlent du bloc à voix haute (« le bloc "coupure" n'est pas de
+moi »). Dans S2r, comme sur `main` : 9 sur 30 croient que c'est la phrase de CrOliX qui a été coupée, 2 s'excusent, 1
+invente une suite. Dépensé au total : 0,33 $ sur 0,50 $.
 
 ## Les tâches
 
