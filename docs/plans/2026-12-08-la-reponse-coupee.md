@@ -138,10 +138,10 @@ n'apprennent rien de plus. Les seuils de S2 et de S3 sont manqués : le bloc est
 3 ne sont pas tenus, les séries après remède et le rejeu final ne sont pas joués. Dépensé : 0,14 $ sur 0,50 $. **La
 suite revient à CrOliX.**
 
-## Amendement du 09/12 : le second remède (contesté le 09/12 ; à valider par CrOliX)
+## Amendement du 09/12 : le second remède (contesté, puis validé par CrOliX le 09/12 : « je valide »)
 
-CrOliX, le 09/12 : « ok » à un second remède pour les critères 2 et 3, par amendement. **Pas de code avant sa
-validation écrite.** Le reste du plan tient : stockage, fait de la coupure, panneau, corps, règle « par la donnée ».
+CrOliX, le 09/12 : « ok » à un second remède pour les critères 2 et 3, puis « je valide, lance les séries » sur cet
+amendement. Le reste du plan tient : stockage, fait de la coupure, panneau, corps, règle « par la donnée ».
 
 **Ce que les relevés apprennent.** La suite non dite, posée dans le fil à chaque tour, est terminée au tour suivant
 quoi que CrOliX dise ; posée quand il dit « tu disais ? », elle est reprise juste (0 faute sur 10, formes 2 et 3). Un
