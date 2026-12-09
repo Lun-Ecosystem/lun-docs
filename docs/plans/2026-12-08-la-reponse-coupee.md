@@ -9,6 +9,8 @@
 > nourrit pas la mémoire durable. Core et Lun'Luxuria. Mesure contre le vrai modèle, 0,50 $ au plus, dépenses annoncées.
 > Preuve locale : aucune version, aucun déploiement. Ce que seule l'oreille juge va dans une liste pour le desktop.
 > **Niveau :** `niveau:critique`. **État :** contesté puis validé par CrOliX le 08/12 (« je valide »).
+> **PR, en brouillon (09/12) :** lun-docs#298, lun-luxuria#120, lun-anima#262 (privée). Critères 1, 4, 5, 6, 7 livrés ;
+> **critères 2 et 3 non tenus** (le bloc de relecture a manqué ses seuils, voir plus bas) : la suite revient à CrOliX.
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
@@ -150,16 +152,19 @@ poste :** les tâches s'écrivent en parallèle quand c'est dit, leurs suites se
   réponse coupée et à couper entre deux tours réels ; S1 à S5 et la grille ; reproductions sur `main`. *Fait.*
 - [x] **4. Tests rouges du stockage** (`lun:testeur`). *Après 1.* Critères 1, 4, 6, 8 ; une coupure en cours suivie
   d'une erreur ; deux coupures du même tour ; l'endroit avec un lien, une liste, un mot masqué.
-- [ ] **5. Garder le texte, poser le fait, retrouver l'endroit** (`lun:dev-core`). *Après 4.* Sans le bloc.
+- [x] **5. Garder le texte, poser le fait, retrouver l'endroit** (`lun:dev-core`). *Après 4.* Sans le bloc.
+  *Fait, relu deux fois, corrigé : suite entière verte (4 965 tests).*
 - [ ] **6. Le bloc de relecture** (`lun:dev-core`). *Après 3 et 5.* Un commit retirable seul ; réglage mesuré.
   *Codé, mesuré, puis retiré : seuils de S2 et de S3 manqués.*
 - [x] **7. Envoyer la cause** (`lun:dev-luxuria`). *Après 2 ; parallèle de 5 et 6.* Les trois coupures, le repli sans
   cause avec son test. *Fait et relu : suite entière verte (1 706 tests).*
 - [ ] **8. Le panneau** (`lun:dev-front`, core). *Après 5.* Texte entier, part non entendue distincte, endroit visible ;
-  vérifié dans Chrome, 390 px et bureau.
+  vérifié dans Chrome, 390 px et bureau. *Codé et testé ; pas regardé dans Chrome : la page d'appareil de l'instance
+  jetable demande un code, laissé à CrOliX.*
 - [ ] **9. Mesurer et rejouer** (`lun:testeur`). *Après 6.* Séries après remède, rejeu final par le vrai service.
   *Arrêté par la règle d'arrêt : trois formes sondées, rien de plus n'est joué.*
-- [ ] **10. Relire** (`lun:reviewer`, par dépôt), **puis livrer** (`lun:livreur`) : plan coché, flux 8 à jour.
+- [x] **10. Relire** (`lun:reviewer`, par dépôt), **puis livrer** (`lun:livreur`) : plan coché, flux 8 à jour.
+  *Fait : relectures « prêt », deux PR en brouillon, CI verte ; une observation à part (lun-anima#261).*
 
 **Pour le desktop, sans bloquer :** la reprise « tu disais ? » sonne juste ; le repère du panneau tombe là où le son
 s'est arrêté ; la suite d'une lecture coupée reste lisible.
