@@ -315,9 +315,11 @@ poste :** les tâches s'écrivent en parallèle quand c'est dit, leurs suites se
   *Codé, mesuré, puis retiré : seuils de S2 et de S3 manqués.*
 - [x] **7. Envoyer la cause** (`lun:dev-luxuria`). *Après 2 ; parallèle de 5 et 6.* Les trois coupures, le repli sans
   cause avec son test. *Fait et relu : suite entière verte (1 706 tests).*
-- [ ] **8. Le panneau** (`lun:dev-front`, core). *Après 5.* Texte entier, part non entendue distincte, endroit visible ;
-  vérifié dans Chrome, 390 px et bureau. *Codé et testé ; pas regardé dans Chrome : la page d'appareil de l'instance
-  jetable demande un code, laissé à CrOliX.*
+- [x] **8. Le panneau** (`lun:dev-front`, core). *Après 5.* Texte entier, part non entendue distincte, endroit visible ;
+  vérifié dans Chrome, 390 px et bureau. *Regardé le 09/12 sur une instance jetable (base en mémoire, faux modèle, six
+  cas coupés par le vrai service) : au bureau dans Chrome, à 390 px par un Chrome sans interface. Aucun débordement ;
+  la part non entendue à 4,8 pour 1 de contraste. Validé par CrOliX (« ok je valide »), la réponse sans endroit sûr,
+  qui ne dit pas qu'elle a été coupée, comprise.*
 - [ ] **9. Mesurer et rejouer** (`lun:testeur`). *Après 6.* Séries après remède, rejeu final par le vrai service.
   *Arrêté par la règle d'arrêt : trois formes sondées, rien de plus n'est joué.*
 - [x] **10. Relire** (`lun:reviewer`, par dépôt), **puis livrer** (`lun:livreur`) : plan coché, flux 8 à jour.
