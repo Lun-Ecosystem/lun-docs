@@ -10,8 +10,8 @@
 > de l'annonce d'urgence ; une parole jamais entendue n'est plus relue comme dite et ne compte plus dans les prises de
 > parole sans réponse ; « Faire taire » et la sourdine disent au core ce qu'ils jettent. Core et Lun'Luxuria.
 > Preuve locale : aucune version, aucun déploiement.
-> **Niveau :** `niveau:standard`. **État :** contesté le 09/12 (quatorze objections, relues dans le code), amendé ;
-> à valider par CrOliX, avec les quatre points de « À trancher ».
+> **Niveau :** `niveau:standard`. **État :** contesté le 09/12 (quatorze objections, relues dans le code), amendé,
+> puis **validé par CrOliX le 09/12** (« je valide »), les quatre recommandations de « Tranché » comprises.
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
@@ -35,10 +35,10 @@ l'annonce d'urgence depuis l'étape 1.
    raison, en faits lisibles au core. Le banc de présence a un scénario par fin.
 3. **Jamais entendue.** Une parole spontanée ou un accueil que tous les corps ont dits « pas dits », ou qu'aucun corps
    n'a pu entendre, n'est plus rejoué au modèle, et ne compte plus dans les prises de parole sans réponse. Son texte et
-   son fait restent lisibles au core. Une annonce jamais entendue reste rejouée (point 1 de « À trancher »).
+   son fait restent lisibles au core. Une annonce jamais entendue reste rejouée (point 1 de « Tranché »).
 4. **Faire taire.** Le bouton dit au core chaque parole qu'il jette, pas seulement l'annonce d'urgence
    (lun-luxuria#119). La sourdine dit ce qu'elle écarte de ce que Natsume commence d'elle-même ; une réponse écartée
-   par la sourdine n'est pas signalée (point 4 de « À trancher »).
+   par la sourdine n'est pas signalée (point 4 de « Tranché »).
 5. **Compatibilité dans les deux sens, sans ordre de fusion** : un corps d'avant avec un core neuf garde le
    comportement d'aujourd'hui ; un corps neuf avec un core d'avant ne montre aucune erreur, ne perd pas la présence et
    n'insiste pas. Un test de chaque côté.
@@ -139,7 +139,7 @@ coupure à voix haute ; retirer a tenu.
 **Le fil et le panneau ne changent pas.** Le panneau montre le texte, comme pour une réponse jamais entendue de l'étape
 2 ; la raison se lit par la route de lecture des faits.
 
-## À trancher par CrOliX (chacun : faits, contexte, recommandation)
+## Tranché par CrOliX le 09/12 (chacun : faits, contexte, recommandation retenue)
 
 1. **Une annonce d'urgence jamais entendue reste-t-elle rejouée ?** (Objection B2.) *Faits :* c'est justement celle
    que le téléphone notifie ensuite ; CrOliX voit la notification et demande « c'était quoi ? ». La phrase de
@@ -175,7 +175,7 @@ Sans objet ici, et dit pour mémoire : aucune marque « pas dite » à l'écran,
   seulement quand il est vrai).
 - Ni version, ni déploiement.
 
-## La garde (si le point 2 est validé tel que recommandé)
+## La garde
 
 Haiku 5.5, base inventée, par le banc du core, le vrai service. **Une série, après le code, 20 tirages, 0,02 $ au
 plus, annoncée à CrOliX avant d'être jouée, chaque réponse lue en entier à la main.**
@@ -238,7 +238,7 @@ dans lun-anima#265, aux mêmes numéros.
   `sourdine` (`:218`) ou `reglage` (`:223`). En attente et jetée par « Faire taire », par la sourdine posée ou par la
   liaison perdue : « pas dite » avec sa raison. **Ayant commencé à sonner : toujours la route de coupure, avec la
   cause**, jamais `unsaid` (`:195-200`). `silence()` (`:740-742`) dit chaque tour que `stop()` rend : une parole suivie
-  par son signal, une réponse par sa coupure sans mots, cause `bouton` (point 3 de « À trancher »). La priorité de
+  par son signal, une réponse par sa coupure sans mots, cause `bouton` (point 3 de « Tranché »). La priorité de
   passage reste à l'annonce seule. Un refus du core (410) ne montre rien et n'insiste pas. **Exclu :** une réponse
   écartée par la sourdine. **Prouve :** critères 2 et 4, lun-luxuria#119 ; le test « défaut connu » est retiré.
 - [ ] **7. La garde** (`lun:testeur`, *après 4*). La série de « La garde », annoncée, lue à la main.
@@ -262,14 +262,14 @@ pas. Les deux dépôts n'ont aucun ordre de fusion : chaque côté tient seul (c
 | Objection | Suite |
 | --- | --- |
 | B1. Le cycle de l'annonce emporte sa règle de coupure : l'étape 2 serait perdue | Intégrée : « Une coupure garde la règle de l'étape 2 », tâches 2, 3, 6 |
-| B2. Retirer l'annonce jamais entendue rend Natsume muette sur l'urgence | Intégrée en recommandation : point 1 de « À trancher » |
-| B3. Les seuils se valident seuls, rien à reproduire sur `main` | Intégrée : point 2 de « À trancher », la mesure devient une garde |
+| B2. Retirer l'annonce jamais entendue rend Natsume muette sur l'urgence | Intégrée : point 1 de « Tranché » |
+| B3. Les seuils se valident seuls, rien à reproduire sur `main` | Intégrée : point 2 de « Tranché », la mesure devient une garde |
 | T1. Deux corps : « pas dite » par l'un n'est pas « pas dite » | Intégrée : la règle lit la fin de la parole, test à deux corps |
 | T2. « Aucun corps » se lit à la publication, trois chemins, le panneau | Intégrée : tâches 1 et 2 |
 | T3. Moment de lecture des corps ; plancher du compte | Intégrée : « Le compte ne descend jamais sous zéro » |
 | T4. Le repli doit couvrir l'ouverture | Intégrée : tâche 5 |
 | T5. La sourdine n'arrive que pendant l'écriture ; parole en attente | Intégrée : scénario renommé, tâche 6 |
-| T6. Le critère 4 contredit l'exclusion de la réponse | Intégrée : critère 4 réécrit, point 4 de « À trancher » |
+| T6. Le critère 4 contredit l'exclusion de la réponse | Intégrée : critère 4 réécrit, point 4 de « Tranché » |
 | T7. Un « pas dite » tardif après un rejeu | Intégrée : écrit comme accepté |
 | M1. Rien ne prouve qu'un 410 ne coupe pas les signaux | Intégrée : test à la tâche 1 |
 | M2. Douze tâches pour un niveau standard | Intégrée : huit tâches |
