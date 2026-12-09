@@ -34,8 +34,9 @@ l'annonce d'urgence depuis l'étape 1.
 2. **Cycle.** Une parole spontanée et un accueil finissent comme une annonce : commencée, dite, coupée, pas dite avec sa
    raison, en faits lisibles au core. Le banc de présence a un scénario par fin.
 3. **Jamais entendue.** Une parole spontanée ou un accueil que tous les corps ont dits « pas dits », ou qu'aucun corps
-   n'a pu entendre, n'est plus rejoué au modèle, et ne compte plus dans les prises de parole sans réponse. Son texte et
-   son fait restent lisibles au core. Une annonce jamais entendue reste rejouée (point 1 de « Tranché »).
+   n'a pu entendre, n'est plus rejoué au modèle, ne compte plus dans les prises de parole sans réponse, et n'est plus
+   montré au panneau. Son texte et son fait restent gardés par le core. Une annonce jamais entendue reste rejouée et
+   affichée (point 1 de « Tranché »).
 4. **Faire taire.** Le bouton dit au core chaque parole qu'il jette, pas seulement l'annonce d'urgence
    (lun-luxuria#119). La sourdine dit ce qu'elle écarte de ce que Natsume commence d'elle-même ; une réponse écartée
    par la sourdine n'est pas signalée (point 4 de « Tranché »).
@@ -136,8 +137,11 @@ rejoués : c'est déjà la règle d'une réponse jamais entendue depuis l'étape
 jamais jouée n'entre pas dans l'historique). Leçon de l'étape 2 : un bloc de donnée à côté a fait parler Natsume de la
 coupure à voix haute ; retirer a tenu.
 
-**Le fil et le panneau ne changent pas.** Le panneau montre le texte, comme pour une réponse jamais entendue de l'étape
-2 ; la raison se lit par la route de lecture des faits.
+**Le panneau ne montre plus une parole commencée que personne n'a entendue.** (Corrigé le 09/12, validé par CrOliX.)
+Ce plan disait d'abord que le panneau la montrait « comme une réponse jamais entendue de l'étape 2 » : c'était faux,
+le panneau ne montre pas une telle réponse. Le panneau est le miroir de Natsume : ce qu'elle ne relit plus n'y est
+plus. Le texte et le fait restent gardés par le core, pour le Journal à venir. Une annonce jamais entendue reste
+affichée, comme elle reste rejouée.
 
 ## Tranché par CrOliX le 09/12 (chacun : faits, contexte, recommandation retenue)
 
