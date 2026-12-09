@@ -437,7 +437,7 @@ fois.
 - **Déclencheur** : un battement pris (S8.3).
 - **Acteurs** : Lun'Luxuria, le core, le modèle, le service voix.
 - **Avant** : le réglage de parole spontanée du core est allumé (**éteint par défaut**), CrOliX est présent, pas en
-  appel, pas en sourdine.
+  appel, pas en sourdine, et le réglage « parole spontanée » de Lun'Luxuria n'est pas coupé.
 
 ```mermaid
 sequenceDiagram
@@ -449,24 +449,33 @@ sequenceDiagram
     N->>M: 3. tour spontané
     M-->>N: 4. une phrase ou RIEN
     N-->>L: 5. speech why spontaneous
+    L->>N: 6. commencée, dite ou pas dite
 ```
 
 | # | De → vers | Par quoi | Ce qui circule | Retour |
 |---|---|---|---|---|
-| 1 | Lun'Luxuria → core | battement | `busy`, `muted` | 204 |
-| 2 | Core → core | portes de code | présent, pas en appel, pas muet ; moins de 3 essais ce jour (défaut) ; moins de 2 paroles restées sans réponse ; aucun message en attente ; silence d'au moins 20 minutes (défaut) depuis le début de présence, le dernier message et la dernière tentative | tentative comptée avant l'appel |
+| 1 | Lun'Luxuria → core | battement | `busy`, `muted`, `silentSpontaneous` quand son réglage « parole spontanée » est coupé | 204 |
+| 2 | Core → core | portes de code | présent, pas en appel, pas muet, réglage du corps pas coupé ; moins de 3 essais ce jour (défaut) ; moins de 2 paroles restées sans réponse ; aucun message en attente ; silence d'au moins 20 minutes (défaut) depuis le début de présence, le dernier message et la dernière tentative | tentative comptée avant l'appel |
 | 3 | Core → modèle | tour composé, une réponse permise « rien » | une consigne : une remarque à elle, une ou deux phrases, ou RIEN | la réponse entière |
 | 4 | Core → Lun'Luxuria | `speech`, `speech-end`, `message` | les phrases avec leur émotion, `why: spontaneous` | — |
+| 5 | Lun'Luxuria → core | `POST /api/speeches/<id>/signals` | `started`, `ended`, ou `unsaid` avec sa raison (`reglage`, `sourdine`, `coupe`, `liaison`, `voix`) | 204 |
 
 - **Ce que CrOliX voit, et où** : une phrase dite et sous-titrée, un message au fil. Si le modèle répond RIEN, rien.
+  Une parole que personne n'a entendue n'est pas montrée au panneau.
 - **Ce qui s'écrit** : le compteur du jour et l'heure de la tentative ; le compteur « sans réponse », qui monte quand
-  une parole est composée (dite ou jetée) et retombe quand CrOliX écrit ou parle ;
-  le message au fil (une réponse « RIEN » laisse un message vide) ; le coût de l'appel.
+  une parole est publiée à un corps à l'écoute, redescend quand ce corps la rend « pas dite » (si CrOliX n'a pas
+  reparlé entre-temps) et retombe à zéro quand CrOliX écrit ou parle ; le message (une réponse « RIEN » laisse un
+  message vide) ; la parole suivie et ses faits, comme pour une annonce (S8.6) ; le coût de l'appel.
+- **Ce que Natsume en relit** : une parole dite, coupée avec des mots entendus, ou sans retour d'un corps qui
+  l'écoutait. Une parole finie « pas dite », ou publiée sans aucun corps à l'écoute, ne lui est plus rejouée ; son
+  texte et son fait restent gardés.
 - **Qui décide** : le code ouvre les portes, sans modèle ; le modèle choisit de parler ou de se taire. Lun'Luxuria
   décide de dire (réglage « parole spontanée », allumé par défaut).
 - **Erreurs et cas limites** :
-  - Réglage « parole spontanée » de Lun'Luxuria coupé : le core compose quand même (coût, compteur, « sans réponse »
-    qui monte), la parole est jetée. Le core ne l'apprend pas.
+  - Réglage « parole spontanée » de Lun'Luxuria coupé : le core ne compose pas, aucun appel au modèle. Un corps plus
+    ancien, qui ne dit pas son réglage, reçoit la parole et la jette, comme avant.
+  - Coupée pendant qu'elle sonne : la coupure part avec les mots entendus et sa cause, comme pour une réponse (S8.11,
+    S8.12), et finit la parole suivie.
   - Plafond atteint ou modèle en échec : un message vide, une ligne au journal d'exécution ; rien n'est dit.
   - Plage de nuit : aucune porte ne la lit pour la parole spontanée.
   - Pause manuelle : aucune porte ne la lit non plus ; seul un plafond atteint arrête l'appel.
@@ -495,7 +504,7 @@ sequenceDiagram
     alt à dire
         L->>V: 3. synthèse
     else jetée
-        L->>L: 3. rien, personne n'est prévenu
+        L->>N: 3. pas dite et sa raison, sauf une réponse
     end
 ```
 
@@ -509,9 +518,10 @@ Les règles, dans l'ordre :
 
 1. Un `speech` dont l'`id` est celui d'une phrase envoyée à l'instant ferme son délai d'attente (« la première phrase
    de la réponse »).
-2. Sourdine posée et motif autre que `p0` : la parole est jetée. Elle ne laisse rien à reprendre.
-3. Motif autre que `reply` et réglage de ce motif coupé (`ritual`, `p0`, `spontaneous`) : jetée. Un motif inconnu n'a
-   pas de réglage, il est jeté.
+2. Sourdine posée et motif autre que `p0` : la parole est jetée. Elle ne laisse rien à reprendre. Un accueil ou une
+   parole spontanée sont rendus « pas dits » au core, raison `sourdine`, à leur première phrase.
+3. Motif autre que `reply` et réglage de ce motif coupé (`ritual`, `p0`, `spontaneous`) : jetée, et rendue « pas
+   dite » au core, raison `reglage`, à sa première phrase. Un motif inconnu n'a pas de réglage, il est jeté.
 4. Sinon, la phrase entre dans la file de la voix. `p0` passe devant les tours qui attendent, après les urgences déjà
    là et après la phrase qui sonne.
 
@@ -521,16 +531,16 @@ Les règles, dans l'ordre :
   garde le message écrit.
 - **Ce qui s'écrit** : rien (la trace en mémoire de Lun'Luxuria garde le motif, le rang et la longueur).
 - **Qui décide** : le code de Lun'Luxuria, sur ses réglages « accueil », « urgences » et « parole spontanée »
-  (tous allumés par défaut) et sur la sourdine. Le core connaît deux de ces réglages (S8.1, S8.7), pas le troisième.
+  (tous allumés par défaut) et sur la sourdine. Le core connaît les trois (S8.1, S8.7, S8.8).
 - **Erreurs et cas limites** :
-  - Une parole jetée n'est signalée à personne, sauf la première phrase d'une annonce `p0` : elle est rendue « pas
-    dite » au core, avec sa raison (S8.6).
+  - Une annonce `p0`, un accueil ou une parole spontanée jetés sont rendus « pas dits » au core, avec leur raison
+    (S8.6, S8.8). Une réponse jetée par la sourdine n'est pas signalée : CrOliX l'a lue au fil.
+  - Un core plus ancien refuse le signal d'un accueil ou d'une parole spontanée (410) : rien n'est montré.
   - Une parole d'un motif inconnu d'un core plus récent est jetée.
   - Les événements `card` et `queue` du même flux sont reçus et ignorés ; `message` fait relire le fil.
   - Les mots d'un tour terminé sont ignorés, et un numéro de réponse ne sert qu'une fois.
 - **Écart avec les décisions** : T4, T11, T25 (rien ne part quand Lun'Luxuria est sourde ou sans voix). La carte du
-  27/11 écrit que le réglage par motif est inconnu du core : c'est vrai de « parole spontanée », faux de « accueil »
-  et « urgences » (S8.1, S8.7).
+  27/11 écrit que le réglage par motif est inconnu du core : c'est faux des trois (S8.1, S8.7, S8.8).
 - **Non vérifié** : Rien.
 
 ---
@@ -571,7 +581,7 @@ sequenceDiagram
   texte ne part pas) ; une phrase prête à partir mais en attente du retour de présence ; l'accueil (il n'est pas
   demandé).
 - **Ce que la sourdine coupe, côté core** : la parole spontanée (S8.8). Rien d'autre : pour le reste, le corps jette
-  ce qui arrive (S8.9), y compris un accueil composé avant la sourdine.
+  ce qui arrive (S8.9), y compris un accueil composé avant la sourdine, qu'il rend « pas dit », raison `sourdine`.
 - **Ce qu'elle ne coupe pas** : une urgence dite (S8.6), parce que la porte du core ne lit pas la sourdine pour une
   urgence et que la règle de Lun'Luxuria laisse passer `p0`.
 - **Erreurs et cas limites** :
@@ -678,17 +688,18 @@ sequenceDiagram
 | # | De → vers | Par quoi | Ce qui circule | Retour |
 |---|---|---|---|---|
 | 1 | CrOliX → Lun'Luxuria | bouton (`src/session.svelte.ts:723`) | — | — |
-| 2 | Lun'Luxuria | arrêt du son | tout ce qui attendait est jeté localement | l'état « Parle » s'éteint |
+| 2 | Lun'Luxuria | arrêt du son | tout ce qui attendait est jeté, et dit au core (étape 3) | l'état « Parle » s'éteint |
 | 3 | Lun'Luxuria → core | `POST /api/threads/main/messages/<id>/cut` | `said` : phrases entendues et part de la phrase coupée ; `cause` : `bouton` | le message coupé |
 
 - **Ce que CrOliX voit, et où** : le son s'arrête, le sous-titre s'efface.
 - **Ce qui s'écrit** : comme S8.11 pour le tour qui sonnait.
 - **Qui décide** : CrOliX.
 - **Erreurs et cas limites** :
-  - Seul le tour qui sonnait (ou suspendu) est coupé auprès du core. Les autres tours en file sont jetés sans
-    être signalés : le core garde leur texte entier. Exception : une annonce d'urgence qui attendait derrière est
-    rendue « pas dite », raison `coupe` (`src/conversation.ts:730-737`), et le core notifie avec son (S8.7). Même effet qu'en S8.11 : un tour encore en route est arrêté, sa
-    coupure n'émet pas de `speech-end`.
+  - Chaque tour jeté est dit au core (`silence()`, `src/conversation.ts`). Celui qui sonnait (ou suspendu) : la
+    coupure avec ses mots. Une réponse qui attendait derrière : une coupure sans mots, cause `bouton`. Un accueil ou
+    une parole spontanée qui attendaient : « pas dits », raison `coupe`. Une annonce d'urgence qui attendait : « pas
+    dite », raison `coupe`, et le core notifie avec son (S8.7).
+  - Même effet qu'en S8.11 : un tour encore en route est arrêté, sa coupure n'émet pas de `speech-end`.
   - La coupure échoue : « Coupure non transmise : … ».
   - Rien n'était entendu : `said` vide, le message du core est vidé, et les gestes que ce tour tenait (le « C'est
     noté… Tu as 5 secondes ») sont annulés, comme pour un fragment retiré.
