@@ -615,7 +615,7 @@ sequenceDiagram
 | 1 | CrOliX → Lun'Luxuria | micro | un son tenu | — |
 | 2 | Lun'Luxuria | `src/conversation.ts:229`, `src/speech/speaker.ts:257` | la voix s'arrête tout de suite (mode « tout de suite ») ou à la fin de la phrase (mode « doux ») ; la partie entendue est retenue par un ratio de mots | — |
 | 3 | Lun'Luxuria | transcription (S8.17), filtre | le texte | le verdict : pour elle, bruit, écarté |
-| 4a | Lun'Luxuria → core | `POST /api/threads/main/messages/<id>/cut` (`src/core.ts:107`) | `said` : les phrases entendues et la part de la phrase en cours ; vide si rien n'a été entendu | le message coupé |
+| 4a | Lun'Luxuria → core | `POST /api/threads/main/messages/<id>/cut` (`src/core.ts:107`) | `said` : les phrases entendues et la part de la phrase en cours, vide si rien n'a été entendu ; `cause` : `interruption`, ou `abandon` pour une réponse laissée | le message coupé |
 | 4b | Lun'Luxuria | reprise de la voix | — | rien ne part vers le core |
 
 - **Ce que CrOliX voit, et où** : sa voix coupe celle de Natsume ; le sous-titre s'efface tout de suite ; le fil
@@ -627,6 +627,13 @@ sequenceDiagram
   marque de coupure ; rien d'entendu : le message est vidé. Un tour encore en route est arrêté (l'appel au modèle,
   la parole) et réécrit sur place ; sa fin publie `message`. Un tour fini est réécrit et publie `message` tout de
   suite. Une coupure n'émet pas de `speech-end` pour le tour arrêté. Les cartes qu'un poste a déjà préparées restent en attente dans la file.
+  Depuis « la réponse coupée » (lun-docs#298) : ce que Natsume avait écrit reste gardé à côté du texte entendu, et un
+  fait de la coupure garde les mots entendus, la cause et l'instant. Le panneau du core montre la part entendue, le
+  repère « Coupée ici », puis la part non entendue ; sans endroit sûr, le texte écrit seul. Le texte écrit n'est
+  rendu au modèle qu'au tour où CrOliX, d'un message court, demande la suite (« tu disais ? », « continue ») : c'est
+  le code qui le reconnaît, pas le modèle (en brouillon, mesuré, relevés au plan). Une lecture confiée à un poste et
+  coupée avant qu'un mot de son résultat soit entendu garde ce résultat : au tour suivant il est rendu, sans relance.
+  Rien d'entendu : le texte écrit est gardé avec un fait « rien entendu », hors du fil rejoué et du panneau.
 - **Qui décide** : le code, sur le son et le filtre. Le modèle n'y est pour rien. Le core ne vérifie pas ce que dit
   `said`.
 - **Erreurs et cas limites** :
@@ -639,6 +646,8 @@ sequenceDiagram
   - Une réponse dont aucune phrase n'arrive en 60 s (« Sa réponse n'est pas venue : aucune phrase en 60 s ») est
     oubliée de la même façon : coupure à vide, sans geste de CrOliX (famille 1).
   - La coupure échoue : le message « Coupure non transmise : … » (service « serveur ») ; le core garde le texte entier.
+  - Un core d'avant refuse la cause : le corps renvoie la coupure sans elle, une fois, puis n'en joint plus de la
+    session. Un corps d'avant n'envoie pas de cause : le core note une cause inconnue.
   - Un message inconnu ou qui n'est pas de Natsume : 404, même message.
   - Une phrase de CrOliX reprise (« fragment ») : le corps la retire par `POST …/messages/<id>/withdraw` : son
     message devient vide, la réponse est coupée sans mot entendu, les gestes tenus de ce tour sont lâchés (famille 1).
@@ -670,7 +679,7 @@ sequenceDiagram
 |---|---|---|---|---|
 | 1 | CrOliX → Lun'Luxuria | bouton (`src/session.svelte.ts:723`) | — | — |
 | 2 | Lun'Luxuria | arrêt du son | tout ce qui attendait est jeté localement | l'état « Parle » s'éteint |
-| 3 | Lun'Luxuria → core | `POST /api/threads/main/messages/<id>/cut` | `said` : phrases entendues et part de la phrase coupée | le message coupé |
+| 3 | Lun'Luxuria → core | `POST /api/threads/main/messages/<id>/cut` | `said` : phrases entendues et part de la phrase coupée ; `cause` : `bouton` | le message coupé |
 
 - **Ce que CrOliX voit, et où** : le son s'arrête, le sous-titre s'efface.
 - **Ce qui s'écrit** : comme S8.11 pour le tour qui sonnait.
