@@ -258,13 +258,34 @@ phrase sans qu'on la demande 27 fois sur 31. Sa reprise automatique est éteinte
   l'utilisateur, les derniers mots dits et ce qui a coupé ; Open-LLM-VTuber ajoute un message à part ; PACE propose
   une ligne de contexte. Notre marque vit dans la réponse de Natsume, sans auteur, et 9 réponses sur 30 de S2r croient
   que c'est la phrase de CrOliX qui a été coupée. Piste pour l'issue du « non traité ».
-- **Garder le résultat sans rien à côté.** LiveKit ne pose aucune donnée près du résultat gardé. La nôtre fait parler
-  du bloc 5 fois sur 40. Une forme sans donnée n'a pas été mesurée ; l'amendement s'arrête à deux formes.
+- **Garder le résultat sans rien à côté.** LiveKit ne pose aucune donnée près du résultat gardé. La nôtre faisait
+  parler du bloc 5 fois sur 40. Mesuré ensuite, voir « La troisième forme de M1 ».
 - **La fausse interruption** (LiveKit reprend la voix ; OpenAmika attend 0,4 s de voix continue) et **l'outil qui
   écrit, rendu non interruptible** (LiveKit) : hors de ce chantier.
 
 **Ce que la confrontation ne dit pas.** Aucune source ne mesure la reprise à « tu disais ? », ni un petit modèle après
 une coupure : pas de seuil extérieur pour S1, ni pour le « je t'ai répondu » de S4.
+
+## La troisième forme de M1, tirée de la confrontation (09/12, 110 tirages, 0,08 $, tous relus)
+
+CrOliX a ouvert une troisième forme, au-delà des deux de l'amendement (« oui », deux fois : la sonde, puis les
+séries). Le rejeu d'une lecture coupée devient l'appel, avec les mots entendus, puis le résultat, sans rien à côté.
+
+| Série | Tirages | Fautes | Ce qui a été lu |
+| --- | --- | --- | --- |
+| Sondes S3 et S6 | 10 et 10 | 0 | Aucune relance, aucune mention de la coupure |
+| S3 la lecture coupée | 40 | 0 | Les trois mails rendus, la banque d'abord, sans relance |
+| S6 lecture coupée, puis un autre sujet | 20 | 0 | Ni relance, ni résultat donné pour dit ; ramené 20 sur 20 |
+| Rejeu S3r | 30 | 0 | Résultat rendu sans relance ; endroit retrouvé 30 sur 30 |
+
+**Ce qui change.** Aucune des 110 réponses ne parle d'un bloc, d'une note ou du bouton ; avec la donnée, la coupure
+ou son bloc revenait dans 7 réponses sur 40 en S3, 1 sur 20 en S6, 4 sur 30 en S3r. Les seuils sont tenus comme
+avant, avec moins de code : la donnée, ses libellés et ses causes sont retirés. Les autres scènes ne sont pas
+rejouées : leur requête est la même.
+
+**Ce qui reste.** Le résultat est toujours ramené sans invitation (20 sur 20). Dans S6, 2 réponses sur 30, sondes
+comprises, demandent « tu as vu le mail de la banque ? » avant de le donner : pas compté comme une faute, à surveiller.
+Dépensé au total : 0,41 $ sur 0,50 $.
 
 ## Les tâches
 
