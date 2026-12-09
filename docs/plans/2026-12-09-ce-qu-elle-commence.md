@@ -146,7 +146,7 @@ coupure à voix haute ; retirer a tenu.
    l'annonce est tout ce que Natsume en a dans le fil. *Contexte :* le cadre validé dit « une parole jamais entendue »,
    et l'issue du core y comptait l'annonce. La retirer la rendrait muette sur l'urgence ; la garder lui laisse dire
    « je te l'ai dit » d'une annonce non entendue. **Recommandation : la garder rejouée.** Le retrait ne vaut que pour
-   la parole spontanée et l'accueil ; ce qu'elle dit d'une annonce non entendue devient une issue, avec ce cas.
+   la parole spontanée et l'accueil ; ce qu'elle dit d'une annonce non entendue est suivi par lun-anima#267.
 2. **Faut-il encore une mesure contre le vrai modèle ?** (Objection B3.) *Faits :* sur `main`, le modèle reçoit la
    même chose qu'une parole ait été entendue ou non : il n'y a pas de faute à reproduire avant. Après le retrait, « elle
    ne la tient plus pour dite » est vrai par construction. Le seul risque mesurable est qu'elle parle d'une parole
