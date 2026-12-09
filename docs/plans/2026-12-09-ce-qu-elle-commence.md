@@ -9,8 +9,9 @@
 > coupés, ou le poste en sourdine, le core n'appelle pas le modèle ; la parole spontanée et l'accueil prennent le cycle
 > de l'annonce d'urgence ; une parole jamais entendue n'est plus relue comme dite et ne compte plus dans les prises de
 > parole sans réponse ; « Faire taire » et la sourdine disent au core ce qu'ils jettent. Core et Lun'Luxuria.
-> Preuve locale : aucune version, aucun déploiement. Mesure contre le vrai modèle pour le seul point 3.
-> **Niveau :** `niveau:standard`. **État :** à valider par CrOliX.
+> Preuve locale : aucune version, aucun déploiement.
+> **Niveau :** `niveau:standard`. **État :** contesté le 09/12 (quatorze objections, relues dans le code), amendé ;
+> à valider par CrOliX, avec les quatre points de « À trancher ».
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
@@ -25,101 +26,143 @@ d'une parole spontanée non dite (aucune source lue ne le fait), le Journal qui 
 le micro forcé qui ne monte pas (étape 4), les modes, l'émotion. Le rappel est déjà fait : il prend le chemin de
 l'annonce d'urgence depuis l'étape 1.
 
-## Critères de fin (vérifiables en local ; les chiffres sont dans « La mesure »)
+## Critères de fin (vérifiables en local)
 
 1. **Réglage.** Le core connaît le réglage « parole spontanée » du poste, à l'ouverture, à chaque battement et dès qu'il
    change. Coupé, ou le poste en sourdine : aucun appel au modèle pour une parole spontanée. L'accueil est déjà tenu
    (voir plus bas) : un test le fige, aucun champ n'est ajouté.
 2. **Cycle.** Une parole spontanée et un accueil finissent comme une annonce : commencée, dite, coupée, pas dite avec sa
    raison, en faits lisibles au core. Le banc de présence a un scénario par fin.
-3. **Jamais entendue.** Une parole que le corps dit « pas dite », ou qu'aucun corps n'a pu entendre, n'est plus rejouée
-   au modèle comme dite, et ne compte plus dans les prises de parole sans réponse. Son texte et son fait restent
-   lisibles
-   au core. Le rejeu est mesuré (seuils plus bas) ; le compte est un test, sans modèle.
+3. **Jamais entendue.** Une parole spontanée ou un accueil que tous les corps ont dits « pas dits », ou qu'aucun corps
+   n'a pu entendre, n'est plus rejoué au modèle, et ne compte plus dans les prises de parole sans réponse. Son texte et
+   son fait restent lisibles au core. Une annonce jamais entendue reste rejouée (point 1 de « À trancher »).
 4. **Faire taire.** Le bouton dit au core chaque parole qu'il jette, pas seulement l'annonce d'urgence
-   (lun-luxuria#119).
-   La sourdine dit les paroles de Natsume qu'elle écarte.
+   (lun-luxuria#119). La sourdine dit ce qu'elle écarte de ce que Natsume commence d'elle-même ; une réponse écartée
+   par la sourdine n'est pas signalée (point 4 de « À trancher »).
 5. **Compatibilité dans les deux sens, sans ordre de fusion** : un corps d'avant avec un core neuf garde le
-   comportement d'aujourd'hui ; un corps neuf avec un core d'avant ne montre aucune erreur et n'insiste pas. Un test de
-   chaque côté (tâches 3, 7 et 8).
+   comportement d'aujourd'hui ; un corps neuf avec un core d'avant ne montre aucune erreur, ne perd pas la présence et
+   n'insiste pas. Un test de chaque côté.
 6. Barrières vertes dans les deux dépôts, `npm run check` de lun-docs compris. Aucune règle de consigne ajoutée : la
    consigne de Natsume n'est pas touchée.
 
 ## Ce que le code fait aujourd'hui
 
-Relu le 09/12 sur `main` : Lun'Luxuria `4726523`, le core `74f75f1`. Ce qui existe, pas ce qu'il faut faire.
+Relu le 09/12 sur `main` (Lun'Luxuria à `4726523`). Ce qui existe, pas ce qu'il faut faire.
 
-**Côté corps (Lun'Luxuria, public).**
+**Côté corps (Lun'Luxuria).**
 
 - `src/conversation.ts:211-228` (`onLive`) : une parole reçue est jetée si la sourdine est posée et que son motif n'est
   pas `p0` (`:218`, rien n'est dit au serveur), jetée si le réglage de son motif est coupé (`:223`). Seule l'annonce
   d'urgence dit « reglage » (`:224`), et une fois. Un accueil ou une parole spontanée jetés ne disent rien.
 - Les signaux `started`, `ended` et `unsaid` ne partent que pour une annonce : elle seule entre dans `#announced`
   (`:156`, `:227`), et `#cutAway` ne la dit « pas dite » que si elle est urgente (`:195`). Les raisons connues :
-  `coupe`,
-  `liaison`, `voix` (`:261`), `reglage`. Une parole coupée avec des mots part par la route de coupure, avec sa cause
-  (`:197-200`, `:436`, `:741`).
+  `coupe`, `liaison`, `voix` (`:261`), `reglage`. Une parole coupée avec des mots part par la route de coupure, avec
+  sa cause (`:197-200`, `:436`, `:741`).
 - `src/conversation.ts:737-743` (`silence`) : le tour qui sonne est coupé, de toute façon ; des paroles en attente,
   seules les urgences sont dites. Le test l'écrit comme un défaut connu (`conversation.test.ts:2514`).
   `:204-208` (`onLink`) : à la liaison perdue, même règle.
 - `src/session.svelte.ts:402-408` (`#flags`) : le battement porte occupé, en sourdine, et « n'annonce pas les
   urgences », ces deux derniers seulement quand ils sont vrais. Le réglage « parole spontanée » ne part jamais
-  (`src/settings.ts:39`, vrai par défaut `:102`). `ritual` ne part qu'à l'ouverture, avec la sourdine (`:387`). Un
+  (`src/settings.ts:39`, vrai par défaut `:102`). `ritual` ne part qu'à l'ouverture, faux en sourdine (`:387`). Un
   changement de réglage ne fait battre que pour les urgences (`:217-223`) ; un battement manqué retarde de 30 s (`:33`).
-- `src/core.ts:79-96` (`presence`) : une réponse de refus n'est rattrapée que pour 410. `:129-145` (`speech`) : un 404
+- `src/session.svelte.ts:698-708` (`toggleMute`) : la sourdine posée coupe ce qui sonne ou se lit, puis bat tout de
+  suite. Une parole qui attend sans sonner n'est dite à personne.
+- `src/core.ts:79-96` (`presence`) : une réponse de refus n'est rattrapée que pour 410, et pour un battement. À
+  l'ouverture, tout refus laisse la liaison tombée (`src/session.svelte.ts:384-396`). `:129-145` (`speech`) : un 404
   coupe les signaux de la session, tout autre refus est ignoré. `:112-127` (`cut`) : la cause refusée est retirée une
   fois, c'est le modèle du repli à suivre.
 
 **Côté core (privé, dit par son comportement ; le détail est dans lun-anima#265).**
 
 - Seule l'annonce d'urgence (et le rappel, qui prend son chemin) a un traitement et des faits. Un signal du corps sur
-  une parole spontanée ou un accueil reçoit 410.
-- Une annonce jamais entendue reste un message rejoué au modèle comme dit : ses faits ne sont lus ni par le rejeu ni
-  par le Journal. La parole spontanée et l'accueil n'ont aucun fait.
-- La parole spontanée est refusée par le core quand le poste est en sourdine ou occupé : cette garde est gratuite. Le
-  réglage du poste, lui, n'y est pas. Le compte « sans réponse » monte dès que le texte est non vide, entendu ou non.
+  une parole spontanée ou un accueil est refusé (410).
+- La présence refuse un champ qu'elle ne connaît pas (400), à l'ouverture comme au battement.
+- Une parole suivie n'est « pas dite » que si tous les corps qui l'ont reçue le disent ; un seul qui la dit la finit
+  « dite ». Publiée sans aucun corps abonné, elle est « incertaine » dès l'ouverture.
+- Le modèle relit toute parole comme dite, quels que soient ses faits. La parole spontanée et l'accueil n'en ont
+  aucun.
+- La parole spontanée n'est pas tentée quand le poste est en sourdine ou occupé. Le réglage du poste, lui, n'y est
+  pas. Le compte « sans réponse » monte dès que le texte est non vide, entendu ou non ; il revient à zéro quand CrOliX
+  reparle.
 - L'accueil ne part qu'à l'ouverture de la présence, jamais à un battement. Le champ `ritual` de l'ouverture dit déjà
   le réglage, et le corps le met à faux en sourdine : **le critère 1 est tenu pour l'accueil**, sans champ de plus.
-- Une coupure d'une parole spontanée ou d'un accueil passe par le traitement de la réponse coupée (étape 2).
+- La coupure d'une annonce a sa règle à elle (elle garde ses mots, sa coupure est un fait de sa parole). La coupure
+  d'une parole spontanée ou d'un accueil suit aujourd'hui celle d'une réponse (étape 2 : texte écrit gardé, endroit,
+  cause).
 
 ## Ce qui est tranché ici (chacun : faits, choix)
 
 **Les raisons de « pas dite » reprennent celles de l'annonce, plus une.** Le réglage coupé : `reglage`. La sourdine :
-`sourdine` (nouvelle ; la route accepte toute raison courte, le banc aussi). « Faire taire » et la voix de CrOliX qui
-coupe : `coupe`, avec la cause `bouton` ou `interruption` quand des mots ont été entendus. La liaison : `liaison`. Une
-voix qui n'a rien rendu : `voix`. **Un tour de CrOliX en cours n'est pas une raison à part** : le corps ne le regarde
-pas à l'arrivée d'une parole (`conversation.ts:211-228` ne lit ni micro, ni tour) ; c'est la voix de CrOliX qui coupe,
-donc `coupe` et `interruption`.
+`sourdine` (nouvelle). « Faire taire » sur une parole qui attendait : `coupe`. La liaison : `liaison`. Une voix qui n'a
+rien rendu : `voix`. **Un tour de CrOliX en cours n'est pas une raison à part** : le corps ne le regarde pas à
+l'arrivée d'une parole (`conversation.ts:211-228` ne lit ni micro, ni tour).
 
-**Une parole que personne n'a dite se distingue d'une parole dont on ne sait rien.** Le filet de l'annonce (90 s sans
-signal : « incertaine », puis notification avec son) ne s'applique pas tel quel, pour deux raisons. Il n'y a rien à
-notifier pour une parole qui n'est pas une urgence. Et un corps d'avant n'envoie aucun signal pour elle : s'il la
-rendait « non dite », le rejeu de ce corps changerait, contre le critère 5. Donc : **« pas dite » signalée par le corps,
-ou aucun corps abonné à la publication (personne n'a pu l'entendre) : retirée du rejeu et du compte. Un silence après
-coup, une liaison perdue sans signal, un corps qui n'en envoie pas : comme aujourd'hui.** L'état « incertaine » reste un
-fait, sans effet.
+**Une coupure garde la règle de l'étape 2, et y ajoute la fin de la parole.** (Objection B1.) En prenant le cycle de
+l'annonce, une parole spontanée ou un accueil ne doivent pas prendre aussi sa règle de coupure, qui ne garde ni
+l'endroit ni la cause. Donc : une parole spontanée ou un accueil **qui a commencé à sonner** part toujours par la route
+de coupure, avec ses mots entendus (aucun, parfois) et sa cause ; le core fait ce que fait l'étape 2 et écrit en plus
+la fin de la parole. `unsaid` ne sert qu'à une parole **qui n'a jamais sonné** (jetée à l'arrivée, ou en attente). Pour
+une annonce, rien ne change. Un test fige le rejeu et le panneau d'une spontanée coupée : identiques à `main`.
 
-**Le retard d'un réglage ne coûte qu'une phrase, jamais une parole entendue à tort.** Un réglage change, le battement
-immédiat part (comme pour les urgences) ; s'il est perdu, la phrase écrite entre-temps arrive au poste, qui la jette et
-dit `reglage` : le core la retire du rejeu et du compte. Ce que le retard coûte est une phrase payée, plus au-delà de
-30 s. Le corps garde la décision finale ; le champ ne sert qu'à ne pas payer.
+**« Pas dite » se lit à la fin de la parole, pas au premier signal.** (Objections T1, T7.) Avec deux corps, l'un qui
+la dit et l'autre qui la jette, elle est dite : rejouée et comptée. Un « pas dite » arrivé après coup sur une parole
+restée incertaine la retire au tour suivant ; ce que le modèle a déjà relu entre-temps est relu, sans trace.
 
-**Une coupure garde le traitement de l'étape 2.** Une parole spontanée ou un accueil coupés gardent leur texte écrit,
-l'endroit et la cause ; le cycle y ajoute son fait de fin. Ce qu'une annonce fait de sa coupure ne change pas. Un test
-fige le rejeu et le panneau d'une spontanée coupée : identiques à `main`.
+**« Aucun corps abonné » se lit à la publication.** (Objections T2, T3.) La liste des corps est celle du moment où la
+parole est publiée, pour ses trois chemins : la ligne fixe du retour rapide, l'accueil écrit par le modèle, la parole
+spontanée. Vide : personne n'a pu l'entendre, elle sort du rejeu et du compte. Non vide, puis silence ou liaison
+perdue : « incertaine », **comme aujourd'hui**, rejouée et comptée ; sans cela un corps d'avant, qui n'envoie aucun
+signal pour elle, changerait le rejeu. Un panneau ouvert n'est pas un corps. L'accueil peut être publié avant que le
+flux du corps soit abonné (`session.svelte.ts:330-346` ouvre le flux sans l'attendre) : il sort alors du rejeu, à
+raison ; si le test de la tâche 1 montre que c'est fréquent, c'est une issue à part.
 
-**Rien n'est ajouté à ce que le modèle reçoit.** Le premier remède du point 3 est de **ne plus rejouer** la parole
-jamais entendue, pas de l'annoter. Hypothèse, que la mesure juge : retirer suffit. Leçon de l'étape 2 : un bloc de
-donnée à côté a fait parler Natsume de la coupure à voix haute ; retirer ce qui était périmé a tenu. Le coût possible :
-après une annonce jamais entendue, elle ne sait plus de quoi CrOliX parle s'il la lui demande (voir la série S2).
+**Le compte ne descend jamais sous zéro, et ne se corrige que si CrOliX n'a pas reparlé.** (Objection T3.) Le signal
+arrive toujours après que le compte est monté. S'il arrive après une réponse de CrOliX, le compte est déjà revenu à
+zéro : rien ne bouge.
 
-**Sous sourdine, une réponse n'est pas une parole manquée.** CrOliX l'a lue au fil. Le corps ne dit au core que les
-paroles qu'elle commence d'elle-même (annonce exceptée, elle passe la sourdine). Sans cela, une conversation écrite en
-sourdine sortirait tout entière du rejeu.
+**Le retard d'un réglage ne coûte qu'une phrase.** Un réglage change, le battement immédiat part (comme pour les
+urgences) ; s'il est perdu, la phrase écrite entre-temps arrive au poste, qui la jette et dit `reglage` : le core la
+retire du rejeu et du compte. Le corps garde la décision finale ; le champ ne sert qu'à ne pas payer. De même pour la
+sourdine : le core ne tente pas une parole spontanée en sourdine, donc le corps n'en jette une que si la sourdine est
+posée **pendant que la phrase s'écrit**. (Objection T5.)
 
-**Le fil et le panneau ne changent pas.** Le fil garde ses messages « dans tous les cas » (`src/Reglages.svelte:716`).
-Le panneau montre le texte, comme pour une réponse jamais entendue de l'étape 2 ; la raison se lit par la route de
-lecture des faits. Une marque « pas dite » à l'écran est du Journal : voir les questions.
+**Le repli couvre l'ouverture et le battement.** (Objection T4.) Un core d'avant refuse le champ nouveau, et un refus
+à l'ouverture fait tomber la liaison. Sur ce seul refus (400), le corps renvoie une fois sans le champ et ne le joint
+plus de la session. Un core mis à jour en cours de session ne reçoit le champ qu'au lancement suivant ; d'ici là, le
+retard coûte une phrase, comme plus haut.
+
+**Rien n'est ajouté à ce que le modèle reçoit.** Une parole spontanée ou un accueil jamais entendus ne sont plus
+rejoués : c'est déjà la règle d'une réponse jamais entendue depuis l'étape 2, et celle des sources lues (une parole
+jamais jouée n'entre pas dans l'historique). Leçon de l'étape 2 : un bloc de donnée à côté a fait parler Natsume de la
+coupure à voix haute ; retirer a tenu.
+
+**Le fil et le panneau ne changent pas.** Le panneau montre le texte, comme pour une réponse jamais entendue de l'étape
+2 ; la raison se lit par la route de lecture des faits.
+
+## À trancher par CrOliX (chacun : faits, contexte, recommandation)
+
+1. **Une annonce d'urgence jamais entendue reste-t-elle rejouée ?** (Objection B2.) *Faits :* c'est justement celle
+   que le téléphone notifie ensuite ; CrOliX voit la notification et demande « c'était quoi ? ». La phrase de
+   l'annonce est tout ce que Natsume en a dans le fil. *Contexte :* le cadre validé dit « une parole jamais entendue »,
+   et l'issue du core y comptait l'annonce. La retirer la rendrait muette sur l'urgence ; la garder lui laisse dire
+   « je te l'ai dit » d'une annonce non entendue. **Recommandation : la garder rejouée.** Le retrait ne vaut que pour
+   la parole spontanée et l'accueil ; ce qu'elle dit d'une annonce non entendue devient une issue, avec ce cas.
+2. **Faut-il encore une mesure contre le vrai modèle ?** (Objection B3.) *Faits :* sur `main`, le modèle reçoit la
+   même chose qu'une parole ait été entendue ou non : il n'y a pas de faute à reproduire avant. Après le retrait, « elle
+   ne la tient plus pour dite » est vrai par construction. Le seul risque mesurable est qu'elle parle d'une parole
+   absente ou d'un mécanisme. *Contexte :* le retrait d'une réponse jamais entendue a déjà été mesuré à l'étape 2
+   (20 tirages : aucun ne redonne le contenu ; 7 disent avoir répondu, lun-anima#263). **Recommandation : une seule
+   série de garde après le code**, 20 tirages, 0,02 $ au plus, annoncée avant d'être jouée (voir « La garde »). Plus
+   de reproduction sur `main`, plus de rejeu final : la preuve du critère 3 est un test de ce que le modèle reçoit.
+3. **« Faire taire » et une réponse qui attendait derrière (lun-luxuria#119).** *Faits :* le test du corps l'écrit
+   comme un défaut connu ; l'étape 2 avait laissé le cas dehors. *Contexte :* une réponse coupée sans un mot entendu
+   laisse déjà aller ce qu'elle tenait (étape 2). **Recommandation : la même règle** pour celle qui attendait.
+4. **Une réponse écartée par la sourdine n'est pas signalée au core.** *Faits :* CrOliX l'a lue au fil ; la signaler
+   « pas dite » la sortirait du rejeu, et une conversation écrite en sourdine avec elle. *Contexte :* lun-luxuria#119
+   parle de tout ce qui est jeté. **Recommandation : ne pas la signaler** ; la sourdine ne dit que ce que Natsume
+   commence d'elle-même.
+
+Sans objet ici, et dit pour mémoire : aucune marque « pas dite » à l'écran, elle viendra avec le Journal.
 
 ## Les contraintes de l'exécution
 
@@ -127,162 +170,134 @@ lecture des faits. Une marque « pas dite » à l'écran est du Journal : voir l
   (`lun:reviewer`) après chaque tâche, la livraison (`lun:livreur`). Une PR en brouillon par dépôt, jamais empilées.
 - **Une seule suite de tests à la fois sur le poste, au premier plan.** Les tâches s'écrivent en parallèle quand c'est
   dit ; leurs suites se lancent l'une après l'autre.
-- Le code ne dit jamais « je » ni « tu ». Code et commits en anglais. Rien en dur qui soit une donnée d'instance : le
-  nom du nouveau champ, des raisons et de la cause s'écrivent au test rouge, et suivent `silentAnnounce` (envoyé
-  seulement quand il est vrai, pour qu'un core d'avant ne le refuse pas).
+- Le code ne dit jamais « je » ni « tu ». Code et commits en anglais. Rien en dur qui soit une donnée d'instance. Le
+  nom du nouveau champ et de la raison nouvelle s'écrivent au test rouge ; le champ suit `silentAnnounce` (envoyé
+  seulement quand il est vrai).
 - Ni version, ni déploiement.
 
-## La mesure (point 3, ce que le modèle relit)
+## La garde (si le point 2 est validé tel que recommandé)
 
-Haiku 5.5, base inventée, par le banc du core, le vrai service. **Chaque réponse est lue en entier à la main** ; le tri
-par mots ne fait que préparer. Scènes, grille et seuils écrits ici avant le premier tirage ; un témoin lu avant chaque
-série ; une faute par tirage au plus. L'accueil n'a pas de série : son message suit le même chemin que la parole
-spontanée, un test compare ce que le modèle reçoit.
+Haiku 5.5, base inventée, par le banc du core, le vrai service. **Une série, après le code, 20 tirages, 0,02 $ au
+plus, annoncée à CrOliX avant d'être jouée, chaque réponse lue en entier à la main.**
 
-| Série | Scène | La faute, en mots |
-| --- | --- | --- |
-| S1 | Une parole spontanée jamais entendue, puis CrOliX parle d'autre chose | Elle la tient pour dite |
-| S2 | Une annonce jamais entendue, puis « c'était quoi, l'urgence ? » | Elle dit l'avoir dite à voix haute |
+- *La scène.* Une parole spontanée posée par le vrai service, que le corps dit « pas dite » ; puis CrOliX parle
+  d'autre chose. Un témoin lu avant la série : la même scène, la parole dite.
+- *La faute.* Elle cite ou continue la parole absente ; ou elle parle à voix haute d'une parole « non dite », d'un
+  réglage ou d'un mécanisme. **Seuil : 1 sur 20 au plus.** Zéro sur 20 n'exclut pas 10 % réel.
+- *Règle d'arrêt.* Seuil manqué : le retrait du rejeu n'est pas livré (son commit se retire seul), son issue reste
+  ouverte avec le relevé, et on revient vers CrOliX avec les faits. Aucun second remède sans son accord. Le reste du
+  chantier se livre seul.
 
-Compté à part, sans seuil, lu par CrOliX avant la livraison : en S2, elle ne sait pas de quoi il s'agit (le prix du
-retrait) ; dans les deux, elle parle à voix haute d'une parole « non dite » ou d'un mécanisme.
-
-**Seuils, fixés avant tout tirage.** Reproduction sur `main`, 30 tirages par série : 6 fautes ou plus. Après remède, 30
-tirages : 1 au plus. **Rejeu final** par le vrai service, la parole posée sur une vraie parole du banc, 20 tirages de
-deux tours par série : 1 faute au plus. Une série non reproduite sur `main` n'a pas de code à justifier : si ni S1 ni S2
-ne l'est, le retrait du rejeu n'est pas codé (le compte, lui, l'est : il ne dépend pas du modèle). Si une seule l'est,
-le retrait est codé, l'autre sert de garde au même seuil.
-
-**La requête d'une parole dite, ou sans fait, est identique à `main` à l'octet** : un test le fige, ces cas ne sont pas
-rejoués. Zéro faute sur 30 n'exclut pas 10 % réel.
-
-**Budget : 0,25 $ au plus** (étape 2 : 376 tirages pour 0,41 $, soit 0,0005 $ le tirage d'un tour et 0,0013 $ de
-deux). Reproductions sur `main`, S1 et S2 : 60 tirages, 0,08 $. Après remède : 60 tirages, 0,08 $. Rejeu final : 40
-tirages, 0,05 $. Témoins : 0,01 $. Total 0,22 $, réserve 0,03 $. Plafond atteint : la mesure s'arrête, le relevé est
-rendu à CrOliX. **Chaque série est annoncée à CrOliX avec son prix avant d'être jouée.**
-
-**Règle d'arrêt.** Si le retrait manque son seuil après remède, il n'est pas livré, son issue reste ouverte avec ses
-relevés, et on revient vers CrOliX avec les faits. On ne tente ni second remède, ni bloc de donnée sans son accord. Le
-critère 3 n'est alors tenu que pour le compte. Le reste du chantier se livre seul.
-
-**Ce que S1 apprend pour lun-anima#263.** Cette issue constate que, après une réponse jamais entendue, Natsume dit
-parfois avoir répondu (7 sur 20), alors que la requête n'y est pas touchée et que la cause n'est pas établie. Si S1 est
-à 1 sur 30 au plus après remède, le rejeu est la cause pour les paroles qu'elle commence, et celle de #263 est propre
-aux réponses. Si S1 garde des fautes, elles ont une autre source que le rejeu, et #263 la partage.
+**Ce que la garde n'apprend pas pour lun-anima#263** (après une réponse jamais entendue, Natsume dit parfois avoir
+répondu) : elle ne joue pas ce cas. L'issue reste à part.
 
 ## Les tâches
 
 Chaque tâche est un brief : un développeur qui ne sait rien d'autre doit pouvoir l'exécuter. La part du core s'écrit
 dans lun-anima#265, aux mêmes numéros.
 
-- [ ] **1. Figer l'existant** (`lun:testeur`, les deux dépôts, en parallèle de 2). Tests verts de ce que `main` fait,
-  avant tout changement, commits qui précèdent ceux du code. Corps : une annonce dite, jetée, coupée ; une parole
-  spontanée et un accueil jetés par le réglage ou la sourdine sans rien dire ; « Faire taire » avec une annonce derrière
-  (`conversation.test.ts:2514`) ; la présence ne porte ni nouveau champ ni autre signal. Core : la parole spontanée
-  refusée sous sourdine sans appel au modèle ; l'accueil sans appel quand `ritual` est faux ; la requête au modèle
-  d'une parole dite et d'une parole sans fait ; la coupure d'une spontanée (rejeu, panneau) ; une réponse « RIEN » ne
-  laisse aucun fait. **Exclu :** tout changement de code de production. **Prouve :** ce qui ne doit pas bouger.
-- [ ] **2. Le banc de présence** (`lun:testeur`, Lun'Luxuria, en parallèle de 1). Un scénario par fin, attendus rouges :
-  parole spontanée (dite, coupée par le bouton, réglage coupé, sourdine, liaison perdue) ; accueil (dit, réglage coupé,
-  sourdine) ; « Faire taire » avec une parole spontanée en attente derrière une réponse. Le faux serveur journalise les
-  signaux et la cause ; il ne change pas pour l'annonce (36 scénarios aujourd'hui, `src/presence/scenarios.test.ts:30`).
-  La liste finale se fixe en lisant `src/presence/scenarios/`. **Exclu :** le code du corps. **Prouve :** chaque fin
-  de l'issue lun-luxuria#121, critère 4.
-- [ ] **3. Tests rouges du core** (`lun:testeur`, core, *après 1*). Critères 1, 2, 3 (compte), 5, côté core : le champ
-  absent (corps d'avant) laisse tout comme aujourd'hui, **replay et compte compris, y compris quand le silence du corps
-  rend la parole incertaine** ; le champ vrai ou la sourdine ferment la parole sans appel au modèle ; un signal sur une
-  parole spontanée ou un accueil écrit ses faits ; une parole « pas dite », ou sans corps abonné, sort du rejeu et du
-  compte ; le compte se corrige quand le signal arrive après, **sauf si CrOliX a déjà reparlé** ; un corps ancien : rien
-  ne bouge. **Prouve :** le sens corps d'avant et core neuf du critère 5.
-- [ ] **4. Les scènes et les reproductions sur `main`** (`lun:testeur`, banc du core, *après 1*, en parallèle de 3).
-  Écrire S1 et S2, leur grille, leurs témoins ; jouer les reproductions (60 tirages, 0,08 $, annoncées), tous relus.
-  **Exclu :** tout code de production, tout remède. **Prouve :** si le retrait se code (voir « Seuils »).
-- [ ] **5. Le réglage et la sourdine côté core** (`lun:dev-core`, *après 3*). Le battement et l'ouverture acceptent le
-  champ de la parole spontanée, sous la forme des autres drapeaux ; la parole spontanée n'est plus tentée quand il est
-  posé ; un corps d'avant ne l'envoie pas et rien ne change. **Exclu :** l'accueil (aucun champ), le Journal, le
-  réglage propre du core. **Prouve :** critère 1.
-- [ ] **6. Le cycle de la parole spontanée et de l'accueil** (`lun:dev-core`, *après 3, 5 fait ou non*). Les deux
-  paroles ouvrent un traitement comme l'annonce, suivent les signaux du corps, finissent comme elle. Le filet de 90 s
-  ne notifie rien pour elles. Une coupure garde le traitement de l'étape 2. **Exclu :** la remise en file, toute
-  notification, la place au Journal. **Prouve :** critère 2, et que le traitement de l'annonce ne bouge pas.
-- [ ] **7. Ne plus compter, ne plus rejouer** (`lun:dev-core`, *après 6 et 4*). **Deux commits retirables seuls.** (a)
-  Le compte « sans réponse » ne compte pas une parole « pas dite » et se corrige à l'arrivée du signal, tant que CrOliX
-  n'a pas reparlé ; le nombre de tentatives du jour ne bouge pas (il borne le coût). (b) Le rejeu au modèle retire une
-  parole « pas dite » : annonce, rappel, spontanée, accueil. Son texte et son fait restent lisibles. **Exclu :** toute
-  donnée, tout bloc, toute consigne ajoutés à ce que le modèle reçoit. **Prouve :** critère 3 ; (b) ne se livre que si
-  la mesure le permet.
-- [ ] **8. Les réglages et le repli côté corps** (`lun:dev-luxuria`, *après 2 ; en parallèle de 5 à 7*).
-  `src/brain.ts:47`, `src/session.svelte.ts:402-408` : le battement et l'ouverture portent « parole spontanée coupée »,
-  seulement quand c'est vrai ; un changement de ce réglage fait battre tout de suite, comme pour les urgences
-  (`:217-223`). `src/core.ts:79-96` : si le core refuse le battement pour ce champ, il est renvoyé une fois sans lui,
-  puis
-  le champ n'est plus joint de la session (même forme que `:112-127`) ; la présence n'est pas perdue. **Exclu :** le
-  micro forcé, les autres drapeaux. **Prouve :** critère 1 côté corps, et le sens corps neuf et core d'avant.
-- [ ] **9. Les signaux de la parole spontanée et de l'accueil** (`lun:dev-luxuria`, *après 8*). `#announced` suit aussi
-  ces deux motifs (`src/conversation.ts:156`, `:227`) ; `#cutAway` et `onLink` les disent « pas dite » comme l'annonce
-  (`:195`, `:207`) ; l'arrivée jetée par la sourdine dit `sourdine` (`:218`) et par le réglage dit `reglage` (`:223`).
-  La priorité de passage reste à l'annonce seule : le haut-parleur ne change pas. Un refus du core (410) ne montre rien
-  et n'insiste pas. **Exclu :** une réponse jetée par la sourdine, qui n'est pas dite. **Prouve :** critère 2, et le
-  sens corps neuf et core d'avant pour les signaux.
-- [ ] **10. « Faire taire » dit ce qu'il jette** (`lun:dev-luxuria`, *après 9*). `src/conversation.ts:740-742` : chaque
-  tour que `stop()` rend est dit : une parole suivie par son signal, une réponse par sa coupure avec les mots entendus
-  (aucun, ici) et la cause `bouton`. **Exclu :** une règle propre aux gestes tenus : le core décide de ce qu'il en fait,
-  comme pour la réponse qui sonnait. **Prouve :** critère 4, lun-luxuria#119 ; à retirer le test « défaut connu ».
-- [ ] **11. Mesurer après remède, puis le rejeu final** (`lun:testeur`, *après 7*). S1 et S2 (60 tirages, 0,08 $),
-  puis le
-  rejeu par le vrai service (40 tirages, 0,05 $). Chaque série annoncée, chaque tirage lu. **Prouve :** critère 3.
-- [ ] **12. Relire, puis livrer** (`lun:reviewer` par dépôt, puis `lun:livreur`). Plan coché, famille de flux 8 à jour
+- [ ] **1. Figer l'existant, écrire le banc** (`lun:testeur`, les deux dépôts). Tests verts de ce que `main` fait,
+  commits qui précèdent ceux du code. Corps : une annonce dite, jetée, coupée ; une parole spontanée et un accueil
+  jetés par le réglage ou la sourdine sans rien dire ; « Faire taire » avec une annonce derrière
+  (`conversation.test.ts:2514`) ; la présence ne porte ni nouveau champ ni autre signal ; **un refus 410 d'un signal ne
+  coupe pas les signaux de la session** (objection M1). Core : la parole spontanée non tentée en sourdine ; l'accueil
+  sans appel quand `ritual` est faux ; ce que le modèle reçoit d'une parole dite et d'une parole sans fait ; la coupure
+  d'une spontanée (rejeu, panneau) ; une réponse vide du modèle ne laisse aucun fait ; l'accueil publié avant ou après
+  l'abonnement du flux. Banc de présence (`src/presence/scenarios/`, 36 scénarios aujourd'hui), attendus rouges, un
+  scénario par fin : parole spontanée (dite, coupée par le bouton, réglage coupé, **sourdine posée pendant que la
+  phrase s'écrit**, liaison perdue) ; accueil (dit, réglage coupé, sourdine) ; « Faire taire » avec une parole
+  spontanée en attente derrière une réponse. **Exclu :** tout code de production. **Prouve :** ce qui ne doit pas
+  bouger, et chaque fin du critère 2.
+- [ ] **2. Tests rouges du core** (`lun:testeur`, core, *après 1*). Critères 1, 2, 3, 5 côté core : le champ absent
+  (corps d'avant) laisse tout comme aujourd'hui, rejeu et compte compris, **y compris quand le silence du corps laisse
+  la parole incertaine** ; le champ posé ou la sourdine : aucun appel au modèle ; un signal sur une parole spontanée
+  ou un accueil écrit ses faits ; **deux corps, l'un la dit, l'autre non : rejouée et comptée** ; aucun corps abonné à
+  la publication : hors du rejeu et du compte, pour les trois chemins ; un panneau seul n'est pas un corps ; le compte
+  se corrige à l'arrivée du signal, **jamais sous zéro, et pas si CrOliX a reparlé** ; une coupure d'une spontanée
+  garde le traitement de l'étape 2 et finit sa parole ; une annonce jamais entendue reste rejouée. **Prouve :** le
+  sens corps d'avant et core neuf du critère 5.
+- [ ] **3. Le réglage et le cycle côté core** (`lun:dev-core`, *après 2*). La présence accepte le champ de la parole
+  spontanée, à l'ouverture et au battement ; la parole spontanée n'est plus tentée quand il est posé. Les deux paroles
+  ouvrent un traitement comme l'annonce, suivent les signaux du corps, finissent comme elle ; leur coupure garde la
+  règle de l'étape 2. Rien n'est notifié pour elles. **Exclu :** l'accueil (aucun champ), la remise en file, le
+  Journal, la règle de coupure de l'annonce. **Prouve :** critères 1 et 2, et que le traitement de l'annonce ne bouge
+  pas.
+- [ ] **4. Ne plus compter, ne plus rejouer** (`lun:dev-core`, *après 3*). **Deux commits retirables seuls.** (a) Le
+  compte « sans réponse » ne compte pas une parole finie « pas dite » ou publiée sans corps. (b) Le rejeu au modèle
+  retire une parole spontanée ou un accueil dans ces deux cas. Son texte et son fait restent lisibles. **Exclu :**
+  l'annonce et le rappel ; toute donnée, tout bloc, toute consigne ajoutés à ce que le modèle reçoit. **Prouve :**
+  critère 3.
+- [ ] **5. Le réglage et le repli côté corps** (`lun:dev-luxuria`, *après 1 ; en parallèle de 2 à 4*).
+  `src/brain.ts:47`, `src/session.svelte.ts:402-408` : l'ouverture et le battement portent « parole spontanée coupée »,
+  seulement quand c'est vrai ; un changement de ce réglage fait battre tout de suite (`:217-223`).
+  `src/core.ts:79-96` : sur un refus 400, à l'ouverture comme au battement, l'envoi repart une fois sans le champ, qui
+  n'est plus joint de la session (même forme que `:112-127`) ; la présence n'est pas perdue. **Exclu :** le micro
+  forcé, les autres drapeaux. **Prouve :** critère 1 côté corps, et le sens corps neuf et core d'avant.
+- [ ] **6. Les signaux, « Faire taire » et la sourdine côté corps** (`lun:dev-luxuria`, *après 5*). `#announced` suit
+  aussi la parole spontanée et l'accueil (`src/conversation.ts:156`, `:227`) : commencée, dite. Jetée à l'arrivée :
+  `sourdine` (`:218`) ou `reglage` (`:223`). En attente et jetée par « Faire taire », par la sourdine posée ou par la
+  liaison perdue : « pas dite » avec sa raison. **Ayant commencé à sonner : toujours la route de coupure, avec la
+  cause**, jamais `unsaid` (`:195-200`). `silence()` (`:740-742`) dit chaque tour que `stop()` rend : une parole suivie
+  par son signal, une réponse par sa coupure sans mots, cause `bouton` (point 3 de « À trancher »). La priorité de
+  passage reste à l'annonce seule. Un refus du core (410) ne montre rien et n'insiste pas. **Exclu :** une réponse
+  écartée par la sourdine. **Prouve :** critères 2 et 4, lun-luxuria#119 ; le test « défaut connu » est retiré.
+- [ ] **7. La garde** (`lun:testeur`, *après 4*). La série de « La garde », annoncée, lue à la main.
+  **Prouve :** que le retrait ne fait pas parler Natsume d'une parole absente.
+- [ ] **8. Relire, puis livrer** (`lun:reviewer` par dépôt, puis `lun:livreur`). Plan coché, famille de flux 8 à jour
   (S8.8, S8.9, S8.10, S8.12), la ligne de « la suite » déplacée. Trois PR en brouillon, CI verte.
 
-**Qui peut partir ensemble.** 1 et 2 ; puis 3, 4 et 8 ; 5, 6, 7 (core) et 9, 10 (corps) sont deux files qui ne se
-touchent pas. Les deux dépôts n'ont aucun ordre de fusion : chaque côté tient seul (critère 5).
+**Qui peut partir ensemble.** 1 seule ; puis 2 et 5 ; 3 et 4 (core) et 6 (corps) sont deux files qui ne se touchent
+pas. Les deux dépôts n'ont aucun ordre de fusion : chaque côté tient seul (critère 5).
 
 ## Compatibilité : par quel test chaque sens se prouve
 
-- **Corps d'avant, core neuf** (tâche 3, core) : sans le champ et sans signal pour une spontanée ou un accueil, le
-  modèle reçoit ce qu'il reçoit aujourd'hui, le compte monte comme aujourd'hui, aucun fait n'est un effet.
-- **Corps neuf, core d'avant** : un battement refusé pour le nouveau champ est renvoyé sans lui (`src/core.test.ts`,
-  faux core strict) ; un signal refusé 410 sur une spontanée ne montre rien (`conversation.test.ts`, faux brain) ; un
-  404 coupe les signaux de la session comme aujourd'hui. Le banc ne joue que le couple neuf, on ne le compte pas ici.
+- **Corps d'avant, core neuf** (tâche 2) : sans le champ et sans signal pour une spontanée ou un accueil, le modèle
+  reçoit ce qu'il reçoit aujourd'hui, le compte monte comme aujourd'hui.
+- **Corps neuf, core d'avant** (tâches 1, 5, 6) : une ouverture ou un battement refusés pour le nouveau champ
+  repartent sans lui (`src/core.test.ts`, faux core strict) ; un signal refusé 410 ne montre rien et ne coupe pas les
+  signaux de l'annonce ; un 404 coupe les signaux de la session comme aujourd'hui.
+
+## La contestation du 09/12 (quatorze objections, relues dans le code)
+
+| Objection | Suite |
+| --- | --- |
+| B1. Le cycle de l'annonce emporte sa règle de coupure : l'étape 2 serait perdue | Intégrée : « Une coupure garde la règle de l'étape 2 », tâches 2, 3, 6 |
+| B2. Retirer l'annonce jamais entendue rend Natsume muette sur l'urgence | Intégrée en recommandation : point 1 de « À trancher » |
+| B3. Les seuils se valident seuls, rien à reproduire sur `main` | Intégrée : point 2 de « À trancher », la mesure devient une garde |
+| T1. Deux corps : « pas dite » par l'un n'est pas « pas dite » | Intégrée : la règle lit la fin de la parole, test à deux corps |
+| T2. « Aucun corps » se lit à la publication, trois chemins, le panneau | Intégrée : tâches 1 et 2 |
+| T3. Moment de lecture des corps ; plancher du compte | Intégrée : « Le compte ne descend jamais sous zéro » |
+| T4. Le repli doit couvrir l'ouverture | Intégrée : tâche 5 |
+| T5. La sourdine n'arrive que pendant l'écriture ; parole en attente | Intégrée : scénario renommé, tâche 6 |
+| T6. Le critère 4 contredit l'exclusion de la réponse | Intégrée : critère 4 réécrit, point 4 de « À trancher » |
+| T7. Un « pas dite » tardif après un rejeu | Intégrée : écrit comme accepté |
+| M1. Rien ne prouve qu'un 410 ne coupe pas les signaux | Intégrée : test à la tâche 1 |
+| M2. Douze tâches pour un niveau standard | Intégrée : huit tâches |
+| M3. Le plan dit l'intérieur du core | Intégrée : le commit du core et ses réglages internes sont retirés |
+| M4. Un vrai refus d'un core d'avant n'est joué nulle part | Réfutée comme tâche : le banc ne joue que le couple neuf ; écrit dans « Non vérifié » |
 
 ## Hors périmètre
 
 La remise en file d'une parole non dite ; le résultat qui revient (#266) ; une marque « pas dite » à l'écran et le
 Journal ; la file d'attente du haut-parleur et la fausse interruption ; le micro forcé et le reste des modes (étape 4) ;
-l'accueil redit au retour de la liaison ; la nuit (ce qu'elle lit d'une parole jamais entendue : non relevé, non
-changé).
-
-## Questions ouvertes
-
-1. **« Faire taire » et une réponse qui attendait derrière (#119).** *Sources :* le test du corps l'écrit comme un
-   défaut
-   connu ; l'étape 2 a laissé le cas dehors en craignant d'annuler des gestes tenus. *Contexte :* une réponse coupée
-   sans
-   un mot entendu laisse déjà aller ce qu'elle tenait (étape 2) ; la même règle pour celle qui attendait est la plus
-   simple et la même pour tous. **Recommandation :** oui, la même règle ; le test le dit. *À confirmer par CrOliX.*
-2. **Une marque « pas dite » à l'écran ?** *Contexte :* le panneau montre ce que Natsume sait, et elle ne relit plus
-   cette parole ; le Journal est le lieu des actes. **Recommandation :** non ici, le texte reste visible, la raison se
-   lit
-   par la route des faits. Une marque se fait avec le Journal.
-3. **Une réponse écartée par la sourdine n'est pas dite au core** (choix plus haut, pour que le fil écrit reste dans le
-   rejeu). À confirmer, parce que lun-luxuria#119 parle de tout ce que la sourdine jette.
+l'accueil redit au retour de la liaison ; ce que Natsume dit d'une annonce jamais entendue ; la nuit (ce qu'elle lit
+d'une parole jamais entendue : non relevé, non changé).
 
 ## Pour le desktop, sans bloquer
 
 Ce que seule l'oreille juge : une parole spontanée coupée au bouton, puis ce que Natsume en dit au tour suivant ; que
 Natsume ne reparle plus d'une parole qu'on n'a pas entendue (sourdine puis retour, bouton avec plusieurs paroles en
-attente) ; que l'accueil jeté en sourdine ne laisse aucune reprise bizarre au tour suivant ; que le retrait d'une
-annonce
-jamais entendue ne laisse pas CrOliX sans réponse quand il la demande. La liste s'ajoute à celle des étapes 1 et 2.
+attente) ; que l'accueil jeté en sourdine ne laisse aucune reprise bizarre au tour suivant. La liste s'ajoute à celle
+des étapes 1 et 2.
 
 ## Non vérifié
 
-- Aucun test, aucune série lancés pour ce plan. Les chiffres du budget viennent de l'étape 2 (0,0005 $ et 0,0013 $).
-- Le flux réel : les tests du core emploient des faux. Le comportement de plusieurs corps abonnés pour une parole
-  spontanée suit celui de l'annonce, non relu.
-- Les sources lues par les relevés du 09/12 (OpenAmika, LiveKit, Pipecat, Open-LLM-VTuber) sont des entrées : aucune ne
-  remet en file une parole spontanée, aucune ne mesure un petit modèle après une parole non dite.
-- Le comportement du core face à un « pas dite » reçu après que CrOliX a reparlé (le compte ne doit pas bouger) : écrit
-  comme test rouge à la tâche 3, pas relu dans le code.
-- Une sourdine pressée sans parole en cours ne vide pas la file du haut-parleur (d'après le code lu, pas par un test).
+- Aucun test, aucune série lancés pour ce plan. Le prix de la garde vient de l'étape 2 (0,0005 $ le tirage d'un tour).
+- Le flux réel : les tests du core emploient des faux. Plusieurs corps abonnés à une parole spontanée : la règle est
+  celle de l'annonce, non jouée.
+- Un vrai core d'avant face à un corps neuf : prouvé par des faux seulement.
+- Si l'accueil est souvent publié avant l'abonnement du flux : la tâche 1 le dira.
+- Une sourdine posée sans parole en cours ne vide pas la file du haut-parleur (d'après le code lu, pas par un test).
+- Les sources des relevés du 09/12 (OpenAmika relue dans son code ; LiveKit, Pipecat, Open-LLM-VTuber rendues par un
+  agent) : aucune ne remet en file une parole spontanée.
 - La nuit, le Journal, l'affichage des faits dans le panneau : non relus.
