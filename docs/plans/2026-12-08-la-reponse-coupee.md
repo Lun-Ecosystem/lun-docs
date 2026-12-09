@@ -9,9 +9,9 @@
 > nourrit pas la mémoire durable. Core et Lun'Luxuria. Mesure contre le vrai modèle, 0,50 $ au plus, dépenses annoncées.
 > Preuve locale : aucune version, aucun déploiement. Ce que seule l'oreille juge va dans une liste pour le desktop.
 > **Niveau :** `niveau:critique`. **État :** contesté puis validé par CrOliX le 08/12 (« je valide »).
-> **PR, en brouillon (09/12) :** lun-docs#298, lun-luxuria#120, lun-anima#262 (privée). Critères 1, 3, 4, 5, 6, 7
+> **PR, fusionnées le 09/12 :** lun-docs#298, lun-luxuria#120, lun-anima#262 (privée). Critères 1, 3, 4, 5, 6, 7
 > livrés. Le premier remède (le bloc de relecture) a manqué ses seuils ; le second (amendement du 09/12, confronté)
-> est livré en brouillon : **le critère 3 est tenu, le critère 2 manque un seuil d'un tirage** (S1 à 2 sur 40, rejeu
+> est livré : **le critère 3 est tenu, le critère 2 manque un seuil d'un tirage** (S1 à 2 sur 40, rejeu
 > à 0 sur 30). Observations ouvertes à part : lun-anima#261, #263, #264.
 
 | Dépôt | Branche | Issue | Niveau |
