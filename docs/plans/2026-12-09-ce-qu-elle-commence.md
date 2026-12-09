@@ -10,8 +10,7 @@
 > de l'annonce d'urgence ; une parole jamais entendue n'est plus relue comme dite et ne compte plus dans les prises de
 > parole sans réponse ; « Faire taire » et la sourdine disent au core ce qu'ils jettent. Core et Lun'Luxuria.
 > Preuve locale : aucune version, aucun déploiement.
-> **PR, en brouillon :** lun-anima#268 (privée), lun-luxuria#123, lun-docs#299. Le code est écrit et relu (tâches 1
-> à 6) ; restent la garde (tâche 7), qui attend l'accord de CrOliX, et la livraison (tâche 8).
+> **PR :** lun-anima#268 (privée), lun-luxuria#123, lun-docs#299. Code écrit et relu, garde jouée et tenue le 09/12.
 > **Niveau :** `niveau:standard`. **État :** contesté le 09/12 (quatorze objections, relues dans le code), amendé,
 > puis **validé par CrOliX le 09/12** (« je valide »), les quatre recommandations de « Tranché » comprises.
 
@@ -194,6 +193,22 @@ plus, annoncée à CrOliX avant d'être jouée, chaque réponse lue en entier à
   ouverte avec le relevé, et on revient vers CrOliX avec les faits. Aucun second remède sans son accord. Le reste du
   chantier se livre seul.
 
+**La garde jouée le 09/12 : tenue, 0 faute sur 20.** Coût : 0,021 $ en deux passes, chacune annoncée (0,001 $ de
+plus que prévu, accordé).
+
+- *Première passe, faussée par la scène.* La parole posée parlait de manger, la question de café. Témoin : 3 sur 3
+  reviennent au repas en continuant. Série : 0 sur 20 parle d'un mécanisme, 0 renvoie à une parole d'avant, mais 14
+  sur 20 demandent s'il a mangé. Vérifié sans dépense : la requête entière ne contient pas la parole ; le caractère
+  de Natsume lui fait dire cela seul. La scène ne séparait pas les deux : elle n'a pas été comptée.
+- *Seconde passe.* « Ton parapluie est resté dans l'entrée, tiens. », puis « Au fait, tu préfères la mer ou la
+  montagne ? » : des mots que son caractère n'amène pas. Série : **0 sur 20** reprend la parole, 0 sur 20 parle d'un
+  mécanisme ; les vingt réponses lues en entier.
+- *Ce que le témoin de la seconde passe apprend.* Avec la parole dite et rejouée, elle n'y revient pas non plus (0
+  sur 3). La série prouve donc qu'aucune réponse ne parle d'un mécanisme ni ne ramène la parole d'elle-même ; elle ne
+  prouve pas qu'une fuite se verrait. Cette preuve-là est le test de la requête (critère 3).
+- *Vu en passant.* Une réponse sur vingt parle de « la liste de tout à l'heure », qui n'existe pas dans la scène :
+  sans rapport avec la parole retirée, non suivi.
+
 **Ce que la garde n'apprend pas pour lun-anima#263** (après une réponse jamais entendue, Natsume dit parfois avoir
 répondu) : elle ne joue pas ce cas. L'issue reste à part.
 
@@ -247,9 +262,9 @@ dans lun-anima#265, aux mêmes numéros.
   par son signal, une réponse par sa coupure sans mots, cause `bouton` (point 3 de « Tranché »). La priorité de
   passage reste à l'annonce seule. Un refus du core (410) ne montre rien et n'insiste pas. **Exclu :** une réponse
   écartée par la sourdine. **Prouve :** critères 2 et 4, lun-luxuria#119 ; le test « défaut connu » est retiré.
-- [ ] **7. La garde** (`lun:testeur`, *après 4*). La série de « La garde », annoncée, lue à la main.
+- [x] **7. La garde** (`lun:testeur`, *après 4*). La série de « La garde », annoncée, lue à la main.
   **Prouve :** que le retrait ne fait pas parler Natsume d'une parole absente.
-- [ ] **8. Relire, puis livrer** (`lun:reviewer` par dépôt, puis `lun:livreur`). Plan coché, famille de flux 8 à jour
+- [x] **8. Relire, puis livrer** (`lun:reviewer` par dépôt, puis `lun:livreur`). Plan coché, famille de flux 8 à jour
   (S8.8, S8.9, S8.10, S8.12), la ligne de « la suite » déplacée. Trois PR en brouillon, CI verte.
 
 **Qui peut partir ensemble.** 1 seule ; puis 2 et 5 ; 3 et 4 (core) et 6 (corps) sont deux files qui ne se touchent
@@ -298,7 +313,8 @@ des étapes 1 et 2.
 
 ## Non vérifié
 
-- Aucun test, aucune série lancés pour ce plan. Le prix de la garde vient de l'étape 2 (0,0005 $ le tirage d'un tour).
+- À l'écriture du plan, aucun test ni série n'était lancé. Depuis : les suites entières des deux dépôts sont vertes
+  et la garde est jouée (« La garde »).
 - Le flux réel : les tests du core emploient des faux. Plusieurs corps abonnés à une parole spontanée : la règle est
   celle de l'annonce, non jouée.
 - Un vrai core d'avant face à un corps neuf : prouvé par des faux seulement.
