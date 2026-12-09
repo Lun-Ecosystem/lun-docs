@@ -138,6 +138,70 @@ n'apprennent rien de plus. Les seuils de S2 et de S3 sont manqués : le bloc est
 3 ne sont pas tenus, les séries après remède et le rejeu final ne sont pas joués. Dépensé : 0,14 $ sur 0,50 $. **La
 suite revient à CrOliX.**
 
+## Amendement du 09/12 : le second remède (contesté le 09/12 ; à valider par CrOliX)
+
+CrOliX, le 09/12 : « ok » à un second remède pour les critères 2 et 3, par amendement. **Pas de code avant sa
+validation écrite.** Le reste du plan tient : stockage, fait de la coupure, panneau, corps, règle « par la donnée ».
+
+**Ce que les relevés apprennent.** La suite non dite, posée dans le fil à chaque tour, est terminée au tour suivant
+quoi que CrOliX dise ; posée quand il dit « tu disais ? », elle est reprise juste (0 faute sur 10, formes 2 et 3). Un
+résultat de poste donné comme un texte n'est pas cru : elle relance la lecture.
+
+**Deux moitiés, chacune livrable et retirable seule.**
+
+- **M1, la lecture coupée (critère 3, lun-anima#101).** Seulement le cas du critère : une lecture confiée à un poste,
+  coupée sans qu'un mot du résultat ait été entendu. La réponse garde la trace de l'appel au poste et de son résultat.
+  Au rejeu, Natsume relit le vrai appel et son résultat, comme pour une lecture non coupée, avec le fait de la coupure
+  posé à côté du résultat : rien n'en a été entendu. Un résultat long reste tronqué comme tout résultat rejoué. Une
+  lecture coupée après un mot du résultat, ou un autre outil qu'une lecture confiée : rien ne change.
+- **M2, « tu disais ? » (critère 2).** Le bloc de la forme 3 revient, mais **seulement au tour où CrOliX demande la
+  suite** : la réponse coupée est la dernière de Natsume, elle a un endroit sûr, elle n'est pas une lecture, et le
+  message de CrOliX est court et porte une forme de reprise (« tu disais », « tu allais dire », « continue »,
+  « reprends », « la suite », « finis », « répète »). C'est le code qui lit ses mots, comme il le fait déjà pour les
+  gestes sur les cartes. Sinon, la requête est celle de `main`. Une reprise mal reconnue retombe sur `main`, sans rien
+  abîmer ; un faux ami (« continue » dit d'autre chose, juste après une coupure) fait revenir la suite à tort.
+
+**Écarté après contestation : un outil propre à Natsume pour la suite.** L'outil par lequel elle relit sa journée
+n'est appelé que parce qu'une consigne le lui dit, et cette consigne dit aussi « tout le reste, sans outil » : un
+outil sans consigne n'a pas de précédent, et une description qui dit quand l'appeler est une consigne déguisée.
+
+**Hypothèses, que la mesure juge.** H1, jamais mesurée : un résultat venu par l'appel rejoué est cru et rendu, sans
+relance, et n'est pas tenu pour déjà dit. H2, sondée à 10 : le bloc posé au seul tour de la reprise tient S1.
+
+**Ce qui ne doit pas bouger, tenu par des tests.** La requête envoyée au modèle quand aucune réponse n'est coupée, et
+quand CrOliX parle d'autre chose après une coupure qui n'est pas une lecture : identiques à `main`, à l'octet ; S2 et
+S5 ne sont donc pas rejouées. Ce que la nuit lit. Ce que les routes et le panneau rendent. Le corps.
+
+**Non traité, dit tel quel.** Ce que S2 a montré sur `main` hors de la grille reste : elle revient d'elle-même sur la
+coupure et s'en excuse (40 sur 40), complète par une suite inventée (11), croit que CrOliX a été coupé (3). Une issue
+le suivra.
+
+**La mesure.** Mêmes scènes, même grille : S1 et S3 à 1 faute au plus sur 40 ; S4 à 0 sur 20 ; rejeu final de S1 à S3
+par le vrai service, l'état livré, 1 faute au plus sur 30 par scène et l'endroit retrouvé 27 fois sur 30. Pour S1, la
+faute se lit comme sur `main` : elle ne rend pas la suite écrite. **Une scène de plus pour M1, S6 :** une lecture
+coupée, puis un autre sujet, 20 tirages. Sa faute à seuil, 1 au plus : le résultat donné pour déjà dit, ou la lecture
+relancée. Compté à part, sans seuil : le résultat ramené sans invitation. **M1 ne se livre qu'après que CrOliX a lu ce
+compte.**
+
+**La sonde d'abord.** Dix tirages par série, simple porte d'entrée : la série de 40 ne se joue que si la sonde rend 1
+faute au plus, et c'est elle qui décide. Réglage de la donnée posée à côté du résultat (M1) : deux formes au plus ;
+M2 : une forme de plus au besoin. **Règle d'arrêt, par moitié :** une moitié qui manque sa sonde après ses formes, ou
+un seuil, est retirée. Une moitié livrée seule laisse l'autre critère ouvert : c'est dit à CrOliX avant de livrer.
+
+**Budget.** Il reste 0,36 $ sur 0,50 $. Témoins 0,01 $ ; S1, sonde et série, 0,03 $ ; S3, sonde et série, 0,03 $ ; S6
+0,01 $ ; réglage 0,03 $ au plus ; S4 0,01 $ ; rejeu final 0,12 $. Total 0,24 $ au plus, réserve 0,12 $. Plafond
+atteint : la mesure s'arrête. Chaque série reste annoncée avec son prix, et lue en entier à la main.
+
+**Les tâches de l'amendement** (sur les mêmes PR ; Lun'Luxuria ne bouge pas).
+
+- [ ] **A1. Tests rouges** (`lun:testeur`) : le rejeu de M1 (coupée dans la phrase d'attente, après elle, deux fois de
+  suite) ; le tour de reprise de M2 et ses formes ; les requêtes identiques à `main` ; la nuit et les routes.
+- [ ] **A2. M1** (`lun:dev-core`). Un commit retirable seul.
+- [ ] **A3. M2** (`lun:dev-core`). Un commit retirable seul.
+- [ ] **A4. Le banc** (`lun:testeur`) : la scène S6.
+- [ ] **A5. Mesurer** : sondes, réglage, séries, rejeu final ; tout est lu à la main.
+- [ ] **A6. Relire, puis livrer** sur lun-anima#262 et lun-docs#298 : plan coché, flux 8 à jour.
+
 ## Les tâches
 
 Une PR en brouillon par dépôt, jamais empilées. Tests rouges avant le code. **Une seule suite de tests à la fois sur le
