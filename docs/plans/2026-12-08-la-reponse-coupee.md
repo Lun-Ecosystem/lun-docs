@@ -231,6 +231,41 @@ entier et que c'est sa voix qui a été coupée : S3 à 0 sur 10, puis 0 sur 40.
 moi »). Dans S2r, comme sur `main` : 9 sur 30 croient que c'est la phrase de CrOliX qui a été coupée, 2 s'excusent, 1
 invente une suite. Dépensé au total : 0,33 $ sur 0,50 $.
 
+## Confrontation du 09/12 (demandée par CrOliX avant toute validation)
+
+Lu : le clone d'OpenAmika (`b40dfe2`, 26/11), la veille (`07_architecture_flux`, `03_voix_stt_tts_rvc`), puis la
+documentation et le code publics de LiveKit Agents, Pipecat, Deepgram, de l'API Realtime d'OpenAI et d'Open-LLM-VTuber,
+et un article (PACE, arXiv 2608.07631). Relu par la session : OpenAmika, les pages de LiveKit et de Deepgram, les
+extraits de LiveKit et de Pipecat. Rendu par les lecteurs seulement : OpenAI, PACE, Open-LLM-VTuber.
+
+| Notre choix | Ce que font les autres | Confirmé ? |
+| --- | --- | --- |
+| L'historique garde l'entendu ; rien d'entendu, rien de rejoué | Tous pareil ; OpenAmika retire le tour jamais joué | Oui |
+| Le texte écrit gardé à part | Deepgram rend le texte restant à l'application, « pour reprendre » | Oui |
+| Le non-dit hors de la mémoire durable | OpenAmika : un tour coupé n'entre jamais dans l'archive | Oui |
+| M1 : la lecture coupée garde son résultat | LiveKit garde l'appel et le résultat d'un outil fini avant la coupure | Oui |
+| S6 : le résultat ramené | OpenAmika remet en file un résultat jamais prononcé, et le redit | Voulu ailleurs |
+| M2 : la suite rendue à la demande | Personne ; Deepgram le laisse à l'application | Sans précédent |
+| Aucune consigne ajoutée | OpenAmika et un exemple de LiveKit en ont, sans mesure | Écart mesuré |
+
+**Le premier remède, retiré, était le choix d'OpenAmika.** Elle garde le texte entier dans l'historique, présenté comme
+« j'allais dire », et une consigne lui permet de finir sa phrase. Chez nous, la suite toujours rendue a fait finir la
+phrase sans qu'on la demande 27 fois sur 31. Sa reprise automatique est éteinte dans son code, pour ses boucles.
+
+**Ce que les autres font et que nous ne faisons pas.**
+
+- **Dire la coupure sur le tour de celui qui coupe, avec son auteur.** OpenAmika écrit, dans le message de
+  l'utilisateur, les derniers mots dits et ce qui a coupé ; Open-LLM-VTuber ajoute un message à part ; PACE propose
+  une ligne de contexte. Notre marque vit dans la réponse de Natsume, sans auteur, et 9 réponses sur 30 de S2r croient
+  que c'est la phrase de CrOliX qui a été coupée. Piste pour l'issue du « non traité ».
+- **Garder le résultat sans rien à côté.** LiveKit ne pose aucune donnée près du résultat gardé. La nôtre fait parler
+  du bloc 5 fois sur 40. Une forme sans donnée n'a pas été mesurée ; l'amendement s'arrête à deux formes.
+- **La fausse interruption** (LiveKit reprend la voix ; OpenAmika attend 0,4 s de voix continue) et **l'outil qui
+  écrit, rendu non interruptible** (LiveKit) : hors de ce chantier.
+
+**Ce que la confrontation ne dit pas.** Aucune source ne mesure la reprise à « tu disais ? », ni un petit modèle après
+une coupure : pas de seuil extérieur pour S1, ni pour le « je t'ai répondu » de S4.
+
 ## Les tâches
 
 Une PR en brouillon par dépôt, jamais empilées. Tests rouges avant le code. **Une seule suite de tests à la fois sur le
