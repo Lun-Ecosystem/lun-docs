@@ -279,8 +279,9 @@ sequenceDiagram
 | 7 | Core → panneau | appel 2 du modèle puis fin du flux | la phrase de Natsume et toutes les cartes relayées | — |
 
 - **Ce que CrOliX voit, et où** : une carte réduite par carte dans la conversation. Dans À trancher, à la lecture
-  suivante, des cartes seules, ou une pile quand plusieurs cartes ont le même type et le même titre. Dans l'écran de
-  Lun'Acedia, les cartes du tour avec « Tout valider ». Au Journal, une seule ligne pour la demande.
+  suivante, des cartes seules, ou une pile quand plusieurs cartes sans champs à corriger ont le même type et le même
+  titre. Dans l'écran de Lun'Acedia, les cartes du tour avec « Tout valider ». Au Journal, une seule ligne pour la
+  demande.
 - **Ce qui s'écrit** : comme S2.1, avec une carte par écriture et une seule étape de Journal pour toutes les cartes rendues ; chaque carte décidée ajoute son étape à la même ligne (validée, refusée, expirée), et la dernière ferme la demande (« n faites sur m » quand une au moins a été faite et qu'il y en a plusieurs).
 - **Qui décide** : le modèle de Lun'Acedia découpe la demande en actions ; le code fait une carte par action.
 - **Erreurs et cas limites** :
