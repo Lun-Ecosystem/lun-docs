@@ -436,7 +436,9 @@ sequenceDiagram
 - **Acteurs** : CrOliX, le panneau, le core, un seul poste.
 - **Avant** : pour le lot, au moins deux cartes « groupables » du même poste : une carte d'écriture, sans envoi,
   sans options, d'un poste relié qui parle le contrat 1.4 ou plus. Une pile réunit les cartes du même poste qui
-  ont le même genre et le même titre.
+  ont le même genre et le même titre, sauf une carte qui envoie, qui pose une question ou qui porte des champs à
+  corriger (une proposition de tri, avec sa boîte et ses étiquettes) : celle-là reste seule, parce qu'une pile ne
+  montre pas ces champs et que « Valider celle-ci » refuse les autres.
 
 ```mermaid
 sequenceDiagram
