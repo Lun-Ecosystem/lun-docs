@@ -179,7 +179,11 @@ sequenceDiagram
 | 3b | Lun'Luxuria → core | `POST /api/presence` | une arrivée (S8.1 ou S8.2), sauf si une arrivée a commencé après ce battement | 204 |
 
 - **Ce que CrOliX voit, et où** : rien. Un battement pris efface un message « serveur injoignable » encore affiché.
-- **Ce qui s'écrit** : le dernier battement et les drapeaux dans la présence du core.
+- **Ce qui s'écrit** : le dernier battement et les drapeaux dans la présence du core. Quand la sourdine ou
+  l'occupation du poste change (à une arrivée, à un battement, à l'arrêt d'une fenêtre), le core garde un événement
+  daté, de la même importance que l'arrivée et le départ : hors Journal, sans notification ni parole, rien à l'écran,
+  rien au modèle. Une arrivée part de « rien de posé » ; un départ n'écrit pas d'événement de mode. Une fenêtre perdue
+  sans arrêt : l'événement est daté de l'écriture suivante, jusqu'à deux minutes après.
 - **Qui décide** : le code : le core estime la présence vivante quatre-vingt-dix secondes après le dernier battement.
   Un battement n'est jamais pris après un départ ; seule une arrivée rouvre.
 - **Erreurs et cas limites** :
@@ -264,17 +268,21 @@ sequenceDiagram
 | 3 | Lun'Luxuria → core | `POST /api/presence` à chaque changement | `busy` vrai ou faux : jamais le nom d'une appli | 204 |
 
 - **Ce que CrOliX voit, et où** : l'état « Micro occupé » ; un bouton « Micro occupé, le reprendre » qui rend le micro
-  à la détection ou le garde ; le micro de Lun'Luxuria est fermé tant que l'appel dure, sauf reprise.
-- **Ce qui s'écrit** : le drapeau dans la présence du core (un drapeau tient tant qu'un onglet vivant le porte).
+  à la détection ou le garde ; le micro de Lun'Luxuria est fermé tant que l'appel dure, sauf reprise. La reprise
+  s'éteint quand l'appel finit, ou quand la détection est coupée (`src/session.svelte.ts:520-542`) : à l'appel
+  suivant, le micro se ferme de nouveau. Elle ne monte pas au core, qui voit « occupé » même micro repris.
+- **Ce qui s'écrit** : le drapeau dans la présence du core (un drapeau tient tant qu'un onglet vivant le porte), et un
+  événement daté à chaque fois que l'occupation du poste commence ou finit (S8.3).
 - **Qui décide** : le code du service voix (qui tient le micro, lu au registre) et le code de la page (ce qui
   compte). Le core : une urgence est écrite au fil sans voix, et sonne sur le téléphone ; la parole spontanée
   se tait ; le modèle reçoit « CrOliX est en vocal avec quelqu'un ».
 - **Erreurs et cas limites** :
   - Le service ne répond pas dans les 3 s : « Le service voix ne répond plus. », une fois par panne, effacé au retour,
     et seulement si aucun autre message n'est à l'écran.
-  - Service en panne = micro libre : quand `GET /voix/micro` échoue, la page lit une liste vide (`src/session.svelte.ts:526-537`,
-    `:558-564`). Un appel en cours retombe à « libre » après 5 s, un battement part avec `busy: false` et le micro se
-    rouvre. Le core croit alors CrOliX disponible pour une urgence dite.
+  - Service en panne = micro libre : quand `GET /voix/micro` échoue, la page lit une liste vide
+    (`src/session.svelte.ts:528-542`, `:548-570`). Un appel en cours retombe à « libre » après 5 s, un battement part
+    avec `busy: false` et le micro se rouvre. Le core croit alors CrOliX disponible pour une urgence dite. Une reprise
+    du micro tombe avec l'occupation.
   - Un service sans la détection répond 404 : il répond, la liste est vide, c'est « libre ».
   - Détection éteinte : jamais occupé.
   - Une entrée de registre laissée ouverte par un plantage compte jusqu'à 12 h ;
@@ -558,8 +566,9 @@ sequenceDiagram
     participant L as Lun'Luxuria
     participant N as Core
     C->>L: 1. met en sourdine
-    L->>L: 2. coupe la parole, ferme le micro
+    L->>L: 2. vide le haut-parleur, ferme le micro
     L->>N: 3. cut si elle parlait
+    L->>N: 3a. pas dite, pour ce qui attendait
     L->>N: 3b. withdraw d'un fragment en vol
     L->>N: 4. présence beat, muted
 ```
@@ -567,30 +576,43 @@ sequenceDiagram
 | # | De → vers | Par quoi | Ce qui circule | Retour |
 |---|---|---|---|---|
 | 1 | CrOliX → Lun'Luxuria | bouton, barre, raccourci | — | état « En sourdine » |
-| 2 | Lun'Luxuria | `src/session.svelte.ts:699` | elle coupe la voix en cours, retire la phrase en cours d'écoute, éteint « réfléchit », ferme le micro | — |
-| 3 | Lun'Luxuria → core | `POST /api/threads/main/messages/<id>/cut` | `said` : ce qui a été entendu | le message coupé |
-| 3b | Lun'Luxuria → core | `POST /api/threads/main/messages/<id>/withdraw` (`src/core.ts:114`, `src/conversation.ts:608-614`, `:659`) | aucun corps : l'`id` du message de CrOliX est dans la route, pour un fragment déjà envoyé | son message est vidé, la réponse coupée à vide, les gestes lâchés |
+| 2 | Lun'Luxuria | `src/session.svelte.ts:706`, `src/conversation.ts:731` | elle vide le haut-parleur (la voix en cours, et ce qui attendait : en synthèse, retenu ou suspendu), marque les réponses encore attendues pour qu'elles ne sonnent pas, retire la phrase en cours d'écoute, éteint « réfléchit », ferme le micro | — |
+| 3 | Lun'Luxuria → core | `POST /api/threads/main/messages/<id>/cut` | `said` : ce qui a été entendu, pour un tour qui a sonné ; cause `bouton` | le message coupé |
+| 3a | Lun'Luxuria → core | `POST /api/speeches/<id>/signals` | `unsaid`, raison `sourdine`, pour un accueil, une parole spontanée ou une urgence qui attendait sans avoir sonné | 204 |
+| 3b | Lun'Luxuria → core | `POST /api/threads/main/messages/<id>/withdraw` (`src/core.ts:114`, `src/conversation.ts:655`, `:680`) | aucun corps : l'`id` du message de CrOliX est dans la route, pour un fragment déjà envoyé | son message est vidé, la réponse coupée à vide, les gestes lâchés |
 | 4 | Lun'Luxuria → core | `POST /api/presence` | `muted: true` (à chaque arrivée et battement tant qu'elle dure) ; `ritual: false` à l'arrivée | 204 |
 
 - **Ce que CrOliX voit, et où** : l'état « En sourdine », l'icône de la barre.
 - **Ce qui s'écrit** : le choix est gardé dans le navigateur de la page (il survit à un relancement). Côté core, le
-  drapeau dans la présence.
+  drapeau dans la présence, et un événement daté à chaque fois que la sourdine du poste est posée ou levée (S8.3).
 - **Qui décide** : CrOliX, seul. Rien ne la lève, ni un appel, ni un retour d'absence.
 - **Ce que la sourdine coupe, côté corps** : le micro ; la touche tenue ; la voix en cours et les paroles reçues
-  ensuite, sauf `p0` ; les phrases écrites depuis la fenêtre (elles ne partent pas) ; une transcription en cours (son
+  ensuite, sauf `p0` ; ce qui attendait dans le haut-parleur à la pose (une réponse en synthèse, retenue ou suspendue,
+  un accueil, une parole spontanée, une urgence déjà en file) ; une réponse encore attendue du core, qui ne sonnera
+  pas même si sa première phrase arrive après la levée ; les phrases écrites depuis la fenêtre (elles ne partent pas) ; une transcription en cours (son
   texte ne part pas) ; une phrase prête à partir mais en attente du retour de présence ; l'accueil (il n'est pas
   demandé).
 - **Ce que la sourdine coupe, côté core** : la parole spontanée (S8.8). Rien d'autre : pour le reste, le corps jette
   ce qui arrive (S8.9), y compris un accueil composé avant la sourdine, qu'il rend « pas dit », raison `sourdine`.
-- **Ce qu'elle ne coupe pas** : une urgence dite (S8.6), parce que la porte du core ne lit pas la sourdine pour une
-  urgence et que la règle de Lun'Luxuria laisse passer `p0`.
+- **Ce qu'elle ne coupe pas** : une urgence arrivée après la pose (S8.6), parce que la porte du core ne lit pas la
+  sourdine pour une urgence et que la règle de Lun'Luxuria laisse passer `p0`. Une urgence déjà dans le haut-parleur à
+  l'instant de la pose se tait avec le reste (tranché le 10/12) : entamée, elle est dite coupée ; en attente, « pas
+  dite », et le core la renvoie alors au téléphone (S8.7).
+- **Ce que la pose dit au core, tour par tour** : un tour qui a sonné, la coupure avec les mots entendus ; un accueil,
+  une parole spontanée ou une urgence jamais commencés, « pas dite », raison `sourdine` ; une réponse sans aucun mot
+  entendu, rien : elle se lit dans le fil. Rien de ce que la sourdine a écarté ne revient quand elle est levée.
 - **Erreurs et cas limites** :
   - Une touche tenue quand la sourdine arrive est relâchée ; sous sourdine elle ne compte plus.
   - Le raccourci peut être déjà pris par une autre appli, ou doubler une autre touche : l'écran de réglages le dit.
   - Le battement qui porte `muted` part tout de suite après le basculement.
-  - Lever la sourdine pendant qu'elle parle ou lit la coupe aussi (`silence()` dans les deux sens, `src/session.svelte.ts:699-710`) :
-    une urgence dite sous sourdine (seule parole possible) est coupée, et `cut` part avec ce qui a été entendu
-    (`src/conversation.ts:676-683`), ou, si rien n'a été entendu, le signal « pas dite » (S8.6). Un battement part ensuite.
+  - Lever la sourdine pendant qu'elle parle ou lit la coupe aussi, par « Faire taire » (`silence()`,
+    `src/session.svelte.ts:706-717`) ; à la pose, c'est `Conversation.mute()` qui coupe. Une urgence dite sous sourdine
+    (seule parole possible) est coupée, et `cut` part avec ce qui a été entendu (`src/conversation.ts:192-205`), ou,
+    si rien n'a été entendu, le signal « pas dite » (S8.6). Un battement part ensuite.
+  - Le core garde une coupure due à la sourdine comme venue du bouton : le corps n'a pas de cause propre à la sourdine.
+  - Une réponse écartée par la sourdine dont le serveur échoue ensuite affiche encore son erreur.
+  - Une réponse attendue dont le numéro n'est pas connu à la pose : son tour est jeté à l'arrivée du numéro, que le
+    core envoie avant la première phrase.
   - Poser la sourdine retire un fragment déjà envoyé au core (étape 3b) : micro fermé, écoute abandonnée.
 - **Écart avec les décisions** : la carte du 27/11 (§ 1) écrit qu'« aucun signal de silence ne part » ; le code envoie
   `muted` à l'arrivée et à chaque battement (sa ligne 58 le dit aussi).
