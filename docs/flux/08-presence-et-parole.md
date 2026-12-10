@@ -38,7 +38,7 @@ brouillon, pas encore sur `main`. Elle a été jouée de bout en bout le 01/12 (
 | S8.17 | La transcription | Le corps envoie le son au service voix local, le texte seul part ensuite |
 | S8.18 | La synthèse et la conversion de voix | Une phrase après l'autre, une conversion à la fois, une phrase sans voix si elle échoue |
 | S8.19 | Démarrer et surveiller le service voix | Le ping, le lancement par la fenêtre, l'état des briques, le sondage du micro |
-| S8.20 | L'émotion par phrase | Le core la choisit, le corps la garde, rien ne la dessine encore |
+| S8.20 | L'émotion par phrase | Le core la choisit et la garde, le corps la tient, rien ne la dessine encore |
 | S8.21 | La fenêtre et ses états | Neuf états, trois icônes, trois raccourcis, la fermeture |
 
 ---
@@ -1051,8 +1051,9 @@ sequenceDiagram
 
 - **Déclencheur** : le modèle du core marque une émotion avant une phrase d'une réponse dite.
 - **Acteurs** : le core, Lun'Luxuria.
-- **Avant** : la liste des émotions de l'instance compte plus que le neutre (c'est une donnée du core, sa liste par
-  défaut n'a que le neutre : alors, rien n'est demandé au modèle).
+- **Avant** : la liste des émotions de l'instance compte plus que le neutre. C'est une donnée du core, que CrOliX
+  règle au panneau (carte « Émotions » des réglages) ; sa liste par défaut n'a que le neutre : alors, rien n'est
+  demandé au modèle.
 
 ```mermaid
 sequenceDiagram
@@ -1064,6 +1065,7 @@ sequenceDiagram
     N-->>L: 3. speech avec emotion
     L->>L: 4. garde l'identifiant
     L->>L: 5. session, remise à rien à la fin
+    N->>N: 6. garde l'émotion de chaque phrase
 ```
 
 | # | De → vers | Par quoi | Ce qui circule | Retour |
@@ -1071,18 +1073,28 @@ sequenceDiagram
 | 1 | Core → modèle | la consigne d'une réponse dite | la liste des émotions et la façon de marquer : `{id}` avant la phrase | — |
 | 2 | Modèle → core | le flux de la réponse | un marquage, lu seulement où il peut se trouver (début, après une fin de phrase) ; un identifiant inconnu vaut le neutre | le texte sans marque |
 | 3 | Core → Lun'Luxuria | `speech` | `emotion` : l'identifiant, absent quand c'est le neutre ; une nouvelle émotion ferme la phrase en cours | — |
-| 4 | Lun'Luxuria | `src/brain.ts:10`, `src/speech/speaker.ts:225` | l'identifiant, s'il est de la forme `[a-z_]{1,24}`, sinon absent | l'événement `subtitle` du début de la phrase le porte |
-| 5 | Lun'Luxuria | `src/session.svelte.ts:473` | la session garde l'émotion de la phrase en cours, la remet à rien à la fin de la parole | — |
+| 4 | Lun'Luxuria | `src/brain.ts:10`, `src/speech/speaker.ts:233` | l'identifiant, s'il est de la forme `[a-z_]{1,24}`, sinon absent | l'événement `subtitle` du début de la phrase le porte |
+| 5 | Lun'Luxuria | `src/session.svelte.ts:479` | la session garde l'émotion de la phrase en cours, la remet à rien à la fin de la parole | — |
+| 6 | Core | à la fin du tour dit | pour chaque phrase publiée : son rang, son émotion, son origine (écrite par le modèle, tenue de la phrase d'avant, ou sans modèle pour le texte d'un poste repris tel quel) | — |
 
 - **Ce que CrOliX voit, et où** : rien de différent. L'émotion n'est ni affichée, ni passée à la synthèse (`synthesize`
   ne reçoit que le texte), ni écrite dans la trace. Aucun écran ne la lit.
-- **Ce qui s'écrit** : rien.
-- **Qui décide** : le modèle, sur une liste que CrOliX règle au core.
+- **Ce qui s'écrit** : au core, un fait par message à la fin d'un tour dit par le modèle (réponse dite, accueil
+  composé, parole spontanée), quand la liste compte plus que le neutre et qu'une phrase au moins a été publiée. Il
+  garde le rang, l'émotion et l'origine de chaque phrase. Une commande du core en lecture seule en tire la part des
+  phrases dont le modèle a écrit l'étiquette. Rien au corps.
+- **Qui décide** : le modèle, sur une liste que CrOliX règle au panneau du core.
 - **Erreurs et cas limites** :
   - Les phrases fixes (urgence, « Te revoilà. », « Annulé. ») n'ont jamais d'émotion.
   - Un message écrit au fil et dit à voix haute en réponse porte des émotions comme les autres paroles dites.
   - Une phrase qui échoue en synthèse : l'événement `subtitle` sans voix porte aussi l'émotion.
   - Une valeur d'un autre format : absente.
+  - Une réponse dite n'a pas de parole suivie : son fait des émotions est à part, rattaché au message.
+  - Une réponse coupée (S8.11, S8.12) garde les émotions des phrases déjà publiées ; ce qui a été entendu reste dit
+    par le fait de la coupure, sans détail par phrase.
+  - Un retour au neutre posé par le core (le début d'une seconde réponse du modèle) n'est pas une étiquette : la
+    phrase est tenue. Une phrase coupée à sa première virgule : l'étiquette vaut pour le morceau où elle se tient.
+  - Un redémarrage du core en plein tour perd le fait de ce tour.
 - **Écart avec les décisions** : T22. La carte écrit que l'émotion « arrive au sous-titre » ; elle arrive dans
   l'événement de sous-titre et la session la tient, mais ni le sous-titre ni la voix ni le visage ne s'en servent.
 - **Non vérifié** : rien d'autre qu'une sonde de test ne lit la valeur tenue (vérifié par recherche dans les sources).
