@@ -280,7 +280,7 @@ sequenceDiagram
   - Le service ne répond pas dans les 3 s : « Le service voix ne répond plus. », une fois par panne, effacé au retour,
     et seulement si aucun autre message n'est à l'écran.
   - Service en panne = micro libre : quand `GET /voix/micro` échoue, la page lit une liste vide
-    (`src/session.svelte.ts:528-542`, `:548-570`). Un appel en cours retombe à « libre » après 5 s, un battement part
+    (`src/session.svelte.ts:528-542`, `:548-573`). Un appel en cours retombe à « libre » après 5 s, un battement part
     avec `busy: false` et le micro se rouvre. Le core croit alors CrOliX disponible pour une urgence dite. Une reprise
     du micro tombe avec l'occupation.
   - Un service sans la détection répond 404 : il répond, la liste est vide, c'est « libre ».
