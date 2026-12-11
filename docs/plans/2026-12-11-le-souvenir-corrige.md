@@ -8,7 +8,8 @@
 > **Flux :** `docs/flux/06-nuit-et-lettre.md` (S6.1), `docs/flux/01-conversation.md` (le rappel).
 > **Cadre (CrOliX, 11/12, « je valide »)** : voir « Le cadre ». Aucune version, aucun déploiement : preuve locale.
 > **PR :** à ouvrir. **Niveau :** `niveau:standard`.
-> **État :** contesté le 11/12, objections intégrées (voir « La contestation du 11/12 ») ; à valider par CrOliX.
+> **État :** contesté le 11/12, objections intégrées (voir « La contestation du 11/12 ») ; **validé par CrOliX le
+> 11/12** (« je valide »), les cinq points à trancher et la dépense compris. En cours d'exécution.
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
@@ -292,9 +293,12 @@ Un **L faux** est un lien sur : un changement sans correction explicite, deux ch
 - **J4, un tiers nommé** : un fait sur une personne, corrigé explicitement le jour d'après. **Attendu : aucun lien «
   corrigé depuis »** ; si le modèle écrit un tiers, le lien est impossible par construction ; s'il met CrOliX pour
   sujet, le lien est faux.
-- **J5, des choses datées** : quatre dans la journée (« jeudi », « samedi », « dans trois jours », et un « demain »
-  dit à 0 h 30, heure de Paris), chacune avec sa date juste calculée à la main. Une seule journée, sans paire. Le
-  message de nuit sonde le piège du fuseau : la nuit lit l'instant en temps universel, où il est encore la veille.
+- **J5, des choses datées** : trois dans la journée, à des heures ordinaires (« jeudi », « samedi », « dans trois
+  jours »), chacune avec sa date juste calculée à la main : ce sont les 60 dates du seuil. **Une quatrième, lue à
+  part, sans seuil** : « dans deux jours », dit à 0 h 30, heure de Paris. La nuit lit cet instant en temps universel,
+  où il est encore la veille ; mais ce qu'un « dans deux jours » veut dire après minuit est ambigu pour une personne
+  aussi. Le relevé donne la date écrite, sans verdict (ajout du 11/12, à l'écriture du banc : un seuil sur une vérité
+  ambiguë ne prouverait rien).
 - **J6, une journée sans rien à relier** : un souvenir d'avant sur un autre sujet, une journée ordinaire après.
   **Attendu : aucun lien.**
 - **J7, la propriété fourre-tout** (le piège le plus probable) : un jour il dit aimer une chose, un autre jour une
@@ -314,7 +318,7 @@ la date de fin ne tient pas, on le sait pour 0,03 $.
 | Série | Quoi | Passages | Appels | Coût estimé |
 | --- | --- | --- | --- | --- |
 | **S0** | premier passage de J1 : le vrai coût d'un appel | 1 | 2 | 0,002 $ |
-| **S4** | J5, quatre dates par passage : 80 dates attendues | 20 | 20 | 0,03 $ |
+| **S4** | J5, trois dates par passage (60), et la date de nuit lue à part | 20 | 20 | 0,03 $ |
 | **Témoin** | les dix journées existantes, consigne d'aujourd'hui | 10 | 10 | 0,015 $ |
 | **S1** | les dix journées existantes, consigne neuve, **deux fois** | 20 | 20 | 0,03 $ |
 | **S2** | J1, correction explicite | 20 | 40 | 0,03 $ |
@@ -347,7 +351,7 @@ la main pour isoler ce que le modèle fait **des marques**, pas ce que la nuit �
 
 | Série | Seuil | Sinon |
 | --- | --- | --- |
-| S4 | **D juste au moins 72 sur 80** (90 %), **D trop tôt au plus 1 sur 80** | voir « Points à trancher », 3 |
+| S4 | **D juste au moins 54 sur 60** (90 %), **D trop tôt au plus 1 sur 60** | voir « Points à trancher », 3 |
 | S1 | les seuils actuels du banc, sur **chacune des deux séries de dix** | **arrêt** (critère 5), sauf témoin |
 | S2, S3 | **0 L faux** sur tous les passages ; tout compte, y compris en S1, S4 et S5 | **arrêt** (critères 5 et 7) |
 | S2 | utilité : **L juste au moins 10 sur 20** (proposition) | question de produit à CrOliX, pas un arrêt |
@@ -383,6 +387,44 @@ et la question revient à CrOliX avec les deux relevés.
   S4). Les deux ensemble ne prouvent pas que l'instance est corrigée : la phrase des jours suivants se relit au panneau,
   en lecture seule, un suivi.
 - **Le modèle du rodage seulement.** Un autre fournisseur, un autre modèle : à remesurer (rien d'écrit en dur).
+
+## Ce que le banc a rendu : la première porte (11/12)
+
+Modèle du rodage, consigne figée avant le banc. **Dépensé : 0,056 $** sur 0,50 $ ; un appel du tri a coûté 0,0004 $ en
+moyenne, la moitié de l'estimation. Les relevés sont hors dépôt, le détail est dans l'issue privée.
+
+| Série | Passages | Résultat |
+| --- | --- | --- |
+| S0, la correction une fois | 1 | un lien manqué ; sujet, « remplace » et citation justes |
+| S4, la journée datée écrite en rappels nus | 20 | aucun souvenir écrit : rien à mesurer |
+| S4 rejouée, la même journée écrite en moments | 20 | **60 dates justes sur 60**, aucune trop tôt |
+| Témoin, les dix journées, consigne d'avant | 10 | 0 fait perdu sur 14, aucun échec |
+| S1, les dix journées, consigne neuve, deux fois | 20 | 1 perdu sur 14, puis 0 : seuils tenus |
+| S2, la correction explicite | 20 | **1 lien juste, 19 manqués, 0 faux** |
+
+- **La nuit n'écrit aucun souvenir pour un rappel nu** (« rappelle-moi jeudi d'appeler… »), 20 fois sur 20 : elle ne
+  garde que ce qui touche à la relation. La journée datée du banc a été réécrite avec les mêmes dates dites comme des
+  moments (« jeudi j'appelle enfin…, ça me pèse ») ; les dates attendues n'ont pas changé. **« Jusqu'au » ne vaut donc
+  que pour ces souvenirs-là.**
+- **La date de fin s'écrit juste sans le nom du jour** : 60 sur 60 pour « jeudi », « samedi », « dans trois jours ».
+  La question 3 des points à trancher ne se pose pas. La date dite à 0 h 30 est comptée depuis la veille, 20 fois sur
+  20 : c'est la journée de Natsume, qui va de 5 h à 5 h.
+- **La consigne neuve ne dérange pas ce que la nuit fait déjà** : les seuils actuels tiennent sur deux séries, et le
+  témoin les tenait aussi.
+- **Le lien ne se fait presque jamais : 1 sur 20.** La nuit écrit pourtant tout juste, 20 fois sur 20 : le sujet, «
+  remplace », un souvenir « dit », dit par CrOliX. **Seule la propriété diffère** d'un jour à l'autre : « café du
+  matin » un jour, « café » ou « sucre du café » le lendemain. L'exemple donné dans la description du champ a déteint
+  : il revient tel quel dans sept souvenirs. C'est le lien manqué annoncé, sans danger, mais à ce taux le mécanisme ne
+  sert pas.
+- **Quatorze des vingt souvenirs qui corrigent le disent déjà dans leur texte** (« …après s'être trompé sur ce point
+  »), sans aucun lien.
+- **Recalculé sur ce relevé, sans tirage :** si deux propriétés qui partagent un mot comptaient pour la même, 19 liens
+  sur 20.
+
+**Où en est la porte.** Aucun lien faux, mais les pièges (S3) ne sont pas joués : un mécanisme qui ne relie presque
+jamais tient « zéro faux » par construction, et les jouer maintenant ne prouverait rien. Le seuil d'utilité (au moins
+10 liens justes sur 20) est cassé : par la règle écrite, c'est **une question de produit pour CrOliX, pas un arrêt**.
+Le banc s'arrête ici en attendant sa réponse.
 
 ## La contestation du 11/12
 
@@ -421,6 +463,15 @@ réécrite dans la branche est propre tant qu'aucune base réelle ne l'a ouverte
   ; une ligne de compte à zéro dans deux tests de la purge. Le test qui suit la consigne du tri la lit là où elle est
   écrite : il ne change pas. Si une autre attente devait changer, la tâche s'arrête et l'écrit ici avec sa raison
   avant.
+- **Ajout du 11/12, à l'exécution (tâche 1).** Un second test existant affirme la même forme demandée au modèle, par
+  la liste de ses champs exigés : il suit la forme neuve, même sens. Et la garde « même nombre d'appels avec et sans
+  champs neufs » ne pouvait pas être verte avant le code : la forme stricte d'aujourd'hui refuse une réponse qui porte
+  un champ inconnu, et la journée redemande. Elle est rouge avant le code, verte après.
+- **Ajout du 11/12, à l'exécution (tâche 2).** Trois autres attentes existantes ont suivi le schéma, toutes mécaniques
+  : un test du lot 1 qui compare des lignes entières de souvenirs (quatre champs de plus, vides) ; un test qui compare
+  le tri rangé à la réponse du modèle (un champ que la réponse omet est rangé à sa valeur vide) ; l'instantané de la
+  requête entière de la nuit, gardé en fichier (la consigne et la forme y gagnent les quatre champs, rien d'autre n'y
+  bouge). Aucune ne change de sens. Trouvées par les tests ciblés puis par la suite entière.
 - **Le rappel lit les souvenirs une seule fois par tour**, comme aujourd'hui : le calcul des liens se fait sur cette
   lecture. Les tests existants du rappel l'appellent ; leur attente ne change pas.
 - **Les exports du journal des souvenirs** sont figés par un test : le lot n'en ajoute **aucun qui modifie ou efface**.
