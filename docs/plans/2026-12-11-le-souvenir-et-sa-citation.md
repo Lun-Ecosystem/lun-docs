@@ -8,10 +8,10 @@
 > d'une réponse coupée nourrit la mémoire, pas ce qui n'a pas été dit (déjà vrai, voir plus bas : des tests le
 > fixent) ; un souvenir neuf qui en remplace un ancien est le lot 2 (lun-anima#278) ; voir la mémoire au panneau est
 > lun-anima#279. Rien à coder dans le corps ni dans le panneau. Preuve locale : aucune version, aucun déploiement.
-> **PR :** à ouvrir (lun-docs, et une PR privée du core). **Niveau :** `niveau:standard`.
+> **PR :** lun-docs#303 ; lun-anima#281 (privée). **Niveau :** `niveau:standard`.
 > **État :** contesté le 11/12, objections intégrées (voir « La contestation ») ; **validé par CrOliX le 11/12**
-> (« je valide »), renversement d'une ligne du plan du 25/11 compris. Tâches 1 à 4 faites le 11/12 : voir « Ce que
-> l'exécution a montré ».
+> (« je valide »), renversement d'une ligne du plan du 25/11 compris. Exécuté le 11/12 : voir « Ce que l'exécution a
+> montré ». Deux PR en brouillon, CI vertes, à fusionner par CrOliX.
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
@@ -249,7 +249,7 @@ du core sont dans lun-anima#277.
   que si elle devient fausse. Tout autre passage des flux qui dit que la citation est jetée, ou que le rappel ne rend
   que quatre champs, est corrigé. `docs/plans/2026-12-03-la-suite.md` : la ligne de l'étape 5 (« attend la fusion »)
   selon l'état réel, et une ligne pour l'étape 6, lot 1. Plan coché. `npm run check` dans le worktree.
-- [ ] **5. Livrer** (`lun:livreur`, *après 4*). Une PR en brouillon par dépôt (lun-docs, lun-anima privé), CI verte,
+- [x] **5. Livrer** (`lun:livreur`, *après 4*). Une PR en brouillon par dépôt (lun-docs, lun-anima privé), CI verte,
   cases cochées, critères et preuves au corps de la PR. Jamais de fusion par un agent. Aucune version, aucun
   déploiement : le lot se regroupe avec d'autres avant la prochaine version.
 
