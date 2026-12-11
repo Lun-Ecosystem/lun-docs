@@ -9,8 +9,9 @@
 > fixent) ; un souvenir neuf qui en remplace un ancien est le lot 2 (lun-anima#278) ; voir la mémoire au panneau est
 > lun-anima#279. Rien à coder dans le corps ni dans le panneau. Preuve locale : aucune version, aucun déploiement.
 > **PR :** à ouvrir (lun-docs, et une PR privée du core). **Niveau :** `niveau:standard`.
-> **État :** contesté le 11/12, objections intégrées (voir « La contestation ») ; à valider par CrOliX, avec le
-> renversement d'une ligne du plan du 25/11 (« la citation n'entre jamais dans les souvenirs »).
+> **État :** contesté le 11/12, objections intégrées (voir « La contestation ») ; **validé par CrOliX le 11/12**
+> (« je valide »), renversement d'une ligne du plan du 25/11 compris. Tâches 1 à 4 faites le 11/12 : voir « Ce que
+> l'exécution a montré ».
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
@@ -114,7 +115,9 @@ tests existants ne bouge pas.
 - **La borne :** 300 signes pour la citation, comme le texte (400) et la réaction (200) ont la leur. Une citation
   plus longue est coupée **au dernier mot entier, suivie de « … »**, par la règle qui borne déjà les champs du tri :
   une citation coupée ne se lit jamais comme entière. Les deux champs neufs viennent après les champs d'aujourd'hui,
-  dont l'ordre ne change pas. Cinq souvenirs au bout de leurs bornes ajoutent donc 1 500 signes au bloc, au pire.
+  dont l'ordre ne change pas. Cinq souvenirs au bout de leurs bornes ajoutent 1 715 signes au bloc, au pire (mesuré
+  par la tâche 1 : 3 682 sans
+  citation, 5 397 avec ; le plan disait 1 500, sans compter les noms des champs).
   C'est un jugement de taille, mesuré par un
   test, pas par un modèle. OpenAmika réserve la moitié de son bloc aux paroles d'origine ; ici elles restent le plus
   petit des trois champs.
@@ -145,6 +148,9 @@ n'a prouvé. Si l'un est rouge, c'est une découverte, et la tâche s'arrête.
 jamais dans les souvenirs ; un test du core l'affirme en trois points (aucun champ de ce nom, aucun mot de la citation
 dans les souvenirs, rien à la lecture). Le cadre du 11/12 décide l'inverse. Ce test est **réécrit à la tâche 1**, pour
 dire ce que le critère 1 demande. C'est la **seule** attente existante qui change, et CrOliX le valide avec ce plan.
+- **Ajout du 11/12, à l'exécution.** Deux tests existants de la purge comparent la liste entière de ses comptes : le
+  compte de plus (« Tranché », 5) leur ajoute une ligne, à zéro. Leur sens ne change pas ; c'est la conséquence
+  mécanique du critère 4. Trouvé par la tâche 1, écrit ici avant le code, dit à CrOliX.
 
 ## La confrontation
 
@@ -187,7 +193,8 @@ ne compte les migrations ; garder la citation du modèle plutôt que le morceau 
 - Le code ne dit jamais « je » ni « tu ». Code et commits en anglais. **Aucun appel au vrai modèle, aucune dépense,
   aucune version.** Tout se prouve par des tests, avec un modèle simulé.
 - **Aucune attente d'un test existant ne change, sauf une** : le test qui interdit la citation dans les souvenirs
-  (« Tranché », 7). La taille mesurée du bloc de rappel ne change pas. Si une autre attente devait changer, la tâche
+  (« Tranché », 7), et la ligne de compte ajoutée à deux tests de la purge (même point). La taille mesurée du bloc
+  de rappel ne change pas. Si une autre attente devait changer, la tâche
   s'arrête et l'écrit ici avec sa raison avant.
 - **Aucune règle de consigne ajoutée**, ni au tri, ni à l'en-tête du rappel. **Aucun nom en dur de plus**
   (lun-anima#149).
@@ -198,7 +205,7 @@ ne compte les migrations ; garder la citation du modèle plutôt que le morceau 
 Chaque tâche est un brief : un développeur qui ne sait rien d'autre doit pouvoir l'exécuter. Les fichiers et les lignes
 du core sont dans lun-anima#277.
 
-- [ ] **1. Les tests, avant tout code** (`lun:testeur`, lun-anima). Deux groupes.
+- [x] **1. Les tests, avant tout code** (`lun:testeur`, lun-anima). Deux groupes.
   **Gardes, verts dès maintenant (critère 5, et 6 pour ce qui ne bouge pas).** Du côté de la nuit, sur la journée
   qu'elle lit : (a) une réponse coupée dont des mots ont été entendus y entre avec son texte « entendu » suivi de la
   marque, et le texte écrit non dit n'y est pas ; (b) une réponse dont rien n'a été entendu n'y est pas ; (c) une
@@ -223,7 +230,7 @@ du core sont dans lun-anima#277.
   (k) **le test existant qui interdit la citation dans les souvenirs est réécrit** : pour la même journée, le souvenir
   garde sa citation et qui l'a dite. C'est la seule attente existante changée.
   Le testeur dit, pour chaque test, s'il est rouge ou déjà vert. **Exclu :** le code de production.
-- [ ] **2. Garder la citation et la rendre** (`lun:dev-core`, lun-anima, *après 1*). La migration de deux champs
+- [x] **2. Garder la citation et la rendre** (`lun:dev-core`, lun-anima, *après 1*). La migration de deux champs
   optionnels sur le souvenir ; l'ajout les passe, la lecture les rend s'ils existent ; la nuit les passe à l'écriture
   selon « Tranché », 2 ; le rappel les rend selon « Tranché », 3 ; la purge couvre la citation et son compte.
   **Ne touche pas** à la consigne du tri, au contexte du jour, au portrait, au tempérament, à l'en-tête du rappel, au
@@ -231,10 +238,10 @@ du core sont dans lun-anima#277.
   d'avant, remplacer un souvenir par un neuf, un nom lu dans les données de l'instance, une route ou un écran.
   **Prouve :** critères 1 à 4 et 6. **Fini quand** les tests de la tâche 1 sont tous verts, sans qu'aucun autre test
   ancien n'ait changé d'attente.
-- [ ] **3. Relire** (`lun:reviewer`, *après 2*). Le diff contre ces critères et contre « Exclu » : aucune règle de
+- [x] **3. Relire** (`lun:reviewer`, *après 2*). Le diff contre ces critères et contre « Exclu » : aucune règle de
   consigne, aucun nom en dur de plus, aucune ligne passée réécrite, aucun secret en clair dans une citation, aucun
   appel au modèle de plus. La suite entière du core, lancée par la session principale, et les barrières.
-- [ ] **4. La doc qui suit** (lun-docs, *après 3*). `docs/flux/06-nuit-et-lettre.md`, S6.1 : l'étape 6 et le texte
+- [x] **4. La doc qui suit** (lun-docs, *après 3*). `docs/flux/06-nuit-et-lettre.md`, S6.1 : l'étape 6 et le texte
   sur la
   vérification disent que la citation vérifiée est gardée avec le souvenir, avec qui l'a dite, et que le masque passe
   d'abord (une citation changée par le masque fait passer le souvenir en « déduit »). `docs/flux/01-conversation.md` :
@@ -245,6 +252,34 @@ du core sont dans lun-anima#277.
 - [ ] **5. Livrer** (`lun:livreur`, *après 4*). Une PR en brouillon par dépôt (lun-docs, lun-anima privé), CI verte,
   cases cochées, critères et preuves au corps de la PR. Jamais de fusion par un agent. Aucune version, aucun
   déploiement : le lot se regroupe avec d'autres avant la prochaine version.
+
+## Ce que l'exécution a montré (11/12)
+
+- **Les gardes de la réponse coupée étaient vertes avant le code.** La nuit lit ce qui a été entendu, avec sa marque,
+  jamais la partie non dite. L'étape 2 tenait ; rien ne le prouvait du côté de la nuit.
+- **Onze tests étaient rouges avant le code**, tous pour la raison attendue. Pour deux d'entre eux (le « déduit » et la
+  citation changée par le masque), un souvenir « dit » témoin a été ajouté à la même nuit : sans lui ils étaient verts
+  par simple absence du champ, et ne prouvaient rien.
+- **Trois sortes d'attentes existantes ont bougé, pas une.** Le test du 25/11, réécrit comme prévu. La ligne de
+  compte ajoutée à deux tests de la purge (« Tranché », 7). Et quatre tests qui bâtissent une base « tant de
+  migrations avant la dernière », ou qui retirent à la main ce que les migrations suivantes ont ajouté : chacun
+  compte une migration de plus, comme à chaque migration ajoutée avant celle-ci. La contestation avait conclu qu'aucun
+  test ne comptait les migrations : c'était faux, et seule la suite entière l'aurait montré.
+- **Deux tests neufs du rappel attendaient le plus ancien souvenir d'abord** ; le rappel range le plus récent
+  d'abord. L'attente des tests neufs a été corrigée, pas le code.
+- **Le bloc de rappel grandit de 1 715 signes au pire**, pas de 1 500 (« Tranché », 3).
+- **La revue n'a rien bloqué.** Elle a fait renforcer le test des autres lecteurs : il prouve maintenant que le
+  souvenir est bien dans le message comparé, et qu'il porte sa citation.
+- **Le rappel ne masque rien**, ni le texte, ni la réaction, ni la citation : un secret que la liste des motifs ne
+  reconnaissait pas le jour de l'écriture part au modèle tant que la purge n'a pas tourné. C'est un manque d'avant,
+  que le lot ne creuse pas plus pour la citation que pour les deux autres champs ; il est suivi avec celui du tri
+  rangé, dans la même issue du core.
+- **Les chiffres.** Suite entière du core et du panneau : 293 fichiers, 5 192 tests passés, 4 sautés ; lint, typage et
+  format verts. Aucun appel au vrai modèle, aucune dépense.
+
+**Non vérifié.** L'effet de la citation sur les réponses du modèle de conversation. Le contenu des vrais souvenirs en
+service. Les gardes de la réponse coupée posent le message à la main, tel que le service le range : elles ne passent
+pas par le service.
 
 ## Compatibilité
 

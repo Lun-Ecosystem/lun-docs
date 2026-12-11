@@ -68,7 +68,7 @@ sequenceDiagram
 | 3 | Core → Lun'Acedia | `POST /lun/v1/actions/day.digest`, puis `agenda.list` | `since`, `until` : le jour de 5 h à 5 h, en ISO UTC. Premier bilan sans `boxes` ; un second avec `boxes` et l'agenda de la journée, sous conditions (voir S6.2) | `received[]`, `done[]`, `pending` ; les rendez-vous du jour |
 | 4 | Core → modèle | un appel, réponse en JSON contraint | une consigne fixe ; trois blocs de données : messages, alertes, bilan ; le nombre de mails encore en attente s'il n'est pas nul | `observations[]` (`text`, `ref`), `souvenirs[]` (`text`, `ref`, `reaction`, `provenance`, `citation`), `recit` |
 | 5 | Core → Lun'Avaritia | `POST /lun/v1/actions/brain.ingest` | les observations tirées d'un message de CrOliX, d'un mail gardé ou d'un rendez-vous (voir S6.3) | `lot`, `accepted`, `status` ; le core ne lit que le code HTTP |
-| 6 | Core → core | une transaction | les souvenirs (texte, source, réaction, provenance « dit » ou « déduit ») et le récit du jour, secrets masqués | l'étape du journal est marquée faite. Le jour n'est fini (il sort du fil, il quitte les inachevés) que quand ses quatre marques sont posées, envoi compris |
+| 6 | Core → core | une transaction | les souvenirs (texte, source, réaction, provenance « dit » ou « déduit » ; pour un « dit », sa citation et qui l'a dite) et le récit du jour, secrets masqués | l'étape du journal est marquée faite. Le jour n'est fini (il sort du fil, il quitte les inachevés) que quand ses quatre marques sont posées, envoi compris |
 | 7 | Core → modèle | zéro à plusieurs appels | portrait, tempérament, scènes de contrôle quand ils sont dus (voir S6.6) | une nouvelle version, ou rien |
 | 8 | Core → core | fin du passage | les jours traités sortent du fil ; le passage reçoit son état, son coût, sa période | une ligne au Journal |
 | 9 | Core → panneau | flux en direct du core | « le fil principal a changé », sans contenu | le panneau relit le fil |
@@ -83,11 +83,16 @@ sequenceDiagram
 - **Qui décide** : du code décide de l'heure, des jours, de ce qui est lu et de ce qui part. Un modèle décide de ce
   qui devient observation, souvenir ou récit. Du code vérifie ensuite chaque référence, masque les secrets, et
   rétrograde en « déduit » tout souvenir « dit » dont la citation (trois mots au moins) n'est pas retrouvée mot
-  pour mot dans le message cité. CrOliX ne décide de rien pendant la nuit.
+  pour mot dans le message cité. Une citation retrouvée est gardée avec le souvenir, masquée de nouveau, avec qui
+  l'a dite (CrOliX ou Natsume) ; un « déduit » n'en garde aucune. Le masque passe avant la vérification : une
+  citation qu'il a changée n'est pas retrouvée. CrOliX ne décide de rien pendant la nuit.
 - **Erreurs et cas limites** :
   - Une nuit tourne déjà : le second passage est refusé (voir S6.16).
   - Plusieurs jours à couvrir (core éteint plusieurs nuits) : ils sont traités un par un, dans l'ordre.
   - Une étape déjà marquée n'est jamais refaite : une reprise n'écrit pas deux fois un souvenir.
+  - Une réponse coupée : la nuit lit ce qui en a été entendu, avec sa marque, jamais la partie non dite ; si rien
+    n'a été entendu, elle n'est pas dans la journée.
+  - Les souvenirs écrits avant que le core garde la citation n'en ont pas : leur journée n'est plus relue.
   - Réponse du tri trop longue : chaque texte est coupé à 2 000 signes avant contrôle.
   - Référence inconnue ou JSON illisible : le tri est redemandé une fois, puis le jour échoue (S6.8).
   - Les appels aux postes n'ont pas de délai propre posé par la nuit (voir S6.20).
