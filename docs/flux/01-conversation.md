@@ -139,7 +139,8 @@ sequenceDiagram
     attente depuis trois jours, l'activité tardive de la veille, le nombre de messages du jour, les messages
     sortis du contexte.
   - Le code rappelle au plus cinq souvenirs : ceux qui partagent le plus de mots avec le message de CrOliX, sans
-    aucun appel au modèle.
+    aucun appel au modèle. Un souvenir « dit » revient avec sa citation (300 signes au plus, coupée à un mot entier)
+    et qui l'a dite.
   - Le code insère une ligne de temps écoulé entre deux messages séparés de plus de vingt minutes.
   - Le modèle choisit de répondre ou d'appeler un outil. S'il en appelle plusieurs, seul le premier est exécuté.
 - **Erreurs et cas limites** :
