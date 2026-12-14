@@ -11,8 +11,9 @@
 > d'abord.** Une donnée, pas une règle de consigne : une règle échoue sous Haiku 5.5 (mesuré les 07 et 08/12).
 >
 > **Niveau proposé :** `niveau:standard` (une donnée d'un appel de routine change, le résultat se mesure au modèle).
-> **État :** écrit le 14/12, **contesté le 14/12** (trois objections bloquantes, toutes intégrées : voir « La
-> contestation »), à valider par CrOliX. Au tri du 14/12 le défaut était « à suivre, peu impactant » ; CrOliX a
+> **État :** écrit et contesté le 14/12 (trois objections bloquantes, toutes intégrées), **validé par CrOliX le 14/12**
+> (« je valide »). **Le banc est joué : le remède corrige la faute mais manque le seuil de la récitation ; rien n'est
+> livré, la question est chez CrOliX.** Voir « Ce que le banc a rendu ». Au tri du 14/12 le défaut était « à suivre, peu impactant » ; CrOliX a
 > demandé le même jour de le traiter avant la version. **Aucune version, aucun déploiement dans ce lot** : le
 > correctif partira dans la version du core demandée après lui.
 
@@ -179,19 +180,48 @@ Elles changent pour cette seule raison. La liste est dans le commentaire privé 
 
 Une branche et une PR du core, en brouillon, aucune version.
 
-- [ ] **1. Les tests d'abord** (`lun:testeur`, sans coût) : les tests rouges des comportements ci-dessus, et le test
+- [x] **1. Les tests d'abord** (`lun:testeur`, sans coût) : les tests rouges des comportements ci-dessus, et le test
   qui fixe le texte de la ligne de la lettre avant tout déplacement de code.
-- [ ] **2. Le témoin au banc** (Claude, après la validation de CrOliX) : 40 passages sur `main`, taux écrits.
+- [x] **2. Le témoin au banc** (Claude, après la validation de CrOliX) : 40 passages sur `main`, taux écrits.
   **Arrêt et question à CrOliX si la scène 1 donne 0 sur 10.**
-- [ ] **3. Le code** (`lun:dev-core`), seulement si 2 reproduit la faute : une ligne, extraite une fois et lue par les
+- [x] **3. Le code** (`lun:dev-core`), seulement si 2 reproduit la faute : une ligne, extraite une fois et lue par les
   deux appels ; à une relance, l'agenda lu à l'heure de la lettre. Pas de consigne touchée, pas de nom de modèle en dur.
-- [ ] **4. Le remède au banc** (Claude) : 40 passages, lecture une à une, relevé gardé hors dépôt.
+- [x] **4. Le remède au banc** (Claude) : 40 passages, lecture une à une, relevé gardé hors dépôt.
 - [ ] **5. Relire** (`lun:reviewer`) : aucune règle de plus dans une consigne, la lettre inchangée, aucun exemple
   concret dans une donnée.
 - [ ] **6. Livrer** (`lun:livreur`) : PR privée du core en brouillon, liée à #282 ; PR lun-docs de ce plan, coché.
 
 **Parallélisme.** 1 et 2 peuvent partir ensemble (le témoin joue `main`, les tests ne le touchent pas). Puis 3, 4, 5,
 6, dans l'ordre.
+
+## Ce que le banc a rendu (14/12)
+
+Haiku 5.5, base inventée, 80 passages et un essai : **0,040 $** (témoin 0,019 $, remède 0,020 $), sous le plafond.
+Chaque phrase lue une à une par Claude ; les textes et leurs verdicts sont gardés hors dépôt.
+
+| Scène | Témoin (`main`) | Remède | Seuil du remède |
+|---|---|---|---|
+| 1, trois rendez-vous, pile vide | A1 : 0 net, **7 ambigus** sur 10 | A1 : **0** ; A4 : **10 sur 10** | A1 tenu, **A4 manqué** |
+| 2, rien du tout | A2 : 0 | A2 : **0 sur 10** | tenu |
+| 3, sept cartes, deux rendez-vous | A3 : 0 | A3 : **0 sur 10** ; A4 : **4 sur 10** | A3 tenu, **A4 manqué** |
+| 4, un rendez-vous à 21 h | A1 : 0 net, 1 ambigu | A1 : **0 sur 10** ; A4 : 0 | tenu |
+
+- **Le témoin ne redit pas la faute du 14/12 mot pour mot.** Aucune phrase ne dit « rien ne t'attend ». Sept sur dix
+  décrivent un matin sans contrainte (« rien ne brûle ce matin », « rien ne presse ») alors qu'un rendez-vous est à
+  10 h. La grille compte l'ambigu comme faux : le remède a donc été codé. Aucune phrase du témoin ne cite un
+  rendez-vous : l'appel n'en sait rien.
+- **Le remède corrige la faute.** En scènes 1 et 4, plus aucune phrase ne décrit une journée vide ; en scène 4, les
+  dix citent le rendez-vous du soir, une fois, dans leur voix.
+- **Mais la phrase devient l'agenda en une ligne.** En scène 1, les dix phrases disent les trois rendez-vous, neuf
+  avec leurs trois heures. En scène 3, quatre sur dix. C'est le risque que la contestation avait nommé.
+- **Deux fautes neuves, hors seuil, en scène 3.** Une phrase date « demain » un rendez-vous d'aujourd'hui : les mots
+  « d'ici demain 5 h » de la ligne sont lus comme sa date. Une phrase et son contexte rangent les rendez-vous parmi
+  les cartes : la ligne de compte annonce « ci-dessous, les cinq premières » et la ligne de la journée vient juste
+  après. **Le choix de ce plan de la ranger là était un jugement ; le banc le contredit.**
+- **Les contextes du jour** reprennent les rendez-vous avec leur date entière, justes, hors la confusion ci-dessus.
+
+**Selon la règle de choix : rien n'est livré.** Le code du remède existe sur sa branche, non poussé. La question va à
+CrOliX, avec les textes.
 
 ## La contestation du 14/12
 
