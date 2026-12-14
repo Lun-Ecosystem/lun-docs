@@ -12,8 +12,8 @@
 >
 > **Niveau proposé :** `niveau:standard` (une donnée d'un appel de routine change, le résultat se mesure au modèle).
 > **État :** écrit et contesté le 14/12 (trois objections bloquantes, toutes intégrées), **validé par CrOliX le 14/12**
-> (« je valide »). **Le banc est joué : le remède corrige la faute mais manque le seuil de la récitation ; rien n'est
-> livré, la question est chez CrOliX.** Voir « Ce que le banc a rendu ». Au tri du 14/12 le défaut était « à suivre, peu impactant » ; CrOliX a
+> (« je valide »). **Le banc est joué : le remède corrige la faute mais manque le seuil de la récitation ; rien
+> n'est livré, la question est chez CrOliX.** Voir « Ce que le banc a rendu ». Au tri du 14/12 le défaut était « à suivre, peu impactant » ; CrOliX a
 > demandé le même jour de le traiter avant la version. **Aucune version, aucun déploiement dans ce lot** : le
 > correctif partira dans la version du core demandée après lui.
 
