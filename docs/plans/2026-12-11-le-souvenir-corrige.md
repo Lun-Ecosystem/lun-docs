@@ -7,9 +7,10 @@
 > [les souvenirs dépassés](2026-12-07-lot-les-souvenirs-depasses.md). **Suite :** `2026-12-03-la-suite.md`.
 > **Flux :** `docs/flux/06-nuit-et-lettre.md` (S6.1), `docs/flux/01-conversation.md` (le rappel).
 > **Cadre (CrOliX, 11/12, « je valide »)** : voir « Le cadre ». Aucune version, aucun déploiement : preuve locale.
-> **PR :** à ouvrir. **Niveau :** `niveau:standard`.
+> **PR :** lun-docs#304 ; lun-anima#283 (privée : l'outil de mesure seul). **Niveau :** `niveau:standard`.
 > **État :** contesté le 11/12, objections intégrées (voir « La contestation du 11/12 ») ; **validé par CrOliX le
-> 11/12** (« je valide »), les cinq points à trancher et la dépense compris. En cours d'exécution.
+> 11/12** (« je valide »), les cinq points à trancher et la dépense compris. **Clos le 14/12 : mesuré, non livré**
+> (décision de CrOliX, voir « La clôture »).
 
 | Dépôt | Branche | Issue | Niveau |
 | --- | --- | --- | --- |
@@ -453,6 +454,28 @@ tirages par le vrai service de conversation, **0,015 $** (0,071 $ en tout sur 0,
 pas un vrai taux jusqu'à 26 % environ ; zéro sur 20, jusqu'à 14 %. Seuls deux souvenirs reviennent au rappel : cinq
 souvenirs proches, ou une correction vieille de plusieurs mois, ne sont pas mesurés.
 
+## La clôture (14/12)
+
+**CrOliX clôt le lot le 14/12 : mesuré, non livré** (« je valide »). Rien du mécanisme ne part : ni les quatre champs,
+ni la consigne de la nuit modifiée, ni le calcul des liens, ni aucune marque au rappel.
+
+- **Pourquoi.** « Jusqu'au » sort par la règle écrite avant le banc : sans marque, la date passée ne se rejoue pas. Le
+  lien ne se faisait qu'une fois sur 20 et, sans lui, la version d'aujourd'hui est déjà dite 20 fois sur 20 : il
+  ferait écrire quatre champs de plus chaque nuit pour un gain qui ne se mesure pas, et un lien faux ne se corrigerait
+  pas à la main.
+- **Ce qui a réparé le défaut, c'est le lot 1** : le souvenir revient avec son jour et sa citation, et cela suffit au
+  modèle pour dire lequel vaut aujourd'hui.
+- **Ce qui est gardé** : l'outil de mesure. Le banc des conversations sait semer des souvenirs, et trois scènes de
+  lecture rejouent ces contrôles à chaque changement du rappel (PR privée du core). La branche du mécanisme est
+  archivée en local, avec son banc de la nuit en suites de journées.
+- **Les tâches.** 1 à 4 sont faites (les tests, le code de ce qui s'écrit et se relie, le banc de la nuit, la première
+  porte). 5 et 6, le rendu, ne sont pas faites : la mesure a montré qu'il n'y avait rien à rendre. 7 est faite pour sa
+  moitié utile : les contrôles sans marque, joués avant tout code de rendu. 8 : la relecture a porté sur l'outil de
+  mesure livré. 9 et 10 : ce plan, « la suite », les deux PR.
+- **Dépensé : 0,071 $** sur un plafond de 0,50 $.
+- **Ce qui rouvrirait le sujet :** un souvenir périmé redit en conversation sur l'instance ; un rappel qui rendrait
+  plus de souvenirs proches ; un autre modèle. Les trois scènes sont là pour le voir.
+
 ## La contestation du 11/12
 
 Trois objections bloquantes, sept à intégrer ; toutes relues dans le code, toutes intégrées, aucune réfutée.
@@ -513,7 +536,7 @@ Chaque tâche est un brief : un développeur qui ne sait rien d'autre doit pouvo
 la forme exacte et le texte des journées sont dans lun-anima#278 (commentaire de précisions). Aucune tâche ne part en
 parallèle : chacune lit le résultat de la précédente.
 
-- [ ] **1. Les tests de ce qui s'écrit et se relie, avant tout code** (`lun:testeur`, lun-anima). Sans modèle, avec un
+- [x] **1. Les tests de ce qui s'écrit et se relie, avant tout code** (`lun:testeur`, lun-anima). Sans modèle, avec un
       faux modèle qui rend le tri qu'on lui écrit. **Rouges avant le code (critères 1, 2, 4).** (a) un souvenir dont le
       tri donne sujet, propriété, « remplace » et date de fin les garde ; sans ces champs il s'écrit comme aujourd'hui,
       champs vides ; (b) un tri rangé **avant le lot**, relu par une nuit d'après, s'écrit sans eux et sans erreur ; (c)
@@ -547,7 +570,7 @@ parallèle : chacune lit le résultat de la précédente.
       réécrites par ce lot, et elles seules :** le test de garde qui fixe la forme entière demandée au modèle par le
       tri (quatre champs de plus, exigés dans la forme envoyée comme la citation l'est), le compte de migrations de
       quatre tests, une ligne de compte à zéro dans deux tests de la purge.
-- [ ] **2. Écrire et relier** (`lun:dev-core`, lun-anima, *après 1*). La migration (quatre champs optionnels, une seule)
+- [x] **2. Écrire et relier** (`lun:dev-core`, lun-anima, *après 1*). La migration (quatre champs optionnels, une seule)
       ; la forme du tri (quatre champs demandés, tolérés absents, bornés par la règle qui borne déjà les champs du tri)
       ; la description des quatre champs dans la consigne, selon « Tranché », 2, **et rien d'autre** ; le masque du
       sujet et de la propriété à la réception et à l'écriture ; le contrôle de la date de fin ; l'écriture de ces champs
@@ -558,7 +581,7 @@ parallèle : chacune lit le résultat de la précédente.
       d'avant, montrer un souvenir à la nuit, un nom lu dans les données de l'instance, un mot relatif lu par le code.
       **Prouve :** critères 1, 2 (le calcul) et 4. **Fini quand** les tests de la tâche 1 sont verts, sans autre attente
       changée que le compte de migrations.
-- [ ] **3. Le banc de la nuit** (`lun:dev-core`, lun-anima, *après 2*). Étendre le banc de la nuit selon « La mesure » :
+- [x] **3. Le banc de la nuit** (`lun:dev-core`, lun-anima, *après 2*). Étendre le banc de la nuit selon « La mesure » :
       deux ou trois journées de suite sur une même base, lecture des souvenirs avec leurs champs, calcul des
       liens par le code de
       lecture lui-même, comptes L juste, L manqué, L faux, D juste, D trop tôt, D trop tard ou absente, D sans objet ;
@@ -569,7 +592,7 @@ parallèle : chacune lit le résultat de la précédente.
       un lien juste, un faux, un manqué, une date trop tôt. **Ne touche pas** au service de conversation, aux seuils
       existants, aux journées existantes. **Exclu :** toute dépense, tout appel au vrai modèle, tout `.env` lu par
       l'agent.
-- [ ] **4. Le banc de la nuit, joué** (session principale, *après 3*). Annoncer chaque série à CrOliX (passages, coût)
+- [x] **4. Le banc de la nuit, joué** (session principale, *après 3*). Annoncer chaque série à CrOliX (passages, coût)
       **avant** de la jouer ; S0 d'abord, arrêt si un appel dépasse 0,002 $. Puis S4, le témoin, S1, S2, S3.
       Lire à
       la main tous les liens et toutes les dates, relire les passages qui diffèrent du pré-tri. Garder les textes hors
@@ -599,11 +622,11 @@ parallèle : chacune lit le résultat de la précédente.
       A, P, U, leur mode à blanc. Annoncer S5 à CrOliX avant de la jouer. **Deuxième porte :** appliquer la règle de
       décision (« jusqu'au » reste ou sort ; R3 vaut ou revient à CrOliX). Relevé dans lun-anima#278. Si « jusqu'au »
       sort : le retirer **de la branche** (champ, colonne, contrôle, marque, tests), avant toute PR.
-- [ ] **8. Relire** (`lun:reviewer`, *après 7*). Le diff contre ces critères et contre « Exclu » : aucune règle de
+- [x] **8. Relire** (`lun:reviewer`, *après 7*). Le diff contre ces critères et contre « Exclu » : aucune règle de
       consigne, aucun nom en dur de plus, aucune ligne passée réécrite ni aucun lien écrit sur un ancien souvenir, aucun
       secret en clair dans un champ neuf, aucun appel au modèle de plus, aucun lecteur autre que le rappel changé. La
       suite entière du core, lancée par la session principale, et les barrières.
-- [ ] **9. La doc qui suit** (lun-docs, *après 8*). `docs/flux/06-nuit-et-lettre.md`, S6.1 : le tri donne un sujet, une
+- [x] **9. La doc qui suit** (lun-docs, *après 8*). `docs/flux/06-nuit-et-lettre.md`, S6.1 : le tri donne un sujet, une
       propriété, un « remplace » et, si le lot le garde, une date de fin ; le code les garde.
       `docs/flux/01-conversation.md` : la ligne du rappel dit qu'un souvenir corrigé ou à date passée porte une marque
       et que le correcteur suit. La spec `2026-10-29-core-memoire-routines-design.md` § 4 reçoit une ligne : la relation
@@ -611,7 +634,7 @@ parallèle : chacune lit le résultat de la précédente.
       `docs/plans/2026-12-03-la-suite.md` : une ligne pour l'étape 6, lot 2, selon l'état réel (livré, ou arrêté avec
       ses chiffres). Plan coché, chiffres du banc et taille mesurée inscrits sous « Ce que l'exécution a montré ». `npm
       run check` dans le worktree.
-- [ ] **10. Livrer** (`lun:livreur`, *après 9*). Une PR en brouillon par dépôt (lun-docs, lun-anima privé), CI verte,
+- [x] **10. Livrer** (`lun:livreur`, *après 9*). Une PR en brouillon par dépôt (lun-docs, lun-anima privé), CI verte,
       cases cochées, critères, chiffres et preuves au corps de la PR, et la mention de « jusqu'au » livré ou sorti.
       Jamais de fusion par un agent. Aucune version, aucun déploiement : le lot se regroupe avec d'autres avant la
       prochaine version.
