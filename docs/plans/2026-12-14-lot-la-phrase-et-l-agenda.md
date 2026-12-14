@@ -244,6 +244,18 @@ CrOliX a lu le relevé et retenu, entre trois options (une ligne courte, la réc
   0,10 $. Le témoin n'est pas rejoué. Les deux fautes neuves de la scène 3 (date fausse, rendez-vous pris pour des
   cartes) sont relevées à part : **0 sur 10 attendu**, sinon rien n'est livré.
 
+**Ce que le second remède a rendu (14/12, 40 passages, 0,020 $).** **Tous les seuils sont tenus** : aucune phrase ne
+dit une journée vide (scènes 1 et 4), aucun rendez-vous inventé, le nombre de cartes juste, aucune récitation, aucune
+date fausse, aucun rendez-vous pris pour une carte. Les phrases disent le premier rendez-vous et son heure, ou le
+nombre, dans leur voix. **Un défaut hors grille :** la ligne dit « rendez-vous ou rappels » sans dire lequel, et la
+phrase choisit « rappel » pour un rendez-vous 3 fois sur 10 en scène 1 et 6 fois sur 10 en scène 4, au-dessus d'une
+lettre qui dit « rendez-vous ».
+
+**Une retouche de la donnée, écrite avant d'être jouée.** La ligne compte par nature (tant de rendez-vous, tant de
+rappels, tant d'échéances) au lieu de « rendez-vous ou rappels ». Mêmes scènes, mêmes seuils, 40 passages, environ
+0,02 $. **Attendu : aucune nature mal nommée en scènes 1 et 4.** La retouche est gardée si les seuils tiennent et si
+ce défaut recule ; sinon la ligne d'avant est livrée, ses seuils étant tenus, et le défaut devient une issue.
+
 ## La contestation du 14/12
 
 | Objection | Ce qu'elle a changé |
