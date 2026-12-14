@@ -242,6 +242,8 @@ sequenceDiagram
   `server/src/contract/auth.ts:75-97`, appelée par `server/src/contract/routes.ts:213-219`).
 - **Qui décide** : le code du satellite, seul.
 - **Erreurs et cas limites** :
+  - un corps qui n'est pas déclaré en `application/json` (type absent, texte, formulaire) : 415, avant toute lecture,
+    **non compté**, aucun code consommé (ajout du 14/12) : une page d'un autre site ne fait pas tomber le verrou ;
   - un corps qui n'est pas du JSON : 400, **non compté** ; un corps sans `code` texte : compté ;
   - le refus volontaire de la page d'autorisation n'arrive jamais à `pair` : non compté ;
   - le compte et la suppression se font dans une seule transaction, partagée avec la commande `pair-code` du satellite ;
@@ -438,6 +440,8 @@ sequenceDiagram
 - **Ce qui s'écrit** : la liste des échecs récents (un réglage du core) ; la suppression des codes.
 - **Qui décide** : le code du core.
 - **Erreurs et cas limites** :
+  - un corps qui n'est pas déclaré en `application/json` : 415, avant toute lecture, **non compté** (ajout du 14/12) ;
+    le panneau, la conversation du terminal et le banc de la chaîne déclarent tous le leur ;
   - un corps sans `code` ou sans `client` : 400, **non compté** ; un nom de client de plus de 100 signes : 400 ;
   - les échecs comptent pour **tous** les codes, pas pour un code : cinq codes différents ou cinq fois le même ;
   - la liste d'échecs est un réglage ordinaire du core (pas une transaction à part comme chez les satellites).

@@ -15,8 +15,9 @@
 > **Niveau proposé :** `niveau:standard` pour le lot ; les trois lignes de l'appairage (`POST /lun/v1/pair` chez
 > Lun'Acedia et Lun'Avaritia, `POST /api/pair` chez le core) avec le soin du niveau critique : cas limites testés,
 > preuve de bout en bout décrite dans la PR.
-> **PR :** à ouvrir (une par dépôt, en brouillon). **État :** contesté le 14/12, objections intégrées ; à valider par
-> CrOliX, avec quatre écarts aux critères (voir « Écarts proposés aux critères »).
+> **PR :** lun-docs#307 ; lun-acedia#174, lun-avaritia#71, lun-anima#285, en brouillon. **État :** contesté le
+> 14/12, objections intégrées ; **validé par CrOliX le 14/12** (« je valide »), avec ses quatre écarts aux
+> critères. **Exécuté le 14/12** : voir « Ce que l'exécution a montré ». À fusionner par CrOliX.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -46,7 +47,7 @@ suivante : CrOliX les valide avec le plan, ou les refuse.
 5. Lun'Avaritia : son guide de dépôt dit la règle des modèles en entier ; lun-avaritia#36 se ferme.
 6. Rien d'autre ne change. Chaque comportement changé a son test. Barrières vertes dans les trois dépôts.
 
-## Écarts proposés aux critères, à valider par CrOliX
+## Écarts aux critères, validés par CrOliX le 14/12
 
 1. **Critère 1 : `cross-spawn` en 7.1.2 (7.1.1 au moins), dans les trois dépôts.** La 7.1.0 corrige l'avis critique et
    l'un des deux avis élevés, pas le second (injection de commande sous Windows), corrigé en 7.1.1. Le même 7.0.6 est
@@ -305,7 +306,7 @@ est celui des numéros. Le groupe D suit.
 
 ### A. lun-acedia (agent généraliste briefé, voir plus bas)
 
-- [ ] **A1. Les tests, avant tout code** (`lun:testeur`, lun-acedia). Écrire, sans toucher au code de production, les
+- [x] **A1. Les tests, avant tout code** (`lun:testeur`, lun-acedia). Écrire, sans toucher au code de production, les
   tests rouges : (a) la route d'appairage refuse en 415, sans compter d'échec et sans consommer un code valide, tout
   type autre que `application/json` (les neuf cas de « La preuve de l'appairage », étage 1), et accepte ceux qui sont
   déclarés ; (b) le test de l'étage 2 (le vrai client de l'écran, la vraie application, sans port), qui doit passer
@@ -315,7 +316,7 @@ est celui des numéros. Le groupe D suit.
   lus l'écartent ; (e) la lecture au-delà du cache : un test avec le faux Gmail, **seulement s'il peut être rouge
   avant le code** (sinon le dire, et cette partie sort). Lancer chaque fichier seul, constater le rouge, le dire.
   **Exclu :** l'icône d'erreur à 390 px, toute modification de test existant.
-- [ ] **A2. Le code** (agent généraliste briefé, *après A1*). Pourquoi pas `lun:dev-core` ni `lun:dev-front` :
+- [x] **A2. Le code** (agent généraliste briefé, *après A1*). Pourquoi pas `lun:dev-core` ni `lun:dev-front` :
   `lun:dev-core` est le développeur du core (Natsume, cartes, routines) ; `lun:dev-front` ne fait que des écrans ;
   aucun des deux ne porte la connaissance du serveur d'un satellite. Brief : (1) l'appairage lit le type avant le
   corps et refuse en 415 (sans compter d'échec), les autres routes ne changent pas ; (2) le tri écarte au traitement
@@ -324,28 +325,28 @@ est celui des numéros. Le groupe D suit.
   montée de Hono à 4.13.23 (le plancher de la plage monte, le verrou suit) et de `cross-spawn` à 7.1.2, **dans le
   verrou seulement**, avec la quarantaine du dépôt respectée, sans autre paquet qui bouge. Au plus simple, un seul
   garde par lieu. Faire passer A1.
-- [ ] **A3. Relire** (`lun:reviewer`, *après A2*). Le diff contre ces critères et contre « Exclu ». Regarder avec soin
+- [x] **A3. Relire** (`lun:reviewer`, *après A2*). Le diff contre ces critères et contre « Exclu ». Regarder avec soin
   l'appairage : aucun appel légitime n'est cassé, aucun refus n'est compté, aucune autre route ne change.
-- [ ] **A4. Livrer** (`lun:livreur`, *après A3 et la suite entière de la session*). PR en brouillon. Dire dans la PR la
+- [x] **A4. Livrer** (`lun:livreur`, *après A3 et la suite entière de la session*). PR en brouillon. Dire dans la PR la
   preuve de bout en bout. « Closes » #108, #132 ; « Refs » #153 (reste `glob` et `minimatch`), #74 (reste l'icône à
   390 px).
 
 ### B. lun-avaritia (agent généraliste briefé)
 
-- [ ] **B1. Les tests, avant tout code** (`lun:testeur`, lun-avaritia). Les mêmes neuf cas de l'appairage et le même
+- [x] **B1. Les tests, avant tout code** (`lun:testeur`, lun-avaritia). Les mêmes neuf cas de l'appairage et le même
   test de l'étage 2 que A1 (a) et (b), adaptés à ce satellite, en rouge. **Exclu :** l'icône d'erreur à 390 px.
-- [ ] **B2. Le code** (agent généraliste briefé, *après B1*). Même raison qu'en A2 pour ne pas prendre `lun:dev-core`.
+- [x] **B2. Le code** (agent généraliste briefé, *après B1*). Même raison qu'en A2 pour ne pas prendre `lun:dev-core`.
   Brief : l'appairage lit le type avant le corps et refuse en 415, sans compter d'échec ; Hono 4.13.23 et
   `cross-spawn` 7.1.2 dans le verrou ; la règle des modèles dite en entier (« petit, libre, nécessaire à l'app et
   tracé ») dans la ligne du guide du dépôt, **sans toucher au mot « public »** de cette ligne. Rien d'autre : ni le
   NAS de l'image, du README ou de l'export, ni la mention « public », suivie par lun-docs#264.
-- [ ] **B3. Relire** (`lun:reviewer`, *après B2*). Même regard qu'en A3 ; les barrières du dépôt passent.
-- [ ] **B4. Livrer** (`lun:livreur`, *après B3 et la suite entière*). « Closes » #36 (le point du NAS tombe, dit dans le
+- [x] **B3. Relire** (`lun:reviewer`, *après B2*). Même regard qu'en A3 ; les barrières du dépôt passent.
+- [x] **B4. Livrer** (`lun:livreur`, *après B3 et la suite entière*). « Closes » #36 (le point du NAS tombe, dit dans le
   commentaire de fermeture) ; « Refs » #41 (reste l'icône à 390 px).
 
 ### C. lun-anima, le core
 
-- [ ] **C1. Les tests, avant tout code** (`lun:testeur`, lun-anima). Écrire, sans toucher au code de production, les
+- [x] **C1. Les tests, avant tout code** (`lun:testeur`, lun-anima). Écrire, sans toucher au code de production, les
   tests rouges : (a) l'appairage du core : les neuf cas de l'étage 1, 415, aucun échec compté ; (b) le test **neuf**
   de l'en-tête de la liaison à un satellite, par code et par autorisation (étage 3 a), et le faux satellite qui
   refuse un type non JSON en 415 (étage 3 b) ; un test pour chaque appelant de la route qui vit dans le dépôt
@@ -357,21 +358,21 @@ est celui des numéros. Le groupe D suit.
   poser ici, avec leur raison dite dans le message du commit. Lancer chaque fichier seul, constater le rouge.
   **Exclu :** la commande de mesure, l'événement « conversation non configurée », la clé qui expire, « clé rétablie »,
   les cartes retirées.
-- [ ] **C2. Le code** (`lun:dev-core`, *après C1*). Brief : la route d'appairage du core lit le type avant le corps et
+- [x] **C2. Le code** (`lun:dev-core`, *après C1*). Brief : la route d'appairage du core lit le type avant le corps et
   refuse en 415, sans compter d'échec ; le faux satellite refuse comme le vrai ; « … » parmi les signes de fin de
   phrase du masque, **en fin de mot seulement** ; les deux messages de refus sans variable ; une seule valeur
   partagée pour l'adresse par défaut des deux commandes, et l'exemple de configuration ; Hono 4.13.23 et
   `cross-spawn` 7.1.2 dans le verrou. La documentation du dépôt qui décrit l'adresse d'exemple et la route
   d'appairage suit le code. Un garde par lieu, au plus simple.
-- [ ] **C3. Relire** (`lun:reviewer`, *après C2*). Le diff contre ces critères et « Exclu » ; vérifier qu'aucune attente
+- [x] **C3. Relire** (`lun:reviewer`, *après C2*). Le diff contre ces critères et « Exclu » ; vérifier qu'aucune attente
   existante n'a changé hors du tableau et que la porte d'attention n'a pas bougé.
-- [ ] **C4. Livrer** (`lun:livreur`, *après C3 et la suite entière*). « Closes » #143, #120, #79 ; « Refs » #175, #153,
+- [x] **C4. Livrer** (`lun:livreur`, *après C3 et la suite entière*). « Closes » #143, #120, #79 ; « Refs » #175, #153,
   #117 (sorties du lot, dire leur constat dans le commentaire de l'issue). Dire dans la PR les attentes de test
   changées et leur raison.
 
 ### D. lun-docs
 
-- [ ] **D1. La doc qui suit** (*après A2, B2 et C2*, agent de la session). **Le contrat satellite** : la ligne de la
+- [x] **D1. La doc qui suit** (*après A2, B2 et C2*, agent de la session). **Le contrat satellite** : la ligne de la
   route d'appairage dit « corps déclaré en JSON, sinon 415, non compté au verrou » ; le tableau des erreurs gagne le
   415 ; et un « **Ajout du 14/12/2026, sans numéro de version** » rejoint la liste des ajouts du contrat, dans sa
   forme (Lun'Acedia et Lun'Avaritia le servent en déclarant leur contrat actuel). **Le fichier tient déjà ses 150
@@ -380,9 +381,46 @@ est celui des numéros. Le groupe D suit.
   non JSON » ne l'est pas ; et l'appairage par la page du core), et la 13 (le satellite seul : ses erreurs et cas
   limites). Puis **`npm run sync`, puis `npm run sync:check`** : les copies du plugin sont générées depuis le
   standard. Aucune autre page.
-- [ ] **D2. La suite.** `2026-12-03-la-suite.md` : une ligne du tri du 14/12 (déjà posée avec ce plan).
-- [ ] **D3. Livrer le plan** (`lun:livreur`, *après toutes les PR de code ouvertes*). Cocher ce plan, donner dans sa
+- [x] **D2. La suite.** `2026-12-03-la-suite.md` : une ligne du tri du 14/12 (déjà posée avec ce plan).
+- [x] **D3. Livrer le plan** (`lun:livreur`, *après toutes les PR de code ouvertes*). Cocher ce plan, donner dans sa
   tête le lien de chaque PR, une PR lun-docs en brouillon. **À fusionner** par CrOliX ; aucune version.
+
+## Ce que l'exécution a montré (14/12)
+
+**Les suites entières, lancées une à une par la session, après une installation réelle depuis chaque verrou.**
+
+| Dépôt | Suite entière | Barrières | CI de la PR |
+|---|---|---|---|
+| Lun'Acedia | 115 fichiers, 1 842 tests passés | lint, typage, format verts | verte |
+| Lun'Avaritia | 75 fichiers, 702 tests passés | lint, typage, format verts | verte |
+| core | 298 fichiers, 5 246 tests passés, 2 ignorés d'avant | lint, typage, format, construction verts | verte |
+
+- **L'appairage.** Les trois routes répondent le même refus en 415, avant toute lecture, sans échec compté ni code
+  consommé. Chaque dépôt prouve ses cas limites (six types refusés, quatre écritures acceptées, cinq refus d'affilée
+  sans verrou) et son appairage de bout en bout : le vrai client de l'écran contre la vraie application, sans port.
+  Les trois relectures n'ont trouvé aucune autre route publique qui lise un corps. Le corps de Lun'Luxuria, lu dans
+  son dépôt, déclare déjà du JSON.
+- **Un test qui ne prouvait pas son titre, trouvé à la relecture.** Chez Lun'Avaritia, le cas « type absent »
+  envoyait en fait du texte : une requête pose ce type toute seule sur un corps texte. Corrigé, le corps part en
+  octets.
+- **La vue d'étiquette de Lun'Acedia : une part sort du lot, comme ce plan le prévoyait.** La lecture au-delà du
+  cache n'a pas bougé : aucun test ne peut être rouge d'abord, le faux Gmail du dépôt, comme le vrai, écarte déjà
+  corbeille et indésirables par défaut. La liste et le compte, qui étaient faux, sont corrigés.
+- **Six attentes de texte changent pour le refus d'un modèle inconnu, et non quatre.** Les deux de plus sont de même
+  nature : l'ancien texte nommait une variable. Une requête de test du core a reçu son type JSON (elle appairait le
+  faux satellite avec un corps texte), sans qu'aucune attente ne bouge.
+- **Un nom de modèle en capitales reste illisible à l'écran du core** : la règle qui masque un texte jugé trop
+  technique se déclenche sur quatre capitales d'affilée. Aucun nom des tables du dépôt n'est dans ce cas. Hors du
+  lot, suivi par lun-anima#284.
+- **Le masque des secrets.** Une valeur faite seulement de lettres, sans « : » ni « = », coupée par « … » n'est
+  plus masquée ; sans le « … » elle ne l'était déjà pas. C'est la tolérance déjà voulue pour le texte courant.
+- **Les dépendances.** Dans les trois verrous, seuls Hono et `cross-spawn` bougent, avec la même empreinte partout.
+  `npm` ne monte pas seul un paquet transitif : dans deux dépôts son entrée du verrou a été écrite à la main, puis
+  vérifiée par une installation réelle.
+- **Le contrat.** La ligne du 415 tient dans les 150 lignes du fichier : deux lignes d'un même paragraphe ont été
+  jointes, sans rien perdre.
+
+**Non vérifié.** Aucun appairage réel n'a été rejoué (panneau, bureau, satellite) ; rien n'a tourné sur l'instance.
 
 ## Ce qui se ferme, ce qui reste ouvert
 
