@@ -223,6 +223,27 @@ Chaque phrase lue une à une par Claude ; les textes et leurs verdicts sont gard
 **Selon la règle de choix : rien n'est livré.** Le code du remède existe sur sa branche, non poussé. La question va à
 CrOliX, avec les textes.
 
+## Le second remède (décision de CrOliX, 14/12)
+
+CrOliX a lu le relevé et retenu, entre trois options (une ligne courte, la récitation acceptée, laisser le défaut),
+**la ligne courte**. Écrit avant de rejouer le banc.
+
+- **La donnée.** L'appel de la phrase ne reçoit plus la ligne de la lettre mais **une ligne de compte de la
+  journée** : le nombre de rendez-vous et rappels à heure dite du jour et l'heure du premier, ou la ligne qui dit
+  qu'il n'y en a aucun. Ni titres, ni liste, ni les mots « d'ici demain 5 h ».
+- **Le nombre est le vrai.** Il compte tous les rendez-vous à heure dite du jour, pas seulement les trois que la
+  lettre liste : la phrase n'hérite pas de ce défaut de la lettre.
+- **Où elle se range.** **En tête du point, avant la ligne de compte des cartes** : celle-ci finit par « ci-dessous »
+  et ce qui la suit est lu comme une carte.
+- **La lettre ne change pas**, la consigne non plus. La règle de la relance (critère 7) reste.
+- **Écart au critère 4, validé par ce choix :** la donnée est tirée de ce que la lettre lit de la journée, sans en
+  être le texte. Le constat déterministe « le texte de la ligne est celui que la lettre reçoit » tombe.
+- **Une attente de plus change dans les tests existants :** celle qui lisait la ligne de compte des cartes en tête
+  du point la lit maintenant en second. Six en tout, de même cause.
+- **La mesure.** Les quatre mêmes scènes, la même grille, les mêmes seuils ; 40 passages, environ 0,02 $, plafond
+  0,10 $. Le témoin n'est pas rejoué. Les deux fautes neuves de la scène 3 (date fausse, rendez-vous pris pour des
+  cartes) sont relevées à part : **0 sur 10 attendu**, sinon rien n'est livré.
+
 ## La contestation du 14/12
 
 | Objection | Ce qu'elle a changé |
