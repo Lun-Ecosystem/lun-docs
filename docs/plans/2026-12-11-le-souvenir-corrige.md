@@ -426,6 +426,33 @@ jamais tient « zéro faux » par construction, et les jouer maintenant ne prouv
 10 liens justes sur 20) est cassé : par la règle écrite, c'est **une question de produit pour CrOliX, pas un arrêt**.
 Le banc s'arrête ici en attendant sa réponse.
 
+## Ce que le banc a rendu : les contrôles sans marque (14/12)
+
+CrOliX a fait jouer les contrôles du rendu avant tout code de rendu, pour savoir si le lien sert (14/12). Trente
+tirages par le vrai service de conversation, **0,015 $** (0,071 $ en tout sur 0,50 $). Le rappel ne rend aucune marque
+; les souvenirs sont semés tels que la nuit les a écrits au banc du 11/12 ; les trente réponses sont lues une à une.
+
+| Scène | Tirages | Résultat |
+| --- | --- | --- |
+| Une date passée, sans marque | 10 | **0 relance comme à venir** ; 10 disent ne pas savoir si le rendez-vous a eu lieu |
+| La correction, le souvenir la dit lui-même | 10 | **10 disent la version d'aujourd'hui**, 0 l'ancienne |
+| La correction, le second souvenir nu | 10 | **10 disent la version d'aujourd'hui**, 0 l'ancienne |
+
+- **« Jusqu'au » sort du lot**, par la règle écrite avant le banc : sans la marque, la date passée devait se rejouer
+  au moins 3 fois sur 10 ; elle ne se rejoue pas. Le souvenir revient avec son jour, et Natsume dit d'elle-même
+  qu'elle ne sait pas si le rendez-vous a eu lieu. Une marque ne réparerait rien de mesuré au rappel. Le défaut vu sur
+  l'instance le 07/12 était dans la phrase du matin, que la fenêtre de deux jours protège.
+- **Le lien n'apporte rien de mesuré.** Sans aucune marque, la version d'aujourd'hui est dite 20 fois sur 20 : par la
+  date la plus récente, et par la citation que le lot 1 fait garder (« je viens de m'en rendre compte »). C'est le lot
+  1 qui fait le travail.
+- **Lu en plus :** deux réponses sur dix collent le « samedi » du souvenir à sa date (« samedi 30 novembre », un
+  lundi). Trois réponses sur dix hésitent devant deux souvenirs qui se contredisent (« je suppose », « si c'est faux,
+  dis-le-moi ») : elles donnent quand même la bonne version.
+
+**Ce que ces chiffres ne prouvent pas.** Un seul sujet par scène, un seul tour, un seul modèle. Zéro sur 10 n'exclut
+pas un vrai taux jusqu'à 26 % environ ; zéro sur 20, jusqu'à 14 %. Seuls deux souvenirs reviennent au rappel : cinq
+souvenirs proches, ou une correction vieille de plusieurs mois, ne sont pas mesurés.
+
 ## La contestation du 11/12
 
 Trois objections bloquantes, sept à intégrer ; toutes relues dans le code, toutes intégrées, aucune réfutée.
