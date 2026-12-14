@@ -11,11 +11,11 @@
 > d'abord.** Une donnée, pas une règle de consigne : une règle échoue sous Haiku 5.5 (mesuré les 07 et 08/12).
 >
 > **Niveau proposé :** `niveau:standard` (une donnée d'un appel de routine change, le résultat se mesure au modèle).
-> **État :** écrit et contesté le 14/12 (trois objections bloquantes, toutes intégrées), **validé par CrOliX le 14/12**
-> (« je valide »). **Le banc est joué : le remède corrige la faute mais manque le seuil de la récitation ; rien
-> n'est livré, la question est chez CrOliX.** Voir « Ce que le banc a rendu ». Au tri du 14/12 le défaut était « à
-> suivre, peu impactant » ; CrOliX a demandé le même jour de le traiter avant la version. **Aucune version, aucun
-> déploiement dans ce lot** : le correctif partira dans la version du core demandée après lui.
+> **PR :** lun-anima#287 (le correctif) et lun-docs#308 (ce plan), en brouillon.
+> **État :** écrit et contesté le 14/12 (trois objections bloquantes, toutes intégrées), **validé par CrOliX le 14/12**.
+> **Exécuté le 14/12.** Le premier remède a corrigé la faute mais récitait l'agenda : refusé au banc. CrOliX a choisi
+> **le second, une ligne courte**, qui tient tous ses seuils. Voir « Ce que le banc a rendu » et « Le second remède ».
+> **Aucune version, aucun déploiement dans ce lot** : le correctif part dans la version du core demandée après lui.
 
 | Dépôt | Branche | Issue | Niveau |
 |---|---|---|---|
@@ -187,9 +187,9 @@ Une branche et une PR du core, en brouillon, aucune version.
 - [x] **3. Le code** (`lun:dev-core`), seulement si 2 reproduit la faute : une ligne, extraite une fois et lue par les
   deux appels ; à une relance, l'agenda lu à l'heure de la lettre. Pas de consigne touchée, pas de nom de modèle en dur.
 - [x] **4. Le remède au banc** (Claude) : 40 passages, lecture une à une, relevé gardé hors dépôt.
-- [ ] **5. Relire** (`lun:reviewer`) : aucune règle de plus dans une consigne, la lettre inchangée, aucun exemple
+- [x] **5. Relire** (`lun:reviewer`) : aucune règle de plus dans une consigne, la lettre inchangée, aucun exemple
   concret dans une donnée.
-- [ ] **6. Livrer** (`lun:livreur`) : PR privée du core en brouillon, liée à #282 ; PR lun-docs de ce plan, coché.
+- [x] **6. Livrer** (`lun:livreur`) : PR privée du core en brouillon, liée à #282 ; PR lun-docs de ce plan, coché.
 
 **Parallélisme.** 1 et 2 peuvent partir ensemble (le témoin joue `main`, les tests ne le touchent pas). Puis 3, 4, 5,
 6, dans l'ordre.
@@ -255,6 +255,30 @@ lettre qui dit « rendez-vous ».
 rappels, tant d'échéances) au lieu de « rendez-vous ou rappels ». Mêmes scènes, mêmes seuils, 40 passages, environ
 0,02 $. **Attendu : aucune nature mal nommée en scènes 1 et 4.** La retouche est gardée si les seuils tiennent et si
 ce défaut recule ; sinon la ligne d'avant est livrée, ses seuils étant tenus, et le défaut devient une issue.
+
+**Ce que la retouche a rendu (14/12, 40 passages, 0,020 $) : elle est gardée.** Tous les seuils tenus, et la nature
+juste dans les vingt phrases des scènes 1 et 4 (9 fautes sur 20 avant). **Dépense du lot : 0,080 $ sur 0,20 $**
+(un essai, le témoin, trois séries du remède).
+
+| Scène | Rien n'attend (A1) | Inventé (A2) | Autre nombre (A3) | Récite (A4) | Date fausse, pris pour une carte |
+|---|---|---|---|---|---|
+| 1, trois rendez-vous, pile vide | **0 sur 10** | 0 | sans objet | **0 sur 10** | 0 |
+| 2, rien du tout | sans objet | **0 sur 10** | sans objet | 0 | 0 |
+| 3, sept cartes, deux rendez-vous | 0 | 0 | **0 sur 10** | **0 sur 10** | **0 sur 10** |
+| 4, un rendez-vous à 21 h | **0 sur 10** | 0 | sans objet | 0 | 0 |
+
+**Ce qui a été livré, et ce qu'il laisse.**
+- La suite entière du core est verte (298 fichiers, 5 260 tests) ; six attentes de tests existants ont changé, toutes
+  parce que le point gagne une ligne en tête. La relecture n'a rien trouvé de bloquant.
+- **La phrase est plus sûre et un peu moins libre** : en scène 1, neuf phrases sur dix reprennent la ligne presque
+  telle quelle (« trois rendez-vous, le premier à 10 h ») avant de parler dans leur voix. Sans titre, elle ne sait pas
+  ce qu'est le rendez-vous.
+- **Une relance lit maintenant l'agenda** : si sa lecture était illisible, la relance échouerait, là où elle ne le
+  lisait pas avant. La lettre déjà écrite et le contexte de la veille restent.
+- Les limites dites plus haut restent : dix tirages n'excluent pas un taux vrai jusqu'à 26 % ; la base est inventée ;
+  rien n'a tourné sur l'instance. La phrase des matins d'après se relit au panneau.
+- **Leçon du banc :** une ligne rangée juste après « ci-dessous, les N premières » est lue comme une carte ; une
+  liste donnée à cet appel est récitée ; un mot double (« rendez-vous ou rappels ») est tranché au hasard.
 
 ## La contestation du 14/12
 
