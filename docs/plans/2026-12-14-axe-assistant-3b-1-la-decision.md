@@ -11,9 +11,9 @@
 >
 > **Niveau :** `niveau:critique` (le contrat entre le core et un poste, ce qui est appris, plusieurs chemins refaits).
 >
-> **État :** écrit le 14/12, **contesté et amendé le 14/12** (voir « Les objections du contradicteur »), à valider par
-> CrOliX. Le cadrage de la marche, ses six points et ses sept critères sont **déjà validés le 14/12** (chapeau) : ce
-> plan ne les rouvre pas. Le plan ne décrit que des comportements vus de l'extérieur : le détail des dépôts privés
+> **État :** écrit le 14/12, **contesté et amendé le 14/12** (voir « Les objections du contradicteur »), **validé par
+> CrOliX le 14/12** avec les cinq recommandations de « À valider par CrOliX » et la précision du critère 6. Le cadrage
+> de la marche, ses six points et ses sept critères sont **validés le 14/12** (chapeau) : ce plan ne les rouvre pas. Le plan ne décrit que des comportements vus de l'extérieur : le détail des dépôts privés
 > est dans leurs issues.
 >
 > **Ce que Claude a relu.** Le cadrage, le contrat, la seconde marche et le chapeau ; le code de Lun'Acedia (0.8.2) et
