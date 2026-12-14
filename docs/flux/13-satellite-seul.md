@@ -104,6 +104,8 @@ sequenceDiagram
 - **Erreurs et cas limites** :
   - code faux, déjà utilisé ou expiré : 401 « Code d'appairage invalide, déjà utilisé ou expiré » ; la page ne dit pas
     lequel des trois ;
+  - un corps qui n'est pas déclaré en `application/json` : 415, non compté au verrou (ajout du 14/12) ; la page du
+    satellite déclare toujours le sien ;
   - cinq refus en dix minutes : le verrou annule tous les codes d'appairage et d'autorisation encore valables, remet le
     compteur à zéro et écrit une ligne au journal du satellite (`auth.ts:75-97`) ; un nouveau code, demandé ensuite,
     marche normalement ;
