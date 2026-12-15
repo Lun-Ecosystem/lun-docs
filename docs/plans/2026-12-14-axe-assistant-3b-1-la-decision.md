@@ -13,8 +13,9 @@
 >
 > **État :** écrit le 14/12, **contesté et amendé le 14/12** (voir « Les objections du contradicteur »), **validé par
 > CrOliX le 14/12** avec les cinq recommandations de « À valider par CrOliX » et la précision du critère 6. Le cadrage
-> de la marche, ses six points et ses sept critères sont **validés le 14/12** (chapeau) : ce plan ne les rouvre pas. Le plan ne décrit que des comportements vus de l'extérieur : le détail des dépôts privés
-> est dans leurs issues.
+> de la marche, ses six points et ses sept critères sont **validés le 14/12** (chapeau) : ce plan ne les rouvre pas.
+> **Exécuté les 14 et 15/12** (voir « Ce que l'exécution a montré »), livré en brouillon. Le plan ne décrit que des
+> comportements vus de l'extérieur : le détail des dépôts privés est dans leurs issues.
 >
 > **Ce que Claude a relu.** Le cadrage, le contrat, la seconde marche et le chapeau ; le code de Lun'Acedia (0.8.2) et
 > du core (0.9.0), par le graphe puis les fichiers, deux fois pour ce qui porte l'amendement. **Chaque constat est
@@ -105,7 +106,7 @@ Les choix de forme que le plan ajoute à ceux du chapeau. Les cinq premiers sont
   les noms `mail.validate`, `mail.correct` et `mail.refuse` sont ceux des actions, déjà publics, et ne changent pas.
 - *Ce que le core affiche d'un fait `mail.decision` :* rien de plus que pour les autres. Carte déjà inscrite : aucune
   ligne. Sinon une ligne, « <titre>, proposition validée » pour une validation (le verdict de la surface), ou la
-  phrase du fait pour un refus (« Proposition refusée »). Seule cette sorte a une phrase propre.
+  phrase du fait pour un refus (« Proposition refusée »). Seul le refus a une phrase propre.
 - *Ce que fait son défaire :* `treatment.undo` écrit un traitement neuf `mail.unfile`, relié, sans changer une
   étiquette (l'état du mail est relu, refus s'il a bougé), puis remet la proposition en attente, l'exemple et la règle.
 - *Écart :* le cadrage veut un traitement « proposé » dont valider, corriger, refuser sont les transitions. Ce plan n'en
@@ -291,54 +292,90 @@ précédentes ; `lun:dev-core` écrit la ligne du core. `lun:reviewer` relit cha
 | 12. Le jeu à blanc du banc, les écrits | `lun:testeur`, Claude | 11 | |
 | 13. Livrer | `lun:livreur` | 12 | |
 
-- [ ] **1. Écrire le contrat** (Claude, sans coût d'API). `standards/contrat-satellite.md`, puis `npm run sync` et
+- [x] **1. Écrire le contrat** (Claude, sans coût d'API). `standards/contrat-satellite.md`, puis `npm run sync` et
   `npm run sync:check`. **Il tient exactement 150 lignes : jumeler d'abord ce qui existe, rien ne se perd.** Un « ajout
   sans numéro de version » : la sorte `mail.decision` ; la surface `refusal` ; l'en-tête `x-lun-cause` lu aussi sur les
   deux routes de carte, pour tout jeton, **sans lui personne n'a décidé** ; une décision sur une proposition dont le
   mail a quitté la boîte de réception est refusée (409 sur la carte, `{ ok: false, error }` à l'action) ; défaire remet
   la carte en attente et signale. Les fiches de flux 03 et 04. **Exclu :** une version, un champ neuf sur le fait.
-- [ ] **2. Figer les décisions** (`lun:testeur`, lun-acedia), **sur `main`, sans toucher au code**, un commit seul :
+- [x] **2. Figer les décisions** (`lun:testeur`, lun-acedia), **sur `main`, sans toucher au code**, un commit seul :
   `test: pin what the proposal decisions do today`. Valider, corriger, refuser, le rangement à la main qui règle, par
   chemin (écran, lot, catalogue, carte du panneau, carte de l'agent validée, mode immédiat) : réponse, état, événements,
   ce qui est appris, ligne d'ancien journal et origine ; défaire par chaque entrée ; le nombre d'appels chez Gmail d'un
   lot. **Chaque test dont l'attente doit changer porte, dans son nom, « change en 3b-1 : » et son motif** de la liste
   fermée. Figés aussi, **ce qui ne doit pas bouger** : le mail qui change chez Google, le rangement automatique défait,
   archiver, corbeille, spam à la main. **Exclu :** modifier un test existant.
-- [ ] **3. Le test du seul écrivain, étendu** (`lun:testeur`). Liste exacte des fichiers qui écrivent l'état d'une
+- [x] **3. Le test du seul écrivain, étendu** (`lun:testeur`). Liste exacte des fichiers qui écrivent l'état d'une
   proposition, l'exemple et la règle ; il mord sur un chemin ajouté à côté. **Livré vert**, avec les exceptions
   d'aujourd'hui, qu'une tâche retire chaque fois qu'elle déplace une écriture dans le module. **Exclu :**
   lun-acedia#147.
-- [ ] **4. Scinder l'écriture chez Gmail et l'enregistrement** (développeur général). **Sans changement de
+- [x] **4. Scinder l'écriture chez Gmail et l'enregistrement** (développeur général). **Sans changement de
   comportement** : un geste du module se coupe en « écrire chez Gmail » et « enregistrer traitement, fait, événement » ;
   l'événement est noté dans l'écriture locale et annoncé **après** sa validation. Tests existants verts, sans retouche.
-- [ ] **5. Le contrôle de la boîte, la panne, l'état** (développeur général). La lecture sous le verrou et la copie
+- [x] **5. Le contrôle de la boîte, la panne, l'état** (développeur général). La lecture sous le verrou et la copie
   mise à jour avant le déplacement (P6) ; la remise des étiquettes et le traitement `failed` (P7) ; l'état de la
   proposition écrit par le module seul. Tests : nombre d'appels, fenêtre, trois pannes. **Exclu :** exemple, règle,
   fait.
-- [ ] **6. Les décisions et leur écriture commune** (développeur général). `mail.decision` ; valider, corriger, refuser
+- [x] **6. Les décisions et leur écriture commune** (développeur général). `mail.decision` ; valider, corriger, refuser
   en une fonction qui déplace s'il le faut puis écrit **en une écriture locale** le fait, l'état, l'exemple (si une
   personne a décidé), la règle si demandée, la ligne d'ancien journal ; la remise en place d'un défaire et son signal ;
   le champ « une personne a décidé », absent par défaut. **Exclu :** les chemins, le stockage, « retenir » exposé.
-- [ ] **7. L'en-tête** (`lun:dev-core`, puis un développeur général). Le core pose `x-lun-cause: crolix` sur le geste de
+- [x] **7. L'en-tête** (`lun:dev-core`, puis un développeur général). Le core pose `x-lun-cause: crolix` sur le geste de
   carte (une ligne) ; le poste le lit sur les routes de carte pour tout jeton, `crolix` ou `natsume`. Tests des deux
   côtés. **Exclu :** l'en-tête sur les actions.
-- [ ] **8. Le rangement à la main qui règle** (développeur général). État d'avant pris avant l'enregistrement, règle sur
+- [x] **8. Le rangement à la main qui règle** (développeur général). État d'avant pris avant l'enregistrement, règle sur
   boîte et étiquettes, exemple lu sur le mail, signal ; sans personne, rien. **Exclu :** archiver, corbeille, spam.
-- [ ] **9. Les rebranchements** (développeur général). Écran, lot, catalogue, carte du panneau, carte de l'agent
+- [x] **9. Les rebranchements** (développeur général). Écran, lot, catalogue, carte du panneau, carte de l'agent
   appellent la même fonction avec leur cause et « une personne a décidé » ou non ; l'ancien journal appelle le module
   pour ce que le défaire remet. Aucune réponse ne change de forme. **Exclu :** un écran, un texte, une route.
-- [ ] **10. Le core : la fixture produite par le poste** (`lun:testeur`, `lun:dev-core` si rouge). Le poste produit les
+- [x] **10. Le core : la fixture produite par le poste** (`lun:testeur`, `lun:dev-core` si rouge). Le poste produit les
   faits (validation avec déplacement, valider sans déplacement, refus, défaire) par son vrai chemin ; comparés
   octet pour octet à la fixture que le core lit. Il asserte l'état réel : une ligne au plus par carte, aucune si elle
   a son entrée,
   aucun état brut, `log` seulement à la porte et à la file (lun-anima#208), la ligne « défait » d'un refus défait par
   un jeton du core, **l'entrée de la carte qui reste « faite » ou « refusée » (P5)**. Du code seulement si rouge.
-- [ ] **11. Le retour arrière et la preuve locale** (`lun:testeur`, `lun:dev-front`). L'image 0.8.2 lit une base de la
+- [x] **11. Le retour arrière et la preuve locale** (`lun:testeur`, `lun:dev-front`). L'image 0.8.2 lit une base de la
   branche, défait un refus et une validation, et le cas du défaire en échec d'une sorte neuve. En démo, dans Chrome
   (1280 px, 390 px) : valider, corriger, refuser, ranger à la main, défaire, à l'écran puis depuis le core ; un mail
   archivé entre l'affichage et la décision ; écrans **identiques** à `main`.
-- [ ] **12. Le jeu à blanc du banc, les écrits** (`lun:testeur`, Claude). Coches, fiches de flux, constats à poster.
+- [x] **12. Le jeu à blanc du banc, les écrits** (`lun:testeur`, Claude). Coches, fiches de flux, constats à poster.
 - [ ] **13. Livrer** (`lun:livreur`). Une PR en brouillon par dépôt. **Pas de version, pas de déploiement.**
+
+## Ce que l'exécution a montré
+
+Exécuté les 14 et 15/12. Les douze premières tâches sont faites ; la treizième est la livraison.
+
+- **Critère 1.** Le test du seul écrivain n'a plus aucune exception de la marche : l'état d'une proposition, l'exemple
+  et la règle née d'une décision ne s'écrivent que par le module. Restent permis, avec leur raison : la naissance
+  d'une proposition par le tri, la gestion des règles par l'écran et le catalogue, la démo.
+- **Critère 2.** La table joue trois décisions par onze chemins (36 tests) : l'état, un fait, un signal, l'origine,
+  l'exemple ou rien.
+- **Critères 3 et 5.** Un refus se défait par `treatment.undo` avec le jeton d'une application ; la carte revient en
+  attente et le poste le signale une fois.
+- **Critère 4.** Une lecture chez Gmail et les écritures attendues par décision, pas une de plus ; un mail sorti de la
+  boîte est refusé par les trois décisions, sans écriture.
+- **Critère 6.** Le fait de référence est produit par les routes du poste et relu par le core, la même empreinte des
+  deux côtés. Au Journal du core : aucune ligne de plus quand la carte a son entrée ; sinon « Rangé dans Factures,
+  proposition validée », « Laissé en boîte de réception, proposition validée » ou « Proposition refusée, à la
+  main » ; la ligne neuve du défaire d'un refus : « Laissé en boîte de réception, à la main, défait « Proposition
+  refusée » » ; l'entrée de la carte reste « refusée » après le défaire (P5).
+- **Le retour arrière.** La version 0.8.2 lit une base écrite par la branche et y défait un refus, une validation,
+  une correction et un rangement à la main (126 vérifications, aucun écart) ; la branche relit ensuite la base.
+  La limite attendue est confirmée (la 0.8.2 ne signale pas la carte qui revient). **La seconde ne se produit pas** :
+  un défaire en échec s'écrit « Défaire échoué », jamais un titre « indéfini ».
+- **Le banc.** Le jeu à blanc joue les scènes de chaîne contre la branche du poste, avec le même résultat que contre
+  la 0.8.2, pour 0 $.
+
+**Écarts au plan, dits ici.**
+- **Une décision qui ne déplace rien dit où le mail reste** (« Laissé en boîte de réception ») ; seul le refus a sa
+  phrase (« Proposition refusée »). Avec une phrase propre à la validation, le core aurait écrit deux fois le verdict.
+- **Une action du catalogue appelée sans la cause `crolix` n'enseigne plus et ne règle plus** : ni valider, ni
+  corriger, ni ranger par action. C'est la règle de P4 ; la liste fermée ne citait que la carte du panneau.
+- **Les fiches de flux** ont été écrites à la tâche 12, une fois le comportement prouvé, et non à la tâche 1.
+- **La preuve locale** : valider, refuser, valider sans boîte et défaire joués à l'écran de la démo (1 536 px) ; un
+  mail archivé puis décidé, et le geste d'une carte, par les routes. Les écrans n'ont pas changé d'un octet (seule la
+  copie des types a suivi) et la démo sert les mêmes données que la 0.8.2 : pas de passage à 390 px, ni depuis le
+  panneau d'un core relié (prouvé par les tests des deux dépôts).
 
 ## La mesure
 
