@@ -378,6 +378,12 @@ régression. Chacun porte, dans son nom, « change en 3b-2 : » et son motif. Le
 les confirme au commit de figement (tâche 2), et la liste ne grandit pas sans un mot à CrOliX. **Avant de figer, le
 testeur cherche tout test qui compte les migrations ou leur rang** (le contradicteur en a trouvé deux, ligne 10).
 
+**Liste confirmée le 15/12 par le commit de figement** (45 tests neufs, verts sur le code d'avant). Le testeur a
+trouvé des tests de plus, tous pour un motif déjà dans la table : trois tests des lignes 2 et 5 dans d'autres
+fichiers, deux tests de migration de plus (ligne 10), et les lignes 11 et 12, ajoutées. Le détail, test par test, est
+dans l'issue privée du poste. Les lignes 3 et 6 sont confirmées telles quelles ; un test de cartes « expirées » de la
+ligne 3 ne bouge finalement pas.
+
 | # | Test (par ce qu'il fige) | Attente d'aujourd'hui | Attente demain | Motif |
 |---|---|---|---|---|
 | 1 | Mail archivé ou déplacé chez Google, vu par la synchronisation | La proposition reste en attente, non servie | « Retirée » (`moved`), carte « expirée » avec `withdrawn` | Critères 1, 2 |
@@ -389,7 +395,9 @@ testeur cherche tout test qui compte les migrations ou leur rang** (le contradic
 | 7 | Le test du seul écrivain, ses listes de fichiers | Les listes de 3b-1 | Le fichier neuf du module, et l'écriture de la raison | Critère 1 |
 | 8 | Le test des migrations (leur nombre, les colonnes) | Vingt-six, sans colonne de raison | Une de plus | Choix c |
 | 9 | La copie des types des écrans (le contrôle de la copie) | Cinq états | Un de plus | Choix g |
-| 10 | Deux tests qui ramènent une base à une version d'avant en comptant depuis la fin de la liste | Six et quatre crans | Un cran de plus chacun, et les colonnes neuves retirées | Choix c |
+| 10 | Quatre tests qui ramènent une base à une version d'avant (deux comptent depuis la fin de la liste, deux visent une version fixe) | Les colonnes d'aujourd'hui | Les deux colonnes neuves retirées à la main, un cran de plus pour les deux premiers | Choix c |
+| 11 | Un mail archivé à la main puis validé ou corrigé par le catalogue : l'état après le refus | « En attente » | « Retirée » ; le refus, son texte et l'absence d'écriture chez Gmail ne bougent pas | Critère 1, choix i |
+| 12 | Décider une proposition dont le mail est sorti chez Google sans que le poste le sache encore : l'état après le refus | « En attente », aucun signal | « Retirée » (`moved`), un signal ; le refus et son texte ne bougent pas | Choix i |
 
 **Attendus qui ne bougent pas** (des gardes, nommées dans les tests de figement) :
 - les refus de 3b-1 pour un mail hors boîte : mêmes textes, mêmes codes, aucune écriture chez Gmail (choix i) ;
