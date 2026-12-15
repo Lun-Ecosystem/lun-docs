@@ -2,6 +2,9 @@
 
 > **Pour l'exécution :** superpowers:executing-plans, tâche par tâche. Cases à cocher (`- [ ]`) pour le suivi.
 >
+> **Livré par :** Lun-Ecosystem/lun-docs#310 (ce plan, le contrat, les fiches de flux), lun-acedia#177 et
+> lun-anima#289 (dépôts privés), en brouillon.
+>
 > **Issues :** Lun-Ecosystem/lun-docs#309 (le chapeau de la marche 3b, public). Précisions privées : lun-acedia#176
 > (le tri tel que le code l'écrit) et lun-anima#175 (ce que le core fait des faits). **Cadrage :**
 > `docs/specs/2026-12-01-axe-assistant.md` (§ 2.2 à 2.5, § 7 l'ordre, § 9 ce qui est tranché).
@@ -339,7 +342,7 @@ précédentes ; `lun:dev-core` écrit la ligne du core. `lun:reviewer` relit cha
   (1280 px, 390 px) : valider, corriger, refuser, ranger à la main, défaire, à l'écran puis depuis le core ; un mail
   archivé entre l'affichage et la décision ; écrans **identiques** à `main`.
 - [x] **12. Le jeu à blanc du banc, les écrits** (`lun:testeur`, Claude). Coches, fiches de flux, constats à poster.
-- [ ] **13. Livrer** (`lun:livreur`). Une PR en brouillon par dépôt. **Pas de version, pas de déploiement.**
+- [x] **13. Livrer** (`lun:livreur`). Une PR en brouillon par dépôt. **Pas de version, pas de déploiement.**
 
 ## Ce que l'exécution a montré
 
