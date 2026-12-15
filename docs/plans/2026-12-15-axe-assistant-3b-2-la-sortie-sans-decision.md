@@ -70,20 +70,21 @@ enseigne, un retrait n'enseigne rien ; le core change le moins possible.
 
 ## À valider par CrOliX
 
-Neuf choix de forme, que le cadre ne tranche pas. Chacun a sa recommandation et dit si elle repose sur un fait testé
+Dix choix de forme, que le cadre ne tranche pas. Chacun a sa recommandation et dit si elle repose sur un fait testé
 ou sur un jugement. Le détail est dans « Les choix de forme ».
 
 | # | Choix | Recommandation | Porte |
 |---|---|---|---|
 | a | Les mots de la raison | Sept codes, sept phrases, le texte d'aujourd'hui quand la raison manque | jugement |
 | b | Comment la raison voyage | `status: 'expired'` gardé, un champ optionnel `withdrawn`, sans numéro, sans fait | faits |
-| c | Le stockage | Un état « retirée », la raison, sa date ; rien pour l'état d'avant | jugement |
-| d | Qui écrit et quand | Une fonction du module, appelée par trois chemins ; la synchronisation évite un mail tenu | faits |
+| c | Le stockage | Un état « retirée », la raison, la date du dernier mouvement ; rien pour l'état d'avant | jugement |
+| d | Qui écrit et quand | Une fonction du module, seule à signaler ; la synchronisation laisse un mail qu'un geste vient de toucher | faits |
 | e | Le retour | Retirée toujours, automatique seulement si le retour est vu ; un signal, zéro appel au modèle | jugement |
 | f | Les lignes anciennes | Première synchronisation, raison `before`, sans signal, lignes sans mail comprises | source |
 | g | Les écrans | Aucune ligne de code ; la puce disparaît d'un mail archivé listé | faits |
 | h | Le retour arrière | Prouvé par un script ; limite écrite ; une requête de remise avant de revenir en arrière | faits |
 | i | Décider une proposition retirée | Refus avec le texte d'aujourd'hui ; la décision relit Google d'abord | faits |
+| j | La carte revenue | Jamais prise par « Tout valider » ; datée de son retour | faits, jugement |
 
 ## Ce que le code fait aujourd'hui
 
@@ -169,11 +170,13 @@ Relu le 15/12 sur `main` (poste 0.8.2 et suites de 3b-1, core 0.9.0 et suites). 
 - *La question.* Que garde la base pour une proposition retirée ?
 - *Ce que disent les sources.* Décision 1 du cadre : l'état est stocké. La base n'a aucune contrainte sur l'état de
   la proposition, et le poste ne refuse pas une base plus neuve que lui. Les migrations sont une liste qu'on allonge.
-- **Recommandation.** Un état neuf « retirée » ; **une colonne pour le code de la raison, une pour sa date** ; une
-  migration, en fin de liste. **Rien pour l'état d'avant** : seule une proposition « en attente » est retirée, et elle
-  revient toujours « en attente », de même qu'une proposition automatique qui revient (choix e). À son retour, la
-  raison et la date sont **effacées** : elles disent le dernier retrait, pas un historique, que le Journal du core
-  garde. Aucune ligne n'est supprimée, aucune convertie, hors du rattrapage (choix f).
+- **Recommandation.** Un état neuf « retirée » ; **une colonne pour le code de la raison, une pour la date du dernier
+  mouvement** (le retrait, puis le retour) ; une migration, en fin de liste. **Rien pour l'état d'avant** : seule une
+  proposition « en attente » est retirée, et elle revient toujours « en attente », de même qu'une proposition
+  automatique qui revient (choix e). À son retour, la raison est **effacée** et la date devient celle du retour
+  (choix j) : elles disent le dernier mouvement, pas un historique, que le Journal du core garde. **L'effacement vit
+  dans l'écriture de l'état par le module**, pas dans un seul de ses appelants : tout passage à un autre état que
+  « retirée » efface la raison. Aucune ligne n'est supprimée, aucune convertie, hors du rattrapage (choix f).
 - *Porte :* jugement (pas d'état d'avant, effacer au retour) ; faits (pas de contrainte, ouverture d'une base neuve).
 
 ### d. Qui écrit et quand
@@ -189,20 +192,35 @@ Relu le 15/12 sur `main` (poste 0.8.2 et suites de 3b-1, core 0.9.0 et suites). 
   - proposition « retirée », mail revenu en boîte : « en attente », raison et date effacées ;
   - proposition « automatique », mail **revenu** en boîte (le retour est vu, pas supposé) : « en attente » ;
   - tout autre cas : rien.
+- **« En boîte »** a un seul sens, celui que le poste applique déjà partout : l'étiquette de la boîte de réception,
+  sans la corbeille ni le spam.
+- **Un seul émetteur par mouvement.** Aujourd'hui le rangement à la main signale déjà « la carte a quitté l'attente »
+  pour tout geste, réglé ou non, et le défaire signale le retour d'une décision. Après la marche : une décision
+  signale sa décision et son défaire (3b-1, inchangé) ; **le retrait et le retour ne sont signalés que par la fonction
+  de mise en ordre**. Chaque ligne de la table des tests compte **un** événement par geste, jamais deux.
 - **Trois appelants.**
   1. **Un geste du poste** : dans la transaction du fait, **après** les effets de l'appelant. Une décision a déjà réglé
-     sa proposition, il ne reste rien à retirer. Le code vient du geste : corbeille, spam ou archive par une personne ;
-     `alone` sinon (une personne a décidé : le champ de 3b-1). Aucune écriture de plus pour un geste qui ne change
-     aucune étiquette.
-  2. **La synchronisation**, **à la fin de chaque passe, avant d'annoncer ses changements** : pour les mails changés ou
-     supprimés qu'elle vient de voir (`moved`, `deleted`), puis un **balayage** de toute proposition en attente dont le
-     mail n'est pas en boîte (filet : un mail lu entre-temps par une recherche, un tri qui finit après un geste, la
-     double panne). Les identifiants retirés ou revenus s'ajoutent à son événement, sans doublon.
+     sa proposition, il ne reste rien à retirer. Le code vient du geste **seulement si c'est lui qui a sorti le mail
+     de la boîte** (en boîte avant, plus après) : corbeille, spam ou archive par une personne ; `alone` sans personne
+     (le champ de 3b-1). Un geste sur un mail déjà sorti chez Google retire avec `moved`. Aucune écriture de plus pour
+     un geste qui ne change aucune étiquette.
+  2. **La synchronisation**, **à la fin de chaque passe, avant d'annoncer ses changements** : un seul **balayage** des
+     propositions en attente dont le mail n'est pas en boîte (`deleted` si le mail n'existe plus, `moved` sinon) et des
+     retirées dont le mail y est revenu ; plus, pour les propositions automatiques, les mails qu'elle vient de **voir
+     revenir** (étiquettes d'avant sans la boîte, d'après avec). Le balayage couvre aussi un mail lu entre-temps par
+     une recherche, un tri qui finit après un geste, la double panne. Les identifiants retirés ou revenus s'ajoutent à
+     son événement, sans doublon.
   3. **Une décision**, après qu'elle a relu le mail chez Google (choix i).
-- **La synchronisation ne touche pas un mail dont le verrou est tenu** : un geste ou une décision est en cours, elle le
-  reprend à la passe suivante (une minute au plus). Sans cela, elle retirerait une proposition entre le déplacement
-  chez Google et l'enregistrement local, et un défaire remettrait un état faux. *Fait :* le verrou existe et se
-  consulte.
+- **La synchronisation ne met pas en ordre un mail dont le verrou est tenu, ni un mail qu'un geste a touché depuis
+  le début de sa passe** : elle le reprend à la passe suivante (une minute au plus). Le verrou seul ne suffit pas :
+  la synchronisation lit Google puis écrit sa copie plus tard, et un geste **fini entre les deux** laisse une copie
+  périmée d'une passe. Sans cette règle, une proposition tout juste retirée reviendrait, puis serait retirée de
+  nouveau, avec deux signaux et deux lignes au Journal du core. *Fait :* le verrou se consulte, chaque traitement
+  porte sa date. *Repli, si la date ne suffit pas :* relire le mail chez Google avant un mouvement décidé par la
+  synchronisation (un appel par mouvement, rare).
+- **Le tri** peut écrire une proposition « en attente » pour un mail sorti pendant qu'il classait (son appel au
+  modèle est long). Le balayage la retire à la passe suivante : le critère 2 est vrai **après une passe**, et son
+  test en déclenche une.
 - **La double panne** (3b-1, P7 : Gmail a déplacé le mail, l'enregistrement local et la remise ont échoué) : un
   traitement « échoué » reste, la copie locale est fausse. La synchronisation la corrige, le balayage retire la
   proposition avec `moved`. C'est la vérité : le mail a changé chez Google.
@@ -233,10 +251,16 @@ Relu le 15/12 sur `main` (poste 0.8.2 et suites de 3b-1, core 0.9.0 et suites). 
   - **Une proposition automatique défaite devient une carte « en attente »**, avec sa source (règle ou modèle) et sa
     confiance, **sans exemple** (rien n'en a appris, un rangement automatique n'enseigne pas). Une règle y compris :
     un seul chemin, sans cas à part.
-- **Limites écrites.** Une carte née d'un rangement défait garde sa date d'origine ; elle peut être « en lot » si sa
-  confiance atteint le seuil, comme une carte revenue après un défaire de 3b-1, et « Tout valider » la prendrait.
-  Un mail remis en boîte chez Google, **lu par une recherche avant la synchronisation**, n'est pas vu comme un retour
-  pour une proposition « automatique » (la « retirée » revient quand même, par le balayage).
+- **Limites écrites.**
+  - Un mail remis en boîte chez Google, **lu par une recherche avant la synchronisation**, n'est pas vu comme un
+    retour pour une proposition « automatique » (la « retirée » revient quand même, par le balayage).
+  - **Une ligne de l'ancien journal écrite avant le 06/12** (sans traitement) : défaire un rangement automatique de
+    cette époque remet le mail en boîte **sans carte**, comme aujourd'hui ; une « retirée » revient à la passe
+    suivante. Les rangements automatiques faits depuis la version du 06/12 portent tous un traitement. *Autre
+    option :* un quatrième appelant dans cette branche d'avant, que 3b-1 a gardée intacte exprès. Jugement.
+  - **Une proposition retirée depuis longtemps** peut revenir avec une boîte ou une étiquette supprimée depuis : la
+    valider est refusé avec la raison d'aujourd'hui, la corriger ou la refuser la règle. Ce cas existe déjà pour toute
+    proposition en attente ; il n'est pas traité ici.
 - *Porte :* jugement (limiter l'automatique au retour vu) ; faits (le chemin du défaire, le signal, la ligne neuve).
 
 ### f. Le rattrapage des lignes anciennes
@@ -246,8 +270,9 @@ Relu le 15/12 sur `main` (poste 0.8.2 et suites de 3b-1, core 0.9.0 et suites). 
   « retirées » : il les a lues absentes).
 - **Recommandation.** **La première passe de synchronisation qui suit le déploiement** balaye toute proposition en
   attente dont le mail n'est pas en boîte **ou n'existe plus** (les lignes sans mail), les retire avec `before`, **sans
-  signal**, puis note dans l'état de la synchronisation qu'elle l'a fait. Les passes suivantes retirent avec la raison
-  d'après leur cause. Un mail changé cette même minute garde sa vraie raison (traité avant le balayage).
+  signal**, puis note dans l'état de la synchronisation qu'elle l'a fait, **dans la même transaction** : une passe
+  interrompue recommence entière. Le balayage ne lit que les propositions en attente, pas toute la base. Les passes
+  suivantes retirent avec la raison d'après leur cause.
 - *Écarté :* le faire dans la migration. La copie locale d'un mail peut retarder sur Google (le poste arrêté), donc la
   synchronisation reste nécessaire : deux mécanismes pour un.
 - *Porte :* source (le moment, la raison) ; jugement (la marque dans l'état de la synchronisation).
@@ -279,8 +304,10 @@ Relu le 15/12 sur `main` (poste 0.8.2 et suites de 3b-1, core 0.9.0 et suites). 
   attendue) ; **après la requête de remise ci-dessous**, elle la sert « expirée » comme avant ; la branche relit
   la base.
 - **La limite à écrire** (avant la fusion, dans la PR et les fiches) : *revenir en arrière, c'est perdre les retours.*
-  Procédure : avant de revenir à la 0.8.2, remettre « en attente » les propositions retirées (une requête de deux
-  lignes, écrite dans la PR) ; la base redevient celle d'avant, la 0.8.2 les sert comme elle le faisait. Sans cette
+  Procédure : **le poste arrêté** (sinon sa synchronisation retire de nouveau entre la requête et l'arrêt), remettre
+  « en attente » les propositions retirées (une requête de deux lignes, écrite dans la PR), puis lancer la 0.8.2 ;
+  la base redevient celle d'avant, la 0.8.2 les sert comme elle le faisait. Les propositions automatiques revenues
+  restent des cartes en attente. Sans cette
   requête, le Journal du core pourrait lire « Validée dans <poste> » pour une carte retirée.
 - *Porte :* faits (le code relu de la 0.8.2) ; la preuve est la tâche 12.
 
@@ -296,6 +323,21 @@ Relu le 15/12 sur `main` (poste 0.8.2 et suites de 3b-1, core 0.9.0 et suites). 
   attente » et la décision se fait ; sinon la décision est **refusée avec le texte d'aujourd'hui** (409 sur la carte,
   `{ ok: false, error }` à l'action), sans écriture chez Gmail et sans fait. Aucun texte, aucune route ne change.
 - *Porte :* faits (les tests de 3b-1 le gardent) ; jugement (le texte conservé).
+
+### j. La carte revenue : « Tout valider » et sa date
+
+- *La question.* Une carte revenue (retirée puis revenue, ou née d'un rangement automatique défait) est-elle prise par
+  « Tout valider », et quelle date porte-t-elle ?
+- *Fait.* Une proposition est « en lot » dès que sa confiance atteint le seuil du lot, qui ne dépasse jamais le seuil
+  du rangement automatique. Un rangement automatique a par construction une confiance au moins égale à ce seuil, et
+  une règle vaut 100. **Une carte née d'un rangement défait serait donc toujours en lot** : « Tout valider » rangerait
+  de nouveau le mail que CrOliX vient de remettre en boîte. *Fait.* Une carte porte la date de création de sa
+  proposition ; le core écrit la ligne d'une carte jamais vue à cette date, et sa porte d'attention juge son âge.
+- **Recommandation.** Une carte revenue par cette marche **n'est jamais en lot** : elle se valide une à une. Elle porte
+  **la date de son retour**, pas celle du tri d'origine : sa ligne au Journal du core arrive au jour du retour, pas
+  enfouie des jours plus tôt. Les deux se lisent sur la date du dernier mouvement (choix c). Le retour d'une décision
+  défaite (3b-1) ne change pas : même carte, même date, en lot comme avant.
+- *Porte :* faits (les seuils, la date de la carte) ; jugement (hors du lot, la date du retour).
 
 ## Ce que défaire emporte, après la marche
 
@@ -332,7 +374,8 @@ Relu le 15/12 sur `main` (poste 0.8.2 et suites de 3b-1, core 0.9.0 et suites). 
 
 **CrOliX exige d'être prévenu de chaque attente changée.** Liste fermée : tout autre test figé qui rougit est une
 régression. Chacun porte, dans son nom, « change en 3b-2 : » et son motif. Les noms viennent des relevés ; le testeur
-les confirme au commit de figement (tâche 2), et la liste ne grandit pas sans un mot à CrOliX.
+les confirme au commit de figement (tâche 2), et la liste ne grandit pas sans un mot à CrOliX. **Avant de figer, le
+testeur cherche tout test qui compte les migrations ou leur rang** (le contradicteur en a trouvé deux, ligne 10).
 
 | # | Test (par ce qu'il fige) | Attente d'aujourd'hui | Attente demain | Motif |
 |---|---|---|---|---|
@@ -345,6 +388,7 @@ les confirme au commit de figement (tâche 2), et la liste ne grandit pas sans u
 | 7 | Le test du seul écrivain, ses listes de fichiers | Les listes de 3b-1 | Le fichier neuf du module, et l'écriture de la raison | Critère 1 |
 | 8 | Le test des migrations (leur nombre, les colonnes) | Vingt-six, sans colonne de raison | Une de plus | Choix c |
 | 9 | La copie des types des écrans (le contrôle de la copie) | Cinq états | Un de plus | Choix g |
+| 10 | Deux tests qui ramènent une base à une version d'avant en comptant depuis la fin de la liste | Six et quatre crans | Un cran de plus chacun, et les colonnes neuves retirées | Choix c |
 
 **Attendus qui ne bougent pas** (des gardes, nommées dans les tests de figement) :
 - les refus de 3b-1 pour un mail hors boîte : mêmes textes, mêmes codes, aucune écriture chez Gmail (choix i) ;
@@ -408,26 +452,31 @@ seule fonction de mise en ordre.
   le retour (défaire par chaque entrée, remis en boîte chez Google, un décidé ne revient pas, **un seul signal**) ; le
   rangement automatique défait ; la synchronisation qui évite un mail dont le verrou est tenu ; le balayage ; le
   rattrapage d'une base d'avant ; décider une proposition retirée (choix i) ; **un faux classifieur dont le nombre
-  d'appels est zéro** ; la double panne suivie d'une synchronisation. Côté core : les sept phrases, le repli, un code
-  inconnu. **Rouges pour la bonne raison** (le comportement manque), pas pour une faute de test. **Exclu :** du code.
+  d'appels est zéro** ; la double panne suivie d'une synchronisation ; **un geste qui finit entre la lecture et
+  l'écriture de la synchronisation** (aucun aller-retour) ; un geste sur un mail déjà sorti chez Google (`moved`) ;
+  défaire un geste fait sur une proposition déjà retirée (elle reste retirée, avec sa raison) ; la carte revenue hors du
+  lot et datée de son retour (choix j) ; **un événement par geste**, jamais deux. Côté core : les sept phrases, le
+  repli, un code inconnu. **Rouges pour la bonne raison** (le comportement manque), pas pour une faute de test. **Exclu
+  :** du code.
 - [ ] **5. Le module et ses gestes** (développeur général, poste). Un état « retirée », deux colonnes et une migration ;
   la fonction de mise en ordre (choix d), dans un fichier neuf du module ; **appelée dans la transaction de chaque fait
   réussi, après les effets de l'appelant** ; le code d'un geste (corbeille, spam, archive par une personne ; `alone`
   sinon) ; la carte lue d'une proposition retirée : `expired` et `withdrawn` ; les décisions qui comptent « retirée »
   comme en attente (choix i). La copie des types des écrans suit. **Exclu :** la synchronisation, le
   retour, un écran, une version.
-- [ ] **6. La synchronisation** (développeur général, poste). À la fin de chaque passe, avant son événement : les
-  mails changés (`moved`) et supprimés (`deleted`) vus, puis le balayage ; un mail dont le verrou est tenu est laissé
-  à la passe suivante ; les identifiants retirés rejoignent son événement, sans doublon. **Exclu :** le retour, le
-  rattrapage.
+- [ ] **6. La synchronisation** (développeur général, poste). À la fin de chaque passe, avant son événement : le
+  balayage (`deleted` sans mail, `moved` sinon) ; un mail dont le verrou est tenu, ou qu'un geste a touché depuis le
+  début de la passe, est laissé à la passe suivante ; les identifiants retirés rejoignent son événement, sans doublon.
+  **Exclu :** le retour, le rattrapage.
 - [ ] **7. Le retour** (développeur général, poste). La fonction de mise en ordre remet « en attente » une proposition
   retirée dont le mail est en boîte, par un geste (défaire, sortir de la corbeille) et par la synchronisation ; **un
   seul signal** (le défaire de l'ancien journal n'en émet pas un second) ; une proposition décidée ne revient pas ;
   aucun appel au modèle. **Exclu :** l'automatique.
 - [ ] **8. Le rangement automatique défait** (développeur général, poste). Une proposition « automatique » dont le mail
   **revient** en boîte (défaire par le module, ou étiquettes vues par la synchronisation) redevient « en attente »,
-  signalée une fois, sans exemple ; une proposition automatique dont le mail est déjà en boîte ne bouge pas. Règle et
-  modèle : le même chemin. **Exclu :** reproposer par le modèle ; un état supposé.
+  signalée une fois, sans exemple, **hors du lot et datée de son retour** (choix j) ; une proposition automatique dont
+  le mail est déjà en boîte ne bouge pas. Règle et modèle : le même chemin. **Exclu :** reproposer par le modèle ; un
+  état supposé.
 - [ ] **9. Le rattrapage des lignes anciennes** (développeur général, poste). Première passe qui suit le déploiement :
   toute proposition en attente dont le mail n'est pas en boîte ou n'existe plus est retirée avec `before`, **sans
   signal**, puis la passe est notée comme faite ; une base d'avant, jouée en test, finit sans ligne en attente hors
@@ -441,15 +490,15 @@ seule fonction de mise en ordre.
   carte 404 ; une carte revenue ouvre sa ligne neuve (déjà là) ; la ligne d'une carte automatique défaite arrive
   comme toute carte. **Exclu :** le corps du 404, la borne des relectures (lun-anima#175, étape 4), ce que Natsume
   relit d'une carte retirée, un nouvel état de carte, un écran du panneau.
-- [ ] **12. Le retour arrière** (`lun:testeur`, poste). Script hors dépôt, comme en 3b-1 : la 0.8.2 ouvre une base de
-  la branche (une retirée, une revenue, une automatique revenue), sert la retirée « faite » (limite attendue), la sert
-  « expirée » après la requête de remise ; la branche relit la base. La limite et la requête sont **écrites dans la PR
-  et dans les fiches** avant la fusion. **Exclu :** une migration descendante.
+- [ ] **12. Le retour arrière** (`lun:testeur`, poste). Script hors dépôt, comme en 3b-1 : la 0.8.2 ouvre une base de la
+  branche (une retirée, une revenue, une automatique revenue), sert la retirée « faite » (limite attendue), la sert «
+  expirée » après la requête de remise, jouée poste arrêté ; la branche relit la base. La limite et la requête sont
+  **écrites dans la PR et dans les fiches** avant la fusion. **Exclu :** une migration descendante.
 - [ ] **13. La démo dans Chrome** (`lun:dev-front`, poste). En bureau, écrans **identiques** à `main` (pas de passage
   à 390 px : le code des écrans ne change pas, comme en 3b-1) : archiver, corbeille, spam d'un mail en attente
   (carte retirée, signal, liste « À valider ») ; défaire ; un mail remis en boîte par la synchronisation de la démo ;
-  **la puce qui disparaît d'un mail archivé listé** (conséquence du choix g) ; le Journal du core, relié à la démo,
-  qui dit la raison.
+  **la puce qui disparaît d'un mail archivé listé** (conséquence du choix g) ; « Tout valider » qui laisse une carte
+  revenue (choix j). La raison au Journal du core est prouvée par la fixture et les tests du core, pas rejouée ici.
 - [ ] **14. Le banc à blanc** (`lun:testeur`, core). Le jeu à blanc de 3b-1 contre la branche du poste, 0 $. Voir « La
   mesure ».
 - [ ] **15. Les écrits et la livraison** (Claude, puis `lun:livreur`). Les fiches de flux 03 et 04 ; la coche dans « la
@@ -473,8 +522,8 @@ seule fonction de mise en ordre.
 La marche s'arrête, et revient vers CrOliX, si :
 - un critère 1, 2, 3, 4 ou 5 manque, ou le retour arrière (tâche 12) n'est pas prouvé ;
 - un test de la liste « ne bouge pas » rougit (en particulier un refus de 3b-1) ;
-- le retrait ne peut s'écrire dans la transaction du fait sans changer ce que le fait dit, ou si un mail dont le verrou
-  est tenu ne peut être évité sans un verrou de plus ;
+- le retrait ne peut s'écrire dans la transaction du fait sans changer ce que le fait dit, ou si un aller-retour
+  (retirée, revenue, retirée) ne peut être évité sans un verrou de plus ;
 - le code d'un écran doit changer (le critère 6 serait faux) ;
 - une proposition « automatique » reviendrait en lot au déploiement (elle ne doit revenir que sur un retour vu) ;
 - la retouche du core demande autre chose qu'un champ lu et des phrases (« le core change le moins possible ») ;
@@ -513,7 +562,32 @@ Non touchées : lun-anima#217 et #251 (étape 4), lun-acedia#173, lun-acedia#149
 
 ## Les objections du contradicteur
 
-À remplir après la contestation du plan, avant la validation de CrOliX.
+Contestation du 15/12 (`lun:plan-challenger`), verdict « à amender » : douze objections, relues dans le code par la
+session. Onze intégrées, une retenue en partie.
+
+1. **La liste des tests était incomplète** (bloquante) : deux tests ramènent une base en arrière en comptant depuis
+   la fin de la liste des migrations. *Intégré :* ligne 10 de la liste, et une recherche avant de figer.
+2. **Une carte née d'un rangement défait est toujours en lot** (bloquante), pas « peut-être » : « Tout valider »
+   annulerait le geste. *Intégré :* choix j, hors du lot.
+3. **Plusieurs signaux et deux écrivains pour un mouvement** : le rangement à la main signale déjà la sortie, et
+   l'effacement de la raison ne vivait que chez un appelant. *Intégré :* un seul émetteur (choix d), l'effacement
+   dans l'écriture de l'état (choix c), un test du défaire sur une proposition déjà retirée.
+4. **Un aller-retour par la synchronisation** : un geste fini entre sa lecture et son écriture la ferait revenir puis
+   repartir. *Intégré :* la règle « touché depuis le début de la passe », son repli, son test (choix d).
+5. **Une cause fausse** : un geste sur un mail déjà sorti chez Google aurait dit `alone`. *Intégré :* le code du
+   geste seulement s'il a lui-même sorti le mail (choix d).
+6. **Les lignes de l'ancien journal sans traitement** ne passent par aucun des trois appelants. *Retenu en partie :*
+   écrit comme une limite à valider (choix e), sans quatrième appelant.
+7. **Une proposition retirée depuis longtemps revient périmée**, et une carte jamais vue arrive au Journal à sa date
+   d'origine. *Intégré :* la date du retour (choix j) ; la boîte supprimée écrite comme limite déjà existante.
+8. **Le critère 2 est faux pendant un tri en cours.** *Intégré :* la fenêtre d'une passe est écrite, le test en
+   déclenche une (choix d).
+9. **La requête du retour arrière doit se jouer poste arrêté.** *Intégré* (choix h, tâche 12).
+10. **Ce qui se simplifie.** *Intégré :* la synchronisation ne fait plus qu'un balayage et la détection du retour
+    d'une automatique ; la démo ne relie plus le core. *Non retenu :* retirer le code `before`, que la décision 5 du
+    cadre nomme.
+11. **Le rattrapage :** la marque dans la transaction du balayage, et un seul sens de « en boîte ». *Intégré.*
+12. **Le core et le contrat tiennent** : un core d'avant lit un poste neuf, l'ordre « le core d'abord » est juste.
 
 ## Ce qui reste hypothèse
 
@@ -527,15 +601,17 @@ attente » et « automatique ».
 
 **Source.** Le cadre du 15/12 (sept décisions, sept critères) ; la règle du contrat ; la précédente 3b-1.
 
-**Jugement.** Les sept phrases (a) ; pas de fait, pas de date (b) ; pas d'état d'avant, la raison effacée au retour
-(c) ; le balayage comme filet (d) ; le retour automatique limité au retour vu (e) ; la marque du rattrapage (f) ;
-l'acceptation de la puce (g) ; le texte conservé (i) ; le jeu à blanc.
+**Jugement.** Les sept phrases (a) ; pas de fait, pas de date sur la carte retirée (b) ; pas d'état d'avant, la
+raison effacée au retour (c) ; la règle « touché depuis le début de la passe » (d) ; le retour automatique limité au
+retour vu, la limite des lignes d'avant le 06/12 (e) ; la marque du rattrapage (f) ; l'acceptation de la puce (g) ;
+le texte conservé (i) ; la carte revenue hors du lot et datée de son retour (j) ; le jeu à blanc.
 
 **Non vérifié.**
 - Le nombre de propositions « en attente » hors boîte sur l'instance réelle (aucune base lue) : la taille du
   rattrapage ; et s'il existe des propositions « automatiques » dont le mail est en boîte aujourd'hui.
-- Ce que la porte d'attention du core fait d'une carte née d'un rangement défait : son âge est celui de la proposition,
-  ce qui peut la rendre muette ou non (lecture non faite).
+- Ce que la porte d'attention du core fait d'une carte née d'un rangement défait, datée de son retour (choix j) :
+  elle la juge neuve ; si elle notifie ou non n'est pas relu.
+- Que chaque rangement automatique de l'instance porte un traitement (aucune base lue) : la limite du choix e.
 - Les noms et lignes des tests de la liste « attentes qui changent » : relevés, non relus.
 - Un succès partiel de la remise des étiquettes, et le comportement exact d'une synchronisation qui lit un mail déjà
   mis à jour par une lecture : relevé, non rejoué.
