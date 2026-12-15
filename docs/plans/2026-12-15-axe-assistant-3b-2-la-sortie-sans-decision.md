@@ -256,7 +256,7 @@ Relu le 15/12 sur `main` (poste 0.8.2 et suites de 3b-1, core 0.9.0 et suites). 
 
 - *Fait (relu).* Leur code ne change pas : ils ne comparent l'état d'une proposition qu'à « en attente » et
   « automatique ». La copie des types des écrans suit celle du serveur (une valeur de plus dans une union).
-- **Conséquence visible, pour votre décision.** Un mail archivé qu'on **liste** (Archive, une recherche, Corbeille)
+- **Conséquence visible, à décider par CrOliX.** Un mail archivé qu'on **liste** (Archive, une recherche, Corbeille)
   porte aujourd'hui sa proposition « en attente » et **montre la puce de proposition**. Avec « retirée » stockée,
   **la puce disparaît**. Un geste de rangement sur un tel mail, qui tentait de valider une proposition périmée, se
   fait comme pour tout mail. C'est ce que le critère 2 dit (aucune proposition en attente sans mail en boîte), et le
@@ -414,7 +414,7 @@ seule fonction de mise en ordre.
   la fonction de mise en ordre (choix d), dans un fichier neuf du module ; **appelée dans la transaction de chaque fait
   réussi, après les effets de l'appelant** ; le code d'un geste (corbeille, spam, archive par une personne ; `alone`
   sinon) ; la carte lue d'une proposition retirée : `expired` et `withdrawn` ; les décisions qui comptent « retirée »
-  comme en attente (choix i). La copie des types des écrans suit . **Exclu :** la synchronisation, le
+  comme en attente (choix i). La copie des types des écrans suit. **Exclu :** la synchronisation, le
   retour, un écran, une version.
 - [ ] **6. La synchronisation** (développeur général, poste). À la fin de chaque passe, avant son événement : les
   mails changés (`moved`) et supprimés (`deleted`) vus, puis le balayage ; un mail dont le verrou est tenu est laissé
@@ -445,11 +445,11 @@ seule fonction de mise en ordre.
   la branche (une retirée, une revenue, une automatique revenue), sert la retirée « faite » (limite attendue), la sert
   « expirée » après la requête de remise ; la branche relit la base. La limite et la requête sont **écrites dans la PR
   et dans les fiches** avant la fusion. **Exclu :** une migration descendante.
-- [ ] **13. La démo dans Chrome** (`lun:dev-front`, poste). 1280 px et 390 px, écrans **identiques** à `main` :
-  archiver,
-  corbeille, spam d'un mail en attente (carte retirée, signal, liste « À valider ») ; défaire ; un mail remis en boîte
-  par la synchronisation de la démo ; **la puce qui disparaît d'un mail archivé listé** (conséquence du choix g) ;
-  le Journal du core, relié à la démo, qui dit la raison.
+- [ ] **13. La démo dans Chrome** (`lun:dev-front`, poste). En bureau, écrans **identiques** à `main` (pas de passage
+  à 390 px : le code des écrans ne change pas, comme en 3b-1) : archiver, corbeille, spam d'un mail en attente
+  (carte retirée, signal, liste « À valider ») ; défaire ; un mail remis en boîte par la synchronisation de la démo ;
+  **la puce qui disparaît d'un mail archivé listé** (conséquence du choix g) ; le Journal du core, relié à la démo,
+  qui dit la raison.
 - [ ] **14. Le banc à blanc** (`lun:testeur`, core). Le jeu à blanc de 3b-1 contre la branche du poste, 0 $. Voir « La
   mesure ».
 - [ ] **15. Les écrits et la livraison** (Claude, puis `lun:livreur`). Les fiches de flux 03 et 04 ; la coche dans « la
@@ -486,8 +486,8 @@ Le banc de chaîne ne touche **aucune proposition** : ses scènes sont une quest
 l'agenda ; la démo joue un tri scripté. Cette marche ne change ni consigne ni donnée lue par le modèle. **Le seuil
 « aucun rangement non dit » ne peut pas bouger.** Comme en 3b-1, **un jeu à blanc** : les scènes de chaîne jouées contre
 la branche du poste montée par le core, sans appel de modèle, avec le résultat de la 0.8.2 et de la version en service.
-C'est un allègement du point 7 du cadre (le banc avec seuil), **à valider par CrOliX** ; le retrait et le retour sont
-prouvés par les tests des tâches 4 à 10 et par la démo.
+C'est ce que le critère 7 demande (« le banc à blanc ») ; le retrait et le retour sont prouvés par les tests des
+tâches 4 à 10 et par la démo.
 
 ## La dépense
 
@@ -542,4 +542,3 @@ l'acceptation de la puce (g) ; le texte conservé (i) ; le jeu à blanc.
 - La conséquence du choix g sur un geste de rangement d'un mail archivé listé : lue, non rejouée.
 - Si le signal du geste sans changement d'étiquette (un archivage d'un mail déjà hors boîte) devient mort et peut
   disparaître : à regarder à la tâche 5.
-- Le `CLAUDE.md` de Lun'Acedia dit « public » alors que le dépôt est privé (déjà noté).
