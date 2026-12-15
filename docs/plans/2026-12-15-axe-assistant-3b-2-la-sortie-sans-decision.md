@@ -2,8 +2,8 @@
 
 > **Pour l'exécution :** superpowers:executing-plans, tâche par tâche. Cases à cocher (`- [ ]`) pour le suivi.
 >
-> **Livré par :** à venir, en brouillon : Lun-Ecosystem/lun-docs (ce plan, le contrat, les fiches de flux), et les
-> deux dépôts privés (le poste, le core). Aucune PR n'est ouverte avant la validation de ce plan.
+> **Livré par :** Lun-Ecosystem/lun-docs#311 (ce plan, le contrat, les fiches de flux), lun-acedia#178 et
+> lun-anima#290 (dépôts privés), en brouillon.
 >
 > **Issues :** Lun-Ecosystem/lun-docs#309 (le chapeau de la marche 3b, public). Précisions privées : lun-acedia#176
 > (le tri tel que le code l'écrit) et lun-anima#175 (ce que le core fait des faits). **Cadrage :**
@@ -16,7 +16,8 @@
 > plusieurs chemins refaits).
 >
 > **Statut : validé par CrOliX le 15/12** (« je valide les recommandations ») : les dix choix de forme (a à j) tels
-> que recommandés, après la contestation. Écrit le 15/12. Le cadre (sept critères, sept décisions) est **validé le
+> que recommandés, après la contestation. **Exécuté le 15/12** (voir « Ce que l'exécution a montré »), livré en
+> brouillon. Écrit le 15/12. Le cadre (sept critères, sept décisions) est **validé le
 > 15/12** : ce plan ne le rouvre pas. Il ne décrit que des comportements vus de l'extérieur ; le détail des
 > dépôts privés (fichiers, lignes) est dans leurs issues.
 >
@@ -439,25 +440,25 @@ en parallèle de 5 à 9, et ne se ferme qu'à la fixture (tâche 10) ; 7 avec 8 
 relecteur vérifie qu'ils ne se marchent pas dessus). Tout le reste est en série : un seul écrivain du module, une
 seule fonction de mise en ordre.
 
-- [ ] **1. Le contrat et les fiches** (Claude, sans coût d'API). `standards/contrat-satellite.md` : un « ajout du
+- [x] **1. Le contrat et les fiches** (Claude, sans coût d'API). `standards/contrat-satellite.md` : un « ajout du
   15/12/2026, sans numéro de version », **dans le paragraphe existant** (le fichier tient 150 lignes), qui dit le champ
   `withdrawn` et ses sept codes sur une carte `expired`, un core d'avant qui l'ignore, un poste d'avant qui ne l'envoie
   pas, le retour en attente et son signal ; le champ dans la ligne de `Card`. Puis `npm run sync` et
   `npm run sync:check`. Les fiches de flux 03 et 04 (la carte retirée, la raison, le retour, le rattrapage) sont
   **écrites à la tâche 15**, une fois le comportement prouvé, comme en 3b-1. **Exclu :** une version ; un champ sur
   le fait ; l'état de carte neuf.
-- [ ] **2. Figer l'existant** (`lun:testeur`, poste), **sur `main`, sans toucher au code**, un commit seul :
+- [x] **2. Figer l'existant** (`lun:testeur`, poste), **sur `main`, sans toucher au code**, un commit seul :
   `test: pin what a proposal does when its mail leaves the inbox`. Figer, par chemin : archiver, corbeille, spam à la
   main (écran, lot, catalogue de cause `crolix`, carte de l'agent) ; rangement sans personne ; mail changé chez Google ;
   **mail supprimé chez Google (aucun test aujourd'hui)** ; défaire un archivage ; défaire un rangement automatique ;
   décider une proposition dont le mail a quitté la boîte (les textes de 3b-1) ; la double panne ; le tri d'un mail hors
   boîte. Pour chaque test dont l'attente change : « change en 3b-2 : » et son motif, dans son nom. **Exclu :**
   modifier un test existant.
-- [ ] **3. Le test du seul écrivain, étendu** (`lun:testeur`, poste). Liste exacte des fichiers qui écrivent l'état
+- [x] **3. Le test du seul écrivain, étendu** (`lun:testeur`, poste). Liste exacte des fichiers qui écrivent l'état
   d'une proposition **et sa raison** ; il mord sur un chemin ajouté à côté ; **livré vert**, avec le module de 3b-1 pour
   seule exception. La tâche 5 y ajoute le fichier neuf (un changement de la liste ci-dessus).
   **Exclu :** lun-acedia#147.
-- [ ] **4. Les tests rouges** (`lun:testeur`, poste puis core). Les critères 1 à 5 en tests : la table cause × chemin ;
+- [x] **4. Les tests rouges** (`lun:testeur`, poste puis core). Les critères 1 à 5 en tests : la table cause × chemin ;
   le retour (défaire par chaque entrée, remis en boîte chez Google, un décidé ne revient pas, **un seul signal**) ; le
   rangement automatique défait ; la synchronisation qui évite un mail dont le verrou est tenu ; le balayage ; le
   rattrapage d'une base d'avant ; décider une proposition retirée (choix i) ; **un faux classifieur dont le nombre
@@ -467,52 +468,96 @@ seule fonction de mise en ordre.
   lot et datée de son retour (choix j) ; **un événement par geste**, jamais deux. Côté core : les sept phrases, le
   repli, un code inconnu. **Rouges pour la bonne raison** (le comportement manque), pas pour une faute de test. **Exclu
   :** du code.
-- [ ] **5. Le module et ses gestes** (développeur général, poste). Un état « retirée », deux colonnes et une migration ;
+- [x] **5. Le module et ses gestes** (développeur général, poste). Un état « retirée », deux colonnes et une migration ;
   la fonction de mise en ordre (choix d), dans un fichier neuf du module ; **appelée dans la transaction de chaque fait
   réussi, après les effets de l'appelant** ; le code d'un geste (corbeille, spam, archive par une personne ; `alone`
   sinon) ; la carte lue d'une proposition retirée : `expired` et `withdrawn` ; les décisions qui comptent « retirée »
   comme en attente (choix i). La copie des types des écrans suit. **Exclu :** la synchronisation, le
   retour, un écran, une version.
-- [ ] **6. La synchronisation** (développeur général, poste). À la fin de chaque passe, avant son événement : le
+- [x] **6. La synchronisation** (développeur général, poste). À la fin de chaque passe, avant son événement : le
   balayage (`deleted` sans mail, `moved` sinon) ; un mail dont le verrou est tenu, ou qu'un geste a touché depuis le
   début de la passe, est laissé à la passe suivante ; les identifiants retirés rejoignent son événement, sans doublon.
   **Exclu :** le retour, le rattrapage.
-- [ ] **7. Le retour** (développeur général, poste). La fonction de mise en ordre remet « en attente » une proposition
+- [x] **7. Le retour** (développeur général, poste). La fonction de mise en ordre remet « en attente » une proposition
   retirée dont le mail est en boîte, par un geste (défaire, sortir de la corbeille) et par la synchronisation ; **un
   seul signal** (le défaire de l'ancien journal n'en émet pas un second) ; une proposition décidée ne revient pas ;
   aucun appel au modèle. **Exclu :** l'automatique.
-- [ ] **8. Le rangement automatique défait** (développeur général, poste). Une proposition « automatique » dont le mail
+- [x] **8. Le rangement automatique défait** (développeur général, poste). Une proposition « automatique » dont le mail
   **revient** en boîte (défaire par le module, ou étiquettes vues par la synchronisation) redevient « en attente »,
   signalée une fois, sans exemple, **hors du lot et datée de son retour** (choix j) ; une proposition automatique dont
   le mail est déjà en boîte ne bouge pas. Règle et modèle : le même chemin. **Exclu :** reproposer par le modèle ; un
   état supposé.
-- [ ] **9. Le rattrapage des lignes anciennes** (développeur général, poste). Première passe qui suit le déploiement :
+- [x] **9. Le rattrapage des lignes anciennes** (développeur général, poste). Première passe qui suit le déploiement :
   toute proposition en attente dont le mail n'est pas en boîte ou n'existe plus est retirée avec `before`, **sans
   signal**, puis la passe est notée comme faite ; une base d'avant, jouée en test, finit sans ligne en attente hors
   boîte. **Exclu :** la migration comme moyen ; un signal.
-- [ ] **10. La fixture** (`lun:testeur`, poste puis core). Le poste produit, **par ses routes**, les cartes retirées
+- [x] **10. La fixture** (`lun:testeur`, poste puis core). Le poste produit, **par ses routes**, les cartes retirées
   de chaque code (et la carte sans champ d'avant) ; copiées **octet pour octet** dans le core, avec l'empreinte codée
   en dur comme la fixture de 3b-1. Le core les lit avec son schéma de `main` (un core d'avant lit un poste neuf) puis
   avec son code neuf. **Exclu :** un JSON écrit à la main des deux côtés.
-- [ ] **11. La retouche du core** (`lun:dev-core`). Le champ `withdrawn` lu (une valeur mauvaise lui retire le champ,
+- [x] **11. La retouche du core** (`lun:dev-core`). Le champ `withdrawn` lu (une valeur mauvaise lui retire le champ,
   pas la carte) ; les sept phrases ; le repli sur le texte d'aujourd'hui pour un champ absent, un code inconnu, une
   carte 404 ; une carte revenue ouvre sa ligne neuve (déjà là) ; la ligne d'une carte automatique défaite arrive
   comme toute carte. **Exclu :** le corps du 404, la borne des relectures (lun-anima#175, étape 4), ce que Natsume
   relit d'une carte retirée, un nouvel état de carte, un écran du panneau.
-- [ ] **12. Le retour arrière** (`lun:testeur`, poste). Script hors dépôt, comme en 3b-1 : la 0.8.2 ouvre une base de la
+- [x] **12. Le retour arrière** (`lun:testeur`, poste). Script hors dépôt, comme en 3b-1 : la 0.8.2 ouvre une base de la
   branche (une retirée, une revenue, une automatique revenue), sert la retirée « faite » (limite attendue), la sert «
   expirée » après la requête de remise, jouée poste arrêté ; la branche relit la base. La limite et la requête sont
   **écrites dans la PR et dans les fiches** avant la fusion. **Exclu :** une migration descendante.
-- [ ] **13. La démo dans Chrome** (`lun:dev-front`, poste). En bureau, écrans **identiques** à `main` (pas de passage
+- [x] **13. La démo dans Chrome** (`lun:dev-front`, poste). En bureau, écrans **identiques** à `main` (pas de passage
   à 390 px : le code des écrans ne change pas, comme en 3b-1) : archiver, corbeille, spam d'un mail en attente
   (carte retirée, signal, liste « À valider ») ; défaire ; un mail remis en boîte par la synchronisation de la démo ;
   **la puce qui disparaît d'un mail archivé listé** (conséquence du choix g) ; « Tout valider » qui laisse une carte
   revenue (choix j). La raison au Journal du core est prouvée par la fixture et les tests du core, pas rejouée ici.
-- [ ] **14. Le banc à blanc** (`lun:testeur`, core). Le jeu à blanc de 3b-1 contre la branche du poste, 0 $. Voir « La
+- [x] **14. Le banc à blanc** (`lun:testeur`, core). Le jeu à blanc de 3b-1 contre la branche du poste, 0 $. Voir « La
   mesure ».
-- [ ] **15. Les écrits et la livraison** (Claude, puis `lun:livreur`). Les fiches de flux 03 et 04 ; la coche dans « la
+- [x] **15. Les écrits et la livraison** (Claude, puis `lun:livreur`). Les fiches de flux 03 et 04 ; la coche dans « la
   suite » et la section « Ce que l'exécution a montré » de ce plan ; les constats à poster sur les issues privées.
   **Trois PR en brouillon** (lun-docs, le poste, le core). **Pas de version, pas de déploiement.**
+
+## Ce que l'exécution a montré
+
+Exécuté le 15/12, les quinze tâches faites. Suites complètes vertes sur les branches : le poste, 126 fichiers et
+2 172 tests ; le core, 300 fichiers et 5 298 tests. Dépense : 0 $.
+
+- **Critère 1.** Une seule fonction du module met en ordre la proposition d'un mail : une transition au plus, un
+  signal. Elle est appelée dans l'écriture de chaque fait, à la fin de chaque passe de la synchronisation, et par la
+  décision après sa relecture chez Google. Le test du seul écrivain la liste, et ne laisse aucun autre fichier
+  écrire l'état « retirée », sa raison ou sa date.
+- **Critère 2.** Vrai après une passe : un balayage des seules propositions, en fin de passe. Un mail sorti pendant
+  son classement reçoit une proposition en attente que la passe suivante retire (limite écrite, tenue par un test).
+- **Critère 3.** Le retour par un geste (défaire, sortie de la corbeille) et le retour vu par la synchronisation
+  passent par la même fonction ; aucun appel de modèle, compté dans les tests par un faux classifieur.
+- **Critère 4.** Défaire un rangement automatique, d'une règle ou du modèle, donne une carte en attente, hors de
+  « Tout valider », datée de son retour.
+- **Critère 5.** Dix cartes servies par les routes du poste sont copiées octet pour octet dans le core (même
+  empreinte des deux côtés). Le core écrit les sept phrases, et le texte d'avant pour une carte sans champ ; le
+  schéma de cartes de `main` accepte chacune des dix.
+- **Critère 6.** Seule la copie générée des types des écrans a changé. Dans Chrome, en bureau : archiver un mail en
+  attente le sort de « À valider » et sa puce disparaît dans « Archives » ; défaire le fait revenir ; « Tout
+  valider » prend la carte à 88 % et laisse la carte revenue à 100 %.
+- **Critère 7.** Les tests de figement et les tests rouges ont précédé le code ; le banc à blanc est monté et joué
+  contre la branche du poste, 0 $.
+
+**Ce que l'exécution a changé ou précisé.**
+
+- **Un geste ne relit pas Google avant d'agir.** La raison est celle du geste tant que la copie du poste croit le
+  mail en boîte ; « changé chez Google » ne vaut que pour un mail que le poste sait déjà sorti. Une relecture avant
+  chaque geste a été écrite puis retirée : un appel de plus à chaque archivage, pour un cas rare.
+- **La règle de la synchronisation** compare « à partir du début de la passe », début compris.
+- **Par la carte du panneau**, décider une proposition retirée garde le refus d'aujourd'hui (« Cette carte n'est plus
+  en attente ») : la carte lit la copie du poste avant de relire Google.
+- **Retirée, puis un autre geste :** la première raison reste.
+- **Le retour arrière**, joué par un script contre la 0.8.2 : elle ouvre la base de la branche sans erreur, lit une
+  proposition retirée « faite », puis « expirée » après la requête de remise, jouée poste arrêté ; la branche relit la
+  base. **Limite trouvée :** revenue en 0.8.2, une carte revenue est de nouveau prise par « Tout valider ». La
+  requête et les limites sont dans la PR du poste et dans la fiche S4.24.
+- **Tests dont l'attente a changé, hors de la liste ci-dessus** (mêmes motifs) : le test de la démo, dont la vue
+  « À valider » gagne le rangement de règle que la démo défait (critère 4).
+
+**Non rejoué.** Rien sur l'instance. Dans Chrome : la corbeille, le spam et le retour vu par la synchronisation
+(tests de routes seulement). Les relectures ont laissé trois remarques mineures, non corrigées, dites dans la PR du
+poste.
 
 ## L'ordre de fusion et de déploiement
 
