@@ -6,7 +6,9 @@ core, ce que la porte d'attention du core en fait, et les lectures du core chez 
 gestes de boîte faits dans l'écran de Lun'Acedia (lire, ranger, corbeille, écrire, envoyer).
 La décision sur une carte est à la famille 3 ; la nuit et la lettre du matin à la famille 6.
 
-Lu sur `origin/main` le 27/11 : Lun'Acedia `40c293f`, et le core, dont les preuves sont dans l'annexe privée. La fiche S4.24 est mise à jour le 01/12/2026 pour la marche A du chantier « le core, centre de commande » (lun-docs#266), relevée dans le code de Lun'Acedia et du core avant sa fusion du 01/12/2026 (lun-acedia#150, lun-anima#210), sans rejeu.
+Lu sur `origin/main` le 27/11 : Lun'Acedia `40c293f`, et le core, dont les preuves sont dans l'annexe privée. La fiche S4.24 est mise à jour le 01/12/2026 pour la marche A du chantier « le core, centre de commande » (lun-docs#266), relevée dans le code de Lun'Acedia et du core avant sa fusion du 01/12/2026 (lun-acedia#150, lun-anima#210), sans rejeu. Elle l'est aussi le 15/12/2026 pour la marche 3b-1 de l'axe assistant (lun-docs#309), relevée dans le code
+des branches avant leur fusion, sans rejeu sur l'instance : ce qu'elle dit du rangement à la main d'un mail qui
+attend une proposition vaut pour ces branches, pas pour `main`.
 
 | Id | Titre | En une ligne |
 |---|---|---|
@@ -1153,6 +1155,18 @@ sequenceDiagram
   - Ranger un mail qui attend une proposition : l'écran appelle la validation si la boîte est la même, la
     correction sinon (famille 3).
   - Ranger à la main un mail que le modèle a rangé seul règle sa proposition (S4.14).
+  - **Le rangement à la main règle la proposition** (mise à jour le 15/12/2026, marche 3b-1 de lun-docs#309, avant
+    sa fusion) : seulement quand une personne a rangé (l'écran, ou une action du catalogue de cause `crolix`), la
+    proposition en attente passe à « acceptée » si la boîte **et** les étiquettes du mail sont celles proposées,
+    à « corrigée » sinon (même boîte avec d'autres étiquettes : corrigée), et le rangement devient un exemple.
+    Tout s'écrit avec le fait du rangement, et défaire le rangement remet la proposition en attente et l'exemple
+    d'avant. Une action du catalogue sans en-tête, ou sous le droit « seule » de Natsume, range sans régler ni
+    apprendre : la proposition reste en attente. Un mail que le modèle avait rangé seul est réglé de même, sans
+    signal, puisqu'il n'était pas une carte.
+  - **Archiver, corbeille, spam à la main** ne règlent pas la proposition : elle reste en attente, sans exemple,
+    et n'est plus servie comme carte (le core la lit « expirée ») ; le poste signale qu'elle a quitté l'attente.
+    Le traiter autrement est la marche suivante (3b-2). Même chose quand le mail est déplacé chez Google et vu
+    par la synchronisation.
   - L'annulation relit Gmail d'abord : refusée si le mail a changé depuis (hors lu, important, catégories).
   - En lot, un mail après l'autre : un échec en cours laisse les premiers faits et journalisés.
   - Chacun de ces gestes émet un événement `mail.fact` d'importance `log`, jamais une notification ; « lu, non

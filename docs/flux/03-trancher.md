@@ -7,7 +7,9 @@ pour Lun'Avaritia. Elle décrit le code d'`origin/main`, rien n'a été rejoué 
 mises à jour le 01/12/2026 pour la marche A du chantier « le core, centre de commande » (lun-docs#266), relevée dans
 le code de Lun'Acedia et du core avant sa fusion du 01/12/2026 (lun-acedia#150, lun-anima#210), sans rejeu : ce
 qu'elles disent d'une carte née d'une demande vaut pour `main` depuis cette fusion, pas pour une instance tant qu'elle
-n'est pas déployée.
+n'est pas déployée. S3.3, S3.18 et S3.19 sont mises à jour le 15/12/2026 pour la marche 3b-1 de l'axe assistant
+(lun-docs#309), relevée dans le code des branches avant leur fusion, sans rejeu sur l'instance : ce qu'elles disent
+de la décision d'une proposition de tri vaut pour ces branches, pas pour `main` ni pour une instance.
 
 La naissance d'une carte (famille 2), le tri qui produit une proposition (famille 4) et la présence qui porte la
 voix (famille 8) sont ailleurs.
@@ -210,9 +212,9 @@ sequenceDiagram
     P->>N: 2 envoi du geste (valeurs corrigées)
     Note over N: 3 tenu 5 s
     N->>A: 4 POST /lun/v1/cards/mail:id/accept
-    A->>G: 5 range le mail, pose les étiquettes
+    A->>G: 5 relit le mail, puis le range et pose les étiquettes
     G-->>A: étiquettes du mail
-    A-->>N: 6 signal mail.changed
+    A-->>N: 6 le fait, puis le signal mail.changed
     A-->>N: 7 la carte tranchée
     Note over N: 8 Journal
 ```
@@ -222,41 +224,54 @@ sequenceDiagram
 | 1 | CrOliX → panneau | la carte dépliée | pour une correction : la boîte et les étiquettes choisies | toast « Validée », « Refusée » ou « Corrigée : *titre*. » |
 | 2 | Panneau → core | envoi du geste | l'élément, avec pour une correction les valeurs par nom de champ (`box`, `tags`) | « accepté », numéro du geste |
 | 3 | Core | minuterie | le core borne la forme des valeurs, pas leur sens | aucun |
-| 4 | Core → Lun'Acedia | `POST /lun/v1/cards/mail:<id>/accept` ou `/refuse` | `{}` pour valider ou refuser ; `{ values: { box: [...], tags: [...] } }` pour corriger, jamais avec `input` | voir 7 |
-| 5 | Lun'Acedia → Gmail | déplacement et étiquettes | valider : la boîte et les étiquettes proposées ; corriger : exactement celles reçues ; refuser : une relecture du mail seulement | les étiquettes après le geste |
-| 6 | Lun'Acedia → core | événement poussé `mail.changed`, importance `log` | `{ added: [], changed: [id], removed: [] }` | le core relit le poste |
+| 4 | Core → Lun'Acedia | `POST /lun/v1/cards/mail:<id>/accept` ou `/refuse` | `{}` pour valider ou refuser ; `{ values: { box: [...], tags: [...] } }` pour corriger, jamais avec `input` ; l'en-tête `x-lun-cause: crolix` : le geste d'une carte ne part du core que pour CrOliX | voir 7 |
+| 5 | Lun'Acedia → Gmail | relecture, puis déplacement et étiquettes | le poste relit toujours le mail avant d'écrire, une lecture de plus par décision ; valider : la boîte et les étiquettes proposées ; corriger : exactement celles reçues ; refuser : la relecture seule, rien n'est écrit | les étiquettes après le geste |
+| 6 | Lun'Acedia → core | le fait du traitement (`mail.fact`), puis l'événement `mail.changed`, tous deux d'importance `log` | le fait : le déplacement quand la décision déplace le mail (surface `validation` ou `correction`), sinon un fait de sorte `mail.decision` (un refus, surface `refusal`, ou une validation ou une correction qui ne change aucune étiquette) ; le signal : `{ added: [], changed: [id], removed: [] }` | le core relit le poste |
 | 7 | Lun'Acedia → core | réponse HTTP 200 | `{ card }` avec `status` `done` ou `refused` | le core écrit l'issue |
 | 8 | Core | Journal | « Validée », « Refusée » ou « Corrigée (Boîte : … ; Étiquettes : …) », suivi de « depuis la file. » | aucun |
 
 - **Ce que CrOliX voit, et où** : panneau : la rangée part, toast avec « Annuler » ; Journal du core : l'étape, avec
-  pour une correction le nom des champs et le libellé des choix. Écran de Lun'Acedia : le mail quitte
-  « À valider » (ses écrans se rechargent sur le signal de l'étape 6) et son journal gagne une ligne
-  annulable.
+  pour une correction le nom des champs et le libellé des choix. Le fait de la décision n'y ajoute pas de ligne :
+  la carte a déjà la sienne. Écran de Lun'Acedia : le mail quitte « À valider » (ses écrans se rechargent sur le
+  signal de l'étape 6) et son journal gagne une ligne annulable.
 - **Ce qui s'écrit** : chez Lun'Acedia, le statut de la proposition (acceptée, corrigée, refusée), un exemple
-  pour le tri à venir (valider, corriger), une ligne de son journal au nom de CrOliX. Chez Gmail, les
-  étiquettes. Au core, l'issue du geste et l'étape du Journal.
+  pour le tri à venir (valider, corriger, quand une personne a décidé), une ligne de son journal au nom de
+  CrOliX, et le traitement avec son fait : chaque décision en laisse un, un refus compris. Tout cela s'écrit
+  en une seule écriture locale, après celle de Gmail. Chez Gmail, les étiquettes. Au core, l'issue du geste et
+  l'étape du Journal.
 - **Qui décide** : CrOliX ; le code d'Acedia vérifie chaque valeur contre les choix de la carte ; valeurs égales
-  à la proposition, il valide au lieu de corriger (Lun'Acedia, `server/src/contract/routes.ts:160-164`).
+  à la proposition, il valide au lieu de corriger (Lun'Acedia). Le
+  poste lit l'en-tête `x-lun-cause` sur les deux routes de carte, pour tout jeton : `crolix` dit qu'une
+  personne a décidé, et c'est la seule cause qui fait apprendre un exemple. Sans en-tête, ou avec `natsume`, la
+  décision se fait, avec son fait, mais le poste n'en apprend rien. Un refus n'apprend jamais.
 - **Erreurs et cas limites** :
   - Champ inconnu, choix hors de la liste, boîte sans choix unique : 400 avec le motif, qui devient la raison de
     l'échec sur la rangée (Lun'Acedia, `server/src/contract/routes.ts:128-137`).
   - `input` envoyé à une proposition : 400 « Une proposition se corrige par values ».
-  - Proposition déjà traitée, ou mail sorti de la boîte de réception : 409 « Cette carte n'est plus en
-    attente » ; le core note « conflit » (S3.13).
+  - Proposition déjà traitée, ou mail que le poste sait déjà sorti de la boîte de réception : 409 « Cette carte
+    n'est plus en attente » ; le core note « conflit » (S3.13).
+  - Valider, corriger et refuser relisent le mail chez Gmail avant d'écrire. Si la proposition attend et que le
+    mail a quitté la boîte de réception, ou est en corbeille ou en spam, sans que le poste l'ait encore vu : 409
+    « Ce mail n’est plus en boîte de réception », que le core note « conflit ». Rien n'est écrit chez Gmail,
+    aucun fait, aucun exemple. Le contrôle ne vaut que pour une proposition en attente : une correction d'une
+    proposition déjà traitée (refusée, par exemple) reste possible.
+  - Gmail a été écrit puis l'écriture locale échoue : les étiquettes sont remises comme avant, rien n'est
+    enregistré, la proposition reste en attente et le geste peut être refait. Si la remise échoue aussi, le poste
+    garde un fait « échoué » (« rangé chez Google, enregistrement échoué ») et la proposition reste en attente.
   - Un autre geste est en cours sur ce mail : 409 « Un geste est déjà en cours sur ce mail ».
   - Gmail échoue : l'erreur sort en 500 ; le core la traite comme un silence et écrit « Lun'Acedia n'a pas
     répondu, rien n'a été fait. » (Lun'Acedia, `server/src/app.ts:154` ; S3.16).
-  - Refus : Lun'Acedia relit le mail chez Gmail. S'il n'est plus en boîte de réception, ou s'il est en corbeille
-    ou en spam : 409 « Ce mail n'est plus en boîte de réception », que le core note « conflit » (toast « Déjà
-    tranchée ailleurs. »). Si Gmail ne trouve plus le mail : 404 avec un message vide, que le core traite comme
-    un silence (Lun'Acedia, `server/src/triage/pipeline.ts:460-475`, `server/src/contract/routes.ts:179-182`).
+  - Le toast du conflit est « Déjà tranchée ailleurs. ». Si Gmail ne trouve plus le mail : 404 avec un message
+    vide, que le core traite comme un silence (Lun'Acedia).
   - Google n'est pas configuré chez Lun'Acedia : tout geste sur une proposition reçoit 400 « Google n'est pas
     configuré sur ce serveur » ; la carte revient avec cette raison et « Réessayer » (Lun'Acedia,
     `server/src/contract/routes.ts:143-146`, `:180-181`).
   - Une carte corrigée part toujours seule : jamais dans un lot, jamais sur une pile (S3.7).
-  - La ligne du journal d'Acedia peut être annulée dans son écran : la proposition redevient « en attente », la
-    carte revient dans la file du core à sa lecture suivante, et l'entrée du Journal du core reste « tranchée »
-    (déduit ; Lun'Acedia, `server/src/triage/journal.ts:168-172`).
+  - Une décision se défait dans l'écran de Lun'Acedia ou par `treatment.undo` du core, un refus compris : l'état de
+    la proposition, l'exemple d'avant et la règle créée par une correction reviennent, et le poste signale la
+    carte revenue en attente, une seule fois. Un refus défait n'écrit rien chez Gmail. Le Journal du core gagne une
+    ligne de fait, par exemple « Laissé en boîte de réception, à la main, défait « Proposition refusée » » ; l'entrée
+    de la carte garde son issue (« faite » ou « refusée »), et la carte, relue en attente, revient dans la file.
 - **Écart avec les décisions** : aucun connu.
 - **Non vérifié** : si la relecture déclenchée par le signal de l'étape 6 peut écrire « Tranchée dans
   Lun'Acedia. » avant l'étape du geste (même question qu'en S3.2) ; le détail des appels à Gmail ;
@@ -1044,9 +1059,9 @@ sequenceDiagram
     participant N as Core
     C->>E: 1 Valider, Corriger ou Refuser
     E->>A: 2 POST /api/mail/:id/validate
-    A->>G: 3 range et étiquette
+    A->>G: 3 relit, range et étiquette
     A-->>E: la proposition traitée, numéro de ligne du journal
-    Note over A,N: 4 ces routes n'émettent aucun signal
+    Note over A,N: 4 le fait et le signal partent vers le core
     N->>A: 5 GET /lun/v1/cards (2 minutes au plus)
     A-->>N: la liste, sans la carte
     Note over N: 6 Journal : Tranchée dans Lun'Acedia
@@ -1056,8 +1071,8 @@ sequenceDiagram
 |---|---|---|---|---|
 | 1 | CrOliX → écran | bouton, touche, glissé au téléphone | un mail, un groupe, ou tous ceux marqués groupables par le serveur | toast avec « Annuler » 5 s |
 | 2 | Écran → Lun'Acedia | `POST /api/mail/:id/validate`, `/refuse`, ou `/correct` | corriger : `boxId`, `tagIds`, `rememberSender` (facultatif). Un appel par mail, même pour un groupe | la proposition et `journalId` |
-| 3 | Lun'Acedia → Gmail | déplacement et étiquettes | comme S3.3, étape 5 | les étiquettes |
-| 4 | Lun'Acedia → core | rien | ces routes n'émettent aucun événement | aucun |
+| 3 | Lun'Acedia → Gmail | relecture, déplacement et étiquettes | comme S3.3, étape 5 : le mail est relu avant toute écriture | les étiquettes |
+| 4 | Lun'Acedia → core | le fait du traitement (`mail.fact`, cause `crolix`), puis `mail.changed`, d'importance `log` | comme S3.3, étape 6 : un fait par décision, un refus compris | le core relit le poste |
 | 5 | Core → Lun'Acedia | `GET /lun/v1/cards?status=pending` | lecture périodique (2 minutes), ou plus tôt si un autre signal du poste arrive | la liste sans la carte |
 | 6 | Core | Journal | « Tranchée dans Lun'Acedia. », résultat « tranchée » ; ni validée ni refusée ni corrigée n'est su | la carte quitte la file |
 
@@ -1066,15 +1081,21 @@ sequenceDiagram
   Lun'Acedia. ».
 - **Ce qui s'écrit** : chez Lun'Acedia comme en S3.3 ; « retenir l'expéditeur » crée en plus une règle de tri.
   Au core, l'étape du Journal.
-- **Qui décide** : CrOliX ; le serveur d'Acedia désigne les propositions qui entrent dans « Tout valider ».
+- **Qui décide** : CrOliX ; le serveur d'Acedia désigne les propositions qui entrent dans « Tout valider ». Une
+  décision de l'écran est toujours celle d'une personne : valider et corriger apprennent un exemple, refuser jamais.
 - **Erreurs et cas limites** :
   - CrOliX tranche la même carte dans le core avant la lecture suivante : le relais reçoit 409 (S3.13).
+  - Un mail qui a quitté la boîte de réception chez Gmail, sans que l'écran le sache : valider, corriger et refuser
+    reçoivent 409 « Ce mail n’est plus en boîte de réception » et rien n'est écrit chez Gmail (même contrôle qu'en
+    S3.3). Ce que l'écran en montre n'est pas relevé.
   - « Annuler » du toast rejoue l'annulation de chaque ligne du journal d'Acedia
-    (`POST /api/journal/:id/undo`) : la proposition redevient « en attente » et la carte revient dans la file du
-    core, dont l'entrée du Journal reste « tranchée » (déduit).
-- **Écart avec les décisions** : F5 (aucun signal, aucun vrai résultat au Journal du core) ; T5 ; T12 (le seuil
+    (`POST /api/journal/:id/undo`), un refus compris : la proposition redevient « en attente », avec son exemple
+    d'avant, et le poste signale la carte revenue, une fois. La carte revient dans la file du core.
+- **Écart avec les décisions** : F5 (aucun vrai résultat au Journal du core) ; T5 ; T12 (le seuil
   de « Tout valider » ne vaut que dans cet écran).
-- **Non vérifié** : l'écran lui-même n'est lu que par ses appels ; le détail est à la famille 13. Une synchro
+- **Non vérifié** : ce que le Journal du core écrit, avec le fait de la décision, quand la carte a déjà été lue en
+  attente puis disparaît (la ligne « Tranchée dans » ci-dessus date d'avant le fait) ; l'écran lui-même n'est
+  lu que par ses appels ; le détail est à la famille 13. Une synchro
   Gmail qui voit ensuite les étiquettes changées émet-elle `mail.changed` (Lun'Acedia, `server/src/gmail/sync.ts:224`),
   ce qui avancerait la relecture du core ?
 
@@ -1124,6 +1145,16 @@ sequenceDiagram
   - « Annuler » d'une carte faite : `POST /api/pina/cards/:id/undo` joue l'action inverse, une seule fois ; 409
     « Rien à annuler » sinon. Le core n'en sait rien : son Journal garde « Tranchée » ou « Validée ».
   - « Tout valider » dans ce fil : une validation par carte, l'une après l'autre, sauf les suppressions.
+  - Une carte de l'agent qui valide, corrige ou refuse une proposition de tri (`mail.validate`, `mail.correct`,
+    `mail.refuse`) passe par le même chemin que S3.3 : relecture du mail, un fait, une seule écriture locale. Le fait
+    garde la cause de l'agent et la ligne du journal son origine : un refus de l'agent se lit « par *nom de l'agent* »,
+    non « à la main ». Valider la carte dans l'écran est le geste d'une personne : l'exemple s'écrit (valider,
+    corriger ; jamais pour un refus). Le mode « immédiat » de l'agent décide sans personne : la proposition est
+    réglée, rien n'est appris. Si le mail a quitté la boîte de réception, l'action est refusée avec sa raison
+    (« Ce mail n’est plus en boîte de réception ») et la carte échoue (déduit : l'échec d'une action rend la carte
+    « échouée », comme en S3.15). « Annuler » une telle carte défait aussi un refus.
+  - Même carte validée depuis le core : sans `x-lun-cause: crolix` (ou avec `natsume`), la carte se fait comme
+    avant mais rien n'est appris ; avec `crolix`, une personne a décidé.
   - Carte d'un jour passé : 409 « Carte expirée ».
   - La relance du modèle lève une erreur qui n'est pas une erreur du fournisseur : contrairement à la route du
     contrat (S3.2), cette route n'a pas de reprise d'erreur. La réponse est un 500 `{ error }` alors que la carte
