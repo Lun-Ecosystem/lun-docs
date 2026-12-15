@@ -15,8 +15,9 @@
 > **Niveau :** `niveau:critique` (le contrat entre le core et un poste, un état stocké neuf, un stockage qui change,
 > plusieurs chemins refaits).
 >
-> **Statut : en attente de la validation de CrOliX.** Écrit le 15/12. Le cadre (sept critères, sept décisions) est
-> **validé le 15/12** : ce plan ne le rouvre pas. Il ne décrit que des comportements vus de l'extérieur ; le détail des
+> **Statut : validé par CrOliX le 15/12** (« je valide les recommandations ») : les dix choix de forme (a à j) tels
+> que recommandés, après la contestation. Écrit le 15/12. Le cadre (sept critères, sept décisions) est **validé le
+> 15/12** : ce plan ne le rouvre pas. Il ne décrit que des comportements vus de l'extérieur ; le détail des
 > dépôts privés (fichiers, lignes) est dans leurs issues.
 >
 > **Ce que Claude a relu.** Le cadre validé, les relevés et la confrontation du 15/12, le plan de 3b-1 et sa section
@@ -68,10 +69,10 @@ carte. Les écrans ne changent pas.
 Déjà tranché le 14/12 et non rouvert : une proposition n'expire jamais par le temps ; seule une décision de CrOliX
 enseigne, un retrait n'enseigne rien ; le core change le moins possible.
 
-## À valider par CrOliX
+## Validé par CrOliX le 15/12
 
-Dix choix de forme, que le cadre ne tranche pas. Chacun a sa recommandation et dit si elle repose sur un fait testé
-ou sur un jugement. Le détail est dans « Les choix de forme ».
+Dix choix de forme, que le cadre ne tranche pas, **validés tels que recommandés**. Chacun a sa recommandation et dit
+si elle repose sur un fait testé ou sur un jugement. Le détail est dans « Les choix de forme ».
 
 | # | Choix | Recommandation | Porte |
 |---|---|---|---|
