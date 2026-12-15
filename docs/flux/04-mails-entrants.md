@@ -8,7 +8,9 @@ La décision sur une carte est à la famille 3 ; la nuit et la lettre du matin �
 
 Lu sur `origin/main` le 27/11 : Lun'Acedia `40c293f`, et le core, dont les preuves sont dans l'annexe privée. La fiche S4.24 est mise à jour le 01/12/2026 pour la marche A du chantier « le core, centre de commande » (lun-docs#266), relevée dans le code de Lun'Acedia et du core avant sa fusion du 01/12/2026 (lun-acedia#150, lun-anima#210), sans rejeu. Elle l'est aussi le 15/12/2026 pour la marche 3b-1 de l'axe assistant (lun-docs#309), relevée dans le code
 des branches avant leur fusion, sans rejeu sur l'instance : ce qu'elle dit du rangement à la main d'un mail qui
-attend une proposition vaut pour ces branches, pas pour `main`.
+attend une proposition vaut pour ces branches, pas pour `main`. S4.1, S4.5, S4.12, S4.14 et S4.24 le sont le même
+jour pour la marche 3b-2 (« la sortie sans décision »), relevée de même : ce qu'elles disent d'une proposition
+retirée vaut pour ces branches seulement.
 
 | Id | Titre | En une ligne |
 |---|---|---|
@@ -100,6 +102,18 @@ sequenceDiagram
   - Un mail déjà en cache (lu ou cherché un instant plus tôt) que Gmail annonce comme arrivé : il est quand même
     compté comme nouveau et trié (`sync.ts:194-195`).
   - Chaque signal reçu déclenche une lecture du poste par le core (S4.21), même pour ce signal de palier P4.
+  - **La fin de chaque passe met les propositions en ordre** (mise à jour le 15/12/2026, marche 3b-2 de lun-docs#309,
+    avant sa fusion) :
+    une proposition en attente dont le mail n'est plus en boîte de réception est retirée, avec sa raison (« changé
+    chez Google », ou « supprimé chez Google » si le mail n'existe plus) ; une proposition retirée dont le mail
+    est revenu attend de nouveau ; un mail rangé seul que la passe voit revenir en boîte donne une carte en
+    attente. Aucun modèle n'est appelé. « En boîte » veut dire `INBOX` sans `TRASH` ni `SPAM`. Les mails
+    concernés rejoignent l'unique `mail.changed` de la passe.
+  - Un mail dont un geste est en cours, ou qu'un geste a touché depuis le début de la passe, est laissé à la
+    passe suivante : la passe a pu lire Google avant le geste, et ne doit pas le défaire.
+  - **Le rattrapage** (même marche) : la première passe après la mise à jour retire, sans signal, les
+    propositions restées en attente pour un mail déjà sorti, avec la raison « avant cette version ». Les passes
+    suivantes donnent la vraie raison.
 - **Écart avec les décisions** : aucun connu.
 - **Non vérifié** : le comportement réel de l'historique de Gmail (délai, ordre) ; seul le code appelant est lu.
 
@@ -277,6 +291,10 @@ sequenceDiagram
     serveur le dit, une fois par passe (`pipeline.ts:205-218`).
   - Le mail a disparu de Gmail, ou Google refuse (400, 404) : un essai compté, la passe continue (S4.18).
   - Sous une pause du core, les règles rangent quand même (S4.16).
+  - **Défaire ce rangement** (mise à jour le 15/12/2026, marche 3b-2 de lun-docs#309, avant sa fusion) : le mail
+    revient en boîte et sa proposition devient une carte en attente, sans
+    appel de modèle, hors de « Tout valider », datée de son retour. Limite : défaire un rangement d'avant le
+    06/12/2026, dont la ligne du journal n'a pas de traitement, ne donne pas de carte.
 - **Écart avec les décisions** : T20 : la sortie « lettre du matin » d'un P3 est calculée, personne ne la lit. F4
   propose que la lettre reçoive le nombre de mails rangés seuls ; ce n'est pas codé.
 - **Non vérifié** : l'affichage exact de l'entrée dans l'écran Journal du panneau.
@@ -608,9 +626,11 @@ sequenceDiagram
   - Une étiquette inconnue rendue par le modèle est retirée ; la confiance est bornée à 0-100.
   - Une ligne de synthèse qui recopie le mail est supprimée : la carte peut n'avoir aucune ligne.
   - Prix du modèle inconnu : coût compté à 0, un événement `llm.unknown-price` (palier P4), une fois par modèle.
-  - Le mail quitte la boîte de réception par un autre chemin (Gmail, un filtre) : la proposition n'est plus
-    servie en carte. À la lecture suivante, le core écrit « Tranchée dans <nom du poste>. » au Journal, alors
-    que personne n'a tranché.
+  - Le mail quitte la boîte de réception par un autre chemin (Gmail, un filtre) (mise à jour le 15/12/2026, marche
+    3b-2 de lun-docs#309, avant sa fusion) :
+    la passe suivante retire la proposition, raison « changé chez Google » ; le core écrit « Retirée : mail
+    changé chez Google, hors de la boîte de réception. » (famille 3, S3.14). Un mail sorti pendant son
+    classement peut recevoir une proposition en attente : la passe suivante la retire.
   - Le core ne lit que les cartes en attente ; il lit après chaque signal, donc quelques instants après la passe.
 - **Écart avec les décisions** : T29 : cette carte de palier P2 compte dans le nombre de cartes de la lettre du
   matin (famille 6). F5 : la décision prise dans l'écran de Lun'Acedia n'est pas signalée (famille 3).
@@ -703,6 +723,8 @@ sequenceDiagram
   - Un mail jugé sans intérêt et mis seul à la corbeille (`importance: none`) ne laisse **aucune trace au core**.
   - Un rangement à la main sur un mail que le modèle a rangé seul règle sa proposition : « acceptée » si la boîte
     est la même, « corrigée » sinon, et devient un exemple (`pipeline.ts:534-541`).
+  - **Défaire ce rangement** (mise à jour le 15/12/2026, marche 3b-2 de lun-docs#309, avant sa fusion) donne une
+    carte en attente, comme pour une règle (S4.5), avec la même limite.
 - **Écart avec les décisions** : T20 (P3 : la sortie « lettre » n'est lue par personne). Le dictionnaire parle
   d'un « seuil par boîte » ; le code n'a qu'un seuil commun (`threshold`).
 - **Non vérifié** : rien.
@@ -1163,10 +1185,19 @@ sequenceDiagram
     d'avant. Une action du catalogue sans en-tête, ou sous le droit « seule » de Natsume, range sans régler ni
     apprendre : la proposition reste en attente. Un mail que le modèle avait rangé seul est réglé de même, sans
     signal, puisqu'il n'était pas une carte.
-  - **Archiver, corbeille, spam à la main** ne règlent pas la proposition : elle reste en attente, sans exemple,
-    et n'est plus servie comme carte (le core la lit « expirée ») ; le poste signale qu'elle a quitté l'attente.
-    Le traiter autrement est la marche suivante (3b-2). Même chose quand le mail est déplacé chez Google et vu
-    par la synchronisation.
+  - **Archiver, corbeille, spam à la main** (mise à jour le 15/12/2026, marche 3b-2 de lun-docs#309, avant sa fusion)
+    ne règlent pas la proposition et n'apprennent rien : ils la
+    **retirent**, avec leur raison (« archivé à la main », « mis à la corbeille à la main », « marqué comme spam
+    à la main » ; « rangé sans décision par l'agent » pour un geste sans personne), dans l'écriture du fait. Sa
+    carte se relit « expirée » avec le champ `withdrawn`, et un seul `mail.changed` part, après le `mail.fact`.
+    La raison est celle du geste tant que la copie du poste croit le mail en boîte ; sur un mail que le poste
+    sait déjà sorti, elle est « changé chez Google ». Une proposition déjà retirée garde sa première raison.
+  - **Défaire ce geste, ou sortir le mail de la corbeille** (même marche) : la même proposition attend de
+    nouveau, signalée une fois, sans appel de modèle (S3.14).
+  - **Revenir à la version d'avant** (même marche) : elle lit une proposition retirée comme « faite ». Avant de
+    revenir en arrière, le poste arrêté, une requête remet « en attente » les propositions retirées (elle est
+    dans la PR du poste) ; elles se relisent alors « expirées » comme avant. La version d'avant ne retire rien et
+    reprend dans « Tout valider » une carte revenue.
   - L'annulation relit Gmail d'abord : refusée si le mail a changé depuis (hors lu, important, catégories).
   - En lot, un mail après l'autre : un échec en cours laisse les premiers faits et journalisés.
   - Chacun de ces gestes émet un événement `mail.fact` d'importance `log`, jamais une notification ; « lu, non
