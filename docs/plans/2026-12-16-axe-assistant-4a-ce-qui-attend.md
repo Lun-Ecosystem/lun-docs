@@ -14,8 +14,8 @@
 > **Niveau :** `niveau:critique` (un signal de plus entre les postes et le core, des compteurs lus à plusieurs
 > endroits).
 >
-> **Statut : à valider par CrOliX.** Le cadre (sept décisions, sept critères) est validé le 16/12 et figé : ce plan ne
-> le rouvre pas. Écrit, contesté et amendé le 16/12. Il ne décrit que des comportements vus de l'extérieur ; fichiers,
+> **Statut : validé par CrOliX le 16/12**, cadre (sept décisions, sept critères) et plan (choix a à g) : ce plan ne
+> rouvre pas le cadre. Écrit, contesté et amendé le 16/12. Il ne décrit que des comportements vus de l'extérieur ; fichiers,
 > lignes et tests des dépôts privés sont dans leurs issues (lun-anima#292).
 >
 > **Ce que Claude a relu.** Le cadre et le relevé, le contrat, les fiches de flux 02, 03, 04 et 06, la spec, les
@@ -76,7 +76,7 @@ Relu le 16/12 sur `main` (core 0.9.0 et suites, Lun'Acedia et Lun'Avaritia aprè
 
 ## Les choix de forme
 
-Sept choix que le cadre ne tranche pas. Chacun dit ce qui le porte. **Recommandés, à valider.**
+Sept choix que le cadre ne tranche pas. Chacun dit ce qui le porte. **Validés par CrOliX le 16/12.**
 
 ### a. La fonction unique et ses cinq lecteurs
 
