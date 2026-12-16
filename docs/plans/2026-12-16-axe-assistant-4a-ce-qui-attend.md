@@ -2,8 +2,8 @@
 
 > **Pour l'exécution :** superpowers:executing-plans, tâche par tâche. Cases à cocher (`- [ ]`) pour le suivi.
 >
-> **Livré par :** une PR par dépôt, en brouillon : lun-docs (ce plan, le contrat, les fiches de flux), lun-anima (le
-> core), lun-acedia et lun-avaritia (les postes). Les numéros viennent à l'ouverture des PR.
+> **Livré par :** lun-docs#314 (ce plan, le contrat, les fiches de flux), lun-anima#293 (le core), lun-acedia#179 et
+> lun-avaritia#74 (les postes), en brouillon.
 >
 > **Issues :** Lun-Ecosystem/lun-docs#313 (le cadre, public). Privées : lun-anima#292 (le relevé), #167, #175, #193,
 > #291. **Cadrage :** `docs/specs/2026-12-01-axe-assistant.md` (§ 2.6, § 2.7, § 6, § 7).
@@ -201,48 +201,71 @@ Les fixtures dont le compte d'un groupe est le nombre de lignes, avec une pile (
 changer d'attente. Une dizaine de tests sont à vérifier par `lun:testeur` avant d'écrire le code (point du matin,
 situation, notifications, Journal, lecture d'une carte invalide) : ils s'ajoutent à ce tableau s'ils bougent.
 
+**À l'exécution (16/12), seize tests.** Les douze valeurs calculées sont confirmées. Quatre s'ajoutent, dits à CrOliX :
+
+| Où | Test | Ancienne valeur | Nouvelle valeur |
+|---|---|---|---|
+| core, lecture | une carte mal formée dans la réponse | la lecture échoue, les anciennes cartes restent | elle est écartée, « 1 carte illisible » |
+| core, écran | le titre d'un groupe avec une pile de deux | 5 | 6 (la fixture comptait la pile pour une) |
+| Lun'Acedia, agent | deux tests sur l'expiration d'une carte | un nombre de signaux | un signal de plus chacun (la naissance) |
+
 ## Les tâches
 
 Chaque tâche de code commence par ses tests. Le graphe se lit avant tout fichier. Aucune tâche ne rend rouge un test
 existant, sauf ceux du tableau ci-dessus. `lun:reviewer` relit chaque tâche de code avant la suivante.
 
-- [ ] **1. Contrat, fiches, spec** (lun-docs). Les deux phrases du contrat (naissance signalée, 404 du contrat) sans
+- [x] **1. Contrat, fiches, spec** (lun-docs). Les deux phrases du contrat (naissance signalée, 404 du contrat) sans
   ligne de plus ; les fiches 03 (S3.2 : le signal de naissance ; S3.7 : la pile compte N ; la lecture des cartes), 04
   (le signal par passe du tri) et 06 (la lettre et le point comptent des cartes) ; la spec § 2.6, § 6 et § 9 point 4 mis
   au cadre (pas de table de travail, le Journal ne repart pas vide). *Preuve :* `npm run check`, `npm run sync:check`
   verts, `standards/contrat-satellite.md` à 150 lignes. *Agent :* Claude (`lun:redacteur-plan`). **Parallèle avec 2 à
   4.**
-- [ ] **2. Tests du core, rouges** (lun-anima). La garde de lecture ; un nombre égal de cartes chez les cinq
+- [x] **2. Tests du core, rouges** (lun-anima). La garde de lecture ; un nombre égal de cartes chez les cinq
   lecteurs (pile, échéance, urgence, geste en cours) ; une pile de trois compte trois ; la carte illisible (connue :
   gardée au Bureau, au Journal et aux notifications ; jamais lue : écartée ; sans identifiant ; seule de sa liste ; dite
   une fois) ; le 404 du contrat contre le 404 sans corps ; un signal d'un faux poste fait paraître la carte
   avant l'intervalle (caractérisation, verte d'emblée) ; les douze attentes changées. *Preuve :* rouges pour la bonne
   raison, verts hors les rouges attendus. *Agent :* `lun:testeur`. **Parallèle avec 1, 3, 4.**
-- [ ] **3. Tests de Lun'Acedia, rouges.** Un tour « valider » qui laisse deux cartes émet un seul signal ; un tour sans
+- [x] **3. Tests de Lun'Acedia, rouges.** Un tour « valider » qui laisse deux cartes émet un seul signal ; un tour sans
   carte, ou en mode « immédiat », n'en émet pas de plus ; un tour qui finit en erreur
   après avoir écrit une carte la signale ; la carte est servie quand l'écouteur reçoit l'événement ; le
   tri et les conflits gardent leur signal ; les quatre attentes changées. *Agent :* `lun:testeur`. **Parallèle.**
-- [ ] **4. Tests de Lun'Avaritia, rouges.** Un lot qui écrit signale une fois après l'enregistrement ; un lot vide, ou
+- [x] **4. Tests de Lun'Avaritia, rouges.** Un lot qui écrit signale une fois après l'enregistrement ; un lot vide, ou
   qui revient en arrière, n'émet rien ; un import signale une fois ; accepter, refuser, remettre gardent leur signal.
   *Agent :* `lun:testeur`. **Parallèle.**
-- [ ] **5. La fonction unique** (lun-anima). La fonction, les cinq lecteurs branchés, le test de garde vert. *Preuve :*
+- [x] **5. La fonction unique** (lun-anima). La fonction, les cinq lecteurs branchés, le test de garde vert. *Preuve :*
   tâche 2 verte sur les lecteurs et la garde. *Agent :* `lun:dev-core`. *Dépend de 2.*
-- [ ] **6. Compter les cartes** (lun-anima, et l'UI du core). Compte du groupe et total ; lettre, appel du matin, mot «
+- [x] **6. Compter les cartes** (lun-anima, et l'UI du core). Compte du groupe et total ; lettre, appel du matin, mot «
   depuis ce matin » ; le raccourci du « ci-dessous » retiré ; le retrait de N cartes pour une pile occupée à l'écran.
   *Preuve :* les douze attentes à leur nouvelle valeur ; coup d'œil Chrome sur le Bureau (une pile, un geste en cours),
   lecture seule. *Agent :* `lun:dev-core`, `lun:dev-front` pour la ligne d'écran. *Dépend de 5.*
-- [ ] **7. Carte illisible et 404** (lun-anima). Lecture carte par carte ; la dernière version lue d'une carte connue
+- [x] **7. Carte illisible et 404** (lun-anima). Lecture carte par carte ; la dernière version lue d'une carte connue
   est gardée ; la dernière erreur du poste et la ligne unique ; le 404 du contrat. *Preuve :* tâche 2 verte sur ces cas.
   *Agent :* `lun:dev-core`. *Dépend de 5* (mêmes fichiers de lecture).
-- [ ] **8. Naissance chez Lun'Acedia.** Le signal de fin de tour, une fois, si une carte attend. *Preuve :* tâche 3
+- [x] **8. Naissance chez Lun'Acedia.** Le signal de fin de tour, une fois, si une carte attend. *Preuve :* tâche 3
   verte. *Agent :* développeur général (Sonnet), briefé par ce plan et les précisions privées. *Dépend de 3. Parallèle
   avec 5 à 7 et 9.*
-- [ ] **9. Naissance chez Lun'Avaritia.** Le signal après le lot et l'import. *Preuve :* tâche 4 verte. *Agent :* idem.
+- [x] **9. Naissance chez Lun'Avaritia.** Le signal après le lot et l'import. *Preuve :* tâche 4 verte. *Agent :* idem.
   *Dépend de 4. Parallèle avec 5 à 8.*
-- [ ] **10. Preuve et livraison.** La suite complète de chaque dépôt, une à la fois ; le banc de chaîne à blanc, s'il
+- [x] **10. Preuve et livraison.** La suite complète de chaque dépôt, une à la fois ; le banc de chaîne à blanc, s'il
   charge toujours (0 $) ; la preuve locale du délai : un faux poste fait naître une carte, elle paraît dans la file
   avant l'intervalle ; les quatre PR en brouillon, plan coché. *Agent :* session principale, `lun:livreur`. *Dépend de 1
   à 9.*
+
+## Ce que l'exécution a montré (16/12)
+
+- **Les suites complètes, une à la fois :** core 5 337 tests, Lun'Acedia 2 179, Lun'Avaritia 707, toutes vertes.
+  Dépense : 0 $.
+- **Le délai, de bout en bout en local :** un vrai core jetable relié au vrai Lun'Avaritia de démonstration. Un import
+  paraît dans la file en 71 à 110 ms (neuf mesures). Avec le Lun'Avaritia d'avant, le même import met 116,8 s.
+- **À l'écran** (Chrome, même démonstration) : quatre cartes et une pile de trois disent 7 au menu, au titre, au groupe
+  et au poste ; « Valider les 3 » les passe tous à 4.
+- **#193** était déjà réglée depuis la 0.7.0 du core : il relit le poste dès que sa réponse rend une carte, et un test
+  le tient.
+- **Le banc de chaîne à blanc** tourne toujours : core et Lun'Acedia des branches, 0 $.
+- **Les relectures** : rien de bloquant. Laissé tel quel : si l'écriture du signal échouait juste après celle de la
+  carte, l'erreur serait trompeuse, comme pour les gestes existants.
+- **« Dernière erreur » ne s'efface pas** quand tout redevient lisible : la ligne est datée, comme toute autre erreur.
 
 ## Hors périmètre
 
@@ -265,11 +288,10 @@ alertes du point, qui se lisent à part ; une table de travail au core (non, dé
 ## Non vérifié
 
 - Le délai réel signal, relecture, écran sur l'instance ; la preuve en local est celle d'un faux poste.
-- Les tests « à vérifier » du tableau : leurs attentes n'ont pas été lues ; les douze valeurs sont calculées, pas
-  jouées.
 - Qu'aucun autre appelant que le fil de conversation ne délègue à un poste : une délégation d'une routine ne relirait
   pas le poste après la réponse.
-- Si #193 (la carte du fil, trois minutes) est déjà réglé par la relecture après réponse : rejeu local à faire.
+- La ligne « N cartes illisibles » à l'écran : tenue par des tests, pas regardée.
+- L'ordre des cartes dans la situation de Natsume (par heure chez chaque poste) : effet sur ses phrases non mesuré.
 - Que l'étiquette « Tranchée » du fil, avant l'arrivée de la carte, soit gardée par le test de lecture récente (l'écran
   expose cette lecture ; son usage par la carte réduite n'a pas été lu).
 - Les chemins de route absente des postes (la liste des chemins serveur servie en texte) : relevé, non lu.
