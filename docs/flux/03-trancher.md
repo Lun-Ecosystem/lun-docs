@@ -881,7 +881,7 @@ sequenceDiagram
 |---|---|---|---|---|
 | 1 | Core → poste | `POST /lun/v1/cards/:id/accept` ou `/refuse` | `{}` | 404 `{ error: 'Carte inconnue' }` ; ou, chez Lun'Acedia pour une carte d'un jour passé, 409 « Carte expirée » |
 | 2 | Core | écriture | 404 : issue « échec », raison « Carte inconnue », la carte n'est pas cachée ; 409 : issue « conflit » | la raison sur la rangée, ou le toast « Déjà tranchée ailleurs. » |
-| 3 | Core → poste | lecture des cartes une à une, toutes les 2 minutes et après chaque signal | `status=pending` | Lun'Acedia fait d'abord expirer les cartes de son agent nées un jour passé ; Lun'Avaritia sert ses 15 premiers brouillons |
+| 3 | Core → poste | lecture des cartes en attente (chacune vérifiée à part), toutes les 2 minutes et après chaque signal | `status=pending` | Lun'Acedia fait d'abord expirer les cartes de son agent nées un jour passé ; Lun'Avaritia sert ses 15 premiers brouillons |
 | 4 | Core | Journal | pour une carte lue « en attente » puis absente, encore « à trancher » au Journal : l'étape « Tranchée dans *poste*. » | la carte quitte la file |
 
 - **Ce que CrOliX voit, et où** : la carte quitte la file sans geste de sa part ; au Journal, « Tranchée dans
