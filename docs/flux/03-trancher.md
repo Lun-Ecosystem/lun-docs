@@ -175,6 +175,11 @@ sequenceDiagram
     apprend que la carte est refusée.
   - La relance du modèle échoue : l'erreur est écrite au journal technique d'Acedia, la carte est rendue comme
     tranchée (Lun'Acedia, `server/src/contract/routes.ts:332-344`).
+  - **Naissance signalée** (lot 4a, lun-docs#313, sur `main` sans version) :
+    la fin du tour de l'agent signale une fois, par `log` « Carte mise à jour », si une carte attend encore,
+    même si le tour finit en erreur après l'avoir écrite.
+    Le core relit le poste sans attendre les 2 minutes. Lun'Avaritia signale de même, une fois, après un lot
+    enregistré ou un import ; un lot qui revient en arrière n'émet rien.
   - La carte vient de la détection de conflits d'agenda (tour 0) : aucun modèle n'est relancé
     (Lun'Acedia, `server/src/pina/agent.ts:323`).
   - La réponse au core attend la fin de la relance du modèle. Si elle dépasse 15 s, le core conclut « n'a pas
@@ -499,6 +504,10 @@ sequenceDiagram
   - Un poste rend 200 avec une carte en échec sans texte d'erreur : la raison devient « n'a pas répondu, rien n'a
     été fait. », la même chaîne que le silence. Les cartes suivantes du même poste dans ce geste sont donc
     marquées en échec sans être tentées.
+  - **Une pile de N compte N** (lot 4a, lun-docs#313, sur `main` sans version) : au groupe, au total,
+    à la lettre et chez Natsume.
+    L'écran garde le groupement, et une pile dont le geste est en cours retire N cartes du compte, pas une.
+    Le bouton « Valider les N cartes » compte ce qu'il valide : les cartes seules groupables, jamais une pile.
   - Plusieurs cartes d'une pile ne partent ensemble que si c'est la pile entière ; l'écran envoie toujours la
     pile entière, telle qu'elle est au moment du clic si elle a grossi.
   - « Valider celle-ci » sur une pile : celle-ci est acceptée, les autres refusées, dans le même geste.
@@ -872,7 +881,7 @@ sequenceDiagram
 |---|---|---|---|---|
 | 1 | Core → poste | `POST /lun/v1/cards/:id/accept` ou `/refuse` | `{}` | 404 `{ error: 'Carte inconnue' }` ; ou, chez Lun'Acedia pour une carte d'un jour passé, 409 « Carte expirée » |
 | 2 | Core | écriture | 404 : issue « échec », raison « Carte inconnue », la carte n'est pas cachée ; 409 : issue « conflit » | la raison sur la rangée, ou le toast « Déjà tranchée ailleurs. » |
-| 3 | Core → poste | lecture des cartes, toutes les 2 minutes et après chaque signal | `status=pending` | Lun'Acedia fait d'abord expirer les cartes de son agent nées un jour passé ; Lun'Avaritia sert ses 15 premiers brouillons |
+| 3 | Core → poste | lecture des cartes une à une, toutes les 2 minutes et après chaque signal | `status=pending` | Lun'Acedia fait d'abord expirer les cartes de son agent nées un jour passé ; Lun'Avaritia sert ses 15 premiers brouillons |
 | 4 | Core | Journal | pour une carte lue « en attente » puis absente, encore « à trancher » au Journal : l'étape « Tranchée dans *poste*. » | la carte quitte la file |
 
 - **Ce que CrOliX voit, et où** : la carte quitte la file sans geste de sa part ; au Journal, « Tranchée dans
@@ -881,6 +890,14 @@ sequenceDiagram
 - **Qui décide** : le code du poste (expiration, ordre de sa file) ; le code du core écrit la même étape quelle
   que soit la raison de l'absence.
 - **Erreurs et cas limites** :
+  - **Une carte illisible est écartée seule** (lot 4a, lun-docs#313, sur `main` sans version) :
+    les autres restent lues. Une carte déjà connue qui devient illisible garde sa dernière version lue : rien ne
+    la croit partie, le Journal n'écrit pas « Tranchée ».
+    Une carte jamais lue, ou sans identifiant, est écartée. La fiche du poste dit « N cartes illisibles » à la ligne
+    « Dernière erreur » ; le journal du service nomme les cartes une fois, quand leur liste change.
+  - **Le 404 du contrat** (même lot) : un 404 vaut « Carte inconnue » seulement avec un corps `{ error }`. Un autre
+    404 (texte du serveur, corps vide) ne sort personne de l'attente : la carte est relue à la passe suivante,
+    sans borne, et l'étape « Retirée » n'est plus écrite.
   - Une carte de l'agent d'Acedia expire au changement de jour : le Journal du core écrit « Tranchée dans
     Lun'Acedia. » alors que personne ne l'a tranchée (déduit du code, non rejoué).
   - Un brouillon d'Avaritia poussé au-delà du quinzième par des brouillons servis avant lui (contradictions et fiches qui remplacent un
@@ -894,7 +911,8 @@ sequenceDiagram
     « Retirée : mail archivé à la main. », « … mis à la corbeille à la main. », « … marqué comme spam à la main. »,
     « … rangé sans décision par *agent du poste*. », « … changé chez Google, hors de la boîte de réception. »,
     « … supprimé chez Google. », « … sorti de la boîte de réception avant cette version. ». Sans champ (un poste
-    d'avant), avec un code inconnu ou une carte 404 : le texte d'avant, « Retirée par *agent*, sans décision. ».
+    d'avant), avec un code inconnu ou une carte 404 du contrat : le texte d'avant,
+    « Retirée par *agent*, sans décision. ».
   - **Le mail revient en boîte** (même marche) : la même proposition attend de nouveau, sans appel de modèle,
     signalée une fois ; le core ouvre une ligne neuve pour la carte revenue. Elle porte la date de son retour et
     n'est jamais prise par « Tout valider ». Une proposition déjà tranchée ne revient pas.
