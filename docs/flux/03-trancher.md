@@ -9,7 +9,9 @@ le code de Lun'Acedia et du core avant sa fusion du 01/12/2026 (lun-acedia#150, 
 qu'elles disent d'une carte née d'une demande vaut pour `main` depuis cette fusion, pas pour une instance tant qu'elle
 n'est pas déployée. S3.3, S3.18 et S3.19 sont mises à jour le 15/12/2026 pour la marche 3b-1 de l'axe assistant
 (lun-docs#309), relevée dans le code des branches avant leur fusion, sans rejeu sur l'instance : ce qu'elles disent
-de la décision d'une proposition de tri vaut pour ces branches, pas pour `main` ni pour une instance.
+de la décision d'une proposition de tri vaut pour ces branches, pas pour `main` ni pour une instance. S3.14 l'est
+le même jour pour la marche 3b-2 (« la sortie sans décision »), relevée de même avant sa fusion : ce qu'elle dit
+d'une proposition retirée vaut pour ces branches seulement.
 
 La naissance d'une carte (famille 2), le tri qui produit une proposition (famille 4) et la présence qui porte la
 voix (famille 8) sont ailleurs.
@@ -885,7 +887,19 @@ sequenceDiagram
     fait, puis doublons, puis le reste, par ancienneté) sort de la liste : même
     étape « Tranchée dans Lun'Avaritia. » alors qu'il attend toujours ; s'il revient, son entrée reste
     « tranchée » (déduit).
-  - Une proposition de tri dont le mail a quitté la boîte de réception n'est plus servie : même étape.
+  - **Une proposition de tri dont le mail a quitté la boîte de réception** (mise à jour le 15/12/2026, marche 3b-2 de
+    lun-docs#309, avant sa fusion) :
+    le poste la retire lui-même et garde pourquoi. Sa carte se relit « expirée » avec le champ `withdrawn` du
+    contrat (ajout du 15/12/2026), et le core écrit la raison au Journal, résultat « retirée » :
+    « Retirée : mail archivé à la main. », « … mis à la corbeille à la main. », « … marqué comme spam à la main. »,
+    « … rangé sans décision par *agent du poste*. », « … changé chez Google, hors de la boîte de réception. »,
+    « … supprimé chez Google. », « … sorti de la boîte de réception avant cette version. ». Sans champ (un poste
+    d'avant), avec un code inconnu ou une carte 404 : le texte d'avant, « Retirée par *agent*, sans décision. ».
+  - **Le mail revient en boîte** (même marche) : la même proposition attend de nouveau, sans appel de modèle,
+    signalée une fois ; le core ouvre une ligne neuve pour la carte revenue. Elle porte la date de son retour et
+    n'est jamais prise par « Tout valider ». Une proposition déjà tranchée ne revient pas.
+  - **Décider une proposition retirée** (même marche) est refusé comme avant (« Ce mail n’est plus en boîte de
+    réception »), sauf si la relecture chez Google montre le mail revenu : la décision se fait alors.
   - Chez Lun'Acedia, les cartes servies avec un autre statut que « en attente » sont celles de l'agent seulement :
     une proposition tranchée ne se relit pas (Lun'Acedia, `server/src/contract/routes.ts:323-325`).
   - Lun'Avaritia ne sert aucune carte « expirée » : la liste est vide.
