@@ -9,10 +9,11 @@
 > **Cadre :** un lot court avant la version, sans décision de produit, sans mesure payante, sans desktop ni NAS.
 > **Aucune version, aucun déploiement, aucune migration.** Toute preuve se fait en local.
 >
-> **Niveau proposé :** `niveau:standard` pour le lot ; la ligne de la permission réseau (Lun'Luxuria) avec le soin
+> **Niveau :** `niveau:standard` pour le lot ; la ligne de la permission réseau (Lun'Luxuria) avec le soin
 > du niveau critique : chaque écriture de la boucle locale testée, chaque refus testé.
 > **PR :** à ouvrir en brouillon à l'exécution. **État :** contesté le 17/12 (douze objections, toutes intégrées, voir
-> « La contestation »), à valider par CrOliX. Aucun code avant.
+> « La contestation »). **Validé par CrOliX le 17/12** (« je valide ») : les cinq choix de la PR
+> Lun-Ecosystem/lun-docs#316 et le niveau standard. Exécution lancée le même jour.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
