@@ -94,6 +94,8 @@ Chaque choix dit sa recommandation, l'alternative, ce qui la porte et l'endroit 
 7. **Une proposition de tri validée à l'écran du poste se lit « Validée dans Lun'Acedia »**, pas « Retirée ». La cause
    est à établir d'abord (tâche 1). **Ce critère peut se clore sans correctif** : si le défaut ne se reproduit pas
    sur `main`, il est noté avec ce qui diffère de la version en service, et revu sur l'instance après la version.
+   **Établi le 17/12 (tâche 1) : la cause est au poste en service, et `main` du poste la corrige déjà.** Voir « Ce
+   que l'exécution a montré ».
 8. **#173** : une délégation qui reprend une entrée née d'une lecture en porte le coût et la méta (ou l'issue est fermée
    avec sa preuve, si `main` le fait déjà).
 9. Tests d'abord, barrières vertes, aucun appel payant, aucune version. Un poste d'avant et un core d'avant continuent
@@ -333,6 +335,22 @@ des mails rangés seuls ; le lien « Ouvrir dans Lun'Acedia » des lignes d'év�
 - **La lettre relancée** le même jour écrit sa ligne de routine de plus ; le critère ne les compte pas.
 - **Une cause au poste** (choix 7) ouvrirait un chantier de plus ; le plan s'arrête alors et le dit.
 
+## Ce que l'exécution a montré
+
+- **Tâche 1, la proposition validée au poste (17/12) : reproduit, cause établie, déjà corrigé sur `main`.** Le poste
+  en service valide une proposition en deux temps : il range le mail, puis pose ses étiquettes, et n'écrit qu'ensuite
+  que la proposition est acceptée. Entre les deux, la proposition attend encore alors que son mail a quitté la boîte
+  de réception : si le core lit la carte à cet instant, il la reçoit retirée et l'écrit « Retirée », une fois pour
+  toutes. Cela touche une proposition qui a une boîte **et** une étiquette à poser, validée à l'écran du poste, une à
+  une comme par « Tout valider ». La marche 3b écrit le mail et la proposition d'un seul geste : la fenêtre n'existe
+  plus. Preuve : un test du core relié à un vrai poste de démonstration, sans dépense, rouge trois fois sur trois
+  contre le poste en service, vert trois fois sur trois contre `main` (rejoué vert par la session).
+- **Ce que cela décide.** La tâche 8 est vide : aucun correctif au core, aucun chantier au poste. Le test reste, en
+  garde. Le défaut cesse sur l'instance quand la version qui porte la marche 3b y est déployée. Les lignes déjà
+  écrites « Retirée » ne sont pas relues (critère 6).
+- **Non joué :** le signal réel entre le poste et le core (la lecture simultanée est forcée dans le test) ; le geste
+  de carte du core, témoin.
+
 ## La contestation du 17/12
 
 Un contradicteur a relu le plan contre le code : « à amender », aucune objection bloquante, tout est intégré.
@@ -350,7 +368,6 @@ Un contradicteur a relu le plan contre le code : « à amender », aucune object
 
 ## Non vérifié
 
-- La cause du « Retirée » du 17/12 : trois pistes, aucune reproduite.
 - Les étapes exactes de la chaîne de démonstration (poste de démonstration relié à un core jetable) : les scripts
   existent,
   l'enchaînement n'a pas été rejoué.
