@@ -16,7 +16,8 @@
 >
 > **Statut :** le cadre et ses huit critères sont **validés par CrOliX le 17/12** et figés dans lun-docs#313, avec
 > la décision de coder le lot sans attendre la version. Le plan est contesté le 17/12 (voir « La contestation ») ;
-> **il reste à valider** : ses choix de forme sont isolés dans « Ce que CrOliX doit trancher ». Le plan ne décrit que des comportements vus de l'extérieur ; fichiers, lignes et tests des dépôts privés
+> **le plan est validé par CrOliX le 17/12** (« je valide tes recommandations ») : les six choix de « Ce que CrOliX
+> doit trancher », tels que recommandés. Exécution lancée le même jour. Le plan ne décrit que des comportements vus de l'extérieur ; fichiers, lignes et tests des dépôts privés
 > sont dans lun-anima#292.
 >
 > **Ce que Claude a relu.** Le cadre du 16/12, le plan du lot 4a, les standards d'écriture et du dictionnaire, la
