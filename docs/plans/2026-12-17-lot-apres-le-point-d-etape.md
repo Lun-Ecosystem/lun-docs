@@ -13,7 +13,8 @@
 > du niveau critique : chaque écriture de la boucle locale testée, chaque refus testé.
 > **PR :** à ouvrir en brouillon à l'exécution. **État :** contesté le 17/12 (douze objections, toutes intégrées, voir
 > « La contestation »). **Validé par CrOliX le 17/12** (« je valide ») : les cinq choix de la PR
-> Lun-Ecosystem/lun-docs#316 et le niveau standard. Exécution lancée le même jour.
+> Lun-Ecosystem/lun-docs#316 et le niveau standard. **Exécuté le 17/12**, livré en brouillon : Lun-Ecosystem/lun-docs#316,
+> lun-avaritia#76, lun-anima#297, lun-luxuria#128. Voir « Ce que l'exécution a montré ».
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -174,53 +175,53 @@ Les lignes A, B et C sont indépendantes et partent **en parallèle** (un agent 
 
 ### A. Lun'Avaritia (développeur général briefé : le dépôt n'a pas de spécialiste)
 
-- [ ] **A1. Les tests, avant tout code** (`lun:testeur`, lun-avaritia). Rouges : la carte d'un brouillon de fiche dont
+- [x] **A1. Les tests, avant tout code** (`lun:testeur`, lun-avaritia). Rouges : la carte d'un brouillon de fiche dont
   au moins un fait remplace un autre est `delete`, libellée « Fait remplacé », ligne « Remplace : … » gardée ; un
   seul fait qui remplace parmi des faits simples suffit ; chaque autre sorte de carte est inchangée (nouvelle fiche,
   fiche enrichie sans remplacement, import, question de contradiction, question de doublon), effet et libellé. Un
   test par la route des cartes du contrat. **Exclu :** ce que la nuit appelle « remplacer » (lun-avaritia#75).
-- [ ] **A2. Le code** (développeur général, *après A1*). Brief : la carte d'un brouillon de fiche qui porte un fait
+- [x] **A2. Le code** (développeur général, *après A1*). Brief : la carte d'un brouillon de fiche qui porte un fait
   remplaçant est `delete` sous « Fait remplacé » ; rien d'autre ne change, ni la ligne « Remplace : », ni la liaison,
   ni le contrat, ni l'écran du dépôt. Le guide du dépôt suit si une ligne décrit l'effet des cartes.
-- [ ] **A3. Relire** (`lun:reviewer`, *après A2*). Le diff contre ce plan ; qu'aucune autre carte n'a changé.
+- [x] **A3. Relire** (`lun:reviewer`, *après A2*). Le diff contre ce plan ; qu'aucune autre carte n'a changé.
 
 ### B. Le core, l'écran du Bureau
 
-- [ ] **B1. Les tests, avant tout code** (`lun:testeur`, lun-anima). Rouges : le texte de ligne d'une carte seule et
+- [x] **B1. Les tests, avant tout code** (`lun:testeur`, lun-anima). Rouges : le texte de ligne d'une carte seule et
   d'une pile, à l'heure fixée (jour même, veille, plus ancien, pile de cartes de deux jours, jour de changement
   d'heure) ; les lignes de l'urgence, du rappel et de l'échéance inchangées ; l'attente existante de l'écran changée
   avec son horloge fixée, raison dite dans le message du commit. **Exclu :** les urgences, les rappels, tout texte du
   core.
-- [ ] **B2. Le code** (`lun:dev-front`, *après B1*). Brief : la ligne d'une carte et d'une pile dit son moment par
+- [x] **B2. Le code** (`lun:dev-front`, *après B1*). Brief : la ligne d'une carte et d'une pile dit son moment par
   l'aide de temps du Bureau qui existe, la pile par sa plus ancienne carte. Rien d'autre. **Vérifier dans Chrome**, au
   bureau et à 390 px, sur des données jetables : carte du jour, de la veille, plus ancienne, pile ; ligne lisible,
   sans débordement, la feuille ouverte comprise.
-- [ ] **B3. Relire** (`lun:reviewer`, *après B2*). Le diff contre ce plan ; aucune autre ligne de l'écran n'a bougé.
+- [x] **B3. Relire** (`lun:reviewer`, *après B2*). Le diff contre ce plan ; aucune autre ligne de l'écran n'a bougé.
 
 ### C. Lun'Luxuria
 
-- [ ] **C1. Les tests, avant tout code** (`lun:testeur`, lun-luxuria). Rouges, par le vrai canal de la page, sur la
+- [x] **C1. Les tests, avant tout code** (`lun:testeur`, lun-luxuria). Rouges, par le vrai canal de la page, sur la
   configuration lue telle qu'elle est : admis, en clair, le nombre, `localhost` et `[::1]`, avec et sans port ;
   admis, en https, un hôte quelconque ; refusés, en clair, un hôte hors du poste, un nom qui commence comme la
   boucle locale, une autre adresse de la même famille, avec ou sans port. L'attente existante qui dit « toute
   adresse » est changée avec sa raison. Lancer chaque test seul, constater le rouge.
-- [ ] **C2. Le code** (`lun:dev-luxuria`, *après C1*). Brief : la permission réseau de la fenêtre garde les entrées
+- [x] **C2. Le code** (`lun:dev-luxuria`, *après C1*). Brief : la permission réseau de la fenêtre garde les entrées
   https, et ne garde en clair que les trois écritures de la boucle locale, avec port joker, `[::1]` échappé comme le
   moteur le veut. Les pages du dépôt qui disent « toute adresse » suivent le code. Rien d'autre : ni le filtre, ni la
   confirmation, ni les autres permissions.
-- [ ] **C3. Relire** (`lun:reviewer`, *après C2*). Que la liste des autres permissions n'a pas bougé, et que chaque
+- [x] **C3. Relire** (`lun:reviewer`, *après C2*). Que la liste des autres permissions n'a pas bougé, et que chaque
   forme de la boucle locale est testée.
 
 ### D. lun-docs
 
-- [ ] **D1. La doc qui suit** (*après A2, B2 et C2*, agent de la session). Le contrat satellite : la phrase de la
+- [x] **D1. La doc qui suit** (*après A2, B2 et C2*, agent de la session). Le contrat satellite : la phrase de la
   validation groupée dit la règle du core (une carte d'écriture, sans envoi ni question, `bulk` n'y décide pas) dans
   une ligne qui existe, sans numéro de version ; **le fichier tient ses 150 lignes**, puis `npm run sync` et
   `npm run sync:check`. La même ligne dit le second cas de `delete` (retirer de ce qui se lit). Les scènes de flux, au
   plus court : seulement les lignes qui disent `write` ou « Fiche enrichie » pour une carte qui remplace, et l'écart
   T12 (scènes 2, 3.7, 7 et 13). Aucune autre page. Le critère 4 vise le comportement : ces lignes de doc le suivent.
-- [ ] **D2. La suite.** `2026-12-03-la-suite.md` : une ligne du lot.
-- [ ] **D3. Livrer** (`lun:livreur`, *après les PR de code ouvertes et la suite entière de chaque dépôt*). Cocher ce
+- [x] **D2. La suite.** `2026-12-03-la-suite.md` : une ligne du lot.
+- [x] **D3. Livrer** (`lun:livreur`, *après les PR de code ouvertes et la suite entière de chaque dépôt*). Cocher ce
   plan, une PR lun-docs en brouillon, les trois PR de code en brouillon. « Closes » #73, #294, #126 dans chaque PR de
   code. **À fusionner** par CrOliX ; aucune version.
 
@@ -261,6 +262,30 @@ Les lignes A, B et C sont indépendantes et partent **en parallèle** (un agent 
 - **Le tableau des attentes** est relu par recherche dans les tests, pas par une exécution : chaque tâche de tests
   confirme en lançant le fichier avant de le changer.
 - **Aucune exécution** : rien n'a tourné dans cette rédaction.
+
+## Ce que l'exécution a montré (17/12)
+
+- **Lun'Avaritia.** Quatre tests rouges avant le code, pour la bonne raison (la carte restait d'écriture), verts
+  après ; les gardes des autres sortes de carte vertes avant et après. Un fait sans remplacement n'arrive jamais vide
+  autrement que par son absence : aucune garde de plus. Suite entière : 712 tests. Relecture : « prêt » ; aucun
+  lecteur de la carte, dans le dépôt, ne lit son effet ni son libellé.
+- **Le core.** Cinq tests rouges avant le code (le jour manquait), verts après. Vu dans Chrome sur un core jetable,
+  à 1280 px et à 390 px : « lundi 14 décembre, 08:05, … propose », une pile au jour de sa plus ancienne carte,
+  « hier, 16:10, … propose », « 09:30, … propose » ; lignes et feuille ouverte lisibles, sans débordement. Suite
+  entière : 5 342 tests. Relecture : « prêt ». L'horloge réelle est désormais rendue après chaque test du fichier
+  d'écran (remarque de la relecture).
+- **Le Bureau du téléphone, à trancher.** Sa ligne compacte ne montre que le type, le poste et le titre : ni heure
+  ni jour, avant comme après. Chaque ligne mène à « À trancher », qui dit le jour. Le critère 2 est tenu là où une
+  ligne montrait son heure ; ajouter le moment à la ligne compacte change un écran du téléphone et attend la décision
+  de CrOliX.
+- **Lun'Luxuria.** Deux tests rouges avant le code (un hôte en clair hors du poste était admis ; le fichier portait
+  deux entrées en clair ouvertes), verts après. Suite Rust entière : 221 tests ; suite de la page : 1 763 tests.
+  **Les écritures rares de la boucle locale restent admises** (leurs tests passent par la fenêtre, donc par la portée
+  neuve) : la règle écrite d'avance n'a pas eu à jouer. Relecture : « prêt ».
+- **Sorti du lot :** le texte des réglages qui propose encore de confirmer une adresse en clair hors du poste
+  (lun-luxuria#127).
+- **Non joué :** rien sur l'instance ; la fenêtre réelle (« Pour le desktop, sans bloquer ») ; le ton du danger sur
+  le feuillet d'une carte qui remplace, contre un vrai core.
 
 ## La contestation du 17/12
 
