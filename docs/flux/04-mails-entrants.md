@@ -280,10 +280,13 @@ sequenceDiagram
 - **Ce que CrOliX voit, et où** : le mail dans sa boîte, dans l'écran de Lun'Acedia ; une ligne dans le journal du
   tri de Lun'Acedia, annulable. Dans le panneau du core : une entrée « événement » au Journal, intitulée par
   l'objet du mail. Ni voix, ni notification, ni ligne dans À trancher.
-- **Ce qui s'écrit** : chez Lun'Acedia, le journal du tri et la proposition « auto ». Au core, l'événement, sa
-  trace à la porte d'attention, une entrée du Journal (étape « Reçu. »).
-  Branche de l'axe assistant (pas encore sur `main`) : la boîte est écrite par le module des traitements ; son fait
-  (`mail.fact`, importance `log`, cause `rule`) monte aussi, gardé au core sans ligne de plus : « Reçu. » reste seule.
+- **Ce qui s'écrit** : chez Lun'Acedia, le journal du tri et la proposition « auto ». Au core, l'événement et sa
+  trace à la porte d'attention. La boîte est écrite par le module des traitements, et son fait (`mail.fact`,
+  importance `log`, cause `rule`) monte avant l'événement. **La ligne du Journal vient de ce fait** (lot 4b, lun-docs#313, sur `main` sans version) :
+  l'objet du mail pour titre, la phrase du poste (« Rangé dans Travail, par une règle »), « Fait » ; l'événement
+  n'écrit plus de ligne quand le fait de ce rangement l'a précédé. Un rangement seul qui échoue se lit « Échoué »,
+  sans notification. Un mail rangé seul par le tri, sans importance, a de même sa ligne. Un poste sans faits garde
+  la ligne d'avant (étape « Reçu. »), et une ligne déjà écrite ne bouge pas : son fait n'en ajoute pas une seconde.
 - **Qui décide** : du code, des deux côtés. La règle chez Lun'Acedia ; le palier P3 vient de `importance: info`.
   Aucun modèle n'est appelé pour un mail qu'une règle reconnaît (`pipeline.test.ts:159`).
 - **Erreurs et cas limites** :
@@ -1161,7 +1164,8 @@ sequenceDiagram
   corbeille », « Archivé », « Signalé comme spam ») avec « Annuler » pendant 5 secondes. Si le serveur refuse,
   la liste revient et l'erreur s'affiche.
   Au Journal du core : une ligne « Rangé dans Factures, à la main », état « Fait », qui s'ouvre au clic. Défaire par le
-  relais ajoute une seconde ligne reliée ; la première reste « Fait » et dit par quoi elle a été défaite.
+  relais ajoute une seconde ligne reliée ; la première se lit « Défait » et dit par quoi elle a été défaite (lot 4b, lun-docs#313, sur `main` sans version) ;
+  un défaire qui échoue la laisse « Fait ».
 - **Ce qui s'écrit** : Gmail, le cache, le journal du tri, l'exemple, le traitement et son fait. La corbeille n'est
   jamais une suppression définitive.
 - **Qui décide** : CrOliX.

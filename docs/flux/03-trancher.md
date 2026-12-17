@@ -91,6 +91,9 @@ sequenceDiagram
     née d'une demande de la conversation n'a pas d'entrée à elle : le geste devient une étape de la ligne de la demande,
     « Carte validée par CrOliX : <titre>. » ou « Carte refusée par CrOliX : <titre>. », et la dernière carte décidée
     ferme la demande (fait si une carte au moins a été exécutée, sinon incertaine, échec, refus ou retrait).
+  - Une entrée du Journal qui porte plusieurs cartes reste « À trancher » tant qu'une attend ; quand plus aucune
+    n'attend, elle porte la pire issue de ses cartes (Échoué, puis Refusée, puis Retirée, puis Fait), et non celle
+    de la dernière carte réglée (lot 4b, lun-docs#313, sur `main` sans version).
   - Fenêtre de Lun'Luxuria : rien.
 - **Ce qui s'écrit** :
   - Côté core : le geste tenu, avec la carte telle qu'elle était lue, son origine et, à la fin, son issue ;
