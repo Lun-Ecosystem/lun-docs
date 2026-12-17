@@ -14,7 +14,8 @@
 ## 1. Le constat
 
 Le cap tient sur la journée, la bibliothèque et le contrôle. Il n'est pas prouvé sur le corps : rien de l'axe présence
-n'a tourné en service. Deux défauts vus le 17/12 sur l'instance sont déjà corrigés sur `main`, sans version. Depuis le
+n'a tourné en service. Deux défauts vus le 17/12 sur l'instance sont déjà corrigés sur `main`, sans version : le compte d'une pile, et
+« Retirée » pour une proposition validée au poste (cause établie le 17/12 par une reproduction locale). Depuis le
 14/12, tout le code est allé à l'axe assistant, la promesse déjà la mieux tenue (jugement).
 
 ## 2. Ce que l'instance montre le 17/12
@@ -26,7 +27,7 @@ En service : le core 0.9.0, Lun'Acedia 0.8.2, Lun'Avaritia 0.4.3.
 | La veille de la nuit et la lettre du matin sont faites à leur heure ; 0,05 $ sur sept jours | rien |
 | La lettre du 17/12 est « écrite sans le modèle » ; celles des 15 et 16/12 ne le sont pas. Le panneau ne dit pas pourquoi | lun-anima#296 |
 | Neuf cartes attendent, la lettre et le Bureau en disent huit : une pile de deux est comptée une fois | corrigé par le lot 4a, sur `main` |
-| Le Journal du core écrit « Retirée » pour des propositions de tri validées dans Lun'Acedia, dont le journal dit bien « validée » | corrigé par la marche 3b, sur `main` |
+| Le Journal du core écrit « Retirée » pour des propositions de tri validées dans Lun'Acedia, dont le journal dit bien « validée » | corrigé par la marche 3b, sur `main` du poste : établi le 17/12 par une reproduction locale (lot 4b) |
 | Au Bureau, une carte ne montre que son heure : une carte de l'avant-veille se lit comme une carte du matin | lun-anima#294, lot du 17/12 |
 | Une carte qui remplace deux faits datés d'une fiche paraît au Bureau comme une fiche enrichie, dans la validation groupée | lun-avaritia#73, lot du 17/12 |
 | Le lot de la nuit propose de remplacer un fait daté par un fait d'un autre jour | lun-avaritia#75 |
@@ -74,7 +75,7 @@ de CrOliX écrivent sans carte : une règle de rangement, et le droit « seule �
 ## 5. Les sept décisions (validées le 17/12)
 
 1. **Une version de `main` avant le lot 4b.** Elle porte les marches 3b, le lot 4a et Hono 4.13.27 ; le core d'abord,
-   le premier soir où CrOliX est chez lui à partir du 21/12. *Porte :* les deux défauts vus sur l'instance (fait) ;
+   le premier soir où CrOliX est chez lui à partir du 21/12. *Porte :* les deux défauts vus sur l'instance, corrigés sur `main` (fait) ;
    l'ordre (jugement).
 2. **Un lot court avant cette version** (Lun-Ecosystem/lun-docs#315,
    [plan](2026-12-17-lot-apres-le-point-d-etape.md)) : la carte qui remplace un fait, le jour sur une carte du

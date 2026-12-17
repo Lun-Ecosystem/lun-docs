@@ -579,7 +579,7 @@ sequenceDiagram
 | 3 | Core → Lun'Avaritia | `POST /lun/v1/actions/brain.search`, une fois par nom | `query` (le nom), `limit: 3` | des fiches, que le core pousse telles quelles (leurs champs : voir « Non vérifié ») |
 | 4 | Core → modèle | un appel, JSON contraint | l'identité de Natsume en tête de consigne ; la date du jour, le portrait, les souvenirs de sept jours (30 au plus, réaction coupée), le récit des deux derniers jours, le texte des éléments du point, les fiches trouvées | `contexte` (les notes du jour, 4 000 signes au plus), `phrase` (240 signes au plus) |
 | 5 | Core → core | code, sans modèle | les faits de l'étape 1 | le texte de la lettre, écrit une fois pour ce jour, avec les faits dont il vient |
-| 6 | Core → core | fin du passage | état, coût ; l'événement `morning.posted`, palier « à prévenir », titre « Le point du matin est posté », une fois par jour | une ligne « Lettre du matin » au Journal, une ligne d'événement au Journal |
+| 6 | Core → core | fin du passage | état, coût ; l'événement `morning.posted`, palier « à prévenir », titre « Le point du matin est posté », une fois par jour | une seule ligne au Journal, celle du passage, avec le compte (« Lettre du matin : 8 cartes à trancher ») ; l'événement ne fait plus de ligne (lot 4b, lun-docs#313, sur `main` sans version) |
 | 7 | Core → téléphone | notification web | le titre de l'événement, un lien vers le panneau | silencieuse, après deux minutes, seulement s'il n'est pas au bureau |
 | 8 | Panneau → core | lecture du mot du Bureau | le lieu demandé | la lettre : son jour, son heure, son texte, ses notes |
 
@@ -590,7 +590,7 @@ sequenceDiagram
   (« <titre> à HH:MM. »). Sur le téléphone, une notification « Le point du matin est posté » s'il est loin du
   bureau. Sur la fiche de Natsume, l'heure de la lettre. La lettre n'est pas écrite dans la conversation.
 - **Ce qui s'écrit** : la lettre et ses faits ; le contexte du jour et la phrase du jour ; le coût des deux appels,
-  compté sur aujourd'hui sous le plafond de la nuit ; le passage ; deux lignes au Journal ; la marque « annoncé
+  compté sur aujourd'hui sous le plafond de la nuit ; le passage ; une ligne au Journal ; la marque « annoncé
   aujourd'hui ».
 - **Qui décide** : du code écrit la lettre, phrase par phrase, à partir de comptes. Le modèle n'écrit que le
   contexte du jour, que Natsume relit ensuite en conversation, et la phrase du jour. La porte d'attention décide

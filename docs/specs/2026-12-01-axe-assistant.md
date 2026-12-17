@@ -159,6 +159,10 @@ traitement tenu ; ou répond « trop tard » s'il est définitif.
 - **Tout ce qui lit des traitements lit la vue** : la mémoire des refus de Lun'Avaritia aussi, pour qu'un brouillon
   refusé puis rétabli ne reste pas écarté.
 - **Une pastille se calcule.** Il n'y a plus d'entrée « close », plus de délai compté au core.
+- **Le Journal dit l'état vrai** (lot 4b, lun-docs#313) : un traitement défait se lit « Défait » ; une entrée à
+  plusieurs cartes porte la pire issue quand plus rien n'attend ; un geste fait seul par une règle ou par le tri a
+  sa ligne, calculée depuis son fait, avec la phrase du poste ; l'importance d'un fait est écrite une fois, à
+  l'arrivée.
 - **La porte d'attention voit un traitement une fois**, à son premier fait, puis une seconde fois seulement s'il
   finit « échoué » ou « incertain ». Sans cette règle, un traitement notifierait à chaque transition.
 
@@ -225,7 +229,8 @@ propositions ; le Journal du core.
 
 - **Les champs neufs s'ajoutent au contrat**, optionnels. Un poste nouveau peut donc sortir avant le core.
 - **Une sorte bascule d'un coup**, jamais deux écrivains pour la même. Les sortes basculent une par une.
-- **Les lignes déjà écrites ne sont pas converties** : elles restent lisibles, figées.
+- **Les lignes déjà écrites ne sont pas converties** : elles restent lisibles, figées. Une ligne calculée, elle,
+  n'est jamais écrite : elle dit le vrai pour hier comme pour demain (lot 4b).
 - **Le Journal du core garde ses lignes et ne repart pas vide** : point 4 du § 9, changé le 16/12 (lun-docs#313).
 - **Le retour arrière** : une sauvegarde des bases avant chaque bascule, et les images précédentes gardées.
 
