@@ -13,8 +13,8 @@
 > du niveau critique : chaque écriture de la boucle locale testée, chaque refus testé.
 > **PR :** à ouvrir en brouillon à l'exécution. **État :** contesté le 17/12 (douze objections, toutes intégrées, voir
 > « La contestation »). **Validé par CrOliX le 17/12** (« je valide ») : les cinq choix de la PR
-> Lun-Ecosystem/lun-docs#316 et le niveau standard. **Exécuté le 17/12**, livré en brouillon : Lun-Ecosystem/lun-docs#316,
-> lun-avaritia#76, lun-anima#297, lun-luxuria#128. Voir « Ce que l'exécution a montré ».
+> Lun-Ecosystem/lun-docs#316 et le niveau standard. **Exécuté le 17/12** ; son code fusionné le même jour (lun-avaritia#76,
+> lun-anima#297, lun-luxuria#128), le plan par Lun-Ecosystem/lun-docs#316. Voir « Ce que l'exécution a montré ».
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
@@ -274,10 +274,9 @@ Les lignes A, B et C sont indépendantes et partent **en parallèle** (un agent 
   « hier, 16:10, … propose », « 09:30, … propose » ; lignes et feuille ouverte lisibles, sans débordement. Suite
   entière : 5 342 tests. Relecture : « prêt ». L'horloge réelle est désormais rendue après chaque test du fichier
   d'écran (remarque de la relecture).
-- **Le Bureau du téléphone, à trancher.** Sa ligne compacte ne montre que le type, le poste et le titre : ni heure
+- **Le Bureau du téléphone, tranché le 17/12 :** CrOliX laisse sa ligne compacte telle quelle. Sa ligne compacte ne montre que le type, le poste et le titre : ni heure
   ni jour, avant comme après. Chaque ligne mène à « À trancher », qui dit le jour. Le critère 2 est tenu là où une
-  ligne montrait son heure ; ajouter le moment à la ligne compacte change un écran du téléphone et attend la décision
-  de CrOliX.
+  ligne montrait son heure.
 - **Lun'Luxuria.** Deux tests rouges avant le code (un hôte en clair hors du poste était admis ; le fichier portait
   deux entrées en clair ouvertes), verts après. Suite Rust entière : 221 tests ; suite de la page : 1 763 tests.
   **Les écritures rares de la boucle locale restent admises** (leurs tests passent par la fenêtre, donc par la portée
