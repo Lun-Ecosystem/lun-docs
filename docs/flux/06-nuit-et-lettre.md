@@ -605,7 +605,10 @@ sequenceDiagram
   - La lettre ne lit aucun poste : un poste muet depuis la veille y garde son dernier compte connu.
   - Une urgence reçue entre 5 h et 7 h 30 n'est pas dans « cette nuit » ; elle compte dans « à voir » si elle
     n'est pas vue.
-  - Le nombre de cartes ne lit pas leur importance. Une pile compte pour une. Pour Lun'Avaritia, le compte inclut
+  - Le nombre de cartes ne lit pas leur importance. Une pile compte ses cartes
+    (lot 4a, lun-docs#313, sur `main` sans version ; avant, une pile comptait pour une). La lettre, sa ligne de compte
+    et le point du matin comptent des cartes, une à une ; le point retire une carte dont le geste est en cours. Une
+    lettre déjà écrite garde son nombre. Pour Lun'Avaritia, le compte inclut
     aussi ses échéances en attente, celles qui ne sont ni remises à plus tard ni masquées. « Lun'Avaritia propose
     N cartes » peut donc compter des échéances.
   - Les tâches du jour et les événements sur la journée entière n'entrent pas dans la lettre.
@@ -956,7 +959,8 @@ sequenceDiagram
   - Lettre absente pour une autre cause (core éteint, créneau sauté sans rattrapage) : le Bureau ne dit rien.
   - Lecture en échec : « Le mot du Bureau ne s’est pas chargé. », « Ce qui vient ne s’est pas chargé. ».
   - « Ce que j'ai fait » ne garde que trois lignes : celle de la nuit en sort dès le matin (T31).
-  - « Depuis ce matin » compte depuis l'heure de la lettre, ou depuis 5 h sans lettre.
+  - « Depuis ce matin » compte depuis l'heure de la lettre, ou depuis 5 h sans lettre ; il compte des cartes, non des
+    demandes (lot 4a, lun-docs#313).
 - **Écart avec les décisions** : T21 et T31 tenus par #239 : le Bureau affiche la phrase du jour avec la lettre, et
   garde la ligne du dernier passage de nuit dans « Ce que j'ai fait ».
 - **Non vérifié** : l'affichage détaillé d'une ligne de routine dans l'écran Journal (famille 9 ou 11). Quel

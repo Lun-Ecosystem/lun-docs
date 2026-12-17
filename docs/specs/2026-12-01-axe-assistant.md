@@ -162,7 +162,8 @@ traitement tenu ; ou répond « trop tard » s'il est définitif.
 - **La porte d'attention voit un traitement une fois**, à son premier fait, puis une seconde fois seulement s'il
   finit « échoué » ou « incertain ». Sans cette règle, un traitement notifierait à chaque transition.
 
-Le core tient pour cela une table de travail, remplie depuis les faits et reconstructible à tout moment.
+Pas de table de travail au core : la vue se calcule à la lecture, depuis les faits (cadre du 16/12, lun-docs#313).
+L'idée d'une table remplie depuis les faits est annulée.
 
 ### 2.7 Natsume
 
@@ -225,7 +226,7 @@ propositions ; le Journal du core.
 - **Les champs neufs s'ajoutent au contrat**, optionnels. Un poste nouveau peut donc sortir avant le core.
 - **Une sorte bascule d'un coup**, jamais deux écrivains pour la même. Les sortes basculent une par une.
 - **Les lignes déjà écrites ne sont pas converties** : elles restent lisibles, figées.
-- **Le Journal du core repart vide** : c'est le point 4 du § 9.
+- **Le Journal du core garde ses lignes et ne repart pas vide** : point 4 du § 9, changé le 16/12 (lun-docs#313).
 - **Le retour arrière** : une sauvegarde des bases avant chaque bascule, et les images précédentes gardées.
 
 ## 7. L'ordre
@@ -301,20 +302,20 @@ que les sources lues en disent, ce que notre contexte y ajoute, et la recommanda
 - **Recommandation : la copie.** Une proposition neuve, au même contenu, reliée à la première, sans appel au modèle.
   Retrier un mail reste un geste à part, s'il est voulu un jour.
 
-**4. Le Journal du core repart vide à la bascule.**
+**4. Le Journal du core garde ses lignes à la bascule.** (Le 01/12 : « repart vide » ; annulé le 16/12, lun-docs#313.)
 
-- *La question.* Convertir les entrées déjà écrites, ou repartir d'un Journal vide ?
+- *La question.* Convertir les entrées déjà écrites, repartir d'un Journal vide, ou les garder telles quelles ?
 - *Les sources.* Elles ne parlent pas de cette bascule. Elles déconseillent seulement, pour un petit système, de
   tout recalculer depuis d'anciens faits. L'architecture du MVP prévoit des bases neuves au rodage.
 - *Notre contexte.* Le rodage n'a pas commencé : le Journal ne contient que des essais. La conversation, la
   mémoire, le tempérament et la bibliothèque ne sont pas touchés ; les mails font foi chez Google.
-- **Recommandation : oui**, avec une sauvegarde gardée. Aucune migration au core.
+- **Recommandation retenue le 16/12 : garder les lignes.** Aucune migration ni table au core ;
+  la vue se calcule à la lecture. La recommandation du 01/12 (repartir vide, avec une sauvegarde) est annulée.
 
 ## 10. Non vérifié
 
-- Le volume d'un Journal où tout ce qui est décidé monte, et le coût de sa table de travail, sur une vraie journée.
+- Le volume d'un Journal où tout ce qui est décidé monte, et le coût du calcul à la lecture, sur une vraie journée.
 - La table des sortes du § 2.4 : écrite depuis le relevé, pas depuis le code.
 - Qu'un fournisseur accepte une clé contre le double envoi : non regardé.
 - La raison pour laquelle Inbox Zero a abandonné ses propositions à valider : non trouvée.
-- Ce qui lit le Journal du core et souffrirait de le trouver vide un matin : non relevé.
 - Les sources de la veille n'ont pas été rouvertes par Claude.

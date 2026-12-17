@@ -607,7 +607,7 @@ sequenceDiagram
 | 2 | Lun'Acedia → fournisseur | un appel structuré | la consigne du tri ; entre balises `<mail>` : expéditeur, destinataires, date, objet, texte sans contenu caché ; la liste des boîtes et des étiquettes (`id`, nom) ; 8 exemples au plus de gestes de CrOliX (même expéditeur d'abord, puis même domaine) | — |
 | 3 | Fournisseur → Lun'Acedia | réponse au schéma | `boxId` (une boîte, `trash`, `spam` ou `none`), `tagIds`, `importance` (`urgent`, `normal`, `info`, `none`), `confidence` (0 à 100), `reason` (160 caractères), `synthesis` (2 lignes de 140 caractères) ; l'usage en jetons | — |
 | 4 | Lun'Acedia → elle-même | écriture | la proposition au statut « en attente » ; la raison et la synthèse **sans phrase recopiée du mail et secrets masqués** ; le coût à l'usage « tri » | — |
-| 5 | Lun'Acedia → core et écrans | événement `mail.changed` | `importance: log`, `data: { added: [], changed: [<ids en attente>], removed: [] }` ; **un seul par passe**, aucun événement par proposition | aucun |
+| 5 | Lun'Acedia → core et écrans | événement `mail.changed` | `importance: log`, `data: { added: [], changed: [<ids en attente>], removed: [] }` ; **un seul par passe**, aucun événement par proposition, émis après leur écriture (lot 4a, lun-docs#313) | aucun |
 | 6 | Core → Lun'Acedia | `GET /lun/v1/cards?status=pending` | rien | — |
 | 7 | Lun'Acedia → core | réponse | une carte par proposition : `id: mail:<id>`, `action: mail.validate`, `effect: write`, `kind: Proposition de tri`, `title` (objet masqué), `lines` (la synthèse, masquée), `reason` (masquée, **seulement si la proposition a une synthèse** : une raison d'avant la synthèse reste chez le poste), `importance: low` (ou `normal` si le modèle a dit urgent, S4.13), `bulk: true` si la confiance atteint le seuil de validation groupée (85 par défaut), `fields` (`box` avec ses choix dont Corbeille et Spam, `tags` à choix multiple), `status`, `at`, `link: #/mail/<id>` | — |
 | 8 | Core → panneaux ouverts | signal en direct | « la file a changé » | le panneau relit la file |
@@ -1019,11 +1019,12 @@ sequenceDiagram
 - **Erreurs et cas limites** :
   - La santé ne répond pas : la passe s'arrête, le poste est noté injoignable ; les cartes gardées restent
     affichées, en lecture seule. Une lecture de plus de 5 minutes, ou en échec, est dite « périmée ».
-  - Une seule carte hors du format attendu fait échouer la lecture de toutes (« Cartes illisibles ») ; les coûts
-    et l'agenda sont lus quand même.
+  - Les cartes sont lues une à une (lot 4a, lun-docs#313, sur `main` sans version) :
+    une carte hors du format attendu est écartée seule et dite sur la fiche du poste (« N cartes illisibles »).
   - Une passe est déjà en cours : les demandes reçues pendant elle donnent une seule passe de plus.
   - Des centaines d'événements rejoués d'un coup donnent une seule lecture.
-- **Écart avec les décisions** : T27 (une carte illisible arrête la lecture de toutes). F5 : le core n'apprend une
+- **Écart avec les décisions** : T27 (une carte illisible arrêtait la lecture de toutes : tenu par le lot 4a).
+  F5 : le core n'apprend une
   décision prise dans l'écran du poste qu'ici, 2 minutes au plus tard.
 - **Non vérifié** : le format exact des réponses de coûts et d'agenda, laissé aux familles 10 et 5.
 
