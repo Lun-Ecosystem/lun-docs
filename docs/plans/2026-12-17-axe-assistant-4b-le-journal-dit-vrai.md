@@ -17,7 +17,8 @@
 > **Statut :** le cadre et ses huit critères sont **validés par CrOliX le 17/12** et figés dans lun-docs#313, avec
 > la décision de coder le lot sans attendre la version. Le plan est contesté le 17/12 (voir « La contestation ») ;
 > **le plan est validé par CrOliX le 17/12** (« je valide tes recommandations ») : les six choix de « Ce que CrOliX
-> doit trancher », tels que recommandés. Exécution lancée le même jour. Le plan ne décrit que des comportements vus de l'extérieur ; fichiers, lignes et tests des dépôts privés
+> doit trancher », tels que recommandés. **Exécuté le 17/12**, livré en brouillon : Lun-Ecosystem/lun-docs#317 et la
+> PR privée du core. Voir « Ce que l'exécution a montré ». Le plan ne décrit que des comportements vus de l'extérieur ; fichiers, lignes et tests des dépôts privés
 > sont dans lun-anima#292.
 >
 > **Ce que Claude a relu.** Le cadre du 16/12, le plan du lot 4a, les standards d'écriture et du dictionnaire, la
@@ -273,47 +274,47 @@ Chaque tâche de code commence par ses tests. Le graphe se lit avant tout fichie
 existant, sauf ceux du tableau ci-dessus. `lun:reviewer` relit chaque tâche de code avant la suivante. Si une tâche
 ajoute une migration (non prévue), elle le dit, et décale quatre tests de base « N migrations avant la dernière ».
 
-- [ ] **1. Reproduire, relire, trancher la suite** (lun-anima, lun-acedia, lecture et banc local). (a) Valider une
+- [x] **1. Reproduire, relire, trancher la suite** (lun-anima, lun-acedia, lecture et banc local). (a) Valider une
   proposition à l'écran d'un vrai Lun'Acedia de démonstration relié à un core jetable : une seule, puis plusieurs par
   « Tout valider », et lire le Journal du core. (b) Relire la ligne vue le 17/12 sur l'instance, en lecture seule.
   (c) Relire #173 et le point 1 de #200 sur `main`. *Preuve :* un court relevé dans lun-anima#292, avec l'une des trois
   sorties du choix 7 ; #173 dite à faire ou fermée avec sa preuve. *Agent :* `lun:testeur` (le banc), Claude (la
   lecture). **Parallèle avec 2, 3 et 9.** Ne décide que la tâche 8.
-- [ ] **2. Tests du core, rouges** (lun-anima). Une demande défaite et un geste défait se lisent « Défait » (un défaire
+- [x] **2. Tests du core, rouges** (lun-anima). Une demande défaite et un geste défait se lisent « Défait » (un défaire
   échoué non) ; un rangement seul d'une règle et de l'IA a sa ligne, un échec aussi, sans notification ; l'événement
   « mail trié » n'écrit pas sa ligne quand le fait l'a précédé, l'écrit sans fait, l'écrit pour une urgence ; la pire
   issue de trois cartes en quatre cas (échec, refus, retrait, « plus en attente ») ; la ligne de la lettre porte le
   compte et l'événement n'en écrit pas ; un fait envoyé `urgent` ne laisse rien dans la file des notifications ni ne
   lève le signal « urgent » ; les lignes d'avant la date ne bougent pas ; #173. *Preuve :* rouges pour la bonne raison.
   *Agent :* `lun:testeur`. **Parallèle avec 1, 3 et 9** (les fichiers de test sont distincts).
-- [ ] **3. L'importance une fois** (lun-anima, #208). L'importance d'un fait stockée `log`, le signal « urgent » non
+- [x] **3. L'importance une fois** (lun-anima, #208). L'importance d'un fait stockée `log`, le signal « urgent » non
   levé pour lui, la porte ne recevant plus l'importance brute d'un fait. *Preuve :* les tests de la
   tâche 2 sur ces deux points verts. *Agent :* `lun:dev-core`. *Dépend de 2.* **Parallèle avec 4 et 8.**
-- [ ] **4. Pire issue et #173** (lun-anima, #172, #173). Le rang noté à la place du drapeau ; la pire issue au dernier
+- [x] **4. Pire issue et #173** (lun-anima, #172, #173). Le rang noté à la place du drapeau ; la pire issue au dernier
   règlement ; le coût et la méta repris sur l'entrée née d'une lecture (si la tâche 1 le confirme). *Preuve :* tâche 2
   verte sur ces cas. *Agent :* `lun:dev-core`. *Dépend de 2 et 1.* **Parallèle avec 3 et 8 ; avant 5** (le même module d'écriture).
-- [ ] **5. La pastille « Défait »** (lun-anima, et l'UI du core, #217). L'issue neuve, calculée pour une demande et un
+- [x] **5. La pastille « Défait »** (lun-anima, et l'UI du core, #217). L'issue neuve, calculée pour une demande et un
   geste fait seul défaits, quelle que soit leur date ; la pastille, le filtre, la recherche, le mot du Bureau. À
   sonder d'abord : chaque endroit où une issue entre dans une requête (filtre, tri, recherche) et chaque table de
   l'écran indexée par issue. *Preuve :* tâche 2 verte ; coup
   d'œil
   Chrome à 1280 et 390 px sur une ligne défaite, lecture seule. *Agent :* `lun:dev-core`, `lun:dev-front` pour l'écran.
   *Dépend de 3 et 4.*
-- [ ] **6. Le mail rangé seul** (lun-anima). Les faits de cause règle et IA vus par la vue (sous la garde de la ligne déjà
+- [x] **6. Le mail rangé seul** (lun-anima). Les faits de cause règle et IA vus par la vue (sous la garde de la ligne déjà
   écrite), l'événement « mail trié » sans sa ligne quand le fait du même rangement l'a précédé. *Preuve :* tâche 2 verte sur ces cas ; coup d'œil
   Chrome sur une ligne rangée par une règle et une échouée. *Agent :* `lun:dev-core`. *Dépend de 3 et 5* (la même vue).
-- [ ] **7. La lettre en une ligne** (lun-anima). La ligne de routine reçoit le compte ; l'événement « lettre postée »
+- [x] **7. La lettre en une ligne** (lun-anima). La ligne de routine reçoit le compte ; l'événement « lettre postée »
   ne fait plus de ligne ; la notification, le suivi du jour et la lettre ne changent pas. *Preuve :* tâche 2 verte, et
   un test qui relit chaque lecteur de l'événement. *Agent :* `lun:dev-core`. *Dépend de 2.* **Parallèle avec 3, 4 et
   8.**
-- [ ] **8. La proposition validée au poste** (selon la tâche 1). Le correctif de la cause, au core ; au poste seulement
+- [x] **8. La proposition validée au poste** (selon la tâche 1). Le correctif de la cause, au core ; au poste seulement
   après accord de CrOliX. *Preuve :* le cas de la tâche 1, rejoué, lit « Validée dans … ». *Agent :* `lun:dev-core`.
   *Dépend de 1.* Peut être vide.
-- [ ] **9. Fiches et spec** (lun-docs). Les fiches 03 (l'issue d'une entrée à plusieurs cartes), 04 (le rangement seul
+- [x] **9. Fiches et spec** (lun-docs). Les fiches 03 (l'issue d'une entrée à plusieurs cartes), 04 (le rangement seul
   et sa ligne) et 06 (la lettre en une ligne) ; la spec § 2.6 et § 6 (le Journal dit l'état vrai, les lignes d'avant ne
   bougent pas) ; le contrat inchangé. *Preuve :* `npm run check`, `npm run sync:check` verts. *Agent :* Claude
   (`lun:redacteur-plan`). **Après 6 et 7**, quand la forme est arrêtée.
-- [ ] **10. Preuve et livraison.** La suite complète du core, une à la fois ; le banc de chaîne à blanc, s'il charge
+- [x] **10. Preuve et livraison.** La suite complète du core, une à la fois ; le banc de chaîne à blanc, s'il charge
   toujours (0 $) ; la preuve locale : sur la chaîne de démonstration, un mail rangé par une règle, un défait, une
   entrée à deux cartes, la lettre, et la proposition validée ; les PR en brouillon, plan coché. *Agent :* session
   principale, `lun:livreur`. *Dépend de 1 à 9.*
@@ -351,6 +352,27 @@ des mails rangés seuls ; le lien « Ouvrir dans Lun'Acedia » des lignes d'év�
   écrites « Retirée » ne sont pas relues (critère 6).
 - **Non joué :** le signal réel entre le poste et le core (la lecture simultanée est forcée dans le test) ; le geste
   de carte du core, témoin.
+- **Tâche 2, les tests.** Trente-quatre rouges pour la bonne raison avant le code, vingt-huit gardes vertes avant et
+  après. La ligne déjà écrite d'un mail se retrouve depuis son fait : le repli par une date n'a pas eu à jouer.
+- **Tâches 3, 4 et 7.** L'importance d'un fait est écrite `log` à l'arrivée, d'un seul endroit. La pire issue tient
+  sans migration ; une carte que l'entrée ne connaissait pas compte pour son propre rang. La délégation qui reprend
+  une entrée y pose son coût et sa méta sans rien écraser. La ligne de la lettre porte le compte, avec les mots de la
+  notification. Relecture : « prêt », quatre fois.
+- **Tâche 5.** « Défait », ton neutre, à la pastille, à la recherche et dans le mot du Bureau. Le Journal n'a pas de
+  filtre par issue : aucun n'a été ajouté.
+- **Tâche 6, un défaut trouvé par la relecture et corrigé.** La garde contre le doublon comparait le mail, pas le
+  rangement : un mail qui avait sa ligne d'avant, rangé de nouveau, perdait la ligne de son second rangement. Une
+  ligne écrite cache désormais le rangement qui la précède, et lui seul. Seul le rangement d'un mail a sa ligne : un
+  autre objet d'une règle attend son étape.
+- **Tâche 8 : vide**, voir plus haut.
+- **La preuve.** La suite entière du core : 310 fichiers, 5 408 tests. Vu dans Chrome à 1280 px sur un core jetable :
+  les deux lignes « Défait », un mail rangé par une règle avec sa phrase, un rangement échoué, la lettre avec son
+  compte.
+- **Ce que « Ce que j'ai fait » en dit.** Une demande défaite y compte comme confiée, ni faite ni échouée ; sa ligne
+  dit « , défait ». Laissé ainsi.
+- **Limites écrites dans la PR du core :** un fait déjà stocké avec une autre importance la garde ; un événement qui
+  arriverait avant son fait donnerait deux lignes ; la recherche ne trouve pas la méta ajoutée à une entrée déjà née ;
+  les lignes déjà écrites « Retirée » ne sont pas relues.
 
 ## La contestation du 17/12
 
