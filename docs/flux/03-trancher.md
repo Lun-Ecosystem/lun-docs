@@ -508,12 +508,15 @@ sequenceDiagram
     à la lettre et chez Natsume.
     L'écran garde le groupement, et une pile dont le geste est en cours retire N cartes du compte, pas une.
     Le bouton « Valider les N cartes » compte ce qu'il valide : les cartes seules groupables, jamais une pile.
+  - Une carte `delete` n'est jamais groupable : c'est le cas d'une carte de la bibliothèque dont un fait en
+    remplace un autre, « Fait remplacé » (lot du 17/12, lun-docs#315, sur `main` sans version).
   - Plusieurs cartes d'une pile ne partent ensemble que si c'est la pile entière ; l'écran envoie toujours la
     pile entière, telle qu'elle est au moment du clic si elle a grossi.
   - « Valider celle-ci » sur une pile : celle-ci est acceptée, les autres refusées, dans le même geste.
   - Le core s'arrête pendant le lot : les éléments déjà réglés ne sont pas rejoués (S3.17).
-- **Écart avec les décisions** : T12. Le contrat écrit que la validation groupée porte sur les cartes `bulk` ;
-  la file du core ne lit pas `bulk`. Le seuil de Lun'Acedia (« Tout valider ») n'entre donc pas dans ce lot.
+- **Écart avec les décisions** : T12, levé pour le contrat le 17/12 : il dit désormais la règle de la file (une
+  carte `write` sans envoi ni question ; `bulk` n'y décide pas). Le seuil de Lun'Acedia (« Tout valider ») n'entre
+  toujours pas dans ce lot.
 - **Non vérifié** : le composant de groupe du kit de design, qui lit `bulk` : aucun écran des quatre dépôts ne le
   monte.
 

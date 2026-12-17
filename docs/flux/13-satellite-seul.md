@@ -904,6 +904,8 @@ sequenceDiagram
     gagnant) ;
   - **une carte ne porte pas** `sends`, `importance`, `bulk` ni `fields` : toutes les cartes de Lun'Avaritia valent
     `normal` et ne peuvent pas être corrigées par champs (`brain/drafts.ts:389-450`) ;
+  - une carte de fiche dont un fait en remplace un autre est servie `delete` sous « Fait remplacé » : le core ne la
+    prend pas dans sa validation groupée (lot du 17/12, sur `main` sans version) ;
   - le contrat dit que `answer` se porte dans `input` : Lun'Avaritia lit `input.answer` et **ignore** un `answer` au
     niveau du corps, alors que Lun'Acedia le refuse par un 400 (`contract/routes.ts:36`, comparer S13.30) ;
   - une question dont la fiche a changé depuis : l'application échoue avec un message ; non relevé cas par cas.

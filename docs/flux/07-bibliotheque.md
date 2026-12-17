@@ -305,7 +305,7 @@ sequenceDiagram
 | # | De → vers | Par quoi | Ce qui circule | Retour |
 |---|---|---|---|---|
 | 1 | Core → Lun'Avaritia | `GET /lun/v1/health` | rien | `status`, `reason?`, `paused?`, `pausedBy?`, `version`, `contract: 1.4`, `agent: true`, `agentName?` |
-| 2 | Core → Lun'Avaritia | `GET /lun/v1/cards?status=pending` | rien | `cards[]` : `id` (numéro du brouillon, en texte), `action` (`brain.fiche`, `brain.contradiction`, `brain.doublon` ou `brain.import`), `effect: write`, `title`, `lines[]`, `status`, `at`, `link` (chemin dans l'écran de la bibliothèque), `kind` (« Nouvelle fiche », « Fiche enrichie », « Import », « Question »), et pour une question `reason` et `options[]` |
+| 2 | Core → Lun'Avaritia | `GET /lun/v1/cards?status=pending` | rien | `cards[]` : `id` (numéro du brouillon, en texte), `action` (`brain.fiche`, `brain.contradiction`, `brain.doublon` ou `brain.import`), `effect` (`write` ; `delete` quand un fait de la fiche en remplace un autre : lot du 17/12, sur `main` sans version), `title`, `lines[]`, `status`, `at`, `link` (chemin dans l'écran de la bibliothèque), `kind` (« Nouvelle fiche », « Fiche enrichie », « Fait remplacé », « Import », « Question »), et pour une question `reason` et `options[]` |
 | 3 | Core → panneau | une mise à jour de la file | rien de plus | le panneau relit sa file |
 | 4 | CrOliX → panneau | ouvre À trancher | rien | les cartes, groupées par poste |
 

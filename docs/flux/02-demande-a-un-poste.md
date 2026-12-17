@@ -568,7 +568,8 @@ sequenceDiagram
 | 9 | Core → panneau | traces, appel 2 du modèle, fin du flux | comme S2.1 : la phrase de Natsume et les cartes relayées ; sur la ligne de la demande, que le core a ouverte avant l'appel, une étape « <Agent> répond : <n> cartes à valider, <titres>. » (ou « une carte »), et « <Agent> répond : <texte>. » quand aucun brouillon ne naît (Lun'Avaritia ne déclare aucun retour typé : le texte est gardé, jamais écrit « fait ») | — |
 
 - **Ce que CrOliX voit, et où** : dans la conversation, la phrase de Natsume, la pastille « Confié à Lun'Avaritia »
-  et une carte réduite par brouillon (« Nouvelle fiche » ou « Fiche enrichie »). Dans À trancher, les cartes à la
+  et une carte réduite par brouillon (« Nouvelle fiche », « Fiche enrichie », ou « Fait remplacé » quand un fait en
+  remplace un autre). Dans À trancher, les cartes à la
   lecture suivante. Au Journal, une seule ligne pour la demande, « à trancher » tant qu'un brouillon attend.
 - **Ce qui s'écrit** : au core, comme S2.1 (la ligne de la demande est écrite par le core, que le poste reçoive ou non `demand`). Chez Lun'Avaritia : le dépôt « note », les brouillons, la ligne du
   dernier traitement, les lignes de coût (usages « agent » et « tri »). Rien n'entre dans une fiche avant la
