@@ -43,7 +43,8 @@ plafonds, régler en direct le modèle, sa parole et ses postes, relier et déli
 est obligatoire : pas de surcoût inutile, pas de perte de contrôle.
 
 Les cinq sont indispensables au VIP. Par-dessus : une personnalité qui évolue avec ses souvenirs, et
-aucune écriture d'un poste sans une carte validée par CrOliX.
+aucune écriture d'un poste sans une carte validée par CrOliX, sauf ce qu'il a réglé lui-même : une règle
+de rangement, ou le droit donné à Natsume de ranger seule. Ces gestes se lisent au Journal et se défont.
 
 ## Le critère du VIP
 
