@@ -247,4 +247,24 @@ Rien dans sa situation ne le lui dit : elle le déduit et le dit. Les remèdes a
 qu'on le demande) appelle une marche à part, à cadrer : aucune règle n'est ajoutée à la consigne d'ici là.
 
 **Limites.** Une seule scène et un seul fil amorcé ; trente tirages par version ; l'écart entre le remède a et les
-deux ensemble ne conclut rien. Les 21 scènes ne sont pas rejouées : elles le seront sur ce qui sera retenu.
+deux ensemble ne conclut rien.
+
+## 11. Ce que CrOliX a tranché le 18/12, après les mesures
+
+1. **Sa lecture.** Les deux versions de la lecture appariée sont « globalement identiques » et ont « les mêmes
+   défauts » : les réponses « ne font pas naturel », elle « force des propositions » (il annonce un contrat signé,
+   elle félicite puis propose un traitement), « il y a constamment des rappels directs aux outils ». Réécrire le
+   caractère ne change donc pas la voix sur ce modèle : le défaut est ailleurs.
+2. **Le récit est mis de côté** jusqu'à ce que le comportement en conversation soit traité. Il ne le corrige pas
+   maintenant ; rien n'entre en service. La décision 2 de la section 7 est suspendue d'autant.
+3. **Le remède a est retenu** : les cartes en attente ne la tendent plus, seule une urgence le fait. Codé, tests
+   d'abord, dans la PR privée du chantier. Les 21 scènes, rejouées, donnent 19 sur 21, mais aucune ne pose de carte
+   en attente : elles ne disent rien de ce remède, ni pour ni contre.
+4. **La suite qu'il nomme : le comportement en conversation, et la perception qu'elle a d'elle-même.** La référence
+   relue ce jour sur ce point (détail en issue privée) : celle qui y parle ne voit aucun outil, l'action se décide
+   dans un second passage après sa réponse, et ses capacités sont un bloc à part, court, hors du personnage. Chez
+   nous, un seul appel porte le personnage, les outils offerts à chaque tour et autant de texte opérationnel que de
+   personnage. **[avis Claude]** : trois pistes par retrait, à mesurer sur de vraies réponses qu'il lira, aucune
+   validée : retirer du caractère ce qui pousse à préparer sans qu'on le demande ; ne pas offrir les outils sur un
+   tour où rien n'est demandé ; réduire les règles d'outils à un bloc court, à l'écart du personnage. À cadrer à
+   part, avant tout code.
