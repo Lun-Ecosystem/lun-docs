@@ -1,7 +1,7 @@
 # La personnalité de Natsume, contre la référence de la présence
 
-> Cadrage du 18/12, sous le chapeau lun-docs#326 (point d'étape du 18/12). **État : brouillon, rien n'est décidé, rien
-> n'est codé.** Les choix écrits ici sont des **[avis Claude]** tant que CrOliX ne les a pas validés.
+> Cadrage du 18/12, sous le chapeau lun-docs#326 (point d'étape du 18/12). **État : contesté le 18/12 (section 9), rien n'est décidé,
+> rien n'est codé.** Les choix écrits ici sont des **[avis Claude]** tant que CrOliX ne les a pas validés.
 > Le dépôt du core est fermé : ce texte décrit des mécanismes et des écarts vus de l'extérieur. Le détail qui touche
 > l'intérieur du core est dans une issue privée du core.
 
@@ -67,17 +67,18 @@ Vu de l'extérieur, sur les mêmes lignes. Lu sur `main` du core le 18/12.
    règles. Source : étude du 10/11 § 8.3, « l'histoire racontée plutôt que listée ».
 2. **Des goûts et des habitudes stables, en données d'instance** : le « café puis thé » vient d'un personnage sans rien
    de fixé. Une courte liste de l'instance, pas un souvenir inventé.
-3. **Retirer la ligne d'humeur qui lie la tension aux cartes** (§ 5). « Le fil rejoué l'emporte » : retirer ce qui
-   gêne tient, une règle de plus échoue souvent.
-4. **Revoir les exemples.** La référence n'en met pas pour fixer le ton, nous en avons cinq : à comparer sans eux.
+3. **Retirer ce qui ramène les cartes dans le bavardage** (§ 5). « Le fil rejoué l'emporte » : retirer ce qui gêne
+   tient, une règle de plus échoue souvent.
+4. **Les exemples.** Ceux de la référence fixent un format, les cinq nôtres fixent un ton : à comparer avec et sans,
+   dans la lecture appariée (§ 6).
 
 ### 4.2 Ce qui demande du code
 
-- **Une journée à elle, tirée par jour** (tirage seedé par la date, liste d'instance) : voir la décision 4.
+- **Une journée à elle, tirée par jour** (tirage seedé par la date, liste d'instance) : voir la décision 3.
 - **Un rôle entre les tours** (le coach) : un appel de plus, contraire à l'ADR du dépôt et au plafond de coût
   (100 $ d'API par mois). **[avis Claude]** : pas au MVP.
 - **Le réflexe en 0,5 s** (décider si on lui parle) : levier du desktop, le filtre d'écoute en fait une part.
-- **Un écran de réglage** (lecture seule d'abord : décision 3) et **une scène « bavardage »** au banc (§ 6).
+- **Un écran de réglage** (lecture seule d'abord : § 7) et **une scène « bavardage »** au banc (§ 6).
 
 ### 4.3 Ce qui attend le corps ou la carte graphique
 
@@ -112,109 +113,103 @@ après un « merci ». Le 10/11, la phrase du garde-fou tombait déjà cinq fois
 4. **Le fil rejoué.** Une réponse qui a cité les cartes reste dans le fil et devient le modèle de la suivante. C'est
    l'effet que la mémoire du projet a relevé les 07/12 et 08/12.
 
-**Les remèdes, du plus petit au plus large.**
+**Ce que le code laisse voir du poids de chacun.** L'apport 1 est toujours là dès qu'une carte attend, et il est
+protégé de la coupe du contexte. L'apport 2 ne joue qu'au-dessus du seuil. Trois réponses sur trois le 17/12 : la
+liste nominative pèse sans doute plus que la ligne d'humeur (jugement, non mesuré).
 
-| # | Remède | Nature | Ce qu'il coûte | Prouvé par |
-|---|---|---|---|---|
-| a | Retirer la ligne d'humeur qui lie la tension aux cartes | Écriture | Plus d'humeur visible | Scène « bavardage » avant et après |
-| b | Ne pas lister les cartes quand le message ne les concerne pas ; ne donner qu'un compte | Code | Une règle de sélection | Idem, plus un test sur les messages « cartes » |
-| c | La liste ne passe que par l'outil de lecture, la situation ne garde qu'un compte | Code | Un tour d'outil quand il demande « qu'ai-je à trancher » | Idem, et la latence de ces demandes |
+**Les remèdes, et ce que chacun touche.**
 
-**[avis Claude]** : a, puis b si a ne suffit pas. Le (c) ajoute un appel là où elle répondait sans outil. La cause (4)
-se règle par la donnée, pas par une consigne : le remède est de retirer ce qui fait naître la mention.
+| # | Remède | Ce qu'il touche | Ce qu'il coûte |
+|---|---|---|---|
+| a | Retirer la ligne d'humeur liée aux cartes | L'humeur ne garde que les urgences | Rien d'autre |
+| b | La situation ne donne plus que le **compte** des cartes ; leur liste se lit par l'outil de lecture, quand il la demande | La règle des outils, qui dit aujourd'hui de répondre depuis la liste, sans outil | Un tour d'outil sur « qu'ai-je à trancher ? » : une latence à mesurer |
+| c | La liste reste, mais seulement quand son message parle des cartes | Un tri avant la consigne | Un tri par mots est fragile ; un appel de plus est écarté par le plafond de deux appels par tour |
+
+Les urgences restent dites à chaque tour dans les trois cas (« l'urgence se dit en premier »). Le panneau, miroir de
+Natsume, n'est pas touché : il montre toujours toutes les cartes.
+
+**[avis Claude]** : mesurer a et b, seuls puis ensemble, sur un fil **amorcé** (une réponse d'avant cite déjà les
+cartes), sans quoi la scène ne rejoue pas le défaut de l'instance. Le (c) est écarté. Aucune règle n'est ajoutée à
+la consigne : on retire une donnée, ou une phrase.
 
 ## 6. Comment on jugera
 
-### 6.1 La barre des douze situations
-
-- **Les quatre questions préalables** (document de la barre, dépôt du core). (1) Où jouer, la mémoire de la relation ne
-  se corrigeant pas : la barre recommande le vrai core et de vraies demandes, jamais un fait inventé. (2) La mémoire
-  dans
-  la grille : seulement où elle a de quoi servir (victoire, question personnelle, retour d'absence). (3) Deux notes :
-  ce qu'elle dit, et le son. (4) La première prise compte.
-- **Se joue-t-elle à l'écrit, depuis le panneau, hors de chez lui ?** En partie : la note « ce qu'elle dit » se donne
-  pour
-  **sept situations** (3, 4, 5, 6, 8, 10, 11) et une huitième, le retour d'absence (9), sur une base d'essai où
-  l'absence est amorcée. C'est un écart avec la question 1 : un core jetable, qui ne salit pas la mémoire réelle,
-  mais où la mémoire de la relation ne se juge plus. La barre dit « sous dix situations, ni atteinte ni manquée » :
-  **une lecture écrite est un avis, pas un verdict.**
-- **Ce qui ne s'y joue pas** : le matin (1) et l'urgence (2), fixés par le code ; le long silence (7), qui dépend de la
-  parole spontanée et de Luxuria ; la mauvaise nouvelle (12), jamais mise en scène.
-- **Ce qui ne se juge qu'à la voix** : la colonne « le son », la longueur faite pour l'oral, la fin de phrase, le
-  rythme.
-
-### 6.2 Les 21 scènes comme base
-
-- **Pourquoi avant tout changement.** Le banc dit si un réglage casse un comportement, rien du caractère. On le joue
-  d'abord pour avoir le point de départ et la taille du bruit : au 20/11, les modèles allaient de 17 à 21 sur 21.
-- **Ce qu'il coûte** (ordre de grandeur lu dans l'outil, rien lancé) : une série fait 42 appels (21 réponses, 21
-  jugements). Réponse : environ 2 000 jetons en entrée, 800 en sortie au plus. Jugement : environ 600 en entrée, 1 000
-  au
-  plus en sortie. Soit 40 000 jetons en entrée et 4 000 en sortie : **moins d'un centime sur Haiku 5.5** (0,10 $ et
-  0,50 $
-  le million), **une dizaine de centimes sur Sonnet 5.5** (2 $ et 10 $). Trois séries : trois fois cela. La commande à
-  la
-  main a son plafond de 5 $ et n'écrit aucun score. **À annoncer à CrOliX avant de lancer.**
-- **Ce que le banc ne verra pas** : une voix fade peut passer. D'où la barre et, avant elle, une scène « bavardage » :
-  une question sans rapport avec les cartes, un compte des mentions de « carte » dans la réponse, sans juge.
+- **Le ton : une lecture appariée.** Les mêmes huit à dix messages, joués avant et après un changement, sur le modèle
+  du rodage (Haiku 5.5), présentés à CrOliX côte à côte, sans dire lequel est lequel. Cinq minutes de lecture, hors
+  de chez lui. C'est la seule mesure du ton qui ne demande pas le desktop.
+- **Le modèle fait partie du personnage.** Changer de modèle change le personnage : tout se mesure sur celui du
+  rodage, et un changement de modèle rejoue la lecture appariée.
+- **Les 21 scènes : un garde-fou, pas une preuve.** Elles notent le comportement, pas le ton : un récit réécrit peut
+  garder 21 sur 21 et changer de voix. Elles se rejouent pour voir qu'on n'a rien cassé ; au 20/11 les modèles
+  allaient de 17 à 21 sur 21, donc une baisse d'un ou deux points ne dit rien.
+- **Le bavardage : un compte.** Trois questions sans rapport sur un fil amorcé, le nombre de réponses qui citent une
+  carte, sans juge.
+- **La barre des douze situations** reste la porte, et elle se joue sur le vrai core, à la voix, chez lui (ses
+  quatre questions préalables). Une lecture écrite sur un core d'essai est possible pour huit situations (3, 4, 5,
+  6, 8, 9, 10, 11), mais elle prive de sens celles où la mémoire compte : un avis, jamais un verdict.
+- **Ce que tout cela coûte** (ordre de grandeur lu dans l'outil, rien lancé) : une série des 21 scènes fait 42
+  appels, moins d'un centime sur Haiku 5.5. La lecture appariée et le compte du bavardage sont du même ordre.
+  L'ensemble de la première marche tient sous 0,20 $ ; chaque mesure est annoncée à CrOliX avant d'être lancée.
+- **Le poids du récit** : une centaine de lignes en tête de chaque tour. La tête de la consigne est gardée en cache ;
+  ses jetons sont à compter avant de l'adopter.
 
 ## 7. Les décisions qui reviennent à CrOliX
 
-### Décision 1. Par quoi commencer
-- **Sources** : lun-anima#97 ; lun-luxuria#131 ; étude du 10/11 § 8.3. **Contexte** : le bavardage se mesure sans lui ;
-  la graine en récit ne se juge qu'à la lecture ; la journée touche le socle.
-- **Options** : réécrire la graine en récit ; lui donner une journée ; traiter d'abord le bavardage et les cartes.
-- **Recommandation** : **le bavardage et les cartes d'abord** (remède a, puis b), après les 21 scènes jouées comme base.
-  C'est le seul défaut déjà vu, il se mesure sans oreille, et il retire un biais avant d'écrire le récit.
+### Décision 1. La direction du personnage
 
-### Décision 2. Ce qu'il fournit lui-même
-- **Sources** : la mémoire « personnalité calée sur OpenAmika » ; la barre ; lun-luxuria#131. **Contexte** : le
-  personnage vient de ses heures de jeu, qu'aucun agent n'a vues ; lui seul note la barre.
-- **Recommandation** : **une page en vrac, sans prose, de sa main** : cinq moments de personnages qui l'ont convaincu et
-  pourquoi ; les phrases du 17/12 qui l'ont fait décrocher ; cinq goûts ; trois choses qu'elle ne ferait jamais. Claude
-  écrit le récit depuis cette page, il relit et note. Sans elle, le récit serait celui d'un autre.
+- **Le fait.** Tout ce qui existe dit le même personnage : une façade froide et crue, de la douceur dessous, une
+  fierté de maid sur son métier (décisions du 05/11 et du 10/11, la graine, la barre). Le 17/12 : « pas travaillée ».
+- **Options :** garder cette direction comme base du récit ; la faire bouger avant d'écrire.
+- **Recommandation : la garder comme base du premier jet.** « Pas travaillée » dit un manque d'écriture, pas un
+  mauvais personnage ; et il se corrige mieux sur un texte que sur une intention.
 
-### Décision 3. Où se règle le personnage
-- **Sources** : l'ADR des réglages vivants ; la liste des émotions, déjà donnée d'instance (lun-anima#130) ; « agents
-  neutres personnalisables ». **Contexte** : socle et graine en code, tempérament en base, une commande seulement.
-- **Options** : un écran d'édition ; des données d'instance sans écran ; tout en code.
-- **Recommandation** : **des données d'instance sans écran d'édition pour l'instant**, plus la lecture seule du texte en
-  service au panneau (comme la relation, lun-anima#279). L'édition vient après la barre. Le socle reste en code.
+### Décision 2. Par quoi commencer
 
-### Décision 4. Une journée à elle, ou seulement des goûts
-- **Sources** : `scenes.json` de la référence ; le socle (pas de souvenirs d'une vie qu'elle n'a pas) ; le relevé du
-  17/12 (café, puis thé). **Contexte** : la référence tire une journée parce que son personnage a une vie humaine.
-- **Recommandation** : **des goûts et des habitudes stables en données d'instance, sans journée tirée.** Si l'oreille
-  en montre la limite, une journée d'assistante (ce qu'elle a vu passer) viendra après la barre.
+- **Sources :** lun-luxuria#131 ; lun-anima#97 ; l'étude du 10/11 § 8.3 (« l'histoire racontée plutôt que listée »).
+- **Options :** attendre une page de sa main avant d'écrire le récit ; écrire un premier jet depuis ce qui existe,
+  qu'il corrige ; ne traiter que le bavardage.
+- **Recommandation : un premier jet du récit, écrit depuis ce qui existe, avec cinq goûts proposés, qu'il corrige à
+  la lecture ; et le bavardage en parallèle** (section 8). Le personnage avance sans attendre son temps ; ce que
+  ses heures de jeu lui ont appris entre à la correction.
 
-### Décision 5. Comment jouer la barre
-- **Sources** : les quatre questions de la barre ; « rodage = porte du MVP » ; le point d'étape. **Contexte** : il est
-  loin du desktop les trois quarts du temps ; jouer des faits inventés sur le vrai core salirait une mémoire non
-  corrigée.
-- **Recommandation** : **une lecture écrite sur un core jetable, hors de chez lui**, pour les huit situations du § 6.1,
-  notée « ce qu'elle dit » seulement, sans valeur de verdict ; le son et les situations de voix restent au desktop.
+### Décision 3. Une journée à elle
 
-## 8. Une première marche proposée
+- **Sources :** la référence tire une journée par jour, stable dans la journée ; notre socle lui interdit les
+  souvenirs d'une vie qu'elle n'a pas ; le 17/12 elle a préféré le café, puis le thé.
+- **Options :** des goûts et des habitudes stables seulement ; une journée d'assistante tirée par jour (ce qu'elle a
+  vu passer, pas une vie humaine).
+- **Recommandation : les goûts d'abord, la journée d'assistante à la marche suivante.** C'est un écart assumé avec
+  la référence, pour le temps : les goûts corrigent déjà le défaut vu, la journée demande du code.
 
-Prouvable sur un laptop, sans matériel, dans le seul core :
+### Décidé par défaut, signalé
 
-1. **Ajouter la scène « bavardage »** au banc : trois questions sans rapport (hiver, sommeil, matin ou soir), deux
-   cartes
-   en attente dans la base d'essai ; compte des mentions de « carte » dans la réponse, sans juge.
-2. **Jouer la base** : trois séries (les 21 scènes et la scène « bavardage ») avant tout changement. Coût annoncé à
-   CrOliX avant de lancer (§ 6.2).
-3. **Appliquer le remède a**, puis rejouer : mentions à zéro sur trois séries, 21 scènes sans baisse de plus de deux.
-**Fin de la marche** : le compte des mentions, avant et après, écrit dans l'issue privée.
+- **Où se règle le personnage :** en données d'instance, sans écran d'édition pour l'instant ; le texte en service
+  se lit au panneau avec la mémoire de la relation (lun-docs#325). Le socle reste en code.
+- **Le rôle entre les tours** (le coach) : pas au MVP, il ajoute un appel par tour.
+- **L'émotion par phrase :** suivie par lun-docs#198 ; son registre s'écrit avec le récit, son rendu attend le corps.
 
-**Non vérifié.** Que le remède a suffise (la cause 4 n'est pas mesurée) ; que les exemples de la graine pèsent sur le
-ton (seule la comparaison sans exemples le dira) ; que la scène reproduise le défaut du NAS.
+## 8. La première marche
 
-## 9. Ce qui n'a pas été vérifié
+Sur un laptop, dans le seul core, sans matériel. Trois volets, dont aucun n'attend CrOliX pour partir.
 
-- **Rien n'a été lancé** : ni banc, ni appel au modèle. Le coût du § 6.2 est un ordre de grandeur lu dans l'outil ; les
-  jetons de la consigne n'ont pas été comptés.
-- **Le clone est lu à la structure** : gabarits chinois non lus en entier ; le tirage de la journée vient de la doc.
-- **La cause du bavardage** est celle que le code laisse voir ; l'effet de chaque apport n'est pas isolé.
-- **Les huit situations écrites** (§ 6.1) : que l'accueil et l'absence se produisent depuis le panneau, sur la base
-  d'essai, n'a pas été vérifié.
-- **La série du 17/12** est lue dans l'issue, pas sur le NAS. Hors périmètre : voix, langue (B2), avatar.
+1. **Un premier jet du récit.** Écrit depuis le socle, la graine, ses exemples, les décisions du 05/11 et du 10/11
+   et la barre : à la deuxième personne, en phrases courtes, concret, sans lore emprunté, avec cinq goûts. Rendu en
+   issue privée du core ; CrOliX le corrige.
+2. **Le bavardage.** Une scène sur fil amorcé, comptée avant, puis avec le remède a, le remède b, et les deux.
+3. **La lecture appariée.** Huit à dix messages, avec la graine d'aujourd'hui et avec le récit, rendus côte à côte.
+
+**Fin de la marche :** le compte du bavardage avant et après ; la lecture appariée rendue à CrOliX ; les 21 scènes
+rejouées sans casse. Rien n'entre en service sans son oui sur le récit.
+
+## 9. Contestation, et ce qui n'a pas été vérifié
+
+- **Contesté le 18/12.** Intégré : la première marche n'était qu'un correctif de l'assistant, elle porte maintenant
+  le récit ; le récit n'attend plus une page de sa main ; la liste des cartes pèse plus que la ligne d'humeur ; le
+  remède par le compte touche la règle des outils, c'est dit ; le fil amorcé ; la lecture appariée ; le modèle ; la
+  direction du personnage posée en décision ; deux décisions techniques retirées de sa liste.
+- **Rien n'a été lancé** : ni banc, ni appel au modèle. Les coûts sont des ordres de grandeur.
+- **Le clone est lu à la structure** : gabarits non lus en entier ; sa mémoire du personnage et les étapes de la
+  relation ne sont pas comparées ici ; le tirage de la journée vient de sa documentation.
+- **La cause du bavardage** est celle que le code laisse voir ; l'effet de chaque apport n'est pas isolé, la mesure
+  le dira.
+- **La série du 17/12** est lue dans l'issue, pas sur l'instance. Hors périmètre : la voix, la langue, l'avatar.
