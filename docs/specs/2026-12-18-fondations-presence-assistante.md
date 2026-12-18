@@ -143,8 +143,27 @@ Natsume reste-t-elle la seule porte de la gestion, ou la régie a-t-elle la sien
   mobile. Il cite OpenAmika, des applications de présence, la mascotte Mora des téléphones RedMagic. Aujourd'hui le
   core et chaque poste ont leur interface, reliées par des liens depuis le core : « en vrai ce n'est pas pratique ».
   Il voit deux possibilités : ne passer que par Natsume, quel que soit le support ; ou accepter de parler
-  directement à la régie, donc perdre sa voix là où Natsume n'est pas disponible. **Recherche lancée le 18/12 ; la
-  question reste ouverte jusqu'à son retour.**
+  directement à la régie, donc perdre sa voix là où Natsume n'est pas disponible. **Recherche rendue le 18/12, ci-dessous ; la
+  question reste ouverte.**
+- **La recherche : la scène de Natsume sur mobile** (agent de veille, dépôt de la référence relu, neuf recherches) :
+  - *OpenAmika n'a pas d'application mobile.* Le téléphone ouvre la page de l'avatar dans son navigateur, par un
+    réseau privé ; le micro et le haut-parleur sont au téléphone, tout le reste (oreilles, voix, mémoire, yeux)
+    tourne sur le PC, qui doit avoir une carte graphique et rester allumé. « Entièrement sur mobile » ne se trouve
+    ni dans son dépôt ni ailleurs.
+  - *Notre corps est déjà à moitié une page web* : le micro, la détection de voix, la scène et la liaison au serveur
+    tournent dans un navigateur. Ce qui reste lié au PC : la transcription, la synthèse, la conversion de voix, et
+    la fenêtre.
+  - *Trois formes* : tout sur le téléphone (la transcription y tient, la synthèse y est plus lente que la parole,
+    sa voix propre n'y est mesurée nulle part) ; le téléphone en client léger d'une machine à la maison (sa voix
+    est gardée, mais la machine doit être allumée et joignable ; aucun délai publié) ; la voix chez un fournisseur
+    en ligne (rapide, payante, et ce n'est plus son timbre).
+  - *Mora* : la mascotte d'un espace de jeu, alertes et rappels ; où tourne son modèle n'est écrit nulle part.
+  - *Non trouvé* : un compagnon vocal publié qui garde sa voix propre sur un téléphone seul.
+- **[avis Claude] après la recherche** : sa voix sur mobile est possible sous une seule forme aujourd'hui, le client
+  léger, et à une condition, une machine à carte graphique allumée chez lui. Hors de cette condition Natsume reste
+  joignable à l'écrit, comme aujourd'hui : ce qu'on perd alors est sa voix et sa scène, pas elle. Les deux
+  possibilités de CrOliX se rapprochent : Natsume est la porte partout, à la voix quand sa chaîne vocale est
+  joignable et à l'écrit sinon ; le panneau de la régie reste la porte de ce qui se regarde et se traite en nombre.
 
 ### Question 3. Que dit la régie à Natsume sans qu'il le demande ?
 
