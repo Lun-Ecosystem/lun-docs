@@ -143,8 +143,8 @@ Natsume reste-t-elle la seule porte de la gestion, ou la régie a-t-elle la sien
   mobile. Il cite OpenAmika, des applications de présence, la mascotte Mora des téléphones RedMagic. Aujourd'hui le
   core et chaque poste ont leur interface, reliées par des liens depuis le core : « en vrai ce n'est pas pratique ».
   Il voit deux possibilités : ne passer que par Natsume, quel que soit le support ; ou accepter de parler
-  directement à la régie, donc perdre sa voix là où Natsume n'est pas disponible. **Recherche rendue le 18/12, ci-dessous ; la
-  question reste ouverte.**
+  directement à la régie, donc perdre sa voix là où Natsume n'est pas disponible. **Recherche rendue le 18/12,
+  ci-dessous ; la question reste ouverte.**
 - **La recherche : la scène de Natsume sur mobile** (agent de veille, dépôt de la référence relu, neuf
   recherches) :
   - *OpenAmika n'a pas d'application mobile.* Le téléphone ouvre la page de l'avatar dans son navigateur, par un
