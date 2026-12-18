@@ -177,17 +177,17 @@ tournent sous Sonnet. Un seul worktree de lun-avaritia : #59 touche `ingest.ts`,
 
 ### A. Les tests, avant tout code (lun-avaritia)
 
-- [ ] **A1. #57 : l'arrêt.** Fichier neuf. Un lot dont le traitement écrit une fiche et une question, puis dont
+- [x] **A1. #57 : l'arrêt.** Fichier neuf. Un lot dont le traitement écrit une fiche et une question, puis dont
   l'écriture de l'état final échoue (ou qui est laissé `running` sans processus, comme `ingest.test.ts:410`), puis la
   passe suivante : **un seul jeu de brouillons**, et `brain.lot` ne liste aucune question à la fois posée et écartée.
   Gardes : une note et un dépôt écrivent comme avant ; une question posée par un autre lot revient `deja-posee`. **Si
   le test est vert sans code, le dire et s'arrêter là pour #57.**
-- [ ] **A2. #59 : le second envoi.** Fichier neuf. Rouges : deux appels identiques à `brain.ingest` rendent le même
+- [x] **A2. #59 : le second envoi.** Fichier neuf. Rouges : deux appels identiques à `brain.ingest` rendent le même
   numéro de lot ; une seule ligne dans `lots`, pas d'observation en double ; une ligne au journal du service ; après
   le traitement, un seul jeu de brouillons. Gardes : un envoi qui diffère d'une référence, d'un texte, de l'ordre ou
   d'un instant fait un lot neuf ; identique à un lot `failed`, un lot neuf ; un lot de plus de 7 jours ne compte pas ;
   une tranche retenue (`held`) rend `held` ; deux tranches différentes puis le renvoi de la seconde : le même lot.
-- [ ] **A3. #75 : la consigne, puis la mesure.** Test de la consigne (`prompt.test.ts`) : la ligne 28 ne dit plus
+- [x] **A3. #75 : la consigne, puis la mesure.** Test de la consigne (`prompt.test.ts`) : la ligne 28 ne dit plus
   « une date ». Puis la mesure, **avant tout code** : une scène inventée dans l'outil de mesure du dépôt (`tri-eval`),
   une fiche qui porte un événement daté, une observation du même genre cinq jours plus tard ; 20 tirages, la part qui
   remplace. **Le coût est chiffré par le testeur et annoncé à CrOliX avant le premier appel**, plafond posé. Si la
@@ -195,20 +195,40 @@ tournent sous Sonnet. Un seul worktree de lun-avaritia : #59 touche `ingest.ts`,
 
 ### B. Le code (lun-avaritia), après A
 
-- [ ] **B1. #59** (*après A2*). Dans `ingestLot`, la comparaison au dernier lot et la ligne au journal. Ni le schéma,
+- [x] **B1. #59** (*après A2*). Dans `ingestLot`, la comparaison au dernier lot et la ligne au journal. Ni le schéma,
   ni la route, ni le contrat.
-- [ ] **B2. #57** (*après A1, s'il est rouge*). Les brouillons, l'état final et la trace du lot dans une seule
+- [x] **B2. #57** (*après A1, s'il est rouge*). Les brouillons, l'état final et la trace du lot dans une seule
   transaction. Les deux autres appelants de `processLot` se comportent comme avant.
-- [ ] **B3. #75** (*après A3*). Le mot retiré de la consigne. Puis les 20 tirages « après », même scène, même plafond.
+- [x] **B3. #75** (*après A3*). Le mot retiré de la consigne. Puis les 20 tirages « après », même scène, même plafond.
   Si la part ne baisse pas nettement, le dire dans la PR et laisser #75 ouverte : pas de garde de dates dans ce lot.
-- [ ] **B4.** Barrières vertes, suite entière lancée une fois par la session, chiffres de la mesure dans la PR.
+- [x] **B4.** Barrières vertes, suite entière lancée une fois par la session, chiffres de la mesure dans la PR.
 
 ### C. lun-docs
 
-- [ ] **C1.** `docs/flux/06-nuit-et-lettre.md`, scène S6.3 : une phrase dit qu'un second envoi identique rend le lot
+- [x] **C1.** `docs/flux/06-nuit-et-lettre.md`, scène S6.3 : une phrase dit qu'un second envoi identique rend le lot
   déjà rangé. `npm run check`.
 - [ ] **C2.** « La suite » : une ligne du lot, après la fusion de l'autre PR qui la modifie.
-- [ ] **C3.** Cocher ce plan ; une PR lun-avaritia en brouillon. CrOliX fusionne ; aucune version ici.
+- [x] **C3.** Cocher ce plan ; une PR lun-avaritia en brouillon. CrOliX fusionne ; aucune version ici.
+
+## Ce que l'exécution a rendu (18/12)
+
+**PR :** lun-avaritia#79 (le code), Lun-Ecosystem/lun-docs#321 (ce plan et la ligne de flux).
+
+- **#57 : le défaut existait.** Rejoué par un test, un lot repris laissait 5 brouillons au lieu de 3. Une seule
+  transaction ; tout échec de cette écriture laisse le lot en cours, repris au passage suivant.
+- **#59 :** le second envoi identique rend le lot déjà rangé ; la réponse reste dans le contrat (`queued`, `held`).
+- **#75, mesuré** contre le vrai modèle, 20 tirages par série, deux scènes inventées, chaque relevé relu :
+
+| Consigne | Le fait daté : rien barré | Le témoin : ancien fait remplacé |
+|---|---|---|
+| Avant | 0 / 20 | 20 / 20 |
+| Après (les mots « une date » retirés) | 20 / 20 | 20 / 20 |
+
+  Coût des deux séries : 0,04 $ (plafond 0,10 $).
+- **La relecture a corrigé deux points :** un lot renvoyé après son traitement répondait un état hors du contrat ;
+  un échec à l'écriture des brouillons faisait un lot en échec, jamais repris.
+- **Hors lot, en inbox :** lun-avaritia#78 (un lot dont l'écriture échoue à chaque passage est rejoué sans fin).
+- **Barrières de Lun'Avaritia :** 736 tests passés, typage, lint et format propres.
 
 ## Ce qui se ferme
 

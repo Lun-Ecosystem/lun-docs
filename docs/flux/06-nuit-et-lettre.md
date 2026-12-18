@@ -216,6 +216,9 @@ sequenceDiagram
     compte les observations reçues. Chaque lot garde la règle d'envoi sous laquelle il est parti, et un jour reprend
     sous la règle de son premier lot.
   - Forme refusée par Lun'Avaritia (`400`) : traité comme un échec d'envoi.
+  - La réponse perdue en route : le même envoi repart. Lun'Avaritia le reconnaît (identique à son dernier lot, de
+    moins de 7 jours et non échoué), rend le lot déjà rangé sans rien écrire, et le note à son journal
+    (lun-avaritia#59).
   - L'action casse côté Lun'Avaritia (base indisponible) : elle répond `200` avec `ok: false`
     (Lun'Avaritia, `server/src/contract/routes.ts:236-242`). Le core, qui ne lit que le code HTTP, marque
     l'envoi fait : le lot est perdu sans trace.
