@@ -16,8 +16,8 @@
 >
 > **Niveau :** `niveau:standard`. **PR :** une en brouillon par dépôt touché, à ouvrir à l'exécution : lun-docs (ce
 > plan et une ligne de flux) et lun-avaritia. **Pas de PR du core** : aucun contrat ne change. **État :** contesté
-> le 18/12 (neuf objections, dont trois bloquantes sur #75, intégrées : « Ce que la contestation a changé ») ; à
-> valider par CrOliX avant tout code.
+> le 18/12 (neuf objections, dont trois bloquantes sur #75, intégrées : « Ce que la contestation a changé ») ;
+> validé par CrOliX le 18/12, avec les trois recommandations de « Décisions qui reviennent à CrOliX ».
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
