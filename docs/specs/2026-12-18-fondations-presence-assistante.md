@@ -139,12 +139,36 @@ Natsume reste-t-elle la seule porte de la gestion, ou la régie a-t-elle la sien
   une porte entière, pas un secours, parce qu'il est en déplacement les trois quarts du temps et que la voix ne
   voyage pas. L'option 3 recrée deux personnages à tenir ; l'option 1 fait dépendre toute la gestion de la partie
   la plus fragile aujourd'hui.
+- **Réponse de CrOliX (18/12, pas de décision fixe)** : cela dépend d'une recherche, la scène de Natsume sur
+  mobile. Il cite OpenAmika, des applications de présence, la mascotte Mora des téléphones RedMagic. Aujourd'hui le
+  core et chaque poste ont leur interface, reliées par des liens depuis le core : « en vrai ce n'est pas pratique ».
+  Il voit deux possibilités : ne passer que par Natsume, quel que soit le support ; ou accepter de parler
+  directement à la régie, donc perdre sa voix là où Natsume n'est pas disponible. **Recherche lancée le 18/12 ; la
+  question reste ouverte jusqu'à son retour.**
+
+### Question 3. Que dit la régie à Natsume sans qu'il le demande ?
+
+- **Sources** :
+  - la mesure du 18/12 : 22 réponses sur 55 annoncent l'état des cartes sans qu'on le demande ; avant le remède du
+    matin, 27 sur 30 ramenaient les cartes dans une conversation sans rapport ;
+  - notre socle : une urgence se dit en premier, même au milieu d'autre chose ;
+  - OpenAmika : ce qu'elle sait de ses agents est un bloc court et vivant, les tâches en cours, un résultat tout
+    juste arrivé, un agent injoignable ; rien d'autre ;
+  - la veille : une mémoire qui injecte des souvenirs sans rapport échoue une fois sur deux, et la fidélité d'un
+    personnage baisse dans les conversations tournées vers un but.
+- **Options** :
+  1. *Rien* : elle ne sait de la gestion que ce qu'il lui dit, ou ce qu'elle va demander.
+  2. *Les urgences, et le sort de ce qu'elle a confié* : une urgence passe la barrière ; ce qu'elle a transmis lui
+     revient (en cours, fait, refusé), pour qu'elle ne dise jamais « c'est fait » à tort.
+  3. *En plus, un mot de sa journée* : quelques phrases écrites par la régie, en prose et sans liste (une journée
+     chargée, une chose attendue arrivée), pour qu'elle le ressente sans le traiter.
+  4. *Tout, comme aujourd'hui* : la liste des cartes, les résultats, les comptes.
+- **[avis Claude]** : l'option 2 d'abord, l'option 3 ensuite et mesurée. La mesure montre qu'une liste donnée
+  devient une proposition ; l'option 2 est ce que fait la référence. L'option 3 est ce que demande « une capacité de
+  ressentir », mais c'est un ajout dont rien ne dit qu'il ne ramène pas le défaut : il se joue sur de vraies
+  réponses avant d'entrer. Dans l'autre sens, de Natsume vers la régie, rien ne change : ses mots à lui, recopiés
+  tels quels, comme aujourd'hui et comme la référence.
 - **Réponse de CrOliX** :
-
-### Question 3. Que traverse la barrière sans qu'il le demande ?
-
-De la régie vers Natsume : rien, les urgences seules, ou un résumé de sa journée. De Natsume vers la régie : la
-demande seule, ou la demande avec ce qu'elle sait de lui.
 
 ### Question 4. Qui est Natsume sans son métier ?
 
