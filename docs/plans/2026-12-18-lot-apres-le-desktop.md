@@ -28,14 +28,14 @@ que la toux ne soit plus une phrase ; que F9 et les deux raccourcis marchent apr
 
 ## Critères de fin
 
-1. **À la voix, le poste lit d'abord les mots de CrOliX et l'horloge du core.** Une demande née d'une phrase dite
-   arrive au poste précédée, par le code seul, de la phrase telle qu'elle a été entendue, du jour et de l'heure de
-   Paris où elle l'a été, et de ceci : pour un jour ou une heure, ses mots font foi. La demande écrite par le modèle
-   suit, jamais remplacée. Prouvé par des tests sans modèle.
+1. **À la voix, le poste reçoit aussi les mots de CrOliX et l'horloge du core.** Une demande née d'une phrase dite
+   arrive au poste telle que le modèle l'a écrite, jamais remplacée, suivie d'une ligne écrite par le code seul : la
+   phrase telle qu'elle a été entendue, le jour et l'heure de Paris où elle l'a été, et ceci : pour un jour ou une
+   heure, ses mots font foi. Prouvé par des tests sans modèle.
 2. **La demande du 17/12, donnée à un vrai agent de poste, rend le bon jour.** Un corpus inventé : « demain » dit un
    jeudi soir, une demande du modèle qui écrit le jeudi. Contre un Lun'Acedia de démonstration, 20 tirages avec la
-   demande seule (avant), 20 avec les mots et l'horloge devant (après) : l'agent rend l'agenda du vendredi. Chiffres
-   dans la PR.
+   demande seule (avant), 20 avec la ligne du code derrière, 20 avec la ligne devant : l'agent rend l'agenda du
+   vendredi. Chiffres dans la PR.
 3. **La lettre du matin porte son jour et son heure quand elle est relue dans le fil.** Prouvé par un test sans
    modèle. **Son effet n'est pas mesuré** : c'est le correctif d'une hypothèse, jugé à l'oreille à la deuxième soirée.
 4. **Après la liaison à un serveur, F9, Ctrl+Maj+L et Ctrl+Maj+M marchent sans relancer l'exe** (#129).
@@ -110,11 +110,16 @@ un poste, reste une hypothèse : le critère 3 lui donne sa date, sans promettre
 
 ## Ce qui est tranché ici
 
-- **Solution de A : ajouter, ne jamais remplacer.** À la voix, le code fait précéder la demande du modèle d'une ligne
-  qu'il écrit seul : le jour et l'heure de Paris où CrOliX a parlé, sa phrase telle qu'entendue, et « pour un jour ou
-  une heure, ses mots font foi ». Le poste, qui a sa propre horloge, lit « demain » dit un jeudi avant de lire le
-  « jeudi » du modèle. C'est une donnée datée posée à côté de la demande, la voie qui a tenu le 07/12 et le 08/12.
+- **Solution de A : ajouter, ne jamais remplacer.** À la voix, le code fait suivre la demande du modèle d'une ligne
+  qu'il écrit seul : sa phrase telle qu'entendue, le jour et l'heure de Paris où CrOliX a parlé, et « pour un jour ou
+  une heure, ses mots font foi ». Le poste, qui a sa propre horloge, lit « demain » dit un jeudi à côté du « jeudi »
+  du modèle. C'est une donnée datée posée à côté de la demande, la voie qui a tenu le 07/12 et le 08/12.
   À l'écrit, rien ne change : la demande est déjà faite de ses mots.
+- **La ligne derrière, pas devant** (relecture du 18/12). Le Journal garde les 200 premiers signes d'une demande :
+  devant, la ligne du code y cacherait ce que le modèle a écrit, la seule part qui peut être fausse, celle qui a
+  permis de trouver le défaut du 17/12. Et le modèle relit ses demandes passées : il n'a pas à y trouver en tête une
+  ligne qui n'est pas de lui. La mesure de A3 joue les deux places ; si « devant » fait nettement mieux chez le
+  poste, le plan se rouvre.
 - **Alternative écartée : envoyer sa phrase seule quand le modèle écrit une date qu'il n'a pas dite** (premier jet de
   ce plan). À la voix, « et pour demain ? » partirait sans le tour d'avant, que seul le modèle avait. Et le contrôle
   de dates de l'outil de mesure se trompe sur du texte innocent (« 10 mails », « ce soir », une heure dite en toutes
@@ -162,15 +167,15 @@ documentation, dans la PR de ce plan.
   signes : même refus qu'à l'écrit, rien n'est envoyé. Une réponse dite à une question ouverte d'un poste : même
   ligne, au moment de la réponse. Un tour écrit : inchangé, les tests existants restent verts tels quels. La lettre
   du matin relue dans le fil porte son jour et son heure. Ces tests échouent avant A2.
-- [ ] **A2. Le code (dev-core).** La ligne devant la demande dite ; le jour et l'heure devant la lettre relue. Aucun
+- [ ] **A2. Le code (dev-core).** La ligne derrière la demande dite ; le jour et l'heure devant la lettre relue. Aucun
   changement de contrat : le poste reçoit du texte. Exclu : la consigne, la forme de l'outil, le chemin écrit, le
   contrôle de dates de l'outil de mesure.
 - [ ] **A3. La mesure sur le poste (testeur).** Corpus inventé, agenda de démonstration avec un conflit le vendredi.
-  20 tirages de la demande fausse seule, 20 avec la ligne devant, contre un Lun'Acedia de démonstration. Rendre : le
-  nombre de réponses qui portent sur le vendredi, et la lecture des cas douteux, jamais un compte seul. **Coût
-  annoncé à CrOliX avant de lancer, plafond posé** : quarante tours d'agent de poste, à chiffrer par le testeur avant
-  le premier appel (ordre de grandeur attendu : moins de 0,50 $). Si l'« après » ne fait pas mieux que l'« avant »,
-  le dire et s'arrêter : le plan se rouvre.
+  20 tirages de la demande fausse seule, 20 avec la ligne derrière, 20 avec la ligne devant, contre un Lun'Acedia de
+  démonstration. Rendre : le nombre de réponses qui portent sur le vendredi, et la lecture des cas douteux, jamais un
+  compte seul. **Coût annoncé à CrOliX avant de lancer, plafond posé** : soixante tours d'agent de poste, à chiffrer
+  par le testeur avant le premier appel (ordre de grandeur attendu : moins de 0,50 $). Si l'« après » ne fait pas
+  mieux que l'« avant », le dire et s'arrêter : le plan se rouvre.
 - [ ] **A4.** Barrières vertes du core, relecture, chiffres de A3 dans la PR.
 
 ### B. Le corps, une seule PR (lun-luxuria)
@@ -218,7 +223,7 @@ Une seule étape par message en recette. Rien ne se corrige le soir même : un �
 - [ ] **La toux, puis une phrase juste après** (geste 7) : la voix reprend sa phrase, le blanc est noté, rien dans le
   fil.
 - [ ] **« Qu'est-ce que j'ai demain ? » à la voix**, le soir, **si la version du core est en service** : au Journal,
-  la demande porte sa phrase et le bon jour devant ; la réponse parle du lendemain et ne ramène pas une affaire du
+  la demande est suivie de sa phrase et du bon jour ; la réponse parle du lendemain et ne ramène pas une affaire du
   matin (critères 1 à 3 à l'oreille).
 
 **Le délai : un seul levier.** Le temps part dans la transcription (1,3 à 1,9 s contre 0,55 s le 07/11) : une part du
