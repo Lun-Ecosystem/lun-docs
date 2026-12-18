@@ -207,7 +207,7 @@ tournent sous Sonnet. Un seul worktree de lun-avaritia : #59 touche `ingest.ts`,
 
 - [x] **C1.** `docs/flux/06-nuit-et-lettre.md`, scène S6.3 : une phrase dit qu'un second envoi identique rend le lot
   déjà rangé. `npm run check`.
-- [ ] **C2.** « La suite » : une ligne du lot, après la fusion de l'autre PR qui la modifie.
+- [x] **C2.** « La suite » : une ligne du lot, après la fusion de l'autre PR qui la modifie.
 - [x] **C3.** Cocher ce plan ; une PR lun-avaritia en brouillon. CrOliX fusionne ; aucune version ici.
 
 ## Ce que l'exécution a rendu (18/12)
