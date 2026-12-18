@@ -169,8 +169,8 @@ documentation, dans la PR de ce plan.
   signes : même refus qu'à l'écrit, rien n'est envoyé. Une réponse dite à une question ouverte d'un poste : même
   ligne, au moment de la réponse. Un tour écrit : inchangé, les tests existants restent verts tels quels. La lettre
   du matin relue dans le fil porte son jour et son heure. Ces tests échouent avant A2.
-- [x] **A2. Le code (dev-core).** La ligne devant la demande dite, hors du Journal ; le jour et l'heure devant la lettre relue. Aucun
-  changement de contrat : le poste reçoit du texte. Exclu : la consigne, la forme de l'outil, le chemin écrit, le
+- [x] **A2. Le code (dev-core).** La ligne devant la demande dite, hors du Journal ; le jour et l'heure devant la
+  lettre relue. Aucun changement de contrat : le poste reçoit du texte. Exclu : la consigne, la forme de l'outil, le chemin écrit, le
   contrôle de dates de l'outil de mesure.
 - [x] **A3. La mesure sur le poste (testeur).** Corpus inventé, agenda de démonstration avec un conflit le vendredi.
   20 tirages de la demande fausse seule, 20 avec la ligne derrière, 20 avec la ligne devant, contre un Lun'Acedia de
@@ -237,8 +237,8 @@ Une seule étape par message en recette. Rien ne se corrige le soir même : un �
 - [ ] **La toux, puis une phrase juste après** (geste 7) : la voix reprend sa phrase, le blanc est noté, rien dans le
   fil.
 - [ ] **« Qu'est-ce que j'ai demain ? » à la voix**, le soir, **si la version du core est en service** : au Journal,
-  la demande reste celle du modèle, sans la ligne du code ; la réponse parle du lendemain et ne ramène pas une affaire du
-  matin (critères 1 à 3 à l'oreille).
+  la demande reste celle du modèle, sans la ligne du code ; la réponse parle du lendemain et ne ramène pas une
+  affaire du matin (critères 1 à 3 à l'oreille).
 
 **Le délai : un seul levier.** Le temps part dans la transcription (1,3 à 1,9 s contre 0,55 s le 07/11) : une part du
 modèle de whisper-server déborde de la carte graphique en mémoire vive. À mesurer sur les vingt tours : faire tenir
