@@ -15,8 +15,8 @@
 >
 > **Niveau :** `niveau:standard` : la mémoire se lit, elle ne change pas ; le risque (un texte privé qui sort) est
 > couvert par des tests nommés (critères 4 et 5). **PR :** une en brouillon par dépôt : lun-anima (privé) et lun-docs
-> (ce plan). **État :** contesté le 18/12 (section « Contestation »), **à valider par CrOliX avant tout code** : les
-> quatre décisions de la section « Décisions ».
+> (ce plan). **État :** contesté le 18/12 (section « Contestation »), **validé par CrOliX le 18/12** (« je valide ») :
+> les quatre décisions de la section « Décisions » sont prises telles que recommandées.
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
