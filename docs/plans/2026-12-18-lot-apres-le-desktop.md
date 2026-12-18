@@ -4,6 +4,8 @@
 >
 > **Issue :** Lun-Ecosystem/lun-docs#318.
 >
+> **PR qui livrent :** lun-anima#302 (A), lun-luxuria#132 (B), Lun-Ecosystem/lun-docs#319 (C et ce plan).
+>
 > **Source :** le relevé de la première soirée au desktop (17/12), lun-luxuria#131, et la
 > [feuille jouée](2026-12-17-feuille-du-desktop.md). Issues privées : lun-anima#301,
 > lun-luxuria#129, #130, #50. Le plan ne décrit que des comportements vus de l'extérieur ; fichiers, lignes et tests
@@ -11,8 +13,8 @@
 >
 > **Statut :** lot validé par CrOliX le 17/12 au soir (« je valide »), dans l'ordre A, B, C, D. Plan contesté le
 > 18/12 : huit objections, dont trois bloquantes, toutes intégrées (« Ce que la contestation a changé »). **Deux des
-> critères annoncés le 17/12 sortent du lot**, c'est dit plus bas. À valider par CrOliX avant tout code. Échéance du
-> VIP : 31/12/2026 ; la deuxième soirée au desktop au plus tard le 23/12.
+> critères annoncés le 17/12 sortent du lot**, c'est dit plus bas. Plan validé par CrOliX le 18/12 (« je valide »).
+> Échéance du VIP : 31/12/2026 ; la deuxième soirée au desktop au plus tard le 23/12.
 >
 > **Niveau :** `niveau:standard`. Aucune migration. Aucune version dans les tâches de code (D la nomme).
 
@@ -161,13 +163,13 @@ documentation, dans la PR de ce plan.
 
 ### A. Le core (lun-anima#301) : le détail est dans l'issue, commentaire « détail du lot »
 
-- [ ] **A1. Les tests, sans modèle (testeur).** Un tour dit : ce qui part au poste est la ligne (jour, heure de Paris,
+- [x] **A1. Les tests, sans modèle (testeur).** Un tour dit : ce qui part au poste est la ligne (jour, heure de Paris,
   phrase entendue, « ses mots font foi »), puis la demande du modèle, entière. Le Journal montre ce qui est parti.
   Une phrase dite qui porte des guillemets ou un retour à la ligne ne casse pas la ligne. La somme au-delà de 4 000
   signes : même refus qu'à l'écrit, rien n'est envoyé. Une réponse dite à une question ouverte d'un poste : même
   ligne, au moment de la réponse. Un tour écrit : inchangé, les tests existants restent verts tels quels. La lettre
   du matin relue dans le fil porte son jour et son heure. Ces tests échouent avant A2.
-- [ ] **A2. Le code (dev-core).** La ligne derrière la demande dite ; le jour et l'heure devant la lettre relue. Aucun
+- [x] **A2. Le code (dev-core).** La ligne derrière la demande dite ; le jour et l'heure devant la lettre relue. Aucun
   changement de contrat : le poste reçoit du texte. Exclu : la consigne, la forme de l'outil, le chemin écrit, le
   contrôle de dates de l'outil de mesure.
 - [ ] **A3. La mesure sur le poste (testeur).** Corpus inventé, agenda de démonstration avec un conflit le vendredi.
@@ -180,32 +182,32 @@ documentation, dans la PR de ce plan.
 
 ### B. Le corps, une seule PR (lun-luxuria)
 
-- [ ] **B1. #129 (testeur puis dev-luxuria).** Test : un faux greffon qui refuse une combinaison déjà prise tant
+- [x] **B1. #129 (testeur puis dev-luxuria).** Test : un faux greffon qui refuse une combinaison déjà prise tant
   qu'elle n'est pas libérée, et dont la libération groupée échoue en entier si une seule n'était pas prise ; une
   première page prend les trois, une seconde page (même session recréée) doit les reprendre, et son rappel doit
   répondre ; même chose quand F9 n'était pas prise. Le test échoue aujourd'hui. Correctif : au départ de la page,
   libérer chaque combinaison courante par son propre appel, erreur ignorée, puis enregistrer.
   `src/desktop/keys.svelte.ts` seulement ; aucune capacité de plus.
-- [ ] **B2. #130.** Tests de `isNoise` : `*tousse*`, `(rires)`, `[Musique]`, `*tousse* *tousse*`, avec majuscules,
+- [x] **B2. #130.** Tests de `isNoise` : `*tousse*`, `(rires)`, `[Musique]`, `*tousse* *tousse*`, avec majuscules,
   accents et espaces, et « (oui) » seul sont du bruit ; « *tousse* oui d'accord » et « Oui (enfin) » ne le sont pas.
   Test de la conversation (fausse transcription, `src/conversation.test.ts`, près du test de la toux) : un tour qui
   transcrit `*tousse*` n'envoie rien, n'entre pas dans le fil, et sa voix suspendue reprend. Puis la forme dans
   `isNoise`. Pas de scénario du banc : il rejoue des sons, pas des textes (voir « Non vérifié » pour le rejeu au
   desktop).
-- [ ] **B3. Décimales.** « Mesures de cette session » : médiane et dernier tour à deux décimales au plus, virgule.
+- [x] **B3. Décimales.** « Mesures de cette session » : médiane et dernier tour à deux décimales au plus, virgule.
   Test sur 3 130,4000000059604 ms. Les champs saisis (`secs`) ne changent pas.
-- [ ] **B4. Une inbox, pas de code :** « Disponible » sans F9 pris, ouverte à la fin du lot avec le relevé de #131.
+- [x] **B4. Une inbox, pas de code :** « Disponible » sans F9 pris, ouverte à la fin du lot avec le relevé de #131.
 - [ ] Barrières vertes de lun-luxuria, dont les tests Rust si le dossier `src-tauri` est touché (il ne l'est pas).
 
 ### C. lun-docs, dans la PR de ce plan
 
-- [ ] **C1. Discord sort des gestes bloquants** (geste 12). Le registre Windows du micro ne note plus rien sur le poste
+- [x] **C1. Discord sort des gestes bloquants** (geste 12). Le registre Windows du micro ne note plus rien sur le poste
   depuis le 07/11, pour aucune appli (lun-luxuria#50, 17/12) : la détection est à refaire autrement, **après le VIP**.
   La promesse 3 de `vision.md` ne promet que la sourdine et l'absence, qui tiennent (gestes 8, 9, 11). **Aucune ligne
   de `vision.md` ne change.** La feuille du 17/12 et « la suite » le disent dans la même PR.
-- [ ] **C2. La feuille de la deuxième soirée** (section suivante), reprise telle quelle dans la PR.
-- [ ] **C3. Le délai, sans code** (section suivante).
-- [ ] `npm run check` de lun-docs vert (aucune adresse interne, aucun chemin du core).
+- [x] **C2. La feuille de la deuxième soirée** (section suivante), reprise telle quelle dans la PR.
+- [x] **C3. Le délai, sans code** (section suivante).
+- [x] `npm run check` de lun-docs vert (aucune adresse interne, aucun chemin du core).
 
 ## La deuxième soirée au desktop (au plus tard le 23/12)
 
