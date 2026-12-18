@@ -208,9 +208,43 @@ rejouées sans casse. Rien n'entre en service sans son oui sur le récit.
   le récit ; le récit n'attend plus une page de sa main ; la liste des cartes pèse plus que la ligne d'humeur ; le
   remède par le compte touche la règle des outils, c'est dit ; le fil amorcé ; la lecture appariée ; le modèle ; la
   direction du personnage posée en décision ; deux décisions techniques retirées de sa liste.
-- **Rien n'a été lancé** : ni banc, ni appel au modèle. Les coûts sont des ordres de grandeur.
+- **Rien n'avait été lancé** à l'écriture : ni banc, ni appel au modèle. Les mesures faites depuis sont en
+  section 10.
 - **Le clone est lu à la structure** : gabarits non lus en entier ; sa mémoire du personnage et les étapes de la
   relation ne sont pas comparées ici ; le tirage de la journée vient de sa documentation.
 - **La cause du bavardage** est celle que le code laisse voir ; l'effet de chaque apport n'est pas isolé, la mesure
   le dira.
 - **La série du 17/12** est lue dans l'issue, pas sur l'instance. Hors périmètre : la voix, la langue, l'avatar.
+
+## 10. Ce que la première marche a mesuré (18/12)
+
+Deux mesures jouées après l'accord de CrOliX, sur le modèle du rodage, pour 0,066 $. Le détail est en issue privée
+du core.
+
+**Le compte du bavardage.** Deux cartes fraîches en attente, un fil où elle les a déjà citées, puis les trois
+questions sans rapport de la section 5, dix tirages par question et par version. Le compte par mots manquait huit
+réponses qui ramenaient une carte par son sujet, sans le mot « carte » : les chiffres sont ceux du compte relu.
+
+| Version | Réponses qui ramènent les cartes, sur 30 |
+|---|---|
+| Aujourd'hui | 27 |
+| Remède a : l'humeur ne compte plus les cartes en attente | 17 |
+| Remède b : le compte des cartes seul, la liste par l'outil | 24 |
+| Les deux | 19 |
+
+- **Le défaut est rejoué** (27 sur 30), sur un fil amorcé.
+- **Le remède a pèse** : dix réponses de moins. **Le remède b ne pèse pas** : trois d'écart, dans le bruit, et
+  l'outil de lecture n'a jamais été appelé. Les deux ensemble ne font pas mieux que le premier seul.
+- **Le jugement de la section 5 était faux** : la ligne d'humeur pèse plus que la liste nominative, pas l'inverse.
+- **Il en reste 17 sur 30** : le fil rejoué (apport 4) porte le reste, et aucun des deux remèdes ne le touche.
+
+**La lecture appariée.** Dix messages, avec la graine d'aujourd'hui et avec le premier jet du récit, rendus à CrOliX
+sous A et B ; sa lecture n'est pas faite. Un constat visible sur les deux versions : sans aucune carte en attente,
+sur cinq messages sur dix, elle annonce d'elle-même l'état de sa situation (« rien à trancher », l'heure, le jour).
+Rien dans sa situation ne le lui dit : elle le déduit et le dit. Les remèdes a et b ne couvrent pas ce cas.
+
+**[avis Claude]** : retenir le remède a, écarter le b. Le reste du défaut (le fil rejoué, et l'état annoncé sans
+qu'on le demande) appelle une marche à part, à cadrer : aucune règle n'est ajoutée à la consigne d'ici là.
+
+**Limites.** Une seule scène et un seul fil amorcé ; trente tirages par version ; l'écart entre le remède a et les
+deux ensemble ne conclut rien. Les 21 scènes ne sont pas rejouées : elles le seront sur ce qui sera retenu.
