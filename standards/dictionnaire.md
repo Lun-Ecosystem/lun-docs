@@ -35,6 +35,7 @@
 | **le tempérament** | Sa façon d'être, qui évolue seule à partir de ses souvenirs, sans validation | un réglage |
 | **l'humeur** | Ce qu'elle ressent maintenant, calculé de sa journée, jamais stocké | le tempérament |
 | **un souvenir** | Un fait de la relation, avec sa réaction et sa provenance, gardé au core | une fiche ; « la mémoire » employé seul |
+| **la mémoire de la relation** | Son tempérament en service et ses souvenirs, lus ensemble au panneau : rien ne s'y corrige ni ne s'y efface | « la mémoire » employé seul ; la bibliothèque |
 | **le portrait** | Ce qu'elle a compris de CrOliX, consolidé la nuit ; une déduction y reste une hypothèse | une fiche de la bibliothèque |
 | **le contexte chaud** | Ce qu'elle a en tête pour la journée, composé le matin | l'historique de la conversation |
 | **la présence** | Le fait qu'elle soit là pour CrOliX à son poste : annoncée par le corps, elle ouvre la voix et la parole spontanée | être connecté |

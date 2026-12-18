@@ -1,5 +1,7 @@
 # Le chantier « la mémoire de Natsume se voit ». Plan
 
+> **Livré par :** lun-anima#307 (le code) et Lun-Ecosystem/lun-docs#330 (ce plan, la ligne du dictionnaire).
+>
 > **Issues :** lun-anima#279 (privée : voir la mémoire de la relation au panneau, en lecture seule). Chapeau :
 > Lun-Ecosystem/lun-docs#325. Aucune ligne de ce plan ne dit quoi que ce soit de l'intérieur du core : le détail
 > (fichiers, tables, adresses, commandes) est en commentaire de l'issue privée.
@@ -179,7 +181,7 @@ Rien ne dépend du survol.
 Tests d'abord (`lun:testeur`), vus rouges ; puis le code ; relecture (`lun:reviewer`) après chaque tâche. Agents sous
 Sonnet. Les fichiers et les adresses sont dans le commentaire privé de lun-anima#279.
 
-- [ ] **A1. Les tests des lectures du service.** (*parallèle avec A2 et B1*) Les souvenirs par pages de trente, du
+- [x] **A1. Les tests des lectures du service.** (*parallèle avec A2 et B1*) Les souvenirs par pages de trente, du
   plus récent au plus ancien : chaque page dit s'il en reste et le total ; après la dernière, une liste vide ; une
   borne illisible est refusée en clair ; la borne est un numéro, jamais un texte. Le tempérament en service : sans
   aucune ligne (version de départ), avec une version, avec une version restaurée, avec la version de départ
@@ -187,19 +189,23 @@ Sonnet. Les fichiers et les adresses sont dans le commentaire privé de lun-anim
   souvenir, une citation et un tempérament, ressort masquée ; chaque verbe d'écriture est refusé ; une lecture sans
   clé d'appareil est refusée ; la réponse interdit sa mise en cache ; une lecture n'écrit rien au Journal, aucun
   événement, et rien de son texte dans le journal technique.
-- [ ] **A2. Les tests de la page.** (*parallèle avec A1 et B1*) La ligne de la fiche devient un lien et sort de
+- [x] **A2. Les tests de la page.** (*parallèle avec A1 et B1*) La ligne de la fiche devient un lien et sort de
   « bientôt » ; la page rend le tempérament puis les souvenirs ; chaque section prend ses trois états seule ; « Plus
   anciens » ajoute sans perdre ni répéter et s'éteint à la dernière page ; le faux core échoue le test si la page lui
   écrit ; aucune phrase du code ne dit je ni tu ; l'adresse de la page, et une adresse inconnue sous la fiche.
-- [ ] **B1. Les données de la preuve.** (*parallèle*) Une quarantaine de souvenirs inventés sur deux mois (dits avec
+- [x] **B1. Les données de la preuve.** (*parallèle*) Une quarantaine de souvenirs inventés sur deux mois (dits avec
   citation, déduits, une réaction longue, un texte long, une journée sans souvenir), et un tempérament évolué, dans
   une base créée pour la preuve.
-- [ ] **B2. Les deux lectures du service.** (*après A1*) Dans le groupe protégé par la clé d'appareil ; rien d'écrit.
-- [ ] **B3. La page et la ligne de la fiche.** (*après A2*) Avec les composants du kit, sans le modifier.
+- [x] **B2. Les deux lectures du service.** (*après A1*) Dans le groupe protégé par la clé d'appareil ; rien d'écrit.
+- [x] **B3. La page et la ligne de la fiche.** (*après A2*) Avec les composants du kit, sans le modifier.
 - [ ] **C1. Le navigateur, au bureau puis à 390 px.** (*après B*) Panneau du worktree construit, puis regardé ; pour
   les critères 2, 3, 6, 7 et 8 : ce qui a été regardé et vu, une capture par largeur dans la PR privée.
-- [ ] **C2. Les barrières.** Tests du service et du panneau, types, construction, `npm run check` de lun-docs.
-- [ ] **D1. lun-docs.** Cocher ce plan ; la ligne du dictionnaire ; une ligne dans « la suite » à la fusion.
+  **Reste ouvert le 18/12 :** au bureau, la page a été regardée sur le vrai service, avec une base de preuve
+  inventée ; à 390 px elle ne l'a été que sur un faux serveur, et les captures ne sont pas jointes à la PR privée.
+  À regarder sur le téléphone à la prochaine version.
+- [x] **C2. Les barrières.** Tests du service et du panneau, types, construction, `npm run check` de lun-docs.
+- [ ] **D1. lun-docs.** Ce plan coché (fait) ; la ligne du dictionnaire (faite) ; une ligne dans « la suite » à la
+  fusion.
 
 ## Contestation
 
