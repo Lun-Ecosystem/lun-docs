@@ -133,26 +133,26 @@ Relu le 18/12 sur `main` de lun-acedia, graphe d'abord, puis les fichiers. Aucun
 Tests d'abord (`lun:testeur`), vus rouges ; puis le code ; relecture (`lun:reviewer`) après chaque tâche. Agents sous
 Sonnet. Trois chaînes de fichiers disjoints, en parallèle : S (#144, #131), G (#104), J (#171).
 
-- [ ] **A1 (S). Tests de `complete`.** `server/src/contract/catalog.test.ts` : cache sans marque de complétude,
+- [x] **A1 (S). Tests de `complete`.** `server/src/contract/catalog.test.ts` : cache sans marque de complétude,
   `unread` répond `complete: false` ; après une synchronisation qui tient toute la boîte, `true`. Garde : sans
   `unread`, aucun champ de plus.
-- [ ] **A2 (S). Tests de `filedToday`.** Même fichier : deux mails rangés aujourd'hui, réception vide : `filedToday: 2`
+- [x] **A2 (S). Tests de `filedToday`.** Même fichier : deux mails rangés aujourd'hui, réception vide : `filedToday: 2`
   sur la première page. Gardes : zéro rangé, une page suivante, une boîte, un rangement annulé, un rangement d'hier :
   pas de champ ; la description contient le fait sur la réception ; le test de parité du contrat reste vert, et la
   réponse de la route des écrans est comparée à celle d'avant.
-- [ ] **A3 (G). Tests de #104.** `server/src/google/oauth.test.ts` : jetons présents et renouvellement refusé : le
+- [x] **A3 (G). Tests de #104.** `server/src/google/oauth.test.ts` : jetons présents et renouvellement refusé : le
   statut répond `connected: true, reauth: true` ; un consentement réussi l'efface. `views/src/lib/settings/
   Settings.test.ts` : le bloc dit « À reconnecter », porte « Reconnecter », garde « Déconnecter ».
-- [ ] **A4 (J). Le relevé du navigateur, avant tout code.** La démo avec un Journal de 120 lignes inventées, à
+- [x] **A4 (J). Le relevé du navigateur, avant tout code.** La démo avec un Journal de 120 lignes inventées, à
   390 px puis à 1280 px : la hauteur de la section contre celle de la page, le nombre de barres de défilement, la
   position de la barre de navigation. Même relevé sur les réglages, les mails, l'agenda et les tâches (#172).
   **Si le défaut du Journal ne se rejoue pas, B3 ne part pas.**
-- [ ] **B1 (S, après A1 et A2).** Les deux champs dans la réponse de `mail.list`, les deux faits dans la description
+- [x] **B1 (S, après A1 et A2).** Les deux champs dans la réponse de `mail.list`, les deux faits dans la description
   de l'outil. `listMail` et la route des écrans ne changent pas.
-- [ ] **B2 (G, après A3).** `reauth` au statut ; le badge et la ligne « Reconnecter » ; la liste des thèmes ; la
+- [x] **B2 (G, après A3).** `reauth` au statut ; le badge et la ligne « Reconnecter » ; la liste des thèmes ; la
   phrase de `docs/brancher-google.md`. Cible de geste de 44 px à 390 px.
-- [ ] **B3 (J, après A4).** Le défilement du Journal, puis le même relevé qu'en A4, aux deux largeurs, tous écrans.
-- [ ] **C1. Le navigateur.** Le Journal défile, « Plus ancien » est atteignable ; le bloc Google en état « À
+- [x] **B3 (J, après A4).** Le défilement du Journal, puis le même relevé qu'en A4, aux deux largeurs, tous écrans.
+- [x] **C1. Le navigateur.** Le Journal défile, « Plus ancien » est atteignable ; le bloc Google en état « À
   reconnecter » ; captures à 390 px, sans compte ni donnée réels.
 - [ ] **D1. La mesure de #144**, après B1 et après l'accord de CrOliX sur son coût.
 - [ ] **E1. lun-docs.** La ligne du contrat ; cocher ce plan ; une ligne dans « la suite » à la fusion.
