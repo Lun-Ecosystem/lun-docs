@@ -1,7 +1,7 @@
 # La personnalité de Natsume, contre la référence de la présence
 
-> Cadrage du 18/12, sous le chapeau lun-docs#326 (point d'étape du 18/12). **État : contesté le 18/12 (section 9), rien n'est décidé,
-> rien n'est codé.** Les choix écrits ici sont des **[avis Claude]** tant que CrOliX ne les a pas validés.
+> Cadrage du 18/12, sous le chapeau lun-docs#326 (point d'étape du 18/12). **État : contesté le 18/12 (section 9),
+> rien n'est décidé, rien n'est codé.** Les choix écrits ici sont des **[avis Claude]** tant que CrOliX ne les a pas validés.
 > Le dépôt du core est fermé : ce texte décrit des mécanismes et des écarts vus de l'extérieur. Le détail qui touche
 > l'intérieur du core est dans une issue privée du core.
 
