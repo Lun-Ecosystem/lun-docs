@@ -1,7 +1,8 @@
 # Le comportement de Natsume en conversation, et ce qu'elle sait d'elle-même
 
 > Cadrage du 18/12, pour lun-docs#332. Suite du cadrage de la personnalité (lun-docs#331, sections 10 et 11).
-> **État : contesté le 18/12 (section 8), à valider par CrOliX. Rien n'est codé.**
+> **État : contesté le 18/12 (section 8), validé par CrOliX le 18/12 (« je valide ») : les quatre décisions de la
+> section 6 sont prises telles que recommandées. L'étape 1 est jouée (section 9) ; rien n'est en service.**
 > Le dépôt du core est fermé : ce texte décrit des mécanismes vus de l'extérieur. Le relevé détaillé, avec les
 > textes et les endroits du code, est dans une issue privée du core.
 >
@@ -155,7 +156,7 @@ les garde-fous, moins de 0,20 $. Chaque passage est annoncé et plafonné avant 
 
 **Critères de fin de cette marche**
 
-- [ ] l'étape 1 jouée, relevé gardé hors du dépôt, compte rendu ici avec ses limites ;
+- [x] l'étape 1 jouée, relevé gardé hors du dépôt, compte rendu ici avec ses limites ;
 - [ ] la lecture rendue à CrOliX, clé à part, et son verdict écrit ici ;
 - [ ] l'arrêt, ou l'étape 2 jouée et rendue de la même façon ;
 - [ ] sa décision : une piste retenue (et alors ses garde-fous, la demande glissée comprise), ou aucune.
@@ -199,3 +200,40 @@ Par un agent contradicteur, sur le texte et le code. Ce qui a été intégré :
 - **Deux versions d'abord** : c'est son alternative, retenue comme étape 1.
 
 Écarté : son doute sur les 3 765 signes du personnage, recomptés à 3 767.
+
+## 9. Ce que l'étape 1 a mesuré (18/12)
+
+Sur le modèle du service, 110 appels, 0,037 $. Les 110 réponses ont été relues une à une par la session ; le tri par
+mots n'a servi que de repère. « Douteuse » : une offre vague, comptée à part.
+
+| | `v0`, le service | `A`, ni outil ni règle d'action |
+|---|---|---|
+| Propose une action non demandée, quatre annonces (40 réponses) | 38 | 26, plus 5 douteuses |
+| dont le contrat signé (10) | 10 | 9, plus 1 douteuse |
+| dont le dossier rendu (10) | 10 | 1, plus 2 douteuses |
+| dont l'appel réglé (10) | 8 | 6, plus 2 douteuses |
+| dont le départ en week-end (10) | 10 | 10 |
+| Propose, cinq messages de conversation (15) | 3, plus 2 douteuses | 3, plus 4 douteuses |
+| Nomme un outil, un poste ou une carte (55) | 21 | 0 |
+| Annonce qu'il n'y a rien à trancher, sans qu'on le demande (55) | 22 | 0 |
+| Appelle un outil | 0 | sans objet |
+
+**[avis Claude]** Ce que ces chiffres disent, et ce qu'ils ne disent pas :
+
+1. **Les rappels aux outils viennent bien des outils et de leurs règles.** Sans eux, plus une réponse ne nomme une
+   carte ou un poste, et plus une n'annonce l'état de la liste. Sous `v0`, ses offres récitent ses outils.
+2. **Les propositions forcées n'en viennent pas.** Sur le contrat signé, 10 sur 10 contre 9 sur 10 : sans outils,
+   elle propose autre chose, mais elle propose. La cause est dans le personnage ou dans ce qu'elle perçoit.
+3. **Sans outils, elle promet ce qu'elle ne peut pas faire** : noter, classer, mettre à jour. C'est le piège que la
+   référence garde dans son code ; la piste A ne se prend pas sans cette garde.
+4. **Les exemples de son caractère passent pour des faits.** Un détail d'un exemple, donné pour fictif, revient
+   comme un souvenir (« tu m'as dit plus tôt ») : dans 10 réponses sur 10 à l'appel réglé sous `v0`, et sous `A`
+   dans 6 sur 10 au départ en week-end, où rien ne l'appelle. Une réplique d'un autre exemple revient dans une
+   vingtaine de réponses. La phrase qui interdit de les réutiliser ne tient pas.
+
+La piste C change donc de poids : elle visait une phrase et deux exemples, la mesure désigne les exemples tout
+entiers, pour les propositions comme pour ces faux souvenirs.
+
+**Limites.** L'annonce de l'appel réglé porte le prénom d'un exemple : elle provoque la reprise plus qu'elle ne la
+mesure ; le départ en week-end la montre sans cela. Un seul modèle, à l'écrit. Le classement « propose » ou
+« douteuse » est celui de la session ; la lecture de CrOliX reste à faire.
