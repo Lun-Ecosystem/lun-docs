@@ -13,7 +13,7 @@
 > aucun déploiement. Une mesure contre un vrai modèle est payante : chiffrée plus bas, annoncée avant d'être lancée.
 >
 > **Niveau :** `niveau:standard`. **PR :** une en brouillon par dépôt : lun-acedia et lun-docs. Aucune PR du core.
-> **État :** contesté le 18/12 (section « Contestation »), **à valider par CrOliX avant tout code**.
+> **État :** contesté le 18/12 (section « Contestation »), **validé par CrOliX le 18/12** (« je valide »).
 
 | Dépôt | Branche | Issues | Niveau |
 |---|---|---|---|
