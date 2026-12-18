@@ -8,8 +8,8 @@
 > un seul axe, et chiffrer l'avancée par axe. Il redit la vision en ses mots : « une IA émotionnelle à la mémoire
 > persistante, assistant personnel au quotidien, AI vtuber, personnalité et interaction ».
 >
-> **État :** proposé le 18/12 ; les quatre décisions de la section 7 attendent CrOliX. Rien n'est codé, aucune issue
-> n'est fermée.
+> **État :** les quatre décisions de la section 7 sont **validées par CrOliX le 18/12** (« je valide »), telles que
+> recommandées. L'avancement reste dans [« la suite »](2026-12-03-la-suite.md).
 >
 > **Ce qui le porte :** la [vision](../../vision.md), [« la suite »](2026-12-03-la-suite.md), le
 > [point d'étape du 17/12](2026-12-17-point-d-etape.md), les lignes d'arrivée du
@@ -126,7 +126,7 @@ plutôt qu'un axe à la fois (jugement).
 Ne se joue que chez lui : la version, la deuxième soirée (le délai, la toux, les raccourcis, le timbre, la barre de
 la personnalité à la voix), la sauvegarde hors du NAS, les notifications du téléphone.
 
-## 7. Les décisions qui reviennent à CrOliX
+## 7. Les quatre décisions (validées le 18/12)
 
 1. **Le VIP garde ses cinq promesses et sa date ; sa preuve se joue en trois temps.** La version dès le 21/12, la
    deuxième soirée le 23/12 au plus tard, puis une semaine d'usage relevée du 24 au 31/12. *Recommandation : oui.*
