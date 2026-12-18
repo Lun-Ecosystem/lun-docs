@@ -92,8 +92,8 @@ passe encore par elle, mais elle n'est pas celle qui fait, ni définie par ce qu
 ## 6. Les questions, une par une
 
 Chaque question porte ses sources, notre contexte, les options et un avis. La réponse de CrOliX s'écrit dessous.
-Les questions 2 à 7 dépendent de la première : elles sont posées ici dans leur forme la plus probable, et se
-récrivent si la première en décide autrement.
+Les questions 2 à 9 ont été récrites le 18/12 après sa réponse à la première. Seule la question en cours est
+développée ; les suivantes le sont quand leur tour vient.
 
 ### Question 1. Quel rapport entre la présence et l'assistante ?
 
@@ -118,32 +118,80 @@ récrivent si la première en décide autrement.
 - **Ce que l'option 2 coûte** : un passage de plus pour décider de l'action, donc la décision « deux appels au plus
   par tour » à rouvrir ; son caractère à récrire sans son métier, ce qui est son texte à lui ; une garde pour
   qu'elle ne dise jamais « c'est fait » avant que ce le soit.
+- **Réponse de CrOliX (18/12, donnée comme non définitive)** : aucune des cinq telle quelle. Il va plus loin que
+  l'option 2 : **deux parties**. Devant, Natsume, « la vtubeuse », l'être à qui il parle. Derrière, cachée, toute la
+  logistique de l'assistant dans **un unique outil de type Jarvis**, qui peut garder un agent manageur et des
+  sous-agents par pôle de travail. Une barrière entre « à qui je parle » et « qui traite » : le core ne serait plus
+  Natsume, mais un outil. Voir la section 6 bis pour ce qu'il a précisé.
+
+### Question 2. Par où passe-t-il pour gérer ?
+
+Natsume reste-t-elle la seule porte de la gestion, ou la régie a-t-elle la sienne ?
+
+- **Sources** : son but ultime, « retirer toute interface et toute manipulation manuelle », avec un repli sur le
+  mobile ; l'usage du 26/11, la voix au desktop et tout par le panneau en déplacement ; OpenAmika, où les agents ne
+  s'adressent jamais à l'utilisateur ; la règle du 24/11, le CEO n'échange qu'avec la manageuse.
+- **Options** :
+  1. *Une seule porte* : tout se demande à Natsume, à la voix ou à l'écrit ; la régie n'a qu'un panneau de secours.
+  2. *Deux portes de plein droit* : Natsume, et le panneau de la régie, qui suffit seul à tout faire.
+  3. *Deux interlocuteurs* : Natsume pour la présence, et l'agent de la régie à qui il parle directement pour gérer.
+- **[avis Claude]** : l'option 2. Natsume est la porte de la voix et de la conversation ; le panneau de la régie est
+  une porte entière, pas un secours, parce qu'il est en déplacement les trois quarts du temps et que la voix ne
+  voyage pas. L'option 3 recrée deux personnages à tenir ; l'option 1 fait dépendre toute la gestion de la partie
+  la plus fragile aujourd'hui.
 - **Réponse de CrOliX** :
 
-### Question 2. « Tout passe par Natsume » : la règle tient-elle encore ?
+### Question 3. Que traverse la barrière sans qu'il le demande ?
 
-Passer par un écran pour gérer est-il un échec de la vision, ou un chemin de plein droit ?
+De la régie vers Natsume : rien, les urgences seules, ou un résumé de sa journée. De Natsume vers la régie : la
+demande seule, ou la demande avec ce qu'elle sait de lui.
 
-### Question 3. Son caractère garde-t-il son métier ?
+### Question 4. Qui est Natsume sans son métier ?
 
-Quand elle est en présence : la fierté du métier et les exemples de travail restent-ils dans ce qu'elle est ? C'est
-son texte à lui.
+Son caractère n'est plus défini par ce qu'on lui confie. Ce qui reste, ce qui s'ajoute, et qui écrit ce texte.
 
-### Question 4. Que perçoit-elle quand elle est en présence ?
+### Question 5. Quelle forme pour la régie ?
 
-Les cartes, les urgences, les résultats des postes : tout, rien, ou les urgences seules.
+Un seul agent et des outils, ou un manageur et des sous-agents par pôle ; nos modules regroupés, ou un projet de
+type Jarvis existant qui reçoit nos modules. Demande d'abord un inventaire de nos pièces et une lecture de ces
+projets.
 
-### Question 5. Qui décide du registre, et que devient une vraie demande faite en présence ?
+### Question 6. Qu'est-ce qu'une pièce valide ?
 
-Par la surface, par un mode qu'il règle, ou par la demande elle-même.
+Le critère qui dit ce qui se garde : en service, testé, éprouvé par son usage, ou seulement utile à la cible.
 
-### Question 6. Que garde le VIP du 31/12, et que devient la semaine d'usage ?
+### Question 7. Les règles de travail : quoi, et quand ?
 
-Ce qui est jugé du 24 au 31/12, et l'ordre des chantiers qui en découle.
+Les normes de lun-docs, les règles des sous-agents, les hooks. Avant la restructuration, ou écrites pour elle.
 
-### Question 7. Que devient la phrase de la vision ?
+### Question 8. L'approche : d'où repart-on ?
 
-La récriture de `vision.md`, dans la même PR, une fois les six premières réponses écrites.
+Posée en dernier, sur sa demande. Archiver les dépôts et rassembler les pièces valides dans une structure neuve, ou
+poser la barrière devant le système actuel et simplifier derrière.
+
+### Question 9. Que devient `vision.md`, et qu'est-ce qui remplace l'échéance ?
+
+La récriture de la vision dans la même PR ; l'échéance du 31/12 tombe (section 6 bis) : ce qui dit, à sa place,
+qu'une étape est atteinte.
+
+## 6 bis. Ce que CrOliX a précisé le 18/12
+
+Dit en développant sa pensée, « à ne pas prendre comme réponse définitive » :
+
+- **Le but** : « créer un être intelligent, fort d'une personnalité, d'une mémoire, d'une capacité de ressentir, qui
+  sera mon bras droit au quotidien ». Le but ultime : retirer au plus toute interface et toute manipulation manuelle
+  de son quotidien, avec un repli sur le mobile.
+- **L'origine du royaume** : il voulait proposer les satellites comme des outils open source. Cette volonté est
+  tombée entre-temps ; l'architecture qu'elle justifiait est restée.
+- **Son doute** : un royaume de six ou sept applications est peut-être un anti-patron ; Lun'Luxuria y est une
+  exception qui lie bizarrement le core opérationnel et la présence.
+- **Ses références, en deux familles** : les compagnons de type OpenAmika, bons dans leur rôle de discussion ; les
+  projets de type Jarvis, centres de commande qui gèrent tout par des agents.
+- **L'échéance du 31/12** : « totalement arbitraire, on peut la drop sans problème ».
+- **Sur l'approche**, pas tranchée : dans l'immédiat, il serait d'avis d'archiver les dépôts, en rassemblant les
+  pièces valides pour la restructuration. Il veut d'abord améliorer les règles de travail.
+- **[avis Claude]**, rendu le 18/12 : la cible en deux parties, oui ; ne pas repartir de zéro ; récrire les règles
+  de travail pour la cible plutôt qu'avant elle. L'approche se tranche à la question 8.
 
 ## 7. Ce qui n'est pas vérifié
 
