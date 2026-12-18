@@ -145,7 +145,8 @@ Natsume reste-t-elle la seule porte de la gestion, ou la régie a-t-elle la sien
   Il voit deux possibilités : ne passer que par Natsume, quel que soit le support ; ou accepter de parler
   directement à la régie, donc perdre sa voix là où Natsume n'est pas disponible. **Recherche rendue le 18/12, ci-dessous ; la
   question reste ouverte.**
-- **La recherche : la scène de Natsume sur mobile** (agent de veille, dépôt de la référence relu, neuf recherches) :
+- **La recherche : la scène de Natsume sur mobile** (agent de veille, dépôt de la référence relu, neuf
+  recherches) :
   - *OpenAmika n'a pas d'application mobile.* Le téléphone ouvre la page de l'avatar dans son navigateur, par un
     réseau privé ; le micro et le haut-parleur sont au téléphone, tout le reste (oreilles, voix, mémoire, yeux)
     tourne sur le PC, qui doit avoir une carte graphique et rester allumé. « Entièrement sur mobile » ne se trouve
