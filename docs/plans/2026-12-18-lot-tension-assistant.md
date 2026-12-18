@@ -1,5 +1,7 @@
 # Le lot « les points de tension de l'assistant ». Plan
 
+> **Livré par :** lun-acedia#186 (le code) et Lun-Ecosystem/lun-docs#329 (ce plan, la ligne du contrat).
+>
 > **Issues :** lun-acedia#144, #131, #104, #171. Relevée sans correctif : lun-acedia#172. Sorties du lot après
 > contestation : lun-acedia#103, et les trois issues du core relues (lun-anima#225, #220, #215). Chapeau :
 > Lun-Ecosystem/lun-docs#324.
@@ -154,8 +156,10 @@ Sonnet. Trois chaînes de fichiers disjoints, en parallèle : S (#144, #131), G 
 - [x] **B3 (J, après A4).** Le défilement du Journal, puis le même relevé qu'en A4, aux deux largeurs, tous écrans.
 - [x] **C1. Le navigateur.** Le Journal défile, « Plus ancien » est atteignable ; le bloc Google en état « À
   reconnecter » ; captures à 390 px, sans compte ni donnée réels.
-- [ ] **D1. La mesure de #144**, après B1 et après l'accord de CrOliX sur son coût.
-- [ ] **E1. lun-docs.** La ligne du contrat ; cocher ce plan ; une ligne dans « la suite » à la fusion.
+- [x] **D1. La mesure de #144**, après B1 et après l'accord de CrOliX sur son coût. Jouée le 18/12 sur Haiku 5.5 :
+  **0 réussi sur 20 avant, 20 sur 20 après**, les quarante réponses relues, 0,075 $. L'« avant » rejoue le défaut
+  (« ta boîte de réception est vide », sans un mot du tri) ; l'« après » dit chaque fois ce que le tri a rangé.
+- [ ] **E1. lun-docs.** La ligne du contrat (faite) ; ce plan coché (fait) ; une ligne dans « la suite » à la fusion.
 
 ## La mesure de #144
 
